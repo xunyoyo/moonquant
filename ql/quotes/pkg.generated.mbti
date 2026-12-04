@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/quotes"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+}
+
+// Values
+pub fn quote_handle(&Quote) -> @observe.Handle[&Quote] raise @base.QlError
+
+// Errors
+
+// Types and methods
+type SimpleQuote
+pub fn SimpleQuote::new(Double?) -> Self
+pub fn SimpleQuote::reset(Self) -> Unit
+pub fn SimpleQuote::set_value(Self, Double) -> Unit
+pub impl @observe.Observable for SimpleQuote
+pub impl Quote for SimpleQuote
+
+// Type aliases
+
+// Traits
+pub(open) trait Quote : @observe.Observable {
+  fn value(Self) -> Double raise @base.QlError
+}

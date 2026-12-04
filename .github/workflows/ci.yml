@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable MoonBit
+        run: |
+          export MOON_HOME="$RUNNER_TEMP/moonbit"
+          curl --fail --silent --show-error --location https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
+          echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
+      - name: Check formatting and types
+        run: |
+          nice -n 19 moon fmt --check
+          nice -n 19 moon check -j 1
+      - name: Test both backends
+        run: |
+          nice -n 19 moon test -j 1 --target wasm-gc
+          nice -n 19 moon test -j 1 --target native
+      - name: Check public interfaces
+        run: |
+          nice -n 19 moon info
+          git diff --exit-code -- '*.mbti'
+          test -z "$(git ls-files --others --exclude-standard -- '*.mbti')"

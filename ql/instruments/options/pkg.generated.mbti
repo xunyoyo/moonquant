@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/options"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type EuropeanOption
+pub fn EuropeanOption::new(EuropeanOptionArguments, @valuation.PricingEngine[EuropeanOptionArguments, Double]) -> Self raise @base.QlError
+pub fn EuropeanOption::npv(Self) -> Double raise
+pub impl @observe.Observable for EuropeanOption
+
+pub(all) struct EuropeanOptionArguments {
+  option_type : OptionType
+  strike : Double
+  expiry : @time.Date
+}
+
+pub(all) enum OptionType {
+  Call
+  Put
+}
+
+// Type aliases
+
+// Traits

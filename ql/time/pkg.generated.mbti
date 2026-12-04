@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/time"
+
+import {
+  "moonbitlang/core/debug",
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Compare, Eq, @debug.Debug)
+type Date
+pub fn Date::add_days(Self, Int32) -> Self raise @base.QlError
+pub fn Date::day(Self) -> Int32
+pub fn Date::days_since(Self, Self) -> Int32
+pub fn Date::from_serial(Int32) -> Self raise @base.QlError
+pub fn Date::month(Self) -> Int32
+pub fn Date::new(Int32, Int32, Int32) -> Self raise @base.QlError
+pub fn Date::serial_number(Self) -> Int32
+pub fn Date::sub_days(Self, Int32) -> Self raise @base.QlError
+pub fn Date::year(Self) -> Int32
+pub fn Date::year_month_day(Self) -> (Int32, Int32, Int32)
+
+#derive(@debug.Debug)
+type Period
+pub fn Period::equal_checked(Self, Self) -> Bool raise @base.QlError
+pub fn Period::length(Self) -> Int32
+pub fn Period::new(Int32, TimeUnit) -> Self
+pub fn Period::units(Self) -> TimeUnit
+pub impl Eq for Period
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TimeUnit {
+  Days
+  Weeks
+  Months
+  Years
+}
+
+// Type aliases
+
+// Traits

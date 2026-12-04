@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/observe"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn current_revision() -> UInt64
+
+pub fn[T] with_saved_settings(() -> T raise?) -> T raise?
+
+// Errors
+
+// Types and methods
+type Handle[T]
+pub fn[T] Handle::get(Self[T]) -> T raise @base.QlError
+pub fn[T] Handle::link_to(Self[T], T?) -> Unit raise @base.QlError
+pub fn[T] Handle::new((T) -> Node) -> Self[T]
+pub impl[T] Observable for Handle[T]
+
+type LazyObject[T]
+pub fn[T] LazyObject::calculation_count(Self[T]) -> UInt64
+pub fn[T] LazyObject::get(Self[T]) -> T raise
+pub fn[T] LazyObject::new(() -> T raise) -> Self[T]
+pub fn[T] LazyObject::new_with_initial(T, () -> T raise) -> Self[T]
+pub impl[T] Observable for LazyObject[T]
+
+type Node
+pub fn Node::changed_at(Self) -> UInt64
+pub fn Node::new() -> Self
+pub fn Node::register_with(Self, Self) -> Unit raise @base.QlError
+pub fn Node::touch(Self) -> Unit
+pub fn Node::verification_count(Self) -> UInt64
+pub fn Node::verified_at(Self) -> UInt64
+pub fn Node::verify(Self) -> UInt64
+
+#derive(Eq)
+type Settings
+pub fn Settings::current() -> Self
+pub fn Settings::enforces_todays_historic_fixings(Self) -> Bool
+pub fn Settings::evaluation_date(Self) -> @time.Date?
+pub fn Settings::include_reference_date_events(Self) -> Bool
+pub fn Settings::include_todays_cash_flows(Self) -> Bool?
+pub fn Settings::node() -> Node
+pub fn Settings::set(evaluation_date? : @time.Date?, include_reference_date_events? : Bool, include_todays_cash_flows? : Bool?, enforces_todays_historic_fixings? : Bool) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait Observable {
+  fn node(Self) -> Node
+}

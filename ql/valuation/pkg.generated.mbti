@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/valuation"
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type PricingEngine[A, R]
+pub fn[A, R] PricingEngine::calculate(Self[A, R], A) -> R raise
+pub fn[A, R] PricingEngine::calculation_count(Self[A, R]) -> UInt64
+pub fn[A, R] PricingEngine::new((A) -> R raise) -> Self[A, R]
+pub impl[A, R] @observe.Observable for PricingEngine[A, R]
+
+// Type aliases
+
+// Traits

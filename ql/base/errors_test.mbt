@@ -1,3 +1,9 @@
+// Ported from QuantLib v1.44 ql/errors.hpp.
+// Ported from QuantLib v1.44 ql/errors.cpp.
+// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
+// Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
+// Copyright (C) 2003, 2004, 2005 StatPro Italia srl
+
 ///|
 test "any error, category, and message" {
   let failure : Result[Unit, Error] = Ok(@base.ql_fail("missing input")) catch {
@@ -14,6 +20,19 @@ test "any error, category, and message" {
   match requirement {
     Err(error) => assert_true(error.message().contains("positive value"))
     Ok(_) => fail("expected a requirement error")
+  }
+}
+
+///|
+test "error messages follow QuantLib's default formatting" {
+  for message in ["", "  missing input\n"] {
+    let result : Result[Unit, @base.QlError] = Ok(@base.ql_fail(message)) catch {
+      error => Err(error)
+    }
+    match result {
+      Err(error) => assert_eq(error.message(), message)
+      Ok(_) => fail("expected a failure")
+    }
   }
 }
 

@@ -5,7 +5,7 @@
 // Copyright (C) 2003, 2004, 2005 StatPro Italia srl
 
 ///|
-/// Distinguishes failures from the four QuantLib error macros.
+/// QuantLib's error type, with a variant for each error macro.
 #derive(Debug)
 pub suberror QlError {
   Requirement(String)
@@ -26,6 +26,7 @@ pub fn QlError::message(self : QlError) -> String {
 }
 
 ///|
+/// Raises a requirement error when the condition is false.
 pub fn ql_require(condition : Bool, message : String) -> Unit raise QlError {
   if !condition {
     raise Requirement(message)
@@ -33,11 +34,13 @@ pub fn ql_require(condition : Bool, message : String) -> Unit raise QlError {
 }
 
 ///|
+/// Raises a failure with the supplied message.
 pub fn[T] ql_fail(message : String) -> T raise QlError {
   raise Failure(message)
 }
 
 ///|
+/// Raises a postcondition error when the condition is false.
 pub fn ql_ensure(condition : Bool, message : String) -> Unit raise QlError {
   if !condition {
     raise Postcondition(message)
@@ -45,6 +48,7 @@ pub fn ql_ensure(condition : Bool, message : String) -> Unit raise QlError {
 }
 
 ///|
+/// Raises an assertion error when the condition is false.
 pub fn ql_assert(condition : Bool, message : String) -> Unit raise QlError {
   if !condition {
     raise Assertion(message)

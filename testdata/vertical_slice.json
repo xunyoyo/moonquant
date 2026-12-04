@@ -1,0 +1,15 @@
+{
+  "quantlib_version": "1.44",
+  "evaluation_date": 46024,
+  "expiry": 46465,
+  "spot": 103.25,
+  "strike": 100.0,
+  "initial_rate": 0.035,
+  "updated_rate": 0.0575,
+  "dividend_rate": 0.0125,
+  "volatility": 0.23,
+  "initial_price": 13.127215571801822,
+  "updated_price": 14.577118389628625,
+  "atol": 0.0,
+  "rtol": 1e-12
+}

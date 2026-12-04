@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/internal/testkit"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn assert_close_fraction(Double, Double, Double) -> Unit raise
+
+pub fn assert_close_percent(Double, Double, Double) -> Unit raise
+
+pub fn assert_golden(Double, Double, atol~ : Double, rtol~ : Double) -> Unit raise
+
+pub fn[T : @json.FromJson] read_golden_json(StringView) -> T raise
+
+pub fn[T] with_saved_settings(() -> T raise?) -> T raise?
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/linear_algebra"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type Matrix
+pub fn Matrix::add_checked(Self, Self) -> Self raise @base.QlError
+#alias("_[_]")
+pub fn Matrix::at(Self, (Int32, Int32)) -> Double
+pub fn Matrix::columns(Self) -> Int32
+pub fn Matrix::copy(Self) -> Self
+pub fn Matrix::get_checked(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn Matrix::mul_checked(Self, Self) -> Self raise @base.QlError
+pub fn Matrix::new(Int32, Int32, fill? : Double) -> Self raise @base.QlError
+pub fn Matrix::rows(Self) -> Int32
+#alias("_[_]=_")
+pub fn Matrix::set(Self, (Int32, Int32), Double) -> Unit
+pub fn Matrix::set_checked(Self, Int32, Int32, Double) -> Unit raise @base.QlError
+pub fn Matrix::sub_checked(Self, Self) -> Self raise @base.QlError
+pub impl Add for Matrix
+pub impl Mul for Matrix
+pub impl Neg for Matrix
+pub impl Sub for Matrix
+
+type QlArray
+pub fn QlArray::add_checked(Self, Self) -> Self raise @base.QlError
+#alias("_[_]")
+pub fn QlArray::at(Self, Int32) -> Double
+pub fn QlArray::copy(Self) -> Self
+pub fn QlArray::div_checked(Self, Self) -> Self raise @base.QlError
+pub fn QlArray::from_buffer(FixedArray[Double]) -> Self
+pub fn QlArray::get_checked(Self, Int32) -> Double raise @base.QlError
+pub fn QlArray::length(Self) -> Int32
+pub fn QlArray::mul_checked(Self, Self) -> Self raise @base.QlError
+pub fn QlArray::new(Int32, fill? : Double) -> Self raise @base.QlError
+#alias("_[_]=_")
+pub fn QlArray::set(Self, Int32, Double) -> Unit
+pub fn QlArray::set_checked(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn QlArray::sub_checked(Self, Self) -> Self raise @base.QlError
+pub impl Add for QlArray
+pub impl Div for QlArray
+pub impl Mul for QlArray
+pub impl Neg for QlArray
+pub impl Sub for QlArray
+
+// Type aliases
+
+// Traits

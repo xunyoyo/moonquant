@@ -1,0 +1,19 @@
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+} for "test"
+
+options(
+  "pre-build": [
+    {
+      "input": "../../testdata/vertical_slice.json",
+      "output": "golden_fixture_test.mbt",
+      "command": ":embed --text --input $input --output $output --name golden_fixture",
+    },
+  ],
+)

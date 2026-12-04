@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/base"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn ql_assert(Bool, String) -> Unit raise QlError
+
+pub fn ql_ensure(Bool, String) -> Unit raise QlError
+
+pub fn[T] ql_fail(String) -> T raise QlError
+
+pub fn ql_require(Bool, String) -> Unit raise QlError
+
+// Errors
+#derive(@debug.Debug)
+pub suberror QlError {
+  Requirement(String)
+  Failure(String)
+  Postcondition(String)
+  Assertion(String)
+}
+pub fn QlError::message(Self) -> String
+
+// Types and methods
+
+// Type aliases
+
+// Traits

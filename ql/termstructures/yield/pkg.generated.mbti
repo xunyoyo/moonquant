@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/yield"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type FlatForward
+pub fn FlatForward::calculation_count(Self) -> UInt64
+pub fn FlatForward::discount(Self, @time.Date) -> Double raise
+pub fn FlatForward::new(@time.Date, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn FlatForward::time_from_reference(Self, @time.Date) -> Double
+pub impl @observe.Observable for FlatForward
+
+// Type aliases
+
+// Traits

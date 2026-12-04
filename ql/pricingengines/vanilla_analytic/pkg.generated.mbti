@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn analytic_european_engine(&@quotes.Quote, @yield.FlatForward, @yield.FlatForward, Double) -> @valuation.PricingEngine[@options.EuropeanOptionArguments, Double] raise @base.QlError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

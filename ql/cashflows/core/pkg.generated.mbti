@@ -6,12 +6,42 @@ package "xunyoyo/moonquant/ql/cashflows/core"
 // Errors
 
 // Types and methods
+pub struct DigitalReplication {
+  gap : Double
+  replication_type : ReplicationType
+}
+pub fn DigitalReplication::gap(Self) -> Double
+pub fn DigitalReplication::new(replication_type? : ReplicationType, gap? : Double) -> Self
+pub fn DigitalReplication::replication_type(Self) -> ReplicationType
+
+pub struct Duration {
+}
+
+#derive(Eq)
+pub(all) enum DurationType {
+  Simple
+  Macaulay
+  Modified
+}
+pub impl Show for DurationType
+
 #alias(Type)
 #derive(Eq)
 pub(all) enum RateAveraging {
   Simple
   Compound
 }
+
+pub struct Replication {
+}
+
+#derive(Eq)
+pub(all) enum ReplicationType {
+  Sub
+  Central
+  Super
+}
+pub impl Show for ReplicationType
 
 // Type aliases
 

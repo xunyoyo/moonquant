@@ -216,9 +216,9 @@ test "functions.cpp::testModifiedBesselFunctions" {
         -3.489034389148745e-8,
       ),
     ] {
-    let z = @ql_math.Complex::new(re, imag=im)
-    let expected_i = @ql_math.Complex::new(expected_i_re, imag=expected_i_im)
-    let expected_k = @ql_math.Complex::new(expected_k_re, imag=expected_k_im)
+    let z = @complex.Complex::new(re, imag=im)
+    let expected_i = @complex.Complex::new(expected_i_re, imag=expected_i_im)
+    let expected_k = @complex.Complex::new(expected_k_re, imag=expected_k_im)
     let calculated_i = @distributions.modified_bessel_function_i_complex(nu, z)
     let calculated_k = @distributions.modified_bessel_function_k_complex(nu, z)
     assert_true(
@@ -294,21 +294,21 @@ test "functions.cpp::testWeightedModifiedBesselFunctions" {
       let x = -5.0 + x_step.to_double() * 0.5
       for y_step = 0; y_step <= 20; y_step = y_step + 1 {
         let y = -5.0 + y_step.to_double() * 0.5
-        let z = @ql_math.Complex::new(x, imag=y)
+        let z = @complex.Complex::new(x, imag=y)
         let calculated_i = @distributions.modified_bessel_function_i_exponentially_weighted_complex(
           nu, z,
         )
         let expected_i = @distributions.modified_bessel_function_i_complex(
             nu, z,
           ) *
-          @ql_math.Complex::new(-z.real(), imag=-z.imag()).exp()
+          @complex.Complex::new(-z.real(), imag=-z.imag()).exp()
         let calculated_k = @distributions.modified_bessel_function_k_exponentially_weighted_complex(
           nu, z,
         )
         let expected_k = @distributions.modified_bessel_function_k_complex(
             nu, z,
           ) *
-          @ql_math.Complex::new(-z.real(), imag=-z.imag()).exp()
+          @complex.Complex::new(-z.real(), imag=-z.imag()).exp()
         let tol_i = (1.0e3 * @base.QL_EPSILON * calculated_i.abs()).max(
           @base.QL_EPSILON,
         )
@@ -324,10 +324,10 @@ test "functions.cpp::testWeightedModifiedBesselFunctions" {
 
 ///|
 test "functions.cpp::testExpm1" {
-  let z = @ql_math.Complex::new(1.2, imag=0.5)
-  let calculated = @ql_math.expm1(z) - (z.exp() - @ql_math.Complex::new(1.0))
+  let z = @complex.Complex::new(1.2, imag=0.5)
+  let calculated = @ql_math.expm1(z) - (z.exp() - @complex.Complex::new(1.0))
   assert_true(calculated.abs() <= 10.0 * @base.QL_EPSILON)
-  let small = @ql_math.expm1(@ql_math.Complex::new(5.0e-6, imag=5.0e-5))
+  let small = @ql_math.expm1(@complex.Complex::new(5.0e-6, imag=5.0e-5))
   @testkit.assert_close_fraction(
     small.real(),
     4.998762493771078e-06,
@@ -342,11 +342,11 @@ test "functions.cpp::testExpm1" {
 
 ///|
 test "functions.cpp::testLog1p" {
-  let z = @ql_math.Complex::new(1.2, imag=0.57)
+  let z = @complex.Complex::new(1.2, imag=0.57)
   let calculated = @ql_math.log1p(z) -
-    @ql_math.Complex::new(1.0 + z.real(), imag=z.imag()).log()
+    @complex.Complex::new(1.0 + z.real(), imag=z.imag()).log()
   assert_true(calculated.abs() <= 10.0 * @base.QL_EPSILON)
-  let small = @ql_math.log1p(@ql_math.Complex::new(5.0e-6, imag=5.0e-5))
+  let small = @ql_math.log1p(@complex.Complex::new(5.0e-6, imag=5.0e-5))
   @testkit.assert_close_fraction(
     small.real(),
     5.0012374875401984e-06,

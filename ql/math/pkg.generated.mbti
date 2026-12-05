@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/math"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/complex",
 }
 
 // Values
@@ -21,11 +22,11 @@ pub fn erf(Double) -> Double
 
 pub fn erfc(Double) -> Double
 
-pub fn expm1(Complex) -> Complex
+pub fn expm1(@complex.Complex) -> @complex.Complex
 
 pub fn floor_truncation(Int32, digit? : Int32) -> Rounding
 
-pub fn log1p(Complex) -> Complex
+pub fn log1p(@complex.Complex) -> @complex.Complex
 
 pub fn[T : Mul] squared(T) -> T
 
@@ -62,22 +63,6 @@ pub struct BSpline {
 pub fn BSpline::evaluate(Self, Int32, Double) -> Double raise @base.QlError
 pub fn BSpline::new(Int32, Int32, ArrayView[Double]) -> Self raise @base.QlError
 
-pub struct Complex {
-  // private fields
-}
-pub fn Complex::abs(Self) -> Double
-pub fn Complex::arg(Self) -> Double
-pub fn Complex::exp(Self) -> Self
-pub fn Complex::imag(Self) -> Double
-pub fn Complex::log(Self) -> Self
-pub fn Complex::new(Double, imag? : Double) -> Self
-pub fn Complex::real(Self) -> Double
-pub impl Add for Complex
-pub impl Div for Complex
-pub impl Mul for Complex
-pub impl Sub for Complex
-pub impl FftInput for Complex
-
 pub struct ErrorFunction(Unit)
 pub fn ErrorFunction::evaluate(Self, Double) -> Double
 pub fn ErrorFunction::new() -> Self
@@ -85,11 +70,11 @@ pub fn ErrorFunction::new() -> Self
 pub struct FastFourierTransform {
   // private fields
 }
-pub fn[T : FftInput] FastFourierTransform::inverse_transform(Self, ArrayView[T], Array[Complex]) -> Unit raise @base.QlError
+pub fn[T : FftInput] FastFourierTransform::inverse_transform(Self, ArrayView[T], Array[@complex.Complex]) -> Unit raise @base.QlError
 pub fn FastFourierTransform::min_order(Int32) -> Int32
 pub fn FastFourierTransform::new(Int32) -> Self raise @base.QlError
 pub fn FastFourierTransform::output_size(Self) -> Int32
-pub fn[T : FftInput] FastFourierTransform::transform(Self, ArrayView[T], Array[Complex]) -> Unit raise @base.QlError
+pub fn[T : FftInput] FastFourierTransform::transform(Self, ArrayView[T], Array[@complex.Complex]) -> Unit raise @base.QlError
 
 pub struct PascalTriangle(Unit)
 pub fn PascalTriangle::get(Int32) -> Array[UInt64] raise @base.QlError
@@ -135,6 +120,7 @@ pub(all) enum Type {
 
 // Traits
 pub(open) trait FftInput {
-  fn to_complex(Self) -> Complex
+  fn to_complex(Self) -> @complex.Complex
 }
 pub impl FftInput for Double
+pub impl FftInput for @complex.Complex

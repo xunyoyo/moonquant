@@ -2,6 +2,7 @@ import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math" @ql_math,
+  "xunyoyo/moonquant/ql/math/complex",
   "xunyoyo/moonquant/ql/math/solvers1d",
 }
 

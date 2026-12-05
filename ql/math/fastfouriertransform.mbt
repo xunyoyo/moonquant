@@ -5,16 +5,16 @@
 ///|
 /// Values that can be supplied as FFT input and represented in the complex output.
 pub(open) trait FftInput {
-  fn to_complex(Self) -> Complex
+  fn to_complex(Self) -> @complex.Complex
 }
 
 ///|
 pub impl FftInput for Double with fn to_complex(value) {
-  Complex::new(value)
+  @complex.Complex::new(value)
 }
 
 ///|
-pub impl FftInput for Complex with fn to_complex(value) {
+pub impl FftInput for @complex.Complex with fn to_complex(value) {
   value
 }
 
@@ -65,7 +65,7 @@ pub fn FastFourierTransform::output_size(self : FastFourierTransform) -> Int32 {
 pub fn[T : FftInput] FastFourierTransform::transform(
   self : FastFourierTransform,
   input : ArrayView[T],
-  output : Array[Complex],
+  output : Array[@complex.Complex],
 ) -> Unit raise @base.QlError {
   self.transform_impl(input, output, false)
 }
@@ -74,7 +74,7 @@ pub fn[T : FftInput] FastFourierTransform::transform(
 pub fn[T : FftInput] FastFourierTransform::inverse_transform(
   self : FastFourierTransform,
   input : ArrayView[T],
-  output : Array[Complex],
+  output : Array[@complex.Complex],
 ) -> Unit raise @base.QlError {
   self.transform_impl(input, output, true)
 }
@@ -83,7 +83,7 @@ pub fn[T : FftInput] FastFourierTransform::inverse_transform(
 fn[T : FftInput] FastFourierTransform::transform_impl(
   self : FastFourierTransform,
   input : ArrayView[T],
-  output : Array[Complex],
+  output : Array[@complex.Complex],
   inverse : Bool,
 ) -> Unit raise @base.QlError {
   let size = self.output_size()
@@ -96,11 +96,11 @@ fn[T : FftInput] FastFourierTransform::transform_impl(
   }
   for stage = 1; stage <= self.cosine.length(); stage = stage + 1 {
     let m = 1 << stage
-    let wm = Complex::new(
+    let wm = @complex.Complex::new(
       self.cosine[stage - 1],
       imag=if inverse { self.sine[stage - 1] } else { -self.sine[stage - 1] },
     )
-    let mut w = Complex::new(1.0)
+    let mut w = @complex.Complex::new(1.0)
     for j in 0..<(m / 2) {
       for k = j; k < size; k = k + m {
         let t = w * output[k + m / 2]

@@ -5,32 +5,32 @@
 
 ///|
 fn bessel_complex_scale(
-  value : @ql_math.Complex,
+  value : @complex.Complex,
   factor : Double,
-) -> @ql_math.Complex {
-  value * @ql_math.Complex::new(factor)
+) -> @complex.Complex {
+  value * @complex.Complex::new(factor)
 }
 
 ///|
 fn bessel_complex_divide(
-  value : @ql_math.Complex,
+  value : @complex.Complex,
   divisor : Double,
-) -> @ql_math.Complex {
-  value / @ql_math.Complex::new(divisor)
+) -> @complex.Complex {
+  value / @complex.Complex::new(divisor)
 }
 
 ///|
 fn bessel_complex_power(
-  value : @ql_math.Complex,
+  value : @complex.Complex,
   exponent : Double,
-) -> @ql_math.Complex {
+) -> @complex.Complex {
   if exponent == 0.0 {
-    @ql_math.Complex::new(1.0)
+    @complex.Complex::new(1.0)
   } else if value.abs() == 0.0 && exponent > 0.0 {
-    @ql_math.Complex::new(0.0)
+    @complex.Complex::new(0.0)
   } else {
-    @ql_math.Complex::exp(
-      bessel_complex_scale(@ql_math.Complex::log(value), exponent),
+    @complex.Complex::exp(
+      bessel_complex_scale(@complex.Complex::log(value), exponent),
     )
   }
 }
@@ -38,16 +38,16 @@ fn bessel_complex_power(
 ///|
 fn bessel_i_impl(
   nu : Double,
-  x : @ql_math.Complex,
+  x : @complex.Complex,
   weighted : Bool,
   complex_version : Bool,
-) -> @ql_math.Complex raise @base.QlError {
+) -> @complex.Complex raise @base.QlError {
   let nearest_order = @core_math.floor(nu.abs() + 0.5)
   if nu < 0.0 && nu.abs() == nearest_order {
     bessel_i_impl(nearest_order, x, weighted, complex_version)
   } else if x.abs() < 13.0 {
     let alpha = bessel_complex_power(bessel_complex_scale(x, 0.5), nu) /
-      @ql_math.Complex::new(GammaFunction::new().value(1.0 + nu))
+      @complex.Complex::new(GammaFunction::new().value(1.0 + nu))
     let y = bessel_complex_scale(x * x, 0.25)
     let mut k = 1
     let mut sum = alpha
@@ -67,36 +67,36 @@ fn bessel_i_impl(
       }
     }
     if weighted {
-      sum * @ql_math.Complex::exp(bessel_complex_scale(x, -1.0))
+      sum * @complex.Complex::exp(bessel_complex_scale(x, -1.0))
     } else {
       sum
     }
   } else {
     let mut na_k = 1.0
     let mut sign = 1.0
-    let mut da_k = @ql_math.Complex::new(1.0)
-    let mut s1 = @ql_math.Complex::new(1.0)
-    let mut s2 = @ql_math.Complex::new(1.0)
+    let mut da_k = @complex.Complex::new(1.0)
+    let mut s1 = @complex.Complex::new(1.0)
+    let mut s2 = @complex.Complex::new(1.0)
     for k = 1; k < 30; k = k + 1 {
       sign = -sign
       let odd = 2.0 * k.to_double() - 1.0
       na_k *= 4.0 * nu * nu - odd * odd
       da_k = bessel_complex_scale(da_k * x, 8.0 * k.to_double())
-      let a_k = bessel_complex_divide(@ql_math.Complex::new(na_k), 1.0) / da_k
+      let a_k = bessel_complex_divide(@complex.Complex::new(na_k), 1.0) / da_k
       s2 = s2 + a_k
       s1 = s1 + bessel_complex_scale(a_k, sign)
     }
-    let i = @ql_math.Complex::new(0.0, imag=1.0)
-    let phase = @ql_math.Complex::exp(bessel_complex_scale(i, nu * @base.M_PI))
+    let i = @complex.Complex::new(0.0, imag=1.0)
+    let phase = @complex.Complex::exp(bessel_complex_scale(i, nu * @base.M_PI))
     let first_weight = if weighted {
-      @ql_math.Complex::new(1.0)
+      @complex.Complex::new(1.0)
     } else {
-      @ql_math.Complex::exp(x)
+      @complex.Complex::exp(x)
     }
     let second_weight = if weighted {
-      @ql_math.Complex::exp(bessel_complex_scale(x, -2.0))
+      @complex.Complex::exp(bessel_complex_scale(x, -2.0))
     } else {
-      @ql_math.Complex::exp(bessel_complex_scale(x, -1.0))
+      @complex.Complex::exp(bessel_complex_scale(x, -1.0))
     }
     let leading = bessel_complex_power(
       bessel_complex_scale(x, 2.0 * @base.M_PI),
@@ -105,7 +105,7 @@ fn bessel_i_impl(
     let correction = if complex_version {
       i * phase * second_weight * s2
     } else {
-      @ql_math.Complex::new(0.0)
+      @complex.Complex::new(0.0)
     }
     leading * (first_weight * s1 + correction)
   }
@@ -123,19 +123,19 @@ fn bessel_digamma_integer(m : Int32) -> Double {
 ///|
 fn bessel_k_integer_impl(
   n : Int32,
-  x : @ql_math.Complex,
+  x : @complex.Complex,
   weighted : Bool,
   complex_version : Bool,
-) -> @ql_math.Complex raise @base.QlError {
+) -> @complex.Complex raise @base.QlError {
   let half = bessel_complex_scale(x, 0.5)
   let y = half * half
-  let mut sum1 = @ql_math.Complex::new(0.0)
+  let mut sum1 = @complex.Complex::new(0.0)
   if n > 0 {
     let mut coeff = 1.0
     for j = 1; j < n; j = j + 1 {
       coeff *= j.to_double()
     }
-    let mut minus_y = @ql_math.Complex::new(1.0)
+    let mut minus_y = @complex.Complex::new(1.0)
     let mut k_factorial = 1.0
     for k = 0; k < n; k = k + 1 {
       if k > 0 {
@@ -153,12 +153,12 @@ fn bessel_k_integer_impl(
 
   let sign = if n % 2 == 0 { -1.0 } else { 1.0 }
   let sum2 = bessel_complex_scale(
-    @ql_math.Complex::log(half) *
+    @complex.Complex::log(half) *
     bessel_i_impl(n.to_double(), x, false, complex_version),
     sign,
   )
-  let mut sum3 = @ql_math.Complex::new(0.0)
-  let mut y_power = @ql_math.Complex::new(1.0)
+  let mut sum3 = @complex.Complex::new(0.0)
+  let mut y_power = @complex.Complex::new(1.0)
   let mut k_factorial = 1.0
   let mut nk_factorial = 1.0
   for j = 1; j <= n; j = j + 1 {
@@ -190,7 +190,7 @@ fn bessel_k_integer_impl(
   )
   let result = sum1 + sum2 + sum3
   if weighted {
-    result * @ql_math.Complex::exp(bessel_complex_scale(x, -1.0))
+    result * @complex.Complex::exp(bessel_complex_scale(x, -1.0))
   } else {
     result
   }
@@ -199,28 +199,28 @@ fn bessel_k_integer_impl(
 ///|
 fn bessel_k_impl(
   nu : Double,
-  x : @ql_math.Complex,
+  x : @complex.Complex,
   weighted : Bool,
   complex_version : Bool,
-) -> @ql_math.Complex raise @base.QlError {
+) -> @complex.Complex raise @base.QlError {
   if x.abs() >= 13.0 {
     let mut na_k = 1.0
-    let mut da_k = @ql_math.Complex::new(1.0)
-    let mut sum = @ql_math.Complex::new(1.0)
+    let mut da_k = @complex.Complex::new(1.0)
+    let mut sum = @complex.Complex::new(1.0)
     for k = 1; k < 30; k = k + 1 {
       let odd = 2.0 * k.to_double() - 1.0
       na_k *= 4.0 * nu * nu - odd * odd
       da_k = bessel_complex_scale(da_k * x, 8.0 * k.to_double())
-      sum = sum + bessel_complex_divide(@ql_math.Complex::new(na_k), 1.0) / da_k
+      sum = sum + bessel_complex_divide(@complex.Complex::new(na_k), 1.0) / da_k
     }
     let factor = bessel_complex_power(
-      @ql_math.Complex::new(@base.M_PI) / bessel_complex_scale(x, 2.0),
+      @complex.Complex::new(@base.M_PI) / bessel_complex_scale(x, 2.0),
       0.5,
     )
     let weight = if weighted {
-      @ql_math.Complex::exp(bessel_complex_scale(x, -2.0))
+      @complex.Complex::exp(bessel_complex_scale(x, -2.0))
     } else {
-      @ql_math.Complex::exp(bessel_complex_scale(x, -1.0))
+      @complex.Complex::exp(bessel_complex_scale(x, -1.0))
     }
     factor * weight * sum
   } else {
@@ -248,16 +248,16 @@ pub fn modified_bessel_function_i(
     x >= 0.0,
     "negative argument requires complex version of modifiedBesselFunction",
   )
-  bessel_i_impl(nu, @ql_math.Complex::new(x), false, false).real()
+  bessel_i_impl(nu, @complex.Complex::new(x), false, false).real()
 }
 
 ///|
 pub fn modified_bessel_function_i_complex(
   nu : Double,
-  z : @ql_math.Complex,
-) -> @ql_math.Complex raise @base.QlError {
+  z : @complex.Complex,
+) -> @complex.Complex raise @base.QlError {
   if z.imag() == 0.0 && z.real() >= 0.0 {
-    @ql_math.Complex::new(modified_bessel_function_i(nu, z.real()))
+    @complex.Complex::new(modified_bessel_function_i(nu, z.real()))
   } else {
     bessel_i_impl(nu, z, false, true)
   }
@@ -272,16 +272,16 @@ pub fn modified_bessel_function_i_exponentially_weighted(
     x >= 0.0,
     "negative argument requires complex version of modifiedBesselFunction",
   )
-  bessel_i_impl(nu, @ql_math.Complex::new(x), true, false).real()
+  bessel_i_impl(nu, @complex.Complex::new(x), true, false).real()
 }
 
 ///|
 pub fn modified_bessel_function_i_exponentially_weighted_complex(
   nu : Double,
-  z : @ql_math.Complex,
-) -> @ql_math.Complex raise @base.QlError {
+  z : @complex.Complex,
+) -> @complex.Complex raise @base.QlError {
   if z.imag() == 0.0 && z.real() >= 0.0 {
-    @ql_math.Complex::new(
+    @complex.Complex::new(
       modified_bessel_function_i_exponentially_weighted(nu, z.real()),
     )
   } else {
@@ -294,16 +294,16 @@ pub fn modified_bessel_function_k(
   nu : Double,
   x : Double,
 ) -> Double raise @base.QlError {
-  bessel_k_impl(nu, @ql_math.Complex::new(x), false, false).real()
+  bessel_k_impl(nu, @complex.Complex::new(x), false, false).real()
 }
 
 ///|
 pub fn modified_bessel_function_k_complex(
   nu : Double,
-  z : @ql_math.Complex,
-) -> @ql_math.Complex raise @base.QlError {
+  z : @complex.Complex,
+) -> @complex.Complex raise @base.QlError {
   if z.imag() == 0.0 && z.real() >= 0.0 {
-    @ql_math.Complex::new(modified_bessel_function_k(nu, z.real()))
+    @complex.Complex::new(modified_bessel_function_k(nu, z.real()))
   } else {
     bessel_k_impl(nu, z, false, true)
   }
@@ -314,16 +314,16 @@ pub fn modified_bessel_function_k_exponentially_weighted(
   nu : Double,
   x : Double,
 ) -> Double raise @base.QlError {
-  bessel_k_impl(nu, @ql_math.Complex::new(x), true, false).real()
+  bessel_k_impl(nu, @complex.Complex::new(x), true, false).real()
 }
 
 ///|
 pub fn modified_bessel_function_k_exponentially_weighted_complex(
   nu : Double,
-  z : @ql_math.Complex,
-) -> @ql_math.Complex raise @base.QlError {
+  z : @complex.Complex,
+) -> @complex.Complex raise @base.QlError {
   if z.imag() == 0.0 && z.real() >= 0.0 {
-    @ql_math.Complex::new(
+    @complex.Complex::new(
       modified_bessel_function_k_exponentially_weighted(nu, z.real()),
     )
   } else {

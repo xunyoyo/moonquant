@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/curvebase"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Compounding {
+  Simple
+  Compounded
+  Continuous
+  SimpleThenCompounded
+  CompoundedThenSimple
+}
+pub impl Show for Compounding
+
+// Type aliases
+
+// Traits

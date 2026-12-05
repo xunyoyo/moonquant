@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/distributions"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CumulativeNormalDistribution {
+  // private fields
+}
+pub fn CumulativeNormalDistribution::derivative(Self, Double) -> Double
+pub fn CumulativeNormalDistribution::evaluate(Self, Double) -> Double
+pub fn CumulativeNormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+#alias(InvCumulativeNormalDistribution)
+pub struct InverseCumulativeNormal {
+  // private fields
+}
+pub fn InverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn InverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+pub fn InverseCumulativeNormal::standard_value(Double) -> Double raise @base.QlError
+
+pub struct MaddockCumulativeNormal {
+  // private fields
+}
+pub fn MaddockCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn MaddockCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct MaddockInverseCumulativeNormal {
+  // private fields
+}
+pub fn MaddockInverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn MaddockInverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct MoroInverseCumulativeNormal {
+  // private fields
+}
+pub fn MoroInverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn MoroInverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+#alias(GaussianDistribution)
+pub struct NormalDistribution {
+  // private fields
+}
+pub fn NormalDistribution::derivative(Self, Double) -> Double
+pub fn NormalDistribution::evaluate(Self, Double) -> Double
+pub fn NormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/termstructures/volatility"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -12,6 +13,21 @@ import {
 // Errors
 
 // Types and methods
+pub(all) enum OptionType {
+  Call
+  Put
+}
+
+pub struct SmileSectionBase {
+  // private fields
+}
+pub fn SmileSectionBase::initialize_exercise_time(Self) -> Unit raise @base.QlError
+pub fn SmileSectionBase::new() -> Self
+pub fn SmileSectionBase::node(Self) -> @observe.Node
+pub fn SmileSectionBase::refresh(Self) -> Unit raise @base.QlError
+pub fn SmileSectionBase::with_exercise_date(@time.Date, day_counter? : @time.DayCounter, reference_date? : @time.Date, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn SmileSectionBase::with_exercise_time(Double, day_counter? : @time.DayCounter, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
+
 pub struct VolatilityTermStructureBase {
   term_structure : @curvebase.TermStructureBase
   business_day_convention_ : @time.BusinessDayConvention
@@ -33,6 +49,30 @@ pub impl Show for VolatilityType
 // Type aliases
 
 // Traits
+pub(open) trait SmileSection : @observe.Observable {
+  fn base(Self) -> SmileSectionBase
+  fn min_strike(Self) -> Double
+  fn max_strike(Self) -> Double
+  fn atm_level(Self) -> Double
+  fn volatility_impl(Self, Double) -> Double raise @base.QlError
+  fn variance_impl(Self, Double) -> Double raise @base.QlError = _
+  fn variance(Self, Double) -> Double raise @base.QlError = _
+  fn volatility(Self, Double) -> Double raise @base.QlError = _
+  fn volatility_as(Self, Double, VolatilityType, shift? : Double) -> Double raise @base.QlError = _
+  fn exercise_date(Self) -> @time.Date? = _
+  fn exercise_time(Self) -> Double raise @base.QlError = _
+  fn reference_date(Self) -> @time.Date raise @base.QlError = _
+  fn day_counter(Self) -> @time.DayCounter = _
+  fn volatility_type(Self) -> VolatilityType = _
+  fn shift(Self) -> Double = _
+  fn option_price(Self, Double, option_type? : OptionType, discount? : Double) -> Double raise @base.QlError = _
+  fn digital_option_price(Self, Double, option_type? : OptionType, discount? : Double, gap? : Double) -> Double raise @base.QlError = _
+  fn vega(Self, Double, discount? : Double) -> Double raise @base.QlError = _
+  fn density(Self, Double, discount? : Double, gap? : Double) -> Double raise @base.QlError = _
+  fn initialize_exercise_time(Self) -> Unit raise @base.QlError = _
+  fn update(Self) -> Unit raise @base.QlError = _
+}
+
 pub(open) trait VolatilityTermStructure : @curvebase.TermStructure {
   fn volatility_base(Self) -> VolatilityTermStructureBase
   fn min_strike(Self) -> Double

@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/solvers1d"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Solver1D {
+  state : Solver1DState
+  solve_impl : (&SolverFunction, Double, Solver1DState) -> Double raise
+}
+pub fn Solver1D::new((&SolverFunction, Double, Solver1DState) -> Double raise) -> Self
+pub fn Solver1D::set_lower_bound(Self, Double) -> Unit
+pub fn Solver1D::set_max_evaluations(Self, Int32) -> Unit
+pub fn Solver1D::set_upper_bound(Self, Double) -> Unit
+pub fn Solver1D::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Solver1D::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub(all) struct Solver1DState {
+  mut root : Double
+  mut x_min : Double
+  mut x_max : Double
+  mut fx_min : Double
+  mut fx_max : Double
+  mut max_evaluations : Int32
+  mut evaluation_number : Int32
+  mut lower_bound : Double
+  mut upper_bound : Double
+  mut lower_bound_enforced : Bool
+  mut upper_bound_enforced : Bool
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait SolverFunction {
+  fn value(Self, Double) -> Double raise
+  fn derivative(Self, Double) -> Double? raise
+}

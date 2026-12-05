@@ -95,6 +95,16 @@ pub fn LatticeRsg::nextSequence(Self) -> Sample[Array[Double]]
 pub fn LatticeRsg::skipTo(Self, UInt64) -> Unit
 pub impl UniformRsg for LatticeRsg
 
+pub struct LatticeRule(Unit)
+pub fn LatticeRule::get_rule(LatticeRuleType, Int32) -> Array[Double] raise @base.QlError
+
+pub(all) enum LatticeRuleType {
+  A
+  B
+  C
+  D
+}
+
 pub struct LecuyerUniformRng {
   mut temp1 : Int64
   mut temp2 : Int64

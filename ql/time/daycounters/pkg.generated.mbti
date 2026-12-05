@@ -21,6 +21,24 @@ pub fn Actual360::new(include_last_day? : Bool) -> Self
 pub fn Actual360::to_day_counter(Self) -> @time.DayCounter
 pub fn Actual360::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
 
+pub struct Actual364 {
+  // private fields
+}
+pub fn Actual364::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Actual364::name(Self) -> String raise @base.QlError
+pub fn Actual364::new() -> Self
+pub fn Actual364::to_day_counter(Self) -> @time.DayCounter
+pub fn Actual364::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub struct Actual36525 {
+  // private fields
+}
+pub fn Actual36525::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Actual36525::name(Self) -> String raise @base.QlError
+pub fn Actual36525::new(include_last_day? : Bool) -> Self
+pub fn Actual36525::to_day_counter(Self) -> @time.DayCounter
+pub fn Actual36525::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
 pub struct Actual365Fixed {
   // private fields
 }
@@ -35,6 +53,15 @@ pub(all) enum Actual365FixedConvention {
   Canadian
   NoLeap
 }
+
+pub struct Actual366 {
+  // private fields
+}
+pub fn Actual366::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Actual366::name(Self) -> String raise @base.QlError
+pub fn Actual366::new(include_last_day? : Bool) -> Self
+pub fn Actual366::to_day_counter(Self) -> @time.DayCounter
+pub fn Actual366::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
 
 pub struct ActualActual {
   // private fields
@@ -54,6 +81,33 @@ pub(all) enum ActualActualConvention {
   AFB
   Euro
 }
+
+pub struct Business252 {
+  // private fields
+}
+pub fn Business252::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Business252::name(Self) -> String raise @base.QlError
+pub fn Business252::new(calendar? : @time.Calendar) -> Self
+pub fn Business252::to_day_counter(Self) -> @time.DayCounter
+pub fn Business252::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub struct OneDayCounter {
+  // private fields
+}
+pub fn OneDayCounter::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn OneDayCounter::name(Self) -> String raise @base.QlError
+pub fn OneDayCounter::new() -> Self
+pub fn OneDayCounter::to_day_counter(Self) -> @time.DayCounter
+pub fn OneDayCounter::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub struct SimpleDayCounter {
+  // private fields
+}
+pub fn SimpleDayCounter::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn SimpleDayCounter::name(Self) -> String raise @base.QlError
+pub fn SimpleDayCounter::new() -> Self
+pub fn SimpleDayCounter::to_day_counter(Self) -> @time.DayCounter
+pub fn SimpleDayCounter::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
 
 pub struct Thirty360 {
   // private fields
@@ -75,6 +129,15 @@ pub(all) enum Thirty360Convention {
   ISDA
   NASD
 }
+
+pub struct Thirty365 {
+  // private fields
+}
+pub fn Thirty365::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Thirty365::name(Self) -> String raise @base.QlError
+pub fn Thirty365::new() -> Self
+pub fn Thirty365::to_day_counter(Self) -> @time.DayCounter
+pub fn Thirty365::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
 
 // Type aliases
 

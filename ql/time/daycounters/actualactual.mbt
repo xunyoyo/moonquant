@@ -73,7 +73,7 @@ pub fn ActualActual::year_fraction(
 }
 
 ///|
-impl @time.DayCounterImpl for ActualActualImpl with fn name(self) {
+impl @time.DayCounterImpl for ActualActualImpl with fn name(self) raise @base.QlError {
   match self.convention {
     ISMA | Bond => "Actual/Actual (ISMA)"
     ISDA | Historical | Actual365 => "Actual/Actual (ISDA)"

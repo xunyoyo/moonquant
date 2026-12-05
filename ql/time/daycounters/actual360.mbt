@@ -56,7 +56,7 @@ pub fn Actual360::year_fraction(
 }
 
 ///|
-impl @time.DayCounterImpl for Actual360Impl with fn name(self) {
+impl @time.DayCounterImpl for Actual360Impl with fn name(self) raise @base.QlError {
   if self.include_last_day {
     "Actual/360 (inc)"
   } else {

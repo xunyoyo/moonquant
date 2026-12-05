@@ -174,10 +174,10 @@ pub struct DayCounter {
 }
 pub fn DayCounter::day_count(Self, Date, Date) -> Int32 raise @base.QlError
 pub fn DayCounter::empty(Self) -> Bool
-pub fn DayCounter::equal(Self, Self) -> Bool
+pub fn DayCounter::equal(Self, Self) -> Bool raise @base.QlError
 pub fn DayCounter::name(Self) -> String raise @base.QlError
 pub fn DayCounter::new(implementation? : &DayCounterImpl?) -> Self
-pub fn DayCounter::not_equal(Self, Self) -> Bool
+pub fn DayCounter::not_equal(Self, Self) -> Bool raise @base.QlError
 pub fn DayCounter::year_fraction(Self, Date, Date, reference_period_start? : Date, reference_period_end? : Date) -> Double raise @base.QlError
 
 pub(all) struct FormattedDateHolder {
@@ -357,7 +357,7 @@ pub(open) trait CalendarImpl {
 }
 
 pub(open) trait DayCounterImpl {
-  fn name(Self) -> String
+  fn name(Self) -> String raise @base.QlError
   fn day_count(Self, Date, Date) -> Int32 raise @base.QlError = _
   fn year_fraction(Self, Date, Date, Date, Date) -> Double raise @base.QlError
 }

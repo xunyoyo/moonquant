@@ -2,7 +2,7 @@
 struct CurveTestDayCounter(Unit)
 
 ///|
-impl @time.DayCounterImpl for CurveTestDayCounter with fn name(_) {
+impl @time.DayCounterImpl for CurveTestDayCounter with fn name(_) raise @base.QlError {
   "Actual/365 Fixed"
 }
 

@@ -1,5 +1,6 @@
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/schedules",
 }

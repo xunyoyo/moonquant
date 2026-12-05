@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn interpolate_without_update(InterpolationFactory, Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 // Errors
 
@@ -24,6 +25,32 @@ pub fn Extrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Extrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
 pub fn Extrapolator::new() -> Self
 
+pub struct Interpolation {
+  // private fields
+}
+pub fn Interpolation::allows_extrapolation(Self) -> Bool
+pub fn Interpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation::copy(Self) -> Self
+pub fn Interpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn Interpolation::empty(Self) -> Bool
+pub fn Interpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn Interpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn Interpolation::new(implementation? : &InterpolationImpl?) -> Self
+pub fn Interpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation::update(Self) -> Unit raise @base.QlError
+pub fn Interpolation::x_max(Self) -> Double raise @base.QlError
+pub fn Interpolation::x_min(Self) -> Double raise @base.QlError
+pub fn Interpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn Interpolation::y_values(Self) -> Array[Double] raise @base.QlError
+
+pub struct InterpolationFactory {
+  // private fields
+}
+pub fn InterpolationFactory::with_update_flag((Array[Double], Array[Double], Bool) -> Interpolation raise @base.QlError) -> Self
+pub fn InterpolationFactory::without_update_flag((Array[Double], Array[Double]) -> Interpolation raise @base.QlError) -> Self
+
 pub struct MultiCubicSpline {
   // private fields
 }
@@ -33,7 +60,30 @@ pub fn MultiCubicSpline::new(Array[Array[Double]], DataTable, ae? : Array[Bool])
 pub fn MultiCubicSpline::set_shared_coefficients(Self, Array[Double]) -> Unit raise @base.QlError
 pub fn MultiCubicSpline::set_shared_increments(Self) -> Unit raise @base.QlError
 
+pub struct TemplateImpl {
+  // private fields
+}
+pub fn TemplateImpl::is_in_range(Self, Double) -> Bool
+pub fn TemplateImpl::locate(Self, Double) -> Int32
+pub fn TemplateImpl::new(Array[Double], Array[Double], required_points? : Int32) -> Self raise @base.QlError
+pub fn TemplateImpl::x_max(Self) -> Double
+pub fn TemplateImpl::x_min(Self) -> Double
+pub fn TemplateImpl::x_values(Self) -> Array[Double]
+pub fn TemplateImpl::y_values(Self) -> Array[Double]
+
 // Type aliases
 pub type SplineGrid = Array[Array[Double]]
 
 // Traits
+pub(open) trait InterpolationImpl {
+  fn update(Self) -> Unit raise @base.QlError
+  fn x_min(Self) -> Double
+  fn x_max(Self) -> Double
+  fn x_values(Self) -> Array[Double]
+  fn y_values(Self) -> Array[Double]
+  fn is_in_range(Self, Double) -> Bool
+  fn value(Self, Double) -> Double raise @base.QlError
+  fn primitive(Self, Double) -> Double raise @base.QlError
+  fn derivative(Self, Double) -> Double raise @base.QlError
+  fn second_derivative(Self, Double) -> Double raise @base.QlError
+}

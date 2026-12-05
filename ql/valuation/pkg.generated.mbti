@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn accept_default(&Payoff, @observe.Visitor[&Payoff]) -> Unit raise
 
 // Errors
 
@@ -19,3 +20,9 @@ pub impl[A, R] @observe.Observable for PricingEngine[A, R]
 // Type aliases
 
 // Traits
+pub(open) trait Payoff {
+  fn name(Self) -> String
+  fn description(Self) -> String
+  fn evaluate(Self, Double) -> Double raise
+  fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
+}

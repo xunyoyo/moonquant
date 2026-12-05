@@ -22,12 +22,84 @@ pub fn si_complex(@complex.Complex) -> @complex.Complex raise @base.QlError
 // Errors
 
 // Types and methods
+pub struct Default(Unit)
+pub fn Default::new() -> Self
+pub impl TrapezoidIntegrationPolicy for Default
+
 pub struct ExpSinhIntegral {
   // private fields
 }
 pub fn ExpSinhIntegral::integrate(Self, (Double) -> Double raise) -> Double raise
 pub fn ExpSinhIntegral::new(relative_tolerance? : Double, max_refinements? : Int32) -> Self raise @base.QlError
 pub impl Integrator for ExpSinhIntegral
+
+pub struct GaussChebyshev2ndPolynomial {
+  // private fields
+}
+pub fn GaussChebyshev2ndPolynomial::new() -> Self
+pub impl GaussianOrthogonalPolynomial for GaussChebyshev2ndPolynomial
+
+pub struct GaussChebyshevPolynomial {
+  // private fields
+}
+pub fn GaussChebyshevPolynomial::new() -> Self
+pub impl GaussianOrthogonalPolynomial for GaussChebyshevPolynomial
+
+pub struct GaussGegenbauerPolynomial {
+  // private fields
+}
+pub fn GaussGegenbauerPolynomial::new(Double) -> Self raise @base.QlError
+pub impl GaussianOrthogonalPolynomial for GaussGegenbauerPolynomial
+
+pub struct GaussHermitePolynomial {
+  // private fields
+}
+pub fn GaussHermitePolynomial::new(mu? : Double) -> Self raise @base.QlError
+pub impl GaussianOrthogonalPolynomial for GaussHermitePolynomial
+
+pub struct GaussHyperbolicPolynomial(Unit)
+pub fn GaussHyperbolicPolynomial::new() -> Self
+pub impl GaussianOrthogonalPolynomial for GaussHyperbolicPolynomial
+
+pub struct GaussJacobiPolynomial {
+  // private fields
+}
+pub fn GaussJacobiPolynomial::new(Double, Double) -> Self raise @base.QlError
+pub impl GaussianOrthogonalPolynomial for GaussJacobiPolynomial
+
+pub struct GaussKronrodAdaptive {
+  // private fields
+}
+pub fn GaussKronrodAdaptive::new(Double, max_function_evaluations? : Int32) -> Self raise @base.QlError
+pub impl Integrator for GaussKronrodAdaptive
+
+pub struct GaussKronrodNonAdaptive {
+  // private fields
+}
+pub fn GaussKronrodNonAdaptive::new(Double, Int32, Double) -> Self raise @base.QlError
+pub fn GaussKronrodNonAdaptive::relative_accuracy(Self) -> Double
+pub fn GaussKronrodNonAdaptive::set_relative_accuracy(Self, Double) -> Unit
+pub impl Integrator for GaussKronrodNonAdaptive
+
+pub struct GaussLaguerrePolynomial {
+  // private fields
+}
+pub fn GaussLaguerrePolynomial::new(s? : Double) -> Self raise @base.QlError
+pub impl GaussianOrthogonalPolynomial for GaussLaguerrePolynomial
+
+pub struct GaussLegendrePolynomial {
+  // private fields
+}
+pub fn GaussLegendrePolynomial::new() -> Self
+pub impl GaussianOrthogonalPolynomial for GaussLegendrePolynomial
+
+pub struct GaussLobattoIntegral {
+  // private fields
+}
+pub fn GaussLobattoIntegral::adaptive_gauss_lobatto_step(Self, (Double) -> Double raise, Double, Double, Double, Double, Double) -> Double raise
+pub fn GaussLobattoIntegral::calculate_abs_tolerance(Self, (Double) -> Double raise, Double, Double) -> Double raise
+pub fn GaussLobattoIntegral::new(Int32, Double, relative_accuracy? : Double, use_convergence_estimate? : Bool) -> Self raise @base.QlError
+pub impl Integrator for GaussLobattoIntegral
 
 pub struct IntegratorBase {
   // private fields
@@ -37,9 +109,41 @@ pub fn IntegratorBase::new(Double, Int32) -> Self raise @base.QlError
 pub fn IntegratorBase::set_absolute_error(Self, Double) -> Unit
 pub fn IntegratorBase::set_number_of_evaluations(Self, Int32) -> Unit
 
+pub struct MidPoint(Unit)
+pub fn MidPoint::new() -> Self
+pub impl TrapezoidIntegrationPolicy for MidPoint
+
+pub struct SegmentIntegral {
+  // private fields
+}
+pub fn SegmentIntegral::new(Int32) -> Self raise @base.QlError
+pub impl Integrator for SegmentIntegral
+
+pub struct TrapezoidIntegral[P] {
+  // private fields
+}
+pub fn[P : TrapezoidIntegrationPolicy] TrapezoidIntegral::new(Double, Int32, P) -> Self[P] raise @base.QlError
+pub impl[P : TrapezoidIntegrationPolicy] Integrator for TrapezoidIntegral[P]
+
+pub struct TwoDimensionalIntegral {
+  // private fields
+}
+pub fn TwoDimensionalIntegral::call(Self, (Double, Double) -> Double raise, (Double, Double), (Double, Double)) -> Double raise
+pub fn TwoDimensionalIntegral::new(&Integrator, &Integrator) -> Self
+
 // Type aliases
 
 // Traits
+pub(open) trait GaussianOrthogonalPolynomial {
+  fn mu_0(Self) -> Double raise @base.QlError
+  fn alpha(Self, Int32) -> Double raise @base.QlError
+  fn beta(Self, Int32) -> Double raise @base.QlError
+  fn w(Self, Double) -> Double
+  fn log_w(Self, Double) -> Double = _
+  fn value(Self, Int32, Double) -> Double raise @base.QlError = _
+  fn weighted_value(Self, Int32, Double) -> Double raise @base.QlError = _
+}
+
 pub(open) trait Integrator {
   fn base(Self) -> IntegratorBase
   fn integrate(Self, (Double) -> Double raise, Double, Double) -> Double raise
@@ -51,4 +155,9 @@ pub(open) trait Integrator {
   fn absolute_error(Self) -> Double = _
   fn number_of_evaluations(Self) -> Int32 = _
   fn integration_success(Self) -> Bool = _
+}
+
+pub(open) trait TrapezoidIntegrationPolicy {
+  fn integrate(Self, (Double) -> Double raise, Double, Double, Double, Int32) -> Double raise
+  fn nb_evaluations(Self) -> Int32
 }

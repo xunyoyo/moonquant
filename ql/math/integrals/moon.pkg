@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/double",
+  "xunyoyo/moonquant/ql/base",
+}
+
+import {
+  "xunyoyo/moonquant/ql/base",
+} for "test"

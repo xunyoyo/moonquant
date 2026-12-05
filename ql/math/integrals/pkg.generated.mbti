@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/integrals"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IntegratorBase {
+  // private fields
+}
+pub fn IntegratorBase::increase_number_of_evaluations(Self, Int32) -> Unit
+pub fn IntegratorBase::new(Double, Int32) -> Self raise @base.QlError
+pub fn IntegratorBase::set_absolute_error(Self, Double) -> Unit
+pub fn IntegratorBase::set_number_of_evaluations(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait Integrator {
+  fn base(Self) -> IntegratorBase
+  fn integrate(Self, (Double) -> Double raise, Double, Double) -> Double raise
+  fn call(Self, (Double) -> Double raise, Double, Double) -> Double raise = _
+  fn set_absolute_accuracy(Self, Double) -> Unit = _
+  fn set_max_evaluations(Self, Int32) -> Unit = _
+  fn absolute_accuracy(Self) -> Double = _
+  fn max_evaluations(Self) -> Int32 = _
+  fn absolute_error(Self) -> Double = _
+  fn number_of_evaluations(Self) -> Int32 = _
+  fn integration_success(Self) -> Bool = _
+}

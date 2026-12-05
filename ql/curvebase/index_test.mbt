@@ -2,6 +2,7 @@
 struct IndexTestImplementation {
   node_ : @observe.Node
   index_name : String
+  calendar_ : @time.Calendar
 }
 
 ///|
@@ -15,16 +16,16 @@ impl @curvebase.Index for IndexTestImplementation with fn name(self) {
 }
 
 ///|
-impl @curvebase.Index for IndexTestImplementation with fn fixing_calendar(_) {
-  @time.Calendar::new()
+impl @curvebase.Index for IndexTestImplementation with fn fixing_calendar(self) {
+  self.calendar_
 }
 
 ///|
 impl @curvebase.Index for IndexTestImplementation with fn is_valid_fixing_date(
-  _,
-  _,
-) {
-  true
+  self,
+  date,
+) raise @base.QlError {
+  @curvebase.Index::fixing_calendar(self).is_business_day(date)
 }
 
 ///|
@@ -41,9 +42,11 @@ impl @curvebase.Index for IndexTestImplementation with fn fixing(
 test "index time series is an independent snapshot" {
   let manager = @curvebase.IndexManager::instance()
   manager.clear_histories()
+  let null_calendar : &@time.CalendarImpl = @time.NullCalendar::new()
   let index = IndexTestImplementation::{
     node_: @observe.Node::new(),
     index_name: "TEST-SNAPSHOT",
+    calendar_: @time.Calendar::new(implementation=Some(null_calendar)),
   }
   let date = @time.Date::new(2024, 6, 17)
   @curvebase.Index::add_fixing(index, date, 0.03)
@@ -62,9 +65,11 @@ test "index time series is an independent snapshot" {
 test "index batch fixings preserve input order and duplicate dates" {
   let manager = @curvebase.IndexManager::instance()
   manager.clear_histories()
+  let null_calendar : &@time.CalendarImpl = @time.NullCalendar::new()
   let index = IndexTestImplementation::{
     node_: @observe.Node::new(),
     index_name: "TEST-BATCH-DUPLICATE",
+    calendar_: @time.Calendar::new(implementation=Some(null_calendar)),
   }
   let date = @time.Date::new(2024, 6, 17)
   let result : Result[Unit, @base.QlError] = Ok(
@@ -76,4 +81,35 @@ test "index batch fixings preserve input order and duplicate dates" {
   assert_true(result is Err(@base.QlError::Requirement(_)))
   assert_eq(@curvebase.Index::past_fixing(index, date), 0.03)
   manager.clear_histories()
+}
+
+///|
+test "index fixing date validation propagates calendar errors" {
+  let manager = @curvebase.IndexManager::instance()
+  manager.clear_histories()
+  let index = IndexTestImplementation::{
+    node_: @observe.Node::new(),
+    index_name: "TEST-EMPTY-CALENDAR",
+    calendar_: @time.Calendar::new(),
+  }
+  let date = @time.Date::new(2024, 6, 17)
+  let result : Result[Bool, @base.QlError] = Ok(
+    @curvebase.Index::is_valid_fixing_date(index, date),
+  ) catch {
+    error => Err(error)
+  }
+  assert_true(
+    result is Err(@base.QlError::Failure("no calendar implementation provided")),
+  )
+
+  let batch_result : Result[Unit, @base.QlError] = Ok(
+    @curvebase.Index::add_fixings_from_arrays(index, [date], [0.05]),
+  ) catch {
+    error => Err(error)
+  }
+  manager.clear_histories()
+  assert_true(
+    batch_result
+    is Err(@base.QlError::Failure("no calendar implementation provided")),
+  )
 }

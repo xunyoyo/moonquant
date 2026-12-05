@@ -1,11 +1,31 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/indexes"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub struct InterestRateIndexBase {
+  node : @observe.Node
+  family_name_ : String
+  tenor_ : @time.Period
+  fixing_days_ : Int32
+  currency_ : @currency.Currency
+  day_counter_ : @time.DayCounter
+  name_ : String
+  fixing_calendar_ : @time.Calendar
+}
+pub fn InterestRateIndexBase::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.DayCounter) -> Self raise @base.QlError
+
 pub(all) enum Region {
   CustomRegion(String, String)
   AustraliaRegion
@@ -22,3 +42,20 @@ pub impl Eq for Region
 // Type aliases
 
 // Traits
+pub(open) trait InterestRateIndex : @curvebase.Index {
+  fn base(Self) -> InterestRateIndexBase
+  fn maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
+  fn forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
+  fn node(Self) -> @observe.Node = _
+  fn name(Self) -> String = _
+  fn fixing_calendar(Self) -> @time.Calendar = _
+  fn is_valid_fixing_date(Self, @time.Date) -> Bool raise @base.QlError = _
+  fn fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError = _
+  fn family_name(Self) -> String = _
+  fn tenor(Self) -> @time.Period = _
+  fn fixing_days(Self) -> Int32 = _
+  fn currency(Self) -> @currency.Currency = _
+  fn day_counter(Self) -> @time.DayCounter = _
+  fn fixing_date(Self, @time.Date) -> @time.Date raise @base.QlError = _
+  fn value_date(Self, @time.Date) -> @time.Date raise @base.QlError = _
+}

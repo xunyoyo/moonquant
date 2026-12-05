@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/time/daycounters"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
@@ -33,6 +34,25 @@ pub(all) enum Actual365FixedConvention {
   Standard
   Canadian
   NoLeap
+}
+
+pub struct ActualActual {
+  // private fields
+}
+pub fn ActualActual::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn ActualActual::name(Self) -> String raise @base.QlError
+pub fn ActualActual::new(ActualActualConvention, schedule? : @schedules.Schedule) -> Self
+pub fn ActualActual::to_day_counter(Self) -> @time.DayCounter
+pub fn ActualActual::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub(all) enum ActualActualConvention {
+  ISMA
+  Bond
+  ISDA
+  Historical
+  Actual365
+  AFB
+  Euro
 }
 
 pub struct Thirty360 {

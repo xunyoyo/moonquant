@@ -26,6 +26,12 @@ pub fn modified_bessel_function_k_exponentially_weighted_complex(Double, @math.C
 // Errors
 
 // Types and methods
+pub struct BivariateCumulativeStudentDistribution {
+  // private fields
+}
+pub fn BivariateCumulativeStudentDistribution::evaluate(Self, Double, Double) -> Double
+pub fn BivariateCumulativeStudentDistribution::new(UInt32, Double) -> Self raise @base.QlError
+
 pub struct CumulativeChiSquareDistribution {
   // private fields
 }

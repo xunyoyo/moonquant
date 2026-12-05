@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/time/futures_codes"
+
+import {
+  "moonbitlang/core/debug",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IMM {
+}
+pub fn IMM::code(@time.Date) -> String raise @base.QlError
+pub fn IMM::date(String, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn IMM::is_imm_code(String, main_cycle? : Bool) -> Bool
+pub fn IMM::is_imm_date(@time.Date, main_cycle? : Bool) -> Bool
+pub fn IMM::next_code(date? : @time.Date, main_cycle? : Bool) -> String raise @base.QlError
+pub fn IMM::next_code_from_code(String, main_cycle? : Bool, reference_date? : @time.Date) -> String raise @base.QlError
+pub fn IMM::next_date(date? : @time.Date, main_cycle? : Bool) -> @time.Date raise @base.QlError
+pub fn IMM::next_date_from_code(String, main_cycle? : Bool, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Month {
+  F
+  G
+  H
+  J
+  K
+  M
+  N
+  Q
+  U
+  V
+  X
+  Z
+}
+pub fn Month::from_int(Int32) -> Self raise @base.QlError
+pub fn Month::to_int(Self) -> Int32
+
+// Type aliases
+
+// Traits

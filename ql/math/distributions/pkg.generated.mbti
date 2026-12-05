@@ -7,6 +7,18 @@ import {
 }
 
 // Values
+pub fn beta_continued_fraction(Double, Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
+
+pub fn beta_function(Double, Double) -> Double raise @base.QlError
+
+pub fn incomplete_beta_function(Double, Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
+
+pub fn incomplete_gamma_function(Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
+
+pub fn incomplete_gamma_function_continued_fraction_repr(Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
+
+pub fn incomplete_gamma_function_series_repr(Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
+
 pub fn modified_bessel_function_i(Double, Double) -> Double raise @base.QlError
 
 pub fn modified_bessel_function_i_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
@@ -50,6 +62,10 @@ pub struct CumulativeNormalDistribution {
 pub fn CumulativeNormalDistribution::derivative(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::evaluate(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct Factorial(Unit)
+pub fn Factorial::get(UInt32) -> Double raise @base.QlError
+pub fn Factorial::ln(UInt32) -> Double raise @base.QlError
 
 pub struct GammaFunction(Unit)
 pub fn GammaFunction::log_value(Self, Double) -> Double raise @base.QlError

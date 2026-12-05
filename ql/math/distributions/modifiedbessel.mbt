@@ -42,7 +42,10 @@ fn bessel_i_impl(
   weighted : Bool,
   complex_version : Bool,
 ) -> @ql_math.Complex raise @base.QlError {
-  if x.abs() < 13.0 {
+  let nearest_order = @core_math.floor(nu.abs() + 0.5)
+  if nu < 0.0 && nu.abs() == nearest_order {
+    bessel_i_impl(nearest_order, x, weighted, complex_version)
+  } else if x.abs() < 13.0 {
     let alpha = bessel_complex_power(bessel_complex_scale(x, 0.5), nu) /
       @ql_math.Complex::new(GammaFunction::new().value(1.0 + nu))
     let y = bessel_complex_scale(x * x, 0.25)

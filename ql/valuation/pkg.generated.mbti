@@ -96,6 +96,16 @@ pub fn[A, R] PricingEngine::calculation_count(Self[A, R]) -> UInt64
 pub fn[A, R] PricingEngine::new((A) -> R raise) -> Self[A, R]
 pub impl[A, R] @observe.Observable for PricingEngine[A, R]
 
+pub struct RebatedExercise {
+  // private fields
+}
+pub fn RebatedExercise::new(&Exercise, rebate? : Double, rebate_settlement_days? : Int32, rebate_payment_calendar? : @time.Calendar, rebate_payment_convention? : @time.BusinessDayConvention) -> Self
+pub fn RebatedExercise::rebate(Self, Int32) -> Double raise @base.QlError
+pub fn RebatedExercise::rebate_payment_date(Self, Int32) -> @time.Date raise @base.QlError
+pub fn RebatedExercise::rebates(Self) -> Array[Double]
+pub fn RebatedExercise::with_rebates(&Exercise, ArrayView[Double], rebate_settlement_days? : Int32, rebate_payment_calendar? : @time.Calendar, rebate_payment_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl Exercise for RebatedExercise
+
 // Type aliases
 
 // Traits

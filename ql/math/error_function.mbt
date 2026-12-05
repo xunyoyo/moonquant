@@ -95,13 +95,18 @@ fn erf_near_one(x : Double) -> Double {
 }
 
 ///|
-fn erfc_tail(x : Double) -> Double {
+fn erf_tail_ratio(x : Double) -> Double {
   let s = 1.0 / (x * x)
-  let ratio = if x < 2.85714285714285 {
+  if x < 2.85714285714285 {
     polynomial(tail_low_numerator, s) / polynomial(tail_low_denominator, s)
   } else {
     polynomial(tail_high_numerator, s) / polynomial(tail_high_denominator, s)
   }
+}
+
+///|
+fn erfc_tail(x : Double) -> Double {
+  let ratio = erf_tail_ratio(x)
   // Split the square to preserve relative accuracy in the exponential tail.
   let high = (x.reinterpret_as_uint64() & 0xffffffff00000000UL).reinterpret_as_double()
   @core_math.exp(-high * high - 0.5625) *

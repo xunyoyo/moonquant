@@ -18,6 +18,8 @@ pub fn erfc(Double) -> Double
 
 pub fn floor_truncation(Int32, digit? : Int32) -> Rounding
 
+pub fn[T : Mul] squared(T) -> T
+
 pub fn up_rounding(Int32, digit? : Int32) -> Rounding
 
 // Errors

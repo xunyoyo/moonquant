@@ -10,12 +10,23 @@ import {
 // Errors
 
 // Types and methods
+pub struct CumulativeGammaDistribution {
+  // private fields
+}
+pub fn CumulativeGammaDistribution::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn CumulativeGammaDistribution::new(Double) -> Self raise @base.QlError
+
 pub struct CumulativeNormalDistribution {
   // private fields
 }
 pub fn CumulativeNormalDistribution::derivative(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::evaluate(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct GammaFunction(Unit)
+pub fn GammaFunction::log_value(Self, Double) -> Double raise @base.QlError
+pub fn GammaFunction::new() -> Self
+pub fn GammaFunction::value(Self, Double) -> Double raise @base.QlError
 
 pub struct GaussianKernel {
   // private fields

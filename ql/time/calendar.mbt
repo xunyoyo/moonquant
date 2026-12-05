@@ -30,7 +30,7 @@ pub fn CalendarImplBase::new() -> CalendarImplBase {
 pub(open) trait CalendarImpl {
   fn base(Self) -> CalendarImplBase
   fn name(Self) -> String
-  fn is_business_day(Self, Date) -> Bool
+  fn is_business_day(Self, Date) -> Bool raise @base.QlError
   fn is_weekend(Self, Weekday) -> Bool
 }
 

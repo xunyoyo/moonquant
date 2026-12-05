@@ -89,18 +89,12 @@ pub fn JointCalendar::is_weekend(
 pub fn JointCalendar::is_business_day(
   self : JointCalendar,
   date : @time.Date,
-) -> Bool {
+) -> Bool raise @base.QlError {
   match self.rule {
     JoinHolidays =>
-      self.calendars.all(fn(calendar) {
-        !(calendar.is_holiday(date) catch { _ => true })
-      })
+      self.calendars.all(calendar => calendar.is_business_day(date))
     JoinBusinessDays =>
-      self.calendars.any(fn(calendar) {
-        calendar.is_business_day(date) catch {
-          _ => false
-        }
-      })
+      self.calendars.any(calendar => calendar.is_business_day(date))
   }
 }
 

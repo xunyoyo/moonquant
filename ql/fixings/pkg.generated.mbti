@@ -2,16 +2,63 @@
 package "xunyoyo/moonquant/ql/fixings"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
 }
 
 // Values
+pub fn mid_equivalent(Double, Double, Double, Double) -> Double raise @base.QlError
+
+pub fn mid_safe(Double, Double) -> Double raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct IntervalPrice {
+  // private fields
+}
+pub fn IntervalPrice::close(Self) -> Double
+pub fn IntervalPrice::extract_component(TimeSeries[Self], IntervalPriceType) -> TimeSeries[Double]
+pub fn IntervalPrice::extract_values(TimeSeries[Self], IntervalPriceType) -> Array[Double]
+pub fn IntervalPrice::from_values(Double, Double, Double, Double) -> Self
+pub fn IntervalPrice::high(Self) -> Double
+pub fn IntervalPrice::low(Self) -> Double
+pub fn IntervalPrice::make_series(ArrayView[@time.Date], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> TimeSeries[Self] raise @base.QlError
+pub fn IntervalPrice::new() -> Self
+pub fn IntervalPrice::open(Self) -> Double
+pub fn IntervalPrice::set_value(Self, Double, IntervalPriceType) -> Self
+pub fn IntervalPrice::set_values(Self, Double, Double, Double, Double) -> Self
+pub fn IntervalPrice::value(Self, IntervalPriceType) -> Double
+pub impl @base.QlNull for IntervalPrice
+
+#alias(Type)
+#derive(Eq, @debug.Debug)
+pub(all) enum IntervalPriceType {
+  Open
+  Close
+  High
+  Low
+}
+
+pub struct LocalVolatilityEstimator[T] {
+  calculate_ : (TimeSeries[T]) -> TimeSeries[Double] raise
+}
+pub fn[T] LocalVolatilityEstimator::calculate(Self[T], TimeSeries[T]) -> TimeSeries[Double] raise
+pub fn[T] LocalVolatilityEstimator::new((TimeSeries[T]) -> TimeSeries[Double] raise) -> Self[T]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PriceType {
+  Bid
+  Ask
+  Last
+  Close
+  Mid
+  MidEquivalent
+  MidSafe
+}
+
 pub struct TimeSeries[T] {
   values_ : @sorted_map.SortedMap[@time.Date, T]
 }
@@ -36,3 +83,7 @@ pub fn[T] TimeSeries::values(Self[T]) -> Array[T]
 // Type aliases
 
 // Traits
+pub(open) trait VolatilityCompositor {
+  fn calculate(Self, TimeSeries[Double]) -> TimeSeries[Double] raise
+  fn calibrate(Self, TimeSeries[Double]) -> Unit raise
+}

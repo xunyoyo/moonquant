@@ -22,6 +22,10 @@ pub const LINEAR_GLOBAL : Bool = false
 
 pub const LINEAR_REQUIRED_POINTS : Int32 = 2
 
+pub const MIXED_LINEAR_CUBIC_GLOBAL : Bool = true
+
+pub const MIXED_LINEAR_CUBIC_REQUIRED_POINTS : Int32 = 3
+
 pub fn interpolate_without_update(InterpolationFactory, Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 // Errors
@@ -35,6 +39,12 @@ pub fn BackwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -
 
 pub struct BackwardFlatInterpolation(Unit)
 pub fn BackwardFlatInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+#derive(Eq)
+pub(all) enum Behavior {
+  ShareRanges
+  SplitRanges
+}
 
 #derive(Eq)
 pub(all) enum BoundaryCondition {
@@ -155,6 +165,35 @@ pub fn Linear::interpolate(Array[Double], Array[Double], update? : Bool) -> Inte
 
 pub struct LinearInterpolation(Unit)
 pub fn LinearInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct MixedInterpolation(Unit)
+
+pub struct MixedLinearCubic {
+  // private fields
+}
+pub fn MixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn MixedLinearCubic::new(Int32, Behavior, DerivativeApprox, monotonic? : Bool, left_condition? : BoundaryCondition, left_condition_value? : Double, right_condition? : BoundaryCondition, right_condition_value? : Double) -> Self
+
+pub struct MixedLinearCubicInterpolation(Unit)
+pub fn MixedLinearCubicInterpolation::new(Array[Double], Array[Double], Int32, Behavior, DerivativeApprox, Bool, BoundaryCondition, Double, BoundaryCondition, Double, update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearCubicNaturalSpline(Unit)
+pub fn MixedLinearCubicNaturalSpline::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearFritschButlandCubic(Unit)
+pub fn MixedLinearFritschButlandCubic::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearKrugerCubic(Unit)
+pub fn MixedLinearKrugerCubic::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearMonotonicCubicNaturalSpline(Unit)
+pub fn MixedLinearMonotonicCubicNaturalSpline::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearMonotonicParabolic(Unit)
+pub fn MixedLinearMonotonicParabolic::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct MixedLinearParabolic(Unit)
+pub fn MixedLinearParabolic::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
 
 pub struct MonotonicCubicNaturalSpline(Unit)
 pub fn MonotonicCubicNaturalSpline::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError

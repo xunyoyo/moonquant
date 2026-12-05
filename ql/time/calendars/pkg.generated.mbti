@@ -14,6 +14,21 @@ pub fn is_eid_al_fitr(@time.Date) -> Bool
 // Errors
 
 // Types and methods
+pub struct Argentina {
+  base : @time.CalendarImplBase
+}
+pub fn Argentina::base(Self) -> @time.CalendarImplBase
+pub fn Argentina::is_business_day(Self, @time.Date) -> Bool
+pub fn Argentina::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Argentina::name(Self) -> String
+pub fn Argentina::new(market? : ArgentinaMarket) -> Self
+pub impl @time.CalendarImpl for Argentina
+
+#derive(Eq)
+pub(all) enum ArgentinaMarket {
+  Merval
+}
+
 pub struct Australia {
   base : @time.CalendarImplBase
   market : AustraliaMarket
@@ -29,6 +44,23 @@ pub impl @time.CalendarImpl for Australia
 pub(all) enum AustraliaMarket {
   Settlement
   ASX
+}
+
+pub struct Austria {
+  base : @time.CalendarImplBase
+  market : AustriaMarket
+}
+pub fn Austria::base(Self) -> @time.CalendarImplBase
+pub fn Austria::is_business_day(Self, @time.Date) -> Bool
+pub fn Austria::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Austria::name(Self) -> String
+pub fn Austria::new(market? : AustriaMarket) -> Self
+pub impl @time.CalendarImpl for Austria
+
+#derive(Eq)
+pub(all) enum AustriaMarket {
+  Settlement
+  Exchange
 }
 
 pub struct BespokeCalendar {
@@ -78,6 +110,21 @@ pub(all) enum CanadaMarket {
   TSX
 }
 
+pub struct Chile {
+  base : @time.CalendarImplBase
+}
+pub fn Chile::base(Self) -> @time.CalendarImplBase
+pub fn Chile::is_business_day(Self, @time.Date) -> Bool
+pub fn Chile::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Chile::name(Self) -> String
+pub fn Chile::new(market? : ChileMarket) -> Self
+pub impl @time.CalendarImpl for Chile
+
+#derive(Eq)
+pub(all) enum ChileMarket {
+  SSE
+}
+
 pub struct China {
   base : @time.CalendarImplBase
   market : ChinaMarket
@@ -93,6 +140,21 @@ pub impl @time.CalendarImpl for China
 pub(all) enum ChinaMarket {
   SSE
   IB
+}
+
+pub struct CzechRepublic {
+  base : @time.CalendarImplBase
+}
+pub fn CzechRepublic::base(Self) -> @time.CalendarImplBase
+pub fn CzechRepublic::is_business_day(Self, @time.Date) -> Bool
+pub fn CzechRepublic::is_weekend(Self, @time.Weekday) -> Bool
+pub fn CzechRepublic::name(Self) -> String
+pub fn CzechRepublic::new(market? : CzechRepublicMarket) -> Self
+pub impl @time.CalendarImpl for CzechRepublic
+
+#derive(Eq)
+pub(all) enum CzechRepublicMarket {
+  PSE
 }
 
 pub struct France {
@@ -149,6 +211,16 @@ pub(all) enum ItalyMarket {
   Exchange
 }
 
+pub struct Japan {
+  base : @time.CalendarImplBase
+}
+pub fn Japan::base(Self) -> @time.CalendarImplBase
+pub fn Japan::is_business_day(Self, @time.Date) -> Bool
+pub fn Japan::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Japan::name(Self) -> String
+pub fn Japan::new() -> Self
+pub impl @time.CalendarImpl for Japan
+
 pub struct JointCalendar {
   base : @time.CalendarImplBase
   calendars : Array[@time.Calendar]
@@ -174,6 +246,31 @@ pub(all) enum Market {
   Exchange
   Metals
 }
+
+pub struct Singapore {
+  base : @time.CalendarImplBase
+}
+pub fn Singapore::base(Self) -> @time.CalendarImplBase
+pub fn Singapore::is_business_day(Self, @time.Date) -> Bool
+pub fn Singapore::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Singapore::name(Self) -> String
+pub fn Singapore::new(market? : SingaporeMarket) -> Self
+pub impl @time.CalendarImpl for Singapore
+
+#derive(Eq)
+pub(all) enum SingaporeMarket {
+  SGX
+}
+
+pub struct Switzerland {
+  base : @time.CalendarImplBase
+}
+pub fn Switzerland::base(Self) -> @time.CalendarImplBase
+pub fn Switzerland::is_business_day(Self, @time.Date) -> Bool
+pub fn Switzerland::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Switzerland::name(Self) -> String
+pub fn Switzerland::new() -> Self
+pub impl @time.CalendarImpl for Switzerland
 
 pub struct TARGET {
   base : @time.CalendarImplBase

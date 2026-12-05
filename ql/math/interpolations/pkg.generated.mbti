@@ -1,17 +1,39 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/math/interpolations"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub struct DataTable {
+  // private fields
+}
+pub fn DataTable::get(Self, Array[Int32]) -> Double raise @base.QlError
+pub fn DataTable::new(Array[Array[Double]]) -> Self raise @base.QlError
+pub fn DataTable::set(Self, Array[Int32], Double) -> Unit raise @base.QlError
+pub fn DataTable::shape(Self) -> Array[Int32]
+
 type Extrapolator
 pub fn Extrapolator::allows_extrapolation(Self) -> Bool
 pub fn Extrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Extrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
 pub fn Extrapolator::new() -> Self
 
+pub struct MultiCubicSpline {
+  // private fields
+}
+pub fn MultiCubicSpline::call(Self, Array[Double]) -> Double raise @base.QlError
+pub fn MultiCubicSpline::dimensions(Self) -> Int32
+pub fn MultiCubicSpline::new(Array[Array[Double]], DataTable, ae? : Array[Bool]) -> Self raise @base.QlError
+pub fn MultiCubicSpline::set_shared_coefficients(Self, Array[Double]) -> Unit raise @base.QlError
+pub fn MultiCubicSpline::set_shared_increments(Self) -> Unit raise @base.QlError
+
 // Type aliases
+pub type SplineGrid = Array[Array[Double]]
 
 // Traits

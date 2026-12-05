@@ -41,9 +41,15 @@ let observable_settings : ObservableSettings = {
 }
 
 ///|
-fn publish_update(node : Node) -> Unit {
+fn publish_update(node : Node, invalidates_self : Bool) -> Unit {
   match observable_settings.update_type {
-    UpdatesEnabled => node.deep_update()
+    UpdatesEnabled => {
+      revision.val += 1UL
+      node.immediate_at = current_revision()
+      if invalidates_self {
+        node.local_revision = current_revision()
+      }
+    }
     UpdatesDisabled => ()
     UpdatesDeferred => {
       if node.pending_update_order == 0UL {
@@ -52,6 +58,8 @@ fn publish_update(node : Node) -> Unit {
       // Another change after an observer unregisters queues a fresh update.
       observable_settings.deferred_update_order += 1UL
       node.pending_update_order = observable_settings.deferred_update_order
+      node.pending_update_invalidates_self = node.pending_update_invalidates_self ||
+        invalidates_self
     }
   }
 }

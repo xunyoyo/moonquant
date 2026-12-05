@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/observe"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
 }
@@ -24,11 +25,44 @@ pub fn[T] Handle::reset(Self[T]) -> Unit raise @base.QlError
 pub impl[T] Observable for Handle[T]
 
 type LazyObject[T]
+pub fn[T] LazyObject::always_forward_notifications(Self[T]) -> Unit
+pub fn[T] LazyObject::calculate(Self[T]) -> Unit raise
 pub fn[T] LazyObject::calculation_count(Self[T]) -> UInt64
+pub fn[T] LazyObject::forward_first_notification_only(Self[T]) -> Unit
+pub fn[T] LazyObject::freeze(Self[T]) -> Unit
 pub fn[T] LazyObject::get(Self[T]) -> T raise
+pub fn[T] LazyObject::is_calculated(Self[T]) -> Bool
 pub fn[T] LazyObject::new(() -> T raise) -> Self[T]
 pub fn[T] LazyObject::new_with_initial(T, () -> T raise) -> Self[T]
+pub fn[T] LazyObject::recalculate(Self[T]) -> Unit raise
+pub fn[T] LazyObject::set_calculated(Self[T], Bool) -> Unit
+pub fn[T] LazyObject::unfreeze(Self[T]) -> Unit
+pub fn[T] LazyObject::update(Self[T]) -> Unit
+pub impl[T] LazyObjectBehavior for LazyObject[T]
 pub impl[T] Observable for LazyObject[T]
+
+pub struct LazyObjectBase {
+  // private fields
+}
+pub fn LazyObjectBase::always_forward_notifications(Self) -> Unit
+pub fn LazyObjectBase::calculate(Self, () -> Unit raise) -> Unit raise
+pub fn LazyObjectBase::forward_first_notification_only(Self) -> Unit
+pub fn LazyObjectBase::freeze(Self) -> Unit
+pub fn LazyObjectBase::is_calculated(Self) -> Bool
+pub fn LazyObjectBase::new() -> Self
+pub fn LazyObjectBase::node(Self) -> Node
+pub fn LazyObjectBase::recalculate(Self, () -> Unit raise) -> Unit raise
+pub fn LazyObjectBase::set_calculated(Self, Bool) -> Unit
+pub fn LazyObjectBase::unfreeze(Self) -> Unit
+pub fn LazyObjectBase::update(Self) -> Unit
+
+pub struct LazyObjectDefaults {
+  forwards_all_notifications : @ref.Ref[Bool]
+}
+pub fn LazyObjectDefaults::always_forward_notifications(Self) -> Unit
+pub fn LazyObjectDefaults::forward_first_notification_only(Self) -> Unit
+pub fn LazyObjectDefaults::forwards_all_notifications(Self) -> Bool
+pub fn LazyObjectDefaults::instance() -> Self
 
 #alias(Observer)
 type Node
@@ -101,6 +135,20 @@ pub(open) trait Event : Observable {
   fn date(Self) -> @time.Date
   fn has_occurred(Self, ref_date? : @time.Date, include_ref_date? : Bool?) -> Bool raise @base.QlError = _
   fn accept(Self, Visitor[&Event]) -> Unit raise = _
+}
+
+pub(open) trait LazyObjectBehavior : Observable {
+  fn base(Self) -> LazyObjectBase
+  fn perform_calculations(Self) -> Unit raise
+  fn calculate(Self) -> Unit raise = _
+  fn recalculate(Self) -> Unit raise = _
+  fn is_calculated(Self) -> Bool = _
+  fn set_calculated(Self, Bool) -> Unit = _
+  fn freeze(Self) -> Unit = _
+  fn unfreeze(Self) -> Unit = _
+  fn forward_first_notification_only(Self) -> Unit = _
+  fn always_forward_notifications(Self) -> Unit = _
+  fn update(Self) -> Unit = _
 }
 
 pub(open) trait Observable {

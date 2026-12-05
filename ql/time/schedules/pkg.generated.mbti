@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/time/schedules"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn allows_end_of_month(@time.Period) -> Bool
+
+pub fn previous_twentieth(@time.Date, @time.DateGeneration) -> @time.Date raise @base.QlError
+
+// Errors
+
+// Types and methods
+type MakeSchedule
+pub fn MakeSchedule::backwards(Self) -> Self
+pub fn MakeSchedule::build(Self) -> Schedule raise @base.QlError
+pub fn MakeSchedule::end_of_month(Self, flag? : Bool) -> Self
+pub fn MakeSchedule::forwards(Self) -> Self
+pub fn MakeSchedule::from(Self, @time.Date) -> Self
+pub fn MakeSchedule::new() -> Self
+pub fn MakeSchedule::to(Self, @time.Date) -> Self
+pub fn MakeSchedule::with_calendar(Self, @time.Calendar) -> Self
+pub fn MakeSchedule::with_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeSchedule::with_first_date(Self, @time.Date) -> Self
+pub fn MakeSchedule::with_frequency(Self, @time.Frequency) -> Self raise @base.QlError
+pub fn MakeSchedule::with_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeSchedule::with_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeSchedule::with_tenor(Self, @time.Period) -> Self
+pub fn MakeSchedule::with_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+
+type Schedule
+pub fn Schedule::after(Self, @time.Date) -> Self raise @base.QlError
+pub fn Schedule::at(Self, Int32) -> @time.Date raise @base.QlError
+pub fn Schedule::back(Self) -> @time.Date raise @base.QlError
+pub fn Schedule::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Schedule::calendar(Self) -> @time.Calendar
+pub fn Schedule::date(Self, Int32) -> @time.Date raise @base.QlError
+pub fn Schedule::dates(Self) -> Array[@time.Date]
+pub fn Schedule::empty(Self) -> Bool
+pub fn Schedule::empty_schedule() -> Self
+pub fn Schedule::end_date(Self) -> @time.Date raise @base.QlError
+pub fn Schedule::end_of_month(Self) -> Bool raise @base.QlError
+pub fn Schedule::from_dates(ArrayView[@time.Date], calendar? : @time.Calendar, convention? : @time.BusinessDayConvention, termination_date_convention? : @time.BusinessDayConvention, tenor? : @time.Period, rule? : @time.DateGeneration, end_of_month? : Bool, is_regular? : ArrayView[Bool]) -> Self raise @base.QlError
+pub fn Schedule::front(Self) -> @time.Date raise @base.QlError
+pub fn Schedule::has_end_of_month(Self) -> Bool
+pub fn Schedule::has_is_regular(Self) -> Bool
+pub fn Schedule::has_rule(Self) -> Bool
+pub fn Schedule::has_tenor(Self) -> Bool
+pub fn Schedule::has_termination_date_business_day_convention(Self) -> Bool
+pub fn Schedule::is_regular(Self, Int32) -> Bool raise @base.QlError
+pub fn Schedule::iter(Self) -> Iter[@time.Date]
+pub fn Schedule::lower_bound(Self, ref_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn Schedule::new(@time.Date, @time.Date, @time.Period, @time.Calendar, @time.BusinessDayConvention, @time.BusinessDayConvention, @time.DateGeneration, Bool, first_date? : @time.Date, next_to_last_date? : @time.Date) -> Self raise @base.QlError
+pub fn Schedule::next_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn Schedule::previous_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn Schedule::regularity(Self) -> Array[Bool] raise @base.QlError
+pub fn Schedule::rule(Self) -> @time.DateGeneration raise @base.QlError
+pub fn Schedule::size(Self) -> Int32
+pub fn Schedule::start_date(Self) -> @time.Date raise @base.QlError
+pub fn Schedule::tenor(Self) -> @time.Period raise @base.QlError
+pub fn Schedule::termination_date_business_day_convention(Self) -> @time.BusinessDayConvention raise @base.QlError
+#alias("_[_]")
+pub fn Schedule::unsafe_get(Self, Int32) -> @time.Date
+pub fn Schedule::until(Self, @time.Date) -> Self raise @base.QlError
+pub impl Default for Schedule
+
+// Type aliases
+
+// Traits

@@ -104,6 +104,18 @@ pub(all) struct GMRESResult {
 pub fn GMRESResult::errors(Self) -> Array[Double]
 pub fn GMRESResult::x(Self) -> QlArray
 
+pub struct GeneralLinearLeastSquares {
+  // private fields
+}
+pub fn GeneralLinearLeastSquares::coefficients(Self) -> QlArray
+pub fn GeneralLinearLeastSquares::dim(Self) -> Int32
+pub fn GeneralLinearLeastSquares::error(Self) -> QlArray
+pub fn[X] GeneralLinearLeastSquares::from_iter(Iter[X], Iter[Double], Iter[(X) -> Double raise]) -> Self raise
+pub fn[X] GeneralLinearLeastSquares::new(ArrayView[X], ArrayView[Double], ArrayView[(X) -> Double raise]) -> Self raise
+pub fn GeneralLinearLeastSquares::residuals(Self) -> QlArray
+pub fn GeneralLinearLeastSquares::size(Self) -> Int32
+pub fn GeneralLinearLeastSquares::standardErrors(Self) -> QlArray
+
 pub struct HouseholderReflection {
   e : QlArray
 }

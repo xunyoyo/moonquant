@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/time/daycounters"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Actual360 {
+  // private fields
+}
+pub fn Actual360::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Actual360::name(Self) -> String raise @base.QlError
+pub fn Actual360::new(include_last_day? : Bool) -> Self
+pub fn Actual360::to_day_counter(Self) -> @time.DayCounter
+pub fn Actual360::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub struct Actual365Fixed {
+  // private fields
+}
+pub fn Actual365Fixed::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Actual365Fixed::name(Self) -> String raise @base.QlError
+pub fn Actual365Fixed::new(convention? : Actual365FixedConvention) -> Self
+pub fn Actual365Fixed::to_day_counter(Self) -> @time.DayCounter
+pub fn Actual365Fixed::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub(all) enum Actual365FixedConvention {
+  Standard
+  Canadian
+  NoLeap
+}
+
+pub struct Thirty360 {
+  // private fields
+}
+pub fn Thirty360::day_count(Self, @time.Date, @time.Date) -> Int32 raise @base.QlError
+pub fn Thirty360::name(Self) -> String raise @base.QlError
+pub fn Thirty360::new(Thirty360Convention, termination_date? : @time.Date) -> Self
+pub fn Thirty360::to_day_counter(Self) -> @time.DayCounter
+pub fn Thirty360::year_fraction(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+
+pub(all) enum Thirty360Convention {
+  USA
+  BondBasis
+  European
+  EurobondBasis
+  Italian
+  German
+  ISMA
+  ISDA
+  NASD
+}
+
+// Type aliases
+
+// Traits

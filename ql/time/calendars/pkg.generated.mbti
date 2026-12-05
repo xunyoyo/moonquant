@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/time/calendars"
 
 import {
+  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -13,6 +14,75 @@ pub fn is_eid_al_fitr(@time.Date) -> Bool
 // Errors
 
 // Types and methods
+pub struct BespokeCalendar {
+  base : @time.CalendarImplBase
+  name : String
+  mut weekend_mask : Int32
+}
+pub fn BespokeCalendar::add_weekend(Self, @time.Weekday) -> Unit
+pub fn BespokeCalendar::base(Self) -> @time.CalendarImplBase
+pub fn BespokeCalendar::is_business_day(Self, @time.Date) -> Bool
+pub fn BespokeCalendar::is_weekend(Self, @time.Weekday) -> Bool
+pub fn BespokeCalendar::name(Self) -> String
+pub fn BespokeCalendar::new(name? : String) -> Self
+pub impl @time.CalendarImpl for BespokeCalendar
+
+pub struct JointCalendar {
+  base : @time.CalendarImplBase
+  calendars : Array[@time.Calendar]
+  rule : JointCalendarRule
+}
+pub fn JointCalendar::base(Self) -> @time.CalendarImplBase
+pub fn JointCalendar::from_four(@time.Calendar, @time.Calendar, @time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
+pub fn JointCalendar::from_three(@time.Calendar, @time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
+pub fn JointCalendar::from_two(@time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
+pub fn JointCalendar::is_business_day(Self, @time.Date) -> Bool
+pub fn JointCalendar::is_weekend(Self, @time.Weekday) -> Bool raise @base.QlError
+pub fn JointCalendar::name(Self) -> String raise @base.QlError
+pub fn JointCalendar::new(Array[@time.Calendar], rule? : JointCalendarRule) -> Self
+pub impl @time.CalendarImpl for JointCalendar
+
+pub(all) enum JointCalendarRule {
+  JoinHolidays
+  JoinBusinessDays
+}
+
+pub(all) enum Market {
+  Settlement
+  Exchange
+  Metals
+}
+
+pub struct TARGET {
+  base : @time.CalendarImplBase
+}
+pub fn TARGET::base(Self) -> @time.CalendarImplBase
+pub fn TARGET::is_business_day(Self, @time.Date) -> Bool
+pub fn TARGET::is_weekend(Self, @time.Weekday) -> Bool
+pub fn TARGET::name(Self) -> String
+pub fn TARGET::new() -> Self
+pub impl @time.CalendarImpl for TARGET
+
+pub struct UnitedKingdom {
+  base : @time.CalendarImplBase
+  market : Market
+}
+pub fn UnitedKingdom::base(Self) -> @time.CalendarImplBase
+pub fn UnitedKingdom::is_business_day(Self, @time.Date) -> Bool
+pub fn UnitedKingdom::is_weekend(Self, @time.Weekday) -> Bool
+pub fn UnitedKingdom::name(Self) -> String
+pub fn UnitedKingdom::new(market? : Market) -> Self
+pub impl @time.CalendarImpl for UnitedKingdom
+
+pub struct WeekendsOnly {
+  base : @time.CalendarImplBase
+}
+pub fn WeekendsOnly::base(Self) -> @time.CalendarImplBase
+pub fn WeekendsOnly::is_business_day(Self, @time.Date) -> Bool
+pub fn WeekendsOnly::is_weekend(Self, @time.Weekday) -> Bool
+pub fn WeekendsOnly::name(Self) -> String
+pub fn WeekendsOnly::new() -> Self
+pub impl @time.CalendarImpl for WeekendsOnly
 
 // Type aliases
 

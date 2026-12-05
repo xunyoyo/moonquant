@@ -250,6 +250,19 @@ pub impl Neg for QlArray
 pub impl Show for QlArray
 pub impl Sub for QlArray
 
+pub struct SVD {
+  // private fields
+}
+pub fn SVD::cond(Self) -> Double
+pub fn SVD::new(Matrix) -> Self raise @base.QlError
+pub fn SVD::norm2(Self) -> Double
+pub fn SVD::rank(Self) -> Int32
+pub fn SVD::s(Self) -> Matrix raise @base.QlError
+pub fn SVD::singularValues(Self) -> QlArray
+pub fn SVD::solveFor(Self, QlArray) -> QlArray raise @base.QlError
+pub fn SVD::u(Self) -> Matrix
+pub fn SVD::v(Self) -> Matrix
+
 #derive(Eq)
 pub(all) enum ShiftStrategy {
   NoShift

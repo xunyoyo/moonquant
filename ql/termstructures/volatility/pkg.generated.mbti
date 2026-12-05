@@ -1,11 +1,28 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/termstructures/volatility"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/time",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub struct VolatilityTermStructureBase {
+  term_structure : @curvebase.TermStructureBase
+  business_day_convention_ : @time.BusinessDayConvention
+}
+pub fn VolatilityTermStructureBase::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn VolatilityTermStructureBase::check_strike(Self, &VolatilityTermStructure, Double, Bool) -> Unit raise @base.QlError
+pub fn VolatilityTermStructureBase::new(@time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn VolatilityTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn VolatilityTermStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn VolatilityTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
 #derive(Eq)
 pub(all) enum VolatilityType {
   ShiftedLognormal
@@ -16,3 +33,10 @@ pub impl Show for VolatilityType
 // Type aliases
 
 // Traits
+pub(open) trait VolatilityTermStructure : @curvebase.TermStructure {
+  fn volatility_base(Self) -> VolatilityTermStructureBase
+  fn min_strike(Self) -> Double
+  fn max_strike(Self) -> Double
+  fn business_day_convention(Self) -> @time.BusinessDayConvention = _
+  fn option_date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+}

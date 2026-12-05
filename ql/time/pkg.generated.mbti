@@ -245,6 +245,12 @@ pub fn Month::from_int(Int32) -> Self raise @base.QlError
 pub fn Month::to_int(Self) -> Int32
 pub impl Show for Month
 
+pub struct NullCalendar {
+  base : CalendarImplBase
+}
+pub fn NullCalendar::new() -> Self
+pub impl CalendarImpl for NullCalendar
+
 pub struct OrthodoxImpl {
   base : CalendarImplBase
 }

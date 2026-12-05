@@ -1,5 +1,10 @@
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

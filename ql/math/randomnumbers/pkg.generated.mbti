@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/randomnumbers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+pub let max_primitive_polynomial_degree : Int32
+
+pub fn primitive_polynomials(max_dimension? : Int32) -> Array[Array[Int64]] raise @base.QlError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

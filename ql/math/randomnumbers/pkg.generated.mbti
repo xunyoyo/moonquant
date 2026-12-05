@@ -18,6 +18,25 @@ pub fn ranlux4_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
 // Errors
 
 // Types and methods
+pub struct FaureRsg {
+  dimension : Int32
+  base : Int32
+  mbit : Int32
+  pow_base : Array[Array[Int64]]
+  add_one : Array[Int64]
+  pascal : Array[Array[Array[Int64]]]
+  normalization_factor : Double
+  // private fields
+}
+pub fn FaureRsg::copy(Self) -> Self
+pub fn FaureRsg::dimension(Self) -> Int32
+pub fn FaureRsg::lastIntSequence(Self) -> Array[Int64]
+pub fn FaureRsg::lastSequence(Self) -> Sample[Array[Double]]
+pub fn FaureRsg::new(Int32) -> Self raise @base.QlError
+pub fn FaureRsg::nextIntSequence(Self) -> Array[Int64] raise @base.QlError
+pub fn FaureRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
+pub impl UniformRsg for FaureRsg
+
 pub struct InverseCumulativeRng[R, I] {
   uniform_generator : R
   icnd : I
@@ -38,6 +57,17 @@ pub fn[S : UniformRsg, I : Default] InverseCumulativeRsg::new(S) -> Self[S, I]
 pub fn[S : UniformRsg, I : InverseCumulative] InverseCumulativeRsg::next_sequence(Self[S, I]) -> Sample[Array[Double]]
 pub fn[S : UniformRsg, I] InverseCumulativeRsg::with_inverse_cumulative(S, I) -> Self[S, I]
 
+pub struct KnuthUniformRng {
+  buffer : Array[Double]
+  mut pointer : Int32
+  mut sentinel : Int32
+  state : Array[Double]
+}
+pub fn KnuthUniformRng::copy(Self) -> Self
+pub fn KnuthUniformRng::new(seed? : Int64) -> Self
+pub fn KnuthUniformRng::next(Self) -> Sample[Double]
+pub impl UniformRng for KnuthUniformRng
+
 pub struct LatticeRsg {
   dimension : Int32
   modulus : Int32
@@ -51,6 +81,17 @@ pub fn LatticeRsg::new(Int32, Array[Double], Int32) -> Self
 pub fn LatticeRsg::nextSequence(Self) -> Sample[Array[Double]]
 pub fn LatticeRsg::skipTo(Self, UInt64) -> Unit
 pub impl UniformRsg for LatticeRsg
+
+pub struct LecuyerUniformRng {
+  mut temp1 : Int64
+  mut temp2 : Int64
+  mut y : Int64
+  buffer : Array[Int64]
+}
+pub fn LecuyerUniformRng::copy(Self) -> Self
+pub fn LecuyerUniformRng::new(seed? : Int64) -> Self
+pub fn LecuyerUniformRng::next(Self) -> Sample[Double]
+pub impl UniformRng for LecuyerUniformRng
 
 pub struct MersenneTwisterUniformRng {
   state : Array[UInt32]
@@ -78,6 +119,24 @@ pub fn[R : UniformInt32Rng] RandomSequenceGenerator::next_int32_sequence(Self[R]
 pub fn[R : UniformRng] RandomSequenceGenerator::next_sequence(Self[R]) -> Sample[Array[Double]]
 pub impl[R : UniformRng] UniformRsg for RandomSequenceGenerator[R]
 
+pub struct RandomizedLDS[L, P] {
+  mut ldsg : L
+  pristine_ldsg : L
+  prsg : P
+  dimension : Int32
+  copy_lds : (L) -> L
+  sequence : Sample[Array[Double]]
+  mut randomizer : Sample[Array[Double]]
+}
+pub fn[L, P] RandomizedLDS::dimension(Self[L, P]) -> Int32
+pub fn RandomizedLDS::from_dimension(Int32, lds_seed? : UInt64, prs_seed? : UInt64) -> Self[FaureRsg, RandomSequenceGenerator[MersenneTwisterUniformRng]] raise @base.QlError
+pub fn[L : UniformRsg] RandomizedLDS::from_seeded_dimension(Int32, UInt64, prs_seed? : UInt64, make_lds~ : (Int32, UInt64) -> L, copy_lds~ : (L) -> L) -> Self[L, RandomSequenceGenerator[MersenneTwisterUniformRng]] raise @base.QlError
+pub fn[L, P] RandomizedLDS::lastSequence(Self[L, P]) -> Sample[Array[Double]]
+pub fn[L : UniformRsg, P : UniformRsg] RandomizedLDS::new(L, P, copy_lds~ : (L) -> L) -> Self[L, P] raise @base.QlError
+pub fn[L, P : UniformRsg] RandomizedLDS::nextRandomizer(Self[L, P]) -> Unit
+pub fn[L : UniformRsg, P] RandomizedLDS::nextSequence(Self[L, P]) -> Sample[Array[Double]] raise @base.QlError
+pub fn RandomizedLDS::with_lds(FaureRsg) -> Self[FaureRsg, RandomSequenceGenerator[MersenneTwisterUniformRng]] raise @base.QlError
+
 pub struct Ranlux64UniformRng {
   period : Int32
   returned : Int32
@@ -102,6 +161,20 @@ pub struct SeedGenerator {
 }
 pub fn SeedGenerator::get(Self) -> UInt64
 pub fn SeedGenerator::instance() -> Self
+
+pub struct Xoshiro256StarStarUniformRng {
+  mut s0 : UInt64
+  mut s1 : UInt64
+  mut s2 : UInt64
+  mut s3 : UInt64
+}
+pub fn Xoshiro256StarStarUniformRng::copy(Self) -> Self
+pub fn Xoshiro256StarStarUniformRng::from_state(UInt64, UInt64, UInt64, UInt64) -> Self
+pub fn Xoshiro256StarStarUniformRng::new(seed? : UInt64) -> Self
+pub fn Xoshiro256StarStarUniformRng::next(Self) -> Sample[Double]
+pub fn Xoshiro256StarStarUniformRng::nextInt64(Self) -> UInt64
+pub fn Xoshiro256StarStarUniformRng::nextReal(Self) -> Double
+pub impl UniformRng for Xoshiro256StarStarUniformRng
 
 // Type aliases
 pub type SampleType = Sample[Double]

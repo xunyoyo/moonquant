@@ -91,6 +91,27 @@ pub fn UnitedKingdom::name(Self) -> String
 pub fn UnitedKingdom::new(market? : Market) -> Self
 pub impl @time.CalendarImpl for UnitedKingdom
 
+pub struct UnitedStates {
+  base : @time.CalendarImplBase
+  market : UnitedStatesMarket
+}
+pub fn UnitedStates::base(Self) -> @time.CalendarImplBase
+pub fn UnitedStates::is_business_day(Self, @time.Date) -> Bool
+pub fn UnitedStates::is_weekend(Self, @time.Weekday) -> Bool
+pub fn UnitedStates::name(Self) -> String
+pub fn UnitedStates::new(market? : UnitedStatesMarket) -> Self
+pub impl @time.CalendarImpl for UnitedStates
+
+pub(all) enum UnitedStatesMarket {
+  Settlement
+  NYSE
+  GovernmentBond
+  NERC
+  LiborImpact
+  FederalReserve
+  SOFR
+}
+
 pub struct WeekendsOnly {
   base : @time.CalendarImplBase
 }

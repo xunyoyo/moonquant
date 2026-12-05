@@ -28,6 +28,39 @@ pub fn Brent::solveImpl(Self, &SolverFunction, Double) -> Double raise
 pub fn Brent::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
 pub fn Brent::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
 
+pub struct FalsePosition {
+  solver : Solver1D
+}
+pub fn FalsePosition::new() -> Self
+pub fn FalsePosition::set_lower_bound(Self, Double) -> Unit
+pub fn FalsePosition::set_max_evaluations(Self, Int32) -> Unit
+pub fn FalsePosition::set_upper_bound(Self, Double) -> Unit
+pub fn FalsePosition::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn FalsePosition::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn FalsePosition::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct FiniteDifferenceNewtonSafe {
+  solver : Solver1D
+}
+pub fn FiniteDifferenceNewtonSafe::new() -> Self
+pub fn FiniteDifferenceNewtonSafe::set_lower_bound(Self, Double) -> Unit
+pub fn FiniteDifferenceNewtonSafe::set_max_evaluations(Self, Int32) -> Unit
+pub fn FiniteDifferenceNewtonSafe::set_upper_bound(Self, Double) -> Unit
+pub fn FiniteDifferenceNewtonSafe::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn FiniteDifferenceNewtonSafe::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn FiniteDifferenceNewtonSafe::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct Halley {
+  solver : Solver1D
+}
+pub fn Halley::new() -> Self
+pub fn Halley::set_lower_bound(Self, Double) -> Unit
+pub fn Halley::set_max_evaluations(Self, Int32) -> Unit
+pub fn Halley::set_upper_bound(Self, Double) -> Unit
+pub fn Halley::solveImpl(Self, &HalleyFunction, Double) -> Double raise
+pub fn Halley::solve_with_bracket(Self, &HalleyFunction, Double, Double, Double, Double) -> Double raise
+pub fn Halley::solve_with_step(Self, &HalleyFunction, Double, Double, Double) -> Double raise
+
 pub struct Newton {
   solver : Solver1D
 }
@@ -49,6 +82,27 @@ pub fn NewtonSafe::set_upper_bound(Self, Double) -> Unit
 pub fn NewtonSafe::solveImpl(Self, &SolverFunction, Double) -> Double raise
 pub fn NewtonSafe::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
 pub fn NewtonSafe::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct RichardsonExtrapolation {
+  function : (Double) -> Double raise
+  delta_h : Double
+  f_delta_h : Double
+  order : Double
+}
+pub fn RichardsonExtrapolation::evaluate_known_order(Self, t? : Double) -> Double raise
+pub fn RichardsonExtrapolation::evaluate_unknown_order(Self, Double, Double) -> Double raise
+pub fn RichardsonExtrapolation::new((Double) -> Double raise, Double, order? : Double) -> Self raise
+
+pub struct Ridder {
+  solver : Solver1D
+}
+pub fn Ridder::new() -> Self
+pub fn Ridder::set_lower_bound(Self, Double) -> Unit
+pub fn Ridder::set_max_evaluations(Self, Int32) -> Unit
+pub fn Ridder::set_upper_bound(Self, Double) -> Unit
+pub fn Ridder::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn Ridder::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Ridder::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
 
 pub struct Secant {
   solver : Solver1D
@@ -89,6 +143,10 @@ pub(all) struct Solver1DState {
 // Type aliases
 
 // Traits
+pub(open) trait HalleyFunction : SolverFunction {
+  fn second_derivative(Self, Double) -> Double raise
+}
+
 pub(open) trait SolverFunction {
   fn value(Self, Double) -> Double raise
   fn derivative(Self, Double) -> Double? raise

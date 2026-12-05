@@ -11,6 +11,12 @@ pub(open) trait SolverFunction {
 }
 
 ///|
+/// A solver function that provides the second derivative required by Halley's method.
+pub(open) trait HalleyFunction: SolverFunction {
+  fn second_derivative(Self, Double) -> Double raise
+}
+
+///|
 /// State exposed to a concrete solver implementation, corresponding to the
 /// protected data members of QuantLib's CRTP base class.
 pub(all) struct Solver1DState {

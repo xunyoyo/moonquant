@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum VolatilityType {
+  ShiftedLognormal
+  Normal
+}
+pub impl Show for VolatilityType
+
+// Type aliases
+
+// Traits

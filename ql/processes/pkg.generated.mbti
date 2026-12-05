@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct StochasticProcess1DBase {
+  process : StochasticProcessBase
+  mut discretization : &StochasticProcess1DDiscretization?
+}
+pub fn StochasticProcess1DBase::new(discretization? : &StochasticProcess1DDiscretization?) -> Self
+pub fn StochasticProcess1DBase::node(Self) -> @observe.Node
+pub fn StochasticProcess1DBase::process_base(Self) -> StochasticProcessBase
+pub fn StochasticProcess1DBase::set_discretization(Self, &StochasticProcess1DDiscretization?) -> Unit
+
+pub struct StochasticProcess1DView {
+  process : &StochasticProcess1D
+}
+pub impl StochasticProcess for StochasticProcess1DView
+
+pub struct StochasticProcessBase {
+  mut node : @observe.Node
+  mut discretization : &StochasticProcessDiscretization?
+}
+pub fn StochasticProcessBase::new(discretization? : &StochasticProcessDiscretization?) -> Self
+pub fn StochasticProcessBase::node(Self) -> @observe.Node
+pub fn StochasticProcessBase::set_discretization(Self, &StochasticProcessDiscretization?) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait StochasticProcess : @observe.Observable {
+  fn base(Self) -> StochasticProcessBase
+  fn node(Self) -> @observe.Node = _
+  fn size(Self) -> Int32
+  fn initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError
+  fn drift(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn diffusion(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError
+  fn factors(Self) -> Int32 = _
+  fn expectation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn std_deviation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn covariance(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn evolve(Self, Double, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn apply(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn time(Self, @time.Date) -> Double raise @base.QlError = _
+  fn update(Self) -> Unit = _
+}
+
+pub(open) trait StochasticProcess1D : @observe.Observable {
+  fn node(Self) -> @observe.Node = _
+  fn time(Self, @time.Date) -> Double raise @base.QlError = _
+  fn update(Self) -> Unit = _
+  fn base_1d(Self) -> StochasticProcess1DBase
+  fn factors(Self) -> Int32 = _
+  fn x0(Self) -> Double raise @base.QlError
+  fn drift(Self, Double, Double) -> Double raise @base.QlError
+  fn diffusion(Self, Double, Double) -> Double raise @base.QlError
+  fn expectation(Self, Double, Double, Double) -> Double raise @base.QlError = _
+  fn std_deviation(Self, Double, Double, Double) -> Double raise @base.QlError = _
+  fn variance(Self, Double, Double, Double) -> Double raise @base.QlError = _
+  fn evolve(Self, Double, Double, Double, Double) -> Double raise @base.QlError = _
+  fn apply(Self, Double, Double) -> Double = _
+}
+pub fn &StochasticProcess1D::stochastic_process_1d_as_process(Self) -> StochasticProcess1DView
+
+pub(open) trait StochasticProcess1DDiscretization {
+  fn drift(Self, &StochasticProcess1D, Double, Double, Double) -> Double raise @base.QlError
+  fn diffusion(Self, &StochasticProcess1D, Double, Double, Double) -> Double raise @base.QlError
+  fn variance(Self, &StochasticProcess1D, Double, Double, Double) -> Double raise @base.QlError
+}
+
+pub(open) trait StochasticProcessDiscretization {
+  fn drift(Self, &StochasticProcess, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+  fn diffusion(Self, &StochasticProcess, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError
+  fn covariance(Self, &StochasticProcess, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError
+}

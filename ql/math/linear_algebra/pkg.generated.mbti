@@ -7,6 +7,20 @@ import {
 }
 
 // Values
+pub fn autocorrelations(QlArray, Int32, reuse? : Bool) -> QlArray raise @base.QlError
+
+pub fn autocorrelations_with_mean(QlArray, Int32, reuse? : Bool) -> (Double, QlArray) raise @base.QlError
+
+pub fn autocovariances(QlArray, Int32, reuse? : Bool) -> QlArray raise @base.QlError
+
+pub fn autocovariances_with_mean(QlArray, Int32, reuse? : Bool) -> (Double, QlArray) raise @base.QlError
+
+pub fn cholesky_decomposition(Matrix, flexible? : Bool) -> Matrix raise @base.QlError
+
+pub fn cholesky_solve_for(Matrix, QlArray) -> QlArray raise @base.QlError
+
+pub fn convolutions(QlArray, Int32) -> QlArray raise @base.QlError
+
 pub fn determinant(Matrix) -> Double raise @base.QlError
 
 pub fn inverse(Matrix) -> Matrix raise @base.QlError
@@ -16,6 +30,12 @@ pub fn lmdif(Int32, Int32, FixedArray[Double], FixedArray[Double], Double, Doubl
 pub fn outer_product(QlArray, QlArray) -> Matrix raise @base.QlError
 
 pub fn outer_product_from_iter(Iter[Double], Iter[Double]) -> Matrix raise @base.QlError
+
+pub fn prod(SparseMatrix, QlArray) -> QlArray raise @base.QlError
+
+pub fn qrDecomposition(Matrix, Matrix, Matrix, pivot? : Bool) -> Array[Int32] raise @base.QlError
+
+pub fn qrSolve(Matrix, QlArray, pivot? : Bool, d? : QlArray) -> QlArray raise @base.QlError
 
 pub fn qrfac(Int32, Int32, FixedArray[Double], Int32, Int32, FixedArray[Int32], Int32, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
 
@@ -28,6 +48,45 @@ pub fn transpose(Matrix) -> Matrix
 // Errors
 
 // Types and methods
+pub(all) struct BiCGStabResult {
+  iterations : Int32
+  error : Double
+  x : QlArray
+}
+pub fn BiCGStabResult::error(Self) -> Double
+pub fn BiCGStabResult::iterations(Self) -> Int32
+pub fn BiCGStabResult::x(Self) -> QlArray
+
+pub struct BiCGstab {
+  a : (QlArray) -> QlArray raise
+  preconditioner : ((QlArray) -> QlArray raise)?
+  max_iter : Int32
+  rel_tol : Double
+}
+pub fn BiCGstab::new((QlArray) -> QlArray raise, Int32, Double, preconditioner? : (QlArray) -> QlArray raise) -> Self
+pub fn BiCGstab::solve(Self, QlArray, x0? : QlArray) -> BiCGStabResult raise
+
+#derive(Eq)
+pub(all) enum EigenVectorCalculation {
+  WithEigenVector
+  WithoutEigenVector
+  OnlyFirstRowEigenVector
+}
+
+pub struct HouseholderReflection {
+  e : QlArray
+}
+pub fn HouseholderReflection::apply(Self, QlArray) -> QlArray raise @base.QlError
+pub fn HouseholderReflection::new(QlArray) -> Self
+pub fn HouseholderReflection::reflectionVector(Self, QlArray) -> QlArray raise @base.QlError
+
+pub struct HouseholderTransformation {
+  v : QlArray
+}
+pub fn HouseholderTransformation::apply(Self, QlArray) -> QlArray raise @base.QlError
+pub fn HouseholderTransformation::getMatrix(Self) -> Matrix raise @base.QlError
+pub fn HouseholderTransformation::new(QlArray) -> Self
+
 type Matrix
 pub fn Matrix::add_assign(Self, Self) -> Unit raise @base.QlError
 pub fn Matrix::add_checked(Self, Self) -> Self raise @base.QlError
@@ -129,7 +188,43 @@ pub impl Neg for QlArray
 pub impl Show for QlArray
 pub impl Sub for QlArray
 
+#derive(Eq)
+pub(all) enum ShiftStrategy {
+  NoShift
+  Overrelaxation
+  CloseEigenValue
+}
+
+#alias(SparseMatrixReference)
+pub struct SparseMatrix {
+  rows : Int32
+  columns : Int32
+  values : Map[(Int32, Int32), Double]
+}
+pub fn SparseMatrix::new(Int32, Int32) -> Self raise @base.QlError
+pub fn SparseMatrix::set(Self, Int32, Int32, Double) -> Unit raise @base.QlError
+
+pub struct SymmetricSchurDecomposition {
+  diagonal : QlArray
+  eigen_vectors : Matrix
+}
+pub fn SymmetricSchurDecomposition::eigenvalues(Self) -> QlArray
+pub fn SymmetricSchurDecomposition::eigenvectors(Self) -> Matrix
+pub fn SymmetricSchurDecomposition::new(Matrix) -> Self raise @base.QlError
+
+pub struct TqrEigenDecomposition {
+  iter : Int32
+  d : QlArray
+  ev : Matrix
+}
+pub fn TqrEigenDecomposition::eigenvalues(Self) -> QlArray
+pub fn TqrEigenDecomposition::eigenvectors(Self) -> Matrix
+pub fn TqrEigenDecomposition::iterations(Self) -> Int32
+pub fn TqrEigenDecomposition::new(QlArray, QlArray, calc? : EigenVectorCalculation, strategy? : ShiftStrategy) -> Self raise @base.QlError
+
 // Type aliases
 pub type LmdifCostFunction = (Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise
+
+pub type MatrixMult = (QlArray) -> QlArray raise
 
 // Traits

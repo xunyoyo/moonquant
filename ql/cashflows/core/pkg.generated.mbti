@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/cashflows/core"
+
+// Values
+
+// Errors
+
+// Types and methods
+#alias(Type)
+#derive(Eq)
+pub(all) enum RateAveraging {
+  Simple
+  Compound
+}
+
+// Type aliases
+
+// Traits

@@ -5,6 +5,7 @@ import {
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/math/complex",
   "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
 }
 
 import {

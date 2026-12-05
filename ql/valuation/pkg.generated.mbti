@@ -2,7 +2,9 @@
 package "xunyoyo/moonquant/ql/valuation"
 
 import {
+  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -11,6 +13,63 @@ pub fn accept_default(&Payoff, @observe.Visitor[&Payoff]) -> Unit raise
 // Errors
 
 // Types and methods
+pub struct AmericanExercise {
+  // private fields
+}
+pub fn AmericanExercise::from_latest(@time.Date, payoff_at_expiry? : Bool) -> Self
+pub fn AmericanExercise::new(@time.Date, @time.Date, payoff_at_expiry? : Bool) -> Self raise @base.QlError
+pub impl EarlyExercise for AmericanExercise
+pub impl Exercise for AmericanExercise
+
+pub struct BermudanExercise {
+  // private fields
+}
+pub fn BermudanExercise::new(ArrayView[@time.Date], payoff_at_expiry? : Bool) -> Self raise @base.QlError
+pub impl EarlyExercise for BermudanExercise
+pub impl Exercise for BermudanExercise
+
+pub struct EarlyExerciseBase {
+  // private fields
+}
+pub fn EarlyExerciseBase::new(ExerciseType, ArrayView[@time.Date], payoff_at_expiry? : Bool) -> Self
+
+pub struct EarlyExerciseInstance {
+  // private fields
+}
+pub fn EarlyExerciseInstance::new(ExerciseType, ArrayView[@time.Date], payoff_at_expiry? : Bool) -> Self
+pub impl EarlyExercise for EarlyExerciseInstance
+pub impl Exercise for EarlyExerciseInstance
+
+pub struct EuropeanExercise {
+  // private fields
+}
+pub fn EuropeanExercise::new(@time.Date) -> Self
+pub impl Exercise for EuropeanExercise
+
+pub struct ExerciseBase {
+  // private fields
+}
+pub fn ExerciseBase::date(Self, Int32) -> @time.Date
+pub fn ExerciseBase::date_at(Self, Int32) -> @time.Date raise @base.QlError
+pub fn ExerciseBase::dates(Self) -> ArrayView[@time.Date]
+pub fn ExerciseBase::empty(ExerciseType) -> Self
+pub fn ExerciseBase::last_date(Self) -> @time.Date raise @base.QlError
+pub fn ExerciseBase::new(ExerciseType, ArrayView[@time.Date]) -> Self
+pub fn ExerciseBase::type_(Self) -> ExerciseType
+
+pub struct ExerciseInstance {
+  // private fields
+}
+pub fn ExerciseInstance::new(ExerciseType) -> Self
+pub impl Exercise for ExerciseInstance
+
+#derive(Eq)
+pub(all) enum ExerciseType {
+  American
+  Bermudan
+  European
+}
+
 pub struct GenericEngine[A, R] {
   node : @observe.Node
   arguments : A
@@ -43,6 +102,19 @@ pub impl[A, R] @observe.Observable for PricingEngine[A, R]
 pub(open) trait AbstractPricingEngine : @observe.Observable {
   fn reset(Self) -> Unit
   fn calculate(Self) -> Unit raise
+}
+
+pub(open) trait EarlyExercise : Exercise {
+  fn payoff_at_expiry(Self) -> Bool
+}
+
+pub(open) trait Exercise {
+  fn base(Self) -> ExerciseBase
+  fn type_(Self) -> ExerciseType = _
+  fn date(Self, Int32) -> @time.Date = _
+  fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
+  fn dates(Self) -> ArrayView[@time.Date] = _
+  fn last_date(Self) -> @time.Date raise @base.QlError = _
 }
 
 pub(open) trait Payoff {

@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/valuation"
 
 import {
+  "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
@@ -13,6 +14,13 @@ pub fn accept_default(&Payoff, @observe.Visitor[&Payoff]) -> Unit raise
 // Errors
 
 // Types and methods
+pub(all) enum AdditionalResult {
+  Real(Double)
+  Text(String)
+  Date(@time.Date)
+  Vector(Array[Double])
+}
+
 pub struct AmericanExercise {
   // private fields
 }
@@ -39,6 +47,11 @@ pub struct EarlyExerciseInstance {
 pub fn EarlyExerciseInstance::new(ExerciseType, ArrayView[@time.Date], payoff_at_expiry? : Bool) -> Self
 pub impl EarlyExercise for EarlyExerciseInstance
 pub impl Exercise for EarlyExerciseInstance
+
+pub struct EngineBinding {
+  // private fields
+}
+pub fn[A : PricingEngineArguments, R : PricingEngineResults + InstrumentEngineResults] EngineBinding::new(&AbstractPricingEngine, GenericEngine[A, R], (A) -> Unit raise, (R) -> Unit raise) -> Self
 
 pub struct EuropeanExercise {
   // private fields
@@ -81,6 +94,25 @@ pub fn[A, R] GenericEngine::new(A, R) -> Self[A, R]
 pub fn[A, R : PricingEngineResults] GenericEngine::reset(Self[A, R]) -> Unit
 pub fn[A, R] GenericEngine::update(Self[A, R]) -> Unit
 pub impl[A, R] @observe.Observable for GenericEngine[A, R]
+
+pub struct InstrumentBase {
+  // private fields
+}
+pub fn InstrumentBase::new() -> Self raise @base.QlError
+pub fn InstrumentBase::node(Self) -> @observe.Node
+pub fn InstrumentBase::perform_calculations(Self) -> Unit raise
+pub fn InstrumentBase::set_results(Self, InstrumentResults) -> Unit
+
+pub struct InstrumentResults {
+  mut value : Double?
+  mut error_estimate : Double?
+  mut valuation_date : @time.Date?
+  additional_results : Map[String, AdditionalResult]
+}
+pub fn InstrumentResults::new(value? : Double, error_estimate? : Double, valuation_date? : @time.Date, additional_results? : Map[String, AdditionalResult]) -> Self
+pub fn InstrumentResults::set_values(Self, value? : Double, error_estimate? : Double, valuation_date? : @time.Date) -> Unit
+pub impl InstrumentEngineResults for InstrumentResults
+pub impl PricingEngineResults for InstrumentResults
 
 #alias(Type)
 #derive(Eq)
@@ -125,6 +157,33 @@ pub(open) trait Exercise {
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
   fn dates(Self) -> ArrayView[@time.Date] = _
   fn last_date(Self) -> @time.Date raise @base.QlError = _
+}
+
+pub(open) trait Instrument : @observe.Observable {
+  fn base(Self) -> InstrumentBase
+  fn is_expired(Self) -> Bool raise
+  fn calculate(Self) -> Unit raise = _
+  fn setup_expired(Self) -> Unit raise = _
+  fn perform_calculations(Self) -> Unit raise = _
+  fn set_pricing_engine(Self, EngineBinding?) -> Unit raise @base.QlError = _
+  fn pricing_engine(Self) -> &AbstractPricingEngine? = _
+  fn npv(Self) -> Double raise = _
+  fn error_estimate(Self) -> Double raise = _
+  fn valuation_date(Self) -> @time.Date raise = _
+  fn result(Self, String) -> AdditionalResult raise = _
+  fn additional_results(Self) -> @sorted_map.SortedMap[String, AdditionalResult] raise = _
+  fn recalculate(Self) -> Unit raise = _
+  fn freeze(Self) -> Unit = _
+  fn unfreeze(Self) -> Unit = _
+  fn is_calculated(Self) -> Bool = _
+  fn set_calculated(Self, Bool) -> Unit = _
+  fn forward_first_notification_only(Self) -> Unit = _
+  fn always_forward_notifications(Self) -> Unit = _
+  fn update(Self) -> Unit = _
+}
+
+pub(open) trait InstrumentEngineResults {
+  fn instrument_results(Self) -> InstrumentResults
 }
 
 pub(open) trait Payoff {

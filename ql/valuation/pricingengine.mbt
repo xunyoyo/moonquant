@@ -1,7 +1,9 @@
 // Ported from QuantLib v1.44 `ql/pricingengine.hpp`.
+// Ported from QuantLib v1.44 ql/instrument.hpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2002, 2003 Ferdinando Ametrano
 // Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
+// Copyright (C) 2003, 2004, 2005, 2006, 2007 StatPro Italia srl
 // Copyright (C) 2007 StatPro Italia srl
 
 ///|
@@ -62,4 +64,105 @@ pub fn[A, R : PricingEngineResults] GenericEngine::reset(
 ///|
 pub fn[A, R] GenericEngine::update(self : GenericEngine[A, R]) -> Unit {
   self.node.touch()
+}
+
+///|
+/// D0068 maps the engine's additional values to a typed result enum.
+pub(all) enum AdditionalResult {
+  Real(Double)
+  Text(String)
+  Date(@time.Date)
+  Vector(Array[Double])
+}
+
+///|
+fn AdditionalResult::copy(self : AdditionalResult) -> AdditionalResult {
+  match self {
+    Vector(values) => Vector(values.copy())
+    _ => self
+  }
+}
+
+///|
+/// Base results shared by instrument pricing engines. `None` represents an
+/// unset value, error estimate, or valuation date.
+pub struct InstrumentResults {
+  mut value : Double?
+  mut error_estimate : Double?
+  mut valuation_date : @time.Date?
+  additional_results : Map[String, AdditionalResult]
+}
+
+///|
+pub fn InstrumentResults::new(
+  value? : Double,
+  error_estimate? : Double,
+  valuation_date? : @time.Date,
+  additional_results~ : Map[String, AdditionalResult] = {},
+) -> InstrumentResults {
+  { value, error_estimate, valuation_date, additional_results, }
+}
+
+///|
+/// Replaces the three scalar results. Omitted fields are unset.
+pub fn InstrumentResults::set_values(
+  self : InstrumentResults,
+  value? : Double,
+  error_estimate? : Double,
+  valuation_date? : @time.Date,
+) -> Unit {
+  self.value = value
+  self.error_estimate = error_estimate
+  self.valuation_date = valuation_date
+}
+
+///|
+pub impl PricingEngineResults for InstrumentResults with fn reset(self) {
+  self.set_values()
+  self.additional_results.clear()
+}
+
+///|
+pub(open) trait InstrumentEngineResults {
+  fn instrument_results(Self) -> InstrumentResults
+}
+
+///|
+pub impl InstrumentEngineResults for InstrumentResults with fn instrument_results(
+  self,
+) {
+  self
+}
+
+///|
+/// Binds the engine's typed arguments and results to the instrument (D0068).
+pub struct EngineBinding {
+  priv engine : &AbstractPricingEngine
+  priv run : (InstrumentBase) -> Unit raise
+}
+
+///|
+/// The typed core and tool-family traits provide the compile-time checks
+/// corresponding to the C++ `dynamic_cast` and wrong-engine-type errors (K0035).
+#warnings("-unused_trait_bound")
+pub fn[
+  A : PricingEngineArguments,
+  R : PricingEngineResults + InstrumentEngineResults,
+] EngineBinding::new(
+  engine : &AbstractPricingEngine,
+  core : GenericEngine[A, R],
+  setup : (A) -> Unit raise,
+  fetch : (R) -> Unit raise,
+) -> EngineBinding {
+  let run = fn(instrument : InstrumentBase) raise {
+    engine.reset()
+    let arguments = core.get_arguments()
+    setup(arguments)
+    PricingEngineArguments::validate(arguments)
+    engine.calculate()
+    let results = core.get_results()
+    instrument.set_results(InstrumentEngineResults::instrument_results(results))
+    fetch(results)
+  }
+  { engine, run, }
 }

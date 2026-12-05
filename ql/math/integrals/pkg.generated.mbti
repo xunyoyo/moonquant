@@ -213,6 +213,12 @@ pub fn TabulatedGaussLegendre::new(order? : Int32) -> Self raise @base.QlError
 pub fn TabulatedGaussLegendre::order(Self) -> Int32
 pub fn TabulatedGaussLegendre::set_order(Self, Int32) -> Unit raise @base.QlError
 
+pub struct TanhSinhIntegral {
+  // private fields
+}
+pub fn TanhSinhIntegral::new(relative_tolerance? : Double, max_refinements? : Int32, min_complement? : Double) -> Self raise @base.QlError
+pub impl Integrator for TanhSinhIntegral
+
 pub struct TrapezoidIntegral[P] {
   // private fields
 }

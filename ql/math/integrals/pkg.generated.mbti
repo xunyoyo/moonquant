@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/math/integrals"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
 }
 
 // Values
@@ -33,11 +34,23 @@ pub fn ExpSinhIntegral::integrate(Self, (Double) -> Double raise) -> Double rais
 pub fn ExpSinhIntegral::new(relative_tolerance? : Double, max_refinements? : Int32) -> Self raise @base.QlError
 pub impl Integrator for ExpSinhIntegral
 
+pub struct GaussChebyshev2ndIntegration {
+  // private fields
+}
+pub fn GaussChebyshev2ndIntegration::new(Int32) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussChebyshev2ndIntegration
+
 pub struct GaussChebyshev2ndPolynomial {
   // private fields
 }
 pub fn GaussChebyshev2ndPolynomial::new() -> Self
 pub impl GaussianOrthogonalPolynomial for GaussChebyshev2ndPolynomial
+
+pub struct GaussChebyshevIntegration {
+  // private fields
+}
+pub fn GaussChebyshevIntegration::new(Int32) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussChebyshevIntegration
 
 pub struct GaussChebyshevPolynomial {
   // private fields
@@ -45,11 +58,23 @@ pub struct GaussChebyshevPolynomial {
 pub fn GaussChebyshevPolynomial::new() -> Self
 pub impl GaussianOrthogonalPolynomial for GaussChebyshevPolynomial
 
+pub struct GaussGegenbauerIntegration {
+  // private fields
+}
+pub fn GaussGegenbauerIntegration::new(Int32, Double) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussGegenbauerIntegration
+
 pub struct GaussGegenbauerPolynomial {
   // private fields
 }
 pub fn GaussGegenbauerPolynomial::new(Double) -> Self raise @base.QlError
 pub impl GaussianOrthogonalPolynomial for GaussGegenbauerPolynomial
+
+pub struct GaussHermiteIntegration {
+  // private fields
+}
+pub fn GaussHermiteIntegration::new(Int32, mu? : Double) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussHermiteIntegration
 
 pub struct GaussHermitePolynomial {
   // private fields
@@ -57,9 +82,21 @@ pub struct GaussHermitePolynomial {
 pub fn GaussHermitePolynomial::new(mu? : Double) -> Self raise @base.QlError
 pub impl GaussianOrthogonalPolynomial for GaussHermitePolynomial
 
+pub struct GaussHyperbolicIntegration {
+  // private fields
+}
+pub fn GaussHyperbolicIntegration::new(Int32) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussHyperbolicIntegration
+
 pub struct GaussHyperbolicPolynomial(Unit)
 pub fn GaussHyperbolicPolynomial::new() -> Self
 pub impl GaussianOrthogonalPolynomial for GaussHyperbolicPolynomial
+
+pub struct GaussJacobiIntegration {
+  // private fields
+}
+pub fn GaussJacobiIntegration::new(Int32, Double, Double) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussJacobiIntegration
 
 pub struct GaussJacobiPolynomial {
   // private fields
@@ -81,11 +118,23 @@ pub fn GaussKronrodNonAdaptive::relative_accuracy(Self) -> Double
 pub fn GaussKronrodNonAdaptive::set_relative_accuracy(Self, Double) -> Unit
 pub impl Integrator for GaussKronrodNonAdaptive
 
+pub struct GaussLaguerreIntegration {
+  // private fields
+}
+pub fn GaussLaguerreIntegration::new(Int32, s? : Double) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussLaguerreIntegration
+
 pub struct GaussLaguerrePolynomial {
   // private fields
 }
 pub fn GaussLaguerrePolynomial::new(s? : Double) -> Self raise @base.QlError
 pub impl GaussianOrthogonalPolynomial for GaussLaguerrePolynomial
+
+pub struct GaussLegendreIntegration {
+  // private fields
+}
+pub fn GaussLegendreIntegration::new(Int32) -> Self raise @base.QlError
+pub impl QuadratureRule for GaussLegendreIntegration
 
 pub struct GaussLegendrePolynomial {
   // private fields
@@ -101,6 +150,22 @@ pub fn GaussLobattoIntegral::calculate_abs_tolerance(Self, (Double) -> Double ra
 pub fn GaussLobattoIntegral::new(Int32, Double, relative_accuracy? : Double, use_convergence_estimate? : Bool) -> Self raise @base.QlError
 pub impl Integrator for GaussLobattoIntegral
 
+pub struct GaussianQuadrature {
+  // private fields
+}
+pub fn GaussianQuadrature::call(Self, (Double) -> Double raise) -> Double raise
+pub fn GaussianQuadrature::new(Int32, &GaussianOrthogonalPolynomial) -> Self raise @base.QlError
+pub fn GaussianQuadrature::order(Self) -> Int32
+pub fn GaussianQuadrature::weights(Self) -> @linear_algebra.QlArray
+pub fn GaussianQuadrature::x(Self) -> @linear_algebra.QlArray
+
+pub struct GaussianQuadratureIntegrator[I] {
+  // private fields
+}
+pub fn[I : QuadratureRule] GaussianQuadratureIntegrator::get_integration(Self[I]) -> I
+pub fn[I : QuadratureRule] GaussianQuadratureIntegrator::new(Int32) -> Self[I] raise @base.QlError
+pub impl[I : QuadratureRule] Integrator for GaussianQuadratureIntegrator[I]
+
 pub struct IntegratorBase {
   // private fields
 }
@@ -113,11 +178,27 @@ pub struct MidPoint(Unit)
 pub fn MidPoint::new() -> Self
 pub impl TrapezoidIntegrationPolicy for MidPoint
 
+pub struct MultiDimGaussianIntegration {
+  // private fields
+}
+pub fn MultiDimGaussianIntegration::call(Self, (Array[Double]) -> Double raise) -> Double raise
+pub fn MultiDimGaussianIntegration::new(ArrayView[Int32], (Int32) -> GaussianQuadrature raise @base.QlError) -> Self raise @base.QlError
+pub fn MultiDimGaussianIntegration::weights(Self) -> Array[Double]
+pub fn MultiDimGaussianIntegration::x(Self) -> Array[Array[Double]]
+
 pub struct SegmentIntegral {
   // private fields
 }
 pub fn SegmentIntegral::new(Int32) -> Self raise @base.QlError
 pub impl Integrator for SegmentIntegral
+
+pub struct TabulatedGaussLegendre {
+  // private fields
+}
+pub fn TabulatedGaussLegendre::call(Self, (Double) -> Double raise) -> Double raise
+pub fn TabulatedGaussLegendre::new(order? : Int32) -> Self raise @base.QlError
+pub fn TabulatedGaussLegendre::order(Self) -> Int32
+pub fn TabulatedGaussLegendre::set_order(Self, Int32) -> Unit raise @base.QlError
 
 pub struct TrapezoidIntegral[P] {
   // private fields
@@ -132,6 +213,11 @@ pub fn TwoDimensionalIntegral::call(Self, (Double, Double) -> Double raise, (Dou
 pub fn TwoDimensionalIntegral::new(&Integrator, &Integrator) -> Self
 
 // Type aliases
+pub type GaussChebyshev2ndIntegrator = GaussianQuadratureIntegrator[GaussChebyshev2ndIntegration]
+
+pub type GaussChebyshevIntegrator = GaussianQuadratureIntegrator[GaussChebyshevIntegration]
+
+pub type GaussLegendreIntegrator = GaussianQuadratureIntegrator[GaussLegendreIntegration]
 
 // Traits
 pub(open) trait GaussianOrthogonalPolynomial {
@@ -155,6 +241,15 @@ pub(open) trait Integrator {
   fn absolute_error(Self) -> Double = _
   fn number_of_evaluations(Self) -> Int32 = _
   fn integration_success(Self) -> Bool = _
+}
+
+pub(open) trait QuadratureRule {
+  fn from_order(Int32) -> Self raise @base.QlError
+  fn rule(Self) -> GaussianQuadrature
+  fn call(Self, (Double) -> Double raise) -> Double raise = _
+  fn order(Self) -> Int32 = _
+  fn weights(Self) -> @linear_algebra.QlArray = _
+  fn x(Self) -> @linear_algebra.QlArray = _
 }
 
 pub(open) trait TrapezoidIntegrationPolicy {

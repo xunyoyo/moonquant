@@ -34,6 +34,11 @@ pub fn[T] Handle::link_to(
   if dependency is Some(node) {
     self.node.check_dependency(node)
   }
+  if self.node.linked_dependency is Some(previous) &&
+    !(dependency is Some(next) && physical_equal(previous, next)) &&
+    !self.node.has_registration(previous) {
+    ObservableSettings::unregister_deferred_observer(self.node)
+  }
   self.node.linked_dependency = dependency
   self.link = link
   self.node.touch()

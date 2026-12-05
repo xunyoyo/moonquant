@@ -27,14 +27,25 @@ pub fn[T] LazyObject::new(() -> T raise) -> Self[T]
 pub fn[T] LazyObject::new_with_initial(T, () -> T raise) -> Self[T]
 pub impl[T] Observable for LazyObject[T]
 
+#alias(Observer)
 type Node
 pub fn Node::changed_at(Self) -> UInt64
+pub fn Node::deep_update(Self) -> Unit
 pub fn Node::new() -> Self
 pub fn Node::register_with(Self, Self) -> Unit raise @base.QlError
+pub fn Node::register_with_observables(Self, Self) -> Unit raise @base.QlError
 pub fn Node::touch(Self) -> Unit
+pub fn Node::unregister_with(Self, Self) -> Int32
+pub fn Node::unregister_with_all(Self) -> Unit
 pub fn Node::verification_count(Self) -> UInt64
 pub fn Node::verified_at(Self) -> UInt64
 pub fn Node::verify(Self) -> UInt64
+
+type ObservableSettings
+pub fn ObservableSettings::disable_updates(deferred? : Bool) -> Unit
+pub fn ObservableSettings::enable_updates() -> Unit
+pub fn ObservableSettings::updates_deferred() -> Bool
+pub fn ObservableSettings::updates_enabled() -> Bool
 
 #derive(Eq)
 type Settings

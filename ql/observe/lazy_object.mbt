@@ -55,7 +55,7 @@ pub fn[T] LazyObject::get(self : LazyObject[T]) -> T raise {
   @base.ql_require(!self.calculating, "recursive lazy calculation")
   let changed_at = self.node.verify()
   if self.calculated_at is Some(cached_at) &&
-    cached_at == changed_at &&
+    changed_at <= cached_at &&
     self.value is Some(value) {
     return value
   }

@@ -1,0 +1,13 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/math"
+
+// Values
+pub fn[Key : Compare, Value] piecewise_function(ArrayView[Key], ArrayView[Value], Key) -> Value
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

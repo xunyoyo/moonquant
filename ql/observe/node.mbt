@@ -20,8 +20,14 @@ struct Node {
   mut dependencies : Array[Node]
   mut linked_dependency : Node?
   mut immediate_at : UInt64
+  mut local_revision : UInt64
+  mut dependency_at : UInt64
   mut deferred_update : DeferredUpdate?
+  mut forwarding_suppressed : Bool
+  mut suppressed_revision : UInt64?
   mut pending_update_order : UInt64
+  mut pending_update_invalidates_self : Bool
+  mut pending_suppressed_notification : Bool
   mut cancelled_deferred_through : UInt64
   mut verified_at : UInt64
   mut verification_count : UInt64
@@ -37,8 +43,14 @@ pub fn Node::new() -> Node {
     dependencies: [],
     linked_dependency: None,
     immediate_at: current_revision(),
+    local_revision: current_revision(),
+    dependency_at: 0UL,
     deferred_update: None,
+    forwarding_suppressed: false,
+    suppressed_revision: None,
     pending_update_order: 0UL,
+    pending_update_invalidates_self: false,
+    pending_suppressed_notification: false,
     cancelled_deferred_through: 0UL,
     verified_at: 0UL,
     verification_count: 0UL,
@@ -49,8 +61,25 @@ pub fn Node::new() -> Node {
 /// Publishes a change for the next pull, subject to the current update mode.
 /// This is the graph equivalent of `Observable::notifyObservers`.
 pub fn Node::touch(self : Node) -> Unit {
-  publish_update(self)
+  publish_update(self, true)
 }
+
+///|
+/// Publishes an object's own lifecycle notification without invalidating its
+/// cache.
+fn Node::notify(self : Node) -> Unit {
+  let revision_before = current_revision()
+  publish_update(self, false)
+  if self.forwarding_suppressed {
+    if current_revision() > revision_before {
+      self.suppressed_revision = Some(current_revision())
+    } else if ObservableSettings::updates_deferred() {
+      self.pending_suppressed_notification = true
+    }
+  }
+}
+
+///|
 
 ///|
 /// Explicitly invalidates this node even when ordinary updates are disabled.
@@ -58,13 +87,26 @@ pub fn Node::touch(self : Node) -> Unit {
 pub fn Node::deep_update(self : Node) -> Unit {
   revision.val += 1UL
   self.immediate_at = current_revision()
+  self.local_revision = current_revision()
+}
+
+///|
+/// Suppresses upstream revisions when this node is observed while frozen.
+fn Node::suppress_forwarding(self : Node, suppressed : Bool) -> Unit {
+  if suppressed && !self.forwarding_suppressed {
+    self.suppressed_revision = Some(self.verify())
+  } else if !suppressed {
+    self.suppressed_revision = None
+  }
+  self.forwarding_suppressed = suppressed
 }
 
 ///|
 pub fn Node::changed_at(self : Node) -> UInt64 {
   match self.deferred_update {
-    Some(update) => self.immediate_at.max(update.revision)
-    None => self.immediate_at
+    Some(update) =>
+      self.dependency_at.max(self.immediate_at.max(update.revision))
+    None => self.dependency_at.max(self.immediate_at)
   }
 }
 
@@ -203,7 +245,15 @@ fn Node::commit_deferred_update(self : Node) -> Unit {
     order: self.pending_update_order,
     revision: current_revision(),
   })
+  if self.pending_update_invalidates_self {
+    self.local_revision = current_revision()
+  }
+  if self.pending_suppressed_notification {
+    self.suppressed_revision = Some(current_revision())
+  }
   self.pending_update_order = 0UL
+  self.pending_update_invalidates_self = false
+  self.pending_suppressed_notification = false
 }
 
 ///|
@@ -214,9 +264,12 @@ fn Node::revision_for_observer(
   self : Node,
   cancelled_through : UInt64,
 ) -> UInt64 {
+  if self.forwarding_suppressed {
+    return self.suppressed_revision.unwrap_or(self.immediate_at)
+  }
   let latest = self.verify()
   if self.deferred_update is Some(update) && update.order <= cancelled_through {
-    self.immediate_at
+    self.dependency_at.max(self.immediate_at)
   } else {
     latest
   }
@@ -231,18 +284,26 @@ pub fn Node::verify(self : Node) -> UInt64 {
       let changed_at = dependency.revision_for_observer(
         self.cancelled_deferred_through,
       )
-      self.immediate_at = self.immediate_at.max(changed_at)
+      self.dependency_at = self.dependency_at.max(changed_at)
     }
     for dependency in self.dependencies {
       let changed_at = dependency.revision_for_observer(
         self.cancelled_deferred_through,
       )
-      self.immediate_at = self.immediate_at.max(changed_at)
+      self.dependency_at = self.dependency_at.max(changed_at)
     }
     self.verified_at = now
     self.verification_count += 1UL
   }
-  self.changed_at()
+  self.dependency_at.max(self.local_revision)
+}
+
+///|
+/// Returns the newest revision observed from registered dependencies,
+/// excluding this node's own notifications.
+fn Node::dependency_revision(self : Node) -> UInt64 {
+  ignore(self.verify())
+  self.dependency_at
 }
 
 ///|

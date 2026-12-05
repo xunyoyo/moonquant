@@ -73,6 +73,14 @@ pub suberror QlError {
 pub fn QlError::message(Self) -> String
 
 // Types and methods
+pub(all) struct Protection {
+}
+
+#derive(Eq)
+pub(all) enum Side {
+  Buyer
+  Seller
+}
 
 // Type aliases
 pub type BigInteger = Int64

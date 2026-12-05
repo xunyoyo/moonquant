@@ -86,7 +86,7 @@ pub fn Actual365Fixed::year_fraction(
 priv struct Actual365FixedStandardImpl {}
 
 ///|
-impl @time.DayCounterImpl for Actual365FixedStandardImpl with fn name(_) {
+impl @time.DayCounterImpl for Actual365FixedStandardImpl with fn name(_) raise @base.QlError {
   "Actual/365 (Fixed)"
 }
 
@@ -105,7 +105,7 @@ impl @time.DayCounterImpl for Actual365FixedStandardImpl with fn year_fraction(
 priv struct Actual365FixedCanadianImpl {}
 
 ///|
-impl @time.DayCounterImpl for Actual365FixedCanadianImpl with fn name(_) {
+impl @time.DayCounterImpl for Actual365FixedCanadianImpl with fn name(_) raise @base.QlError {
   "Actual/365 (Fixed) Canadian Bond"
 }
 
@@ -156,7 +156,7 @@ impl @time.DayCounterImpl for Actual365FixedCanadianImpl with fn year_fraction(
 priv struct Actual365FixedNoLeapImpl {}
 
 ///|
-impl @time.DayCounterImpl for Actual365FixedNoLeapImpl with fn name(_) {
+impl @time.DayCounterImpl for Actual365FixedNoLeapImpl with fn name(_) raise @base.QlError {
   "Actual/365 (No Leap)"
 }
 

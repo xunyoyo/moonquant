@@ -7,7 +7,7 @@
 ///|
 /// Bridge implementation for a day-count convention.
 pub(open) trait DayCounterImpl {
-  fn name(Self) -> String
+  fn name(Self) -> String raise @base.QlError
   fn day_count(Self, Date, Date) -> Int32 raise @base.QlError = _
   fn year_fraction(Self, Date, Date, Date, Date) -> @base.Time raise @base.QlError
 }
@@ -44,7 +44,10 @@ impl DayCounterImpl with fn day_count(_, first, second) raise @base.QlError {
 
 ///|
 /// Compares day counters by implementation name, matching QuantLib's operator==.
-pub fn DayCounter::equal(self : DayCounter, other : DayCounter) -> Bool {
+pub fn DayCounter::equal(
+  self : DayCounter,
+  other : DayCounter,
+) -> Bool raise @base.QlError {
   match (self.implementation, other.implementation) {
     (None, None) => true
     (Some(left), Some(right)) =>
@@ -55,7 +58,10 @@ pub fn DayCounter::equal(self : DayCounter, other : DayCounter) -> Bool {
 
 ///|
 /// Returns whether the day counters have different implementation names.
-pub fn DayCounter::not_equal(self : DayCounter, other : DayCounter) -> Bool {
+pub fn DayCounter::not_equal(
+  self : DayCounter,
+  other : DayCounter,
+) -> Bool raise @base.QlError {
   !self.equal(other)
 }
 

@@ -4,7 +4,7 @@ priv struct NamedDayCounterForTest {
 }
 
 ///|
-impl @time.DayCounterImpl for NamedDayCounterForTest with fn name(self) {
+impl @time.DayCounterImpl for NamedDayCounterForTest with fn name(self) raise @base.QlError {
   self.label
 }
 
@@ -25,7 +25,7 @@ priv struct CalendarDayCounterForTest {
 }
 
 ///|
-impl @time.DayCounterImpl for CalendarDayCounterForTest with fn name(_) {
+impl @time.DayCounterImpl for CalendarDayCounterForTest with fn name(_) raise @base.QlError {
   "Business/252"
 }
 

@@ -76,7 +76,7 @@ pub fn Thirty360::year_fraction(
 }
 
 ///|
-impl @time.DayCounterImpl for Thirty360Impl with fn name(self) {
+impl @time.DayCounterImpl for Thirty360Impl with fn name(self) raise @base.QlError {
   match self.convention {
     USA => "30/360 (US)"
     BondBasis | ISMA => "30/360 (Bond Basis)"

@@ -46,9 +46,17 @@ pub fn Settings::include_todays_cash_flows(Self) -> Bool?
 pub fn Settings::node() -> Node
 pub fn Settings::set(evaluation_date? : @time.Date?, include_reference_date_events? : Bool, include_todays_cash_flows? : Bool?, enforces_todays_historic_fixings? : Bool) -> Unit
 
+pub struct Visitor[T] {
+  visit : (T) -> Unit raise
+}
+pub fn[T] Visitor::new((T) -> Unit raise) -> Self[T]
+
 // Type aliases
 
 // Traits
+pub(open) trait AcyclicVisitor {
+}
+
 pub(open) trait Observable {
   fn node(Self) -> Node
 }

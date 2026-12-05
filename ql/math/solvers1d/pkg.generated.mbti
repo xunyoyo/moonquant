@@ -6,6 +6,50 @@ package "xunyoyo/moonquant/ql/math/solvers1d"
 // Errors
 
 // Types and methods
+pub struct Bisection {
+  solver : Solver1D
+}
+pub fn Bisection::new() -> Self
+pub fn Bisection::set_lower_bound(Self, Double) -> Unit
+pub fn Bisection::set_max_evaluations(Self, Int32) -> Unit
+pub fn Bisection::set_upper_bound(Self, Double) -> Unit
+pub fn Bisection::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn Bisection::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Bisection::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct Brent {
+  solver : Solver1D
+}
+pub fn Brent::new() -> Self
+pub fn Brent::set_lower_bound(Self, Double) -> Unit
+pub fn Brent::set_max_evaluations(Self, Int32) -> Unit
+pub fn Brent::set_upper_bound(Self, Double) -> Unit
+pub fn Brent::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn Brent::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Brent::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct NewtonSafe {
+  solver : Solver1D
+}
+pub fn NewtonSafe::new() -> Self
+pub fn NewtonSafe::set_lower_bound(Self, Double) -> Unit
+pub fn NewtonSafe::set_max_evaluations(Self, Int32) -> Unit
+pub fn NewtonSafe::set_upper_bound(Self, Double) -> Unit
+pub fn NewtonSafe::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn NewtonSafe::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn NewtonSafe::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
+pub struct Secant {
+  solver : Solver1D
+}
+pub fn Secant::new() -> Self
+pub fn Secant::set_lower_bound(Self, Double) -> Unit
+pub fn Secant::set_max_evaluations(Self, Int32) -> Unit
+pub fn Secant::set_upper_bound(Self, Double) -> Unit
+pub fn Secant::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn Secant::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Secant::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
 pub struct Solver1D {
   state : Solver1DState
   solve_impl : (&SolverFunction, Double, Solver1DState) -> Double raise

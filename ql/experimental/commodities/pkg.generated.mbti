@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/commodities"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type CommodityType
+pub fn CommodityType::code(Self) -> String raise @base.QlError
+pub fn CommodityType::empty(Self) -> Bool
+pub fn CommodityType::name(Self) -> String raise @base.QlError
+pub fn CommodityType::new(name? : String, code? : String) -> Self raise @base.QlError
+pub impl Eq for CommodityType
+pub impl Show for CommodityType
+
+type NullCommodityType
+pub fn NullCommodityType::as_commodity_type(Self) -> CommodityType
+pub fn NullCommodityType::code(Self) -> String raise @base.QlError
+pub fn NullCommodityType::empty(Self) -> Bool
+pub fn NullCommodityType::name(Self) -> String raise @base.QlError
+pub fn NullCommodityType::new() -> Self raise @base.QlError
+pub impl Eq for NullCommodityType
+pub impl Show for NullCommodityType
+
+// Type aliases
+
+// Traits

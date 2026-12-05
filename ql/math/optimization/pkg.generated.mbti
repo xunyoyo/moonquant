@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/optimization"
+
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+pub fn sphere_cylinder_optimizer_closest(Double, Double, Double, Double, Double, Double, UInt32, Double, final_weight? : Double) -> Array[Double] raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct EndCriteria {
+  // private fields
+}
+pub fn EndCriteria::check(Self, Int32, @ref.Ref[Int32], Bool, Double, Double, Double, Double, @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::check_max_iterations(Self, Int32, @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::check_stationary_function_accuracy(Self, Double, Bool, @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::check_stationary_function_value(Self, Double, Double, @ref.Ref[Int32], @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::check_stationary_point(Self, Double, Double, @ref.Ref[Int32], @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::check_zero_gradient_norm(Self, Double, @ref.Ref[Type]) -> Bool
+pub fn EndCriteria::function_epsilon(Self) -> Double
+pub fn EndCriteria::gradient_norm_epsilon(Self) -> Double
+pub fn EndCriteria::max_iterations(Self) -> Int32
+pub fn EndCriteria::max_stationary_state_iterations(Self) -> Int32
+pub fn EndCriteria::new(Int32, Int32, Double, Double, Double) -> Self raise @base.QlError
+pub fn EndCriteria::root_epsilon(Self) -> Double
+pub fn EndCriteria::succeeded(Type) -> Bool
+
+pub struct SphereCylinderOptimizer {
+  // private fields
+}
+pub fn SphereCylinderOptimizer::find_by_projection(Self, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Bool
+pub fn SphereCylinderOptimizer::find_closest(Self, Int32, Double, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Unit
+pub fn SphereCylinderOptimizer::is_intersection_non_empty(Self) -> Bool
+pub fn SphereCylinderOptimizer::new(Double, Double, Double, Double, Double, Double, zweight? : Double) -> Self raise @base.QlError
+
+pub(all) enum Type {
+  None
+  MaxIterations
+  StationaryPoint
+  StationaryFunctionValue
+  StationaryFunctionAccuracy
+  ZeroGradientNorm
+  FunctionEpsilonTooSmall
+  Unknown
+}
+pub impl Show for Type
+
+// Type aliases
+
+// Traits

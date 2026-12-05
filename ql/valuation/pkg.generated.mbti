@@ -11,6 +11,14 @@ pub fn accept_default(&Payoff, @observe.Visitor[&Payoff]) -> Unit raise
 // Errors
 
 // Types and methods
+#alias(Type)
+#derive(Eq)
+pub(all) enum Position {
+  Long
+  Short
+}
+pub impl Show for Position
+
 type PricingEngine[A, R]
 pub fn[A, R] PricingEngine::calculate(Self[A, R], A) -> R raise
 pub fn[A, R] PricingEngine::calculation_count(Self[A, R]) -> UInt64

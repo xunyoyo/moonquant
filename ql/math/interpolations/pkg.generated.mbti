@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/interpolations"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Extrapolator
+pub fn Extrapolator::allows_extrapolation(Self) -> Bool
+pub fn Extrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn Extrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn Extrapolator::new() -> Self
+
+// Type aliases
+
+// Traits

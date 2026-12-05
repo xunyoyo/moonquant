@@ -2,10 +2,16 @@
 package "xunyoyo/moonquant/ql/math/linear_algebra"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
 }
 
 // Values
+pub fn lmdif(Int32, Int32, FixedArray[Double], FixedArray[Double], Double, Double, Double, Int32, Double, FixedArray[Double], Int32, Double, Int32, @ref.Ref[Int32], @ref.Ref[Int32], FixedArray[Double], Int32, FixedArray[Int32], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], (Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise, ((Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise)?) -> Unit raise
+
+pub fn qrfac(Int32, Int32, FixedArray[Double], Int32, Int32, FixedArray[Int32], Int32, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
+
+pub fn qrsolv(Int32, FixedArray[Double], Int32, FixedArray[Int32], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
 
 // Errors
 
@@ -51,5 +57,6 @@ pub impl Neg for QlArray
 pub impl Sub for QlArray
 
 // Type aliases
+pub type LmdifCostFunction = (Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise
 
 // Traits

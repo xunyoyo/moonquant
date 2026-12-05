@@ -1,0 +1,7 @@
+{
+  "import": [
+    "moonbitlang/core/sorted_map",
+    "xunyoyo/moonquant/ql/base",
+    "xunyoyo/moonquant/ql/time"
+  ]
+}

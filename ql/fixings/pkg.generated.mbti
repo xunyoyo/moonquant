@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/fixings"
+
+import {
+  "moonbitlang/core/sorted_map",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TimeSeries[T] {
+  values_ : @sorted_map.SortedMap[@time.Date, T]
+}
+pub fn[T : @base.QlNull] TimeSeries::at(Self[T], @time.Date) -> T
+pub fn[T] TimeSeries::dates(Self[T]) -> Array[@time.Date]
+pub fn[T] TimeSeries::empty(Self[T]) -> Bool
+pub fn[T] TimeSeries::find(Self[T], @time.Date) -> Iter[(@time.Date, T)]
+pub fn[T] TimeSeries::first_date(Self[T]) -> @time.Date raise @base.QlError
+pub fn[T] TimeSeries::from_dates(ArrayView[@time.Date], ArrayView[T]) -> Self[T]
+pub fn[T] TimeSeries::from_values(@time.Date, ArrayView[T]) -> Self[T] raise @base.QlError
+#alias("_[_]")
+pub fn[T : @base.QlNull] TimeSeries::get(Self[T], @time.Date) -> T
+pub fn[T] TimeSeries::iter(Self[T]) -> Iter[(@time.Date, T)]
+pub fn[T] TimeSeries::last_date(Self[T]) -> @time.Date raise @base.QlError
+pub fn[T] TimeSeries::new() -> Self[T]
+pub fn[T] TimeSeries::rev_iter(Self[T]) -> Iter[(@time.Date, T)]
+#alias("_[_]=_")
+pub fn[T] TimeSeries::set(Self[T], @time.Date, T) -> Unit
+pub fn[T] TimeSeries::size(Self[T]) -> Int32
+pub fn[T] TimeSeries::values(Self[T]) -> Array[T]
+
+// Type aliases
+
+// Traits

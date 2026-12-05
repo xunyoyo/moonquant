@@ -6,6 +6,9 @@ import {
 }
 
 // Values
+pub fn ci(Double) -> Double raise @base.QlError
+
+pub fn si(Double) -> Double
 
 // Errors
 

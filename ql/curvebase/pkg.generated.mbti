@@ -1,6 +1,13 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/curvebase"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/fixings",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
 // Values
 
 // Errors
@@ -16,6 +23,61 @@ pub(all) enum Compounding {
 }
 pub impl Show for Compounding
 
+type IndexHistory
+
+pub struct IndexManager {
+  // private fields
+}
+pub fn IndexManager::add_fixing(Self, String, @time.Date, Double, force_overwrite? : Bool) -> Unit raise @base.QlError
+pub fn IndexManager::clear_histories(Self) -> Unit
+pub fn IndexManager::get_history(Self, String) -> @fixings.TimeSeries[Double]
+pub fn IndexManager::has_history(Self, String) -> Bool
+pub fn IndexManager::histories(Self) -> Array[String]
+pub fn IndexManager::instance() -> Self
+pub fn IndexManager::notifier(Self, String) -> @observe.Node
+pub fn IndexManager::set_history(Self, String, @fixings.TimeSeries[Double]) -> Unit
+
+type IndexNotifier
+
+pub struct TermStructureBase {
+  node : @observe.Node
+  mut moving : Bool
+  mut updated : Bool
+  mut calendar_ : @time.Calendar
+  mut reference_date_ : @time.Date?
+  mut reference_date_revision : UInt64
+  settlement_days_ : Int32?
+  day_counter_ : @time.DayCounter
+  mut extrapolate : Bool
+}
+pub fn TermStructureBase::allows_extrapolation(Self) -> Bool
+pub fn TermStructureBase::calendar(Self) -> @time.Calendar
+pub fn TermStructureBase::check_range_date(Self, &TermStructure, @time.Date, Bool) -> Unit raise @base.QlError
+pub fn TermStructureBase::check_range_time(Self, &TermStructure, Double, Bool) -> Unit raise @base.QlError
+pub fn TermStructureBase::day_counter(Self) -> @time.DayCounter
+pub fn TermStructureBase::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn TermStructureBase::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn TermStructureBase::new(day_counter? : @time.DayCounter, calendar? : @time.Calendar) -> Self
+pub fn TermStructureBase::reference_date(Self, &TermStructure) -> @time.Date raise @base.QlError
+pub fn TermStructureBase::settlement_days(Self) -> Int32 raise @base.QlError
+pub fn TermStructureBase::update(Self) -> Unit
+pub fn TermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter) -> Self
+pub fn TermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
 // Type aliases
 
 // Traits
+pub(open) trait TermStructure : @observe.Observable {
+  fn base(Self) -> TermStructureBase
+  fn max_date(Self) -> @time.Date
+  fn day_counter(Self) -> @time.DayCounter = _
+  fn calendar(Self) -> @time.Calendar = _
+  fn settlement_days(Self) -> Int32 raise @base.QlError = _
+  fn reference_date(Self) -> @time.Date raise @base.QlError = _
+  fn time_from_reference(Self, @time.Date) -> Double raise @base.QlError = _
+  fn max_time(Self) -> Double raise @base.QlError = _
+  fn update(Self) -> Unit = _
+  fn allows_extrapolation(Self) -> Bool = _
+  fn enable_extrapolation(Self, enabled? : Bool) -> Unit = _
+  fn disable_extrapolation(Self, disabled? : Bool) -> Unit = _
+}

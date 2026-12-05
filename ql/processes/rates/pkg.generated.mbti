@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/rates"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GsrProcessCore {
+  // private fields
+}
+pub fn GsrProcessCore::expectation_rn_part(Self, Double, Double) -> Double
+pub fn GsrProcessCore::expectation_tf_part(Self, Double, Double) -> Double
+pub fn GsrProcessCore::expectation_x0dep_part(Self, Double, Double, Double) -> Double
+pub fn GsrProcessCore::flushCache(Self) -> Unit
+pub fn GsrProcessCore::g(Self, Double, Double) -> Double
+pub fn GsrProcessCore::new(@linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray, forward_measure_time? : Double) -> Self raise @base.QlError
+pub fn GsrProcessCore::reversion(Self, Double) -> Double
+pub fn GsrProcessCore::sigma(Self, Double) -> Double
+pub fn GsrProcessCore::variance(Self, Double, Double) -> Double
+pub fn GsrProcessCore::y(Self, Double) -> Double
+
+// Type aliases
+
+// Traits

@@ -10,13 +10,25 @@ pub fn aed_currency() -> @currency.Currency
 
 pub fn ars_currency() -> @currency.Currency
 
+pub fn ats_currency() -> @currency.Currency
+
 pub fn bdt_currency() -> @currency.Currency
+
+pub fn bef_currency() -> @currency.Currency
+
+pub fn bgl_currency() -> @currency.Currency
+
+pub fn bgn_currency() -> @currency.Currency
 
 pub fn bhd_currency() -> @currency.Currency
 
 pub fn brl_currency() -> @currency.Currency
 
+pub fn byr_currency() -> @currency.Currency
+
 pub fn cad_currency() -> @currency.Currency
+
+pub fn chf_currency() -> @currency.Currency
 
 pub fn clf_currency() -> @currency.Currency
 
@@ -30,9 +42,39 @@ pub fn cop_currency() -> @currency.Currency
 
 pub fn cou_currency() -> @currency.Currency
 
+pub fn cyp_currency() -> @currency.Currency
+
+pub fn czk_currency() -> @currency.Currency
+
+pub fn dem_currency() -> @currency.Currency
+
+pub fn dkk_currency() -> @currency.Currency
+
+pub fn eek_currency() -> @currency.Currency
+
+pub fn esp_currency() -> @currency.Currency
+
+pub fn eur_currency() -> @currency.Currency
+
+pub fn fim_currency() -> @currency.Currency
+
+pub fn frf_currency() -> @currency.Currency
+
+pub fn gbp_currency() -> @currency.Currency
+
+pub fn gel_currency() -> @currency.Currency
+
+pub fn grd_currency() -> @currency.Currency
+
 pub fn hkd_currency() -> @currency.Currency
 
+pub fn hrk_currency() -> @currency.Currency
+
+pub fn huf_currency() -> @currency.Currency
+
 pub fn idr_currency() -> @currency.Currency
+
+pub fn iep_currency() -> @currency.Currency
 
 pub fn ils_currency() -> @currency.Currency
 
@@ -41,6 +83,10 @@ pub fn inr_currency() -> @currency.Currency
 pub fn iqd_currency() -> @currency.Currency
 
 pub fn irr_currency() -> @currency.Currency
+
+pub fn isk_currency() -> @currency.Currency
+
+pub fn itl_currency() -> @currency.Currency
 
 pub fn jod_currency() -> @currency.Currency
 
@@ -54,11 +100,25 @@ pub fn kzt_currency() -> @currency.Currency
 
 pub fn lkr_currency() -> @currency.Currency
 
+pub fn ltl_currency() -> @currency.Currency
+
+pub fn luf_currency() -> @currency.Currency
+
+pub fn lvl_currency() -> @currency.Currency
+
+pub fn mkd_currency() -> @currency.Currency
+
+pub fn mtl_currency() -> @currency.Currency
+
 pub fn mxn_currency() -> @currency.Currency
 
 pub fn mxv_currency() -> @currency.Currency
 
 pub fn myr_currency() -> @currency.Currency
+
+pub fn nlg_currency() -> @currency.Currency
+
+pub fn nok_currency() -> @currency.Currency
 
 pub fn npr_currency() -> @currency.Currency
 
@@ -74,17 +134,41 @@ pub fn php_currency() -> @currency.Currency
 
 pub fn pkr_currency() -> @currency.Currency
 
+pub fn pln_currency() -> @currency.Currency
+
+pub fn pte_currency() -> @currency.Currency
+
 pub fn qar_currency() -> @currency.Currency
+
+pub fn rol_currency() -> @currency.Currency
+
+pub fn ron_currency() -> @currency.Currency
+
+pub fn rsd_currency() -> @currency.Currency
+
+pub fn rub_currency() -> @currency.Currency
 
 pub fn sar_currency() -> @currency.Currency
 
+pub fn sek_currency() -> @currency.Currency
+
 pub fn sgd_currency() -> @currency.Currency
 
+pub fn sit_currency() -> @currency.Currency
+
+pub fn skk_currency() -> @currency.Currency
+
 pub fn thb_currency() -> @currency.Currency
+
+pub fn trl_currency() -> @currency.Currency
+
+pub fn try_currency() -> @currency.Currency
 
 pub fn ttd_currency() -> @currency.Currency
 
 pub fn twd_currency() -> @currency.Currency
+
+pub fn uah_currency() -> @currency.Currency
 
 pub fn usd_currency() -> @currency.Currency
 
@@ -105,13 +189,25 @@ pub using @currency {type Currency as AEDCurrency}
 
 pub using @currency {type Currency as ARSCurrency}
 
+pub using @currency {type Currency as ATSCurrency}
+
 pub using @currency {type Currency as BDTCurrency}
+
+pub using @currency {type Currency as BEFCurrency}
+
+pub using @currency {type Currency as BGLCurrency}
+
+pub using @currency {type Currency as BGNCurrency}
 
 pub using @currency {type Currency as BHDCurrency}
 
 pub using @currency {type Currency as BRLCurrency}
 
+pub using @currency {type Currency as BYRCurrency}
+
 pub using @currency {type Currency as CADCurrency}
+
+pub using @currency {type Currency as CHFCurrency}
 
 pub using @currency {type Currency as CLFCurrency}
 
@@ -125,9 +221,39 @@ pub using @currency {type Currency as COPCurrency}
 
 pub using @currency {type Currency as COUCurrency}
 
+pub using @currency {type Currency as CYPCurrency}
+
+pub using @currency {type Currency as CZKCurrency}
+
+pub using @currency {type Currency as DEMCurrency}
+
+pub using @currency {type Currency as DKKCurrency}
+
+pub using @currency {type Currency as EEKCurrency}
+
+pub using @currency {type Currency as ESPCurrency}
+
+pub using @currency {type Currency as EURCurrency}
+
+pub using @currency {type Currency as FIMCurrency}
+
+pub using @currency {type Currency as FRFCurrency}
+
+pub using @currency {type Currency as GBPCurrency}
+
+pub using @currency {type Currency as GELCurrency}
+
+pub using @currency {type Currency as GRDCurrency}
+
 pub using @currency {type Currency as HKDCurrency}
 
+pub using @currency {type Currency as HRKCurrency}
+
+pub using @currency {type Currency as HUFCurrency}
+
 pub using @currency {type Currency as IDRCurrency}
+
+pub using @currency {type Currency as IEPCurrency}
 
 pub using @currency {type Currency as ILSCurrency}
 
@@ -136,6 +262,10 @@ pub using @currency {type Currency as INRCurrency}
 pub using @currency {type Currency as IQDCurrency}
 
 pub using @currency {type Currency as IRRCurrency}
+
+pub using @currency {type Currency as ISKCurrency}
+
+pub using @currency {type Currency as ITLCurrency}
 
 pub using @currency {type Currency as JODCurrency}
 
@@ -149,11 +279,25 @@ pub using @currency {type Currency as KZTCurrency}
 
 pub using @currency {type Currency as LKRCurrency}
 
+pub using @currency {type Currency as LTLCurrency}
+
+pub using @currency {type Currency as LUFCurrency}
+
+pub using @currency {type Currency as LVLCurrency}
+
+pub using @currency {type Currency as MKDCurrency}
+
+pub using @currency {type Currency as MTLCurrency}
+
 pub using @currency {type Currency as MXNCurrency}
 
 pub using @currency {type Currency as MXVCurrency}
 
 pub using @currency {type Currency as MYRCurrency}
+
+pub using @currency {type Currency as NLGCurrency}
+
+pub using @currency {type Currency as NOKCurrency}
 
 pub using @currency {type Currency as NPRCurrency}
 
@@ -169,17 +313,41 @@ pub using @currency {type Currency as PHPCurrency}
 
 pub using @currency {type Currency as PKRCurrency}
 
+pub using @currency {type Currency as PLNCurrency}
+
+pub using @currency {type Currency as PTECurrency}
+
 pub using @currency {type Currency as QARCurrency}
+
+pub using @currency {type Currency as ROLCurrency}
+
+pub using @currency {type Currency as RONCurrency}
+
+pub using @currency {type Currency as RSDCurrency}
+
+pub using @currency {type Currency as RUBCurrency}
 
 pub using @currency {type Currency as SARCurrency}
 
+pub using @currency {type Currency as SEKCurrency}
+
 pub using @currency {type Currency as SGDCurrency}
 
+pub using @currency {type Currency as SITCurrency}
+
+pub using @currency {type Currency as SKKCurrency}
+
 pub using @currency {type Currency as THBCurrency}
+
+pub using @currency {type Currency as TRLCurrency}
+
+pub using @currency {type Currency as TRYCurrency}
 
 pub using @currency {type Currency as TTDCurrency}
 
 pub using @currency {type Currency as TWDCurrency}
+
+pub using @currency {type Currency as UAHCurrency}
 
 pub using @currency {type Currency as USDCurrency}
 

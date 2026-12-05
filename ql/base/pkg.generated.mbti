@@ -54,6 +54,22 @@ pub const M_SQRT_2 : Double = 0.707106781186547524400844362104849039284835937688
 
 pub const M_TWOPI : Double = 6.283185307179586476925286766560
 
+pub const QL_EPSILON : Double = 2.220446049250313e-16
+
+pub const QL_MAX_INTEGER : Int32 = 2147483647
+
+pub const QL_MAX_REAL : Double = 1.7976931348623157e308
+
+pub const QL_MIN_INTEGER : Int32 = -2147483648
+
+pub const QL_MIN_POSITIVE_REAL : Double = 2.2250738585072014e-308
+
+pub const QL_MIN_REAL : Double = -1.7976931348623157e308
+
+pub fn[T : QlNull + Eq] is_null(T) -> Bool
+
+pub fn[T : QlNull] null() -> T
+
 pub fn ql_assert(Bool, String) -> Unit raise QlError
 
 pub fn ql_ensure(Bool, String) -> Unit raise QlError
@@ -110,3 +126,12 @@ pub type Time = Double
 pub type Volatility = Double
 
 // Traits
+pub(open) trait QlNull {
+  fn ql_null() -> Self
+}
+pub impl QlNull for Int32
+pub impl QlNull for Int64
+pub impl QlNull for UInt32
+pub impl QlNull for UInt64
+pub impl QlNull for Float
+pub impl QlNull for Double

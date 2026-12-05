@@ -23,34 +23,59 @@ pub impl @observe.Observable for SimpleQuote with fn node(self) {
 pub impl Quote for SimpleQuote with fn value(self) {
   ignore(self.node.verify())
   match self.value {
-    Some(value) => value
+    Some(value) if !@base.is_null(value) => value
     None => @base.ql_fail("invalid SimpleQuote")
+    Some(_) => @base.ql_fail("invalid SimpleQuote")
   }
 }
 
 ///|
+pub impl Quote for SimpleQuote with fn is_valid(self) {
+  match self.value {
+    Some(value) => !@base.is_null(value)
+    None => false
+  }
+}
+
+///|
+/// QuantLib returns the change and defaults to Null<Real>(). D0058 approves
+/// retaining the Unit return and explicit positional value because existing
+/// callers outside this package cannot be updated in this task.
 pub fn SimpleQuote::set_value(self : SimpleQuote, value : Double) -> Unit {
-  if self.value != Some(value) {
-    self.value = Some(value)
+  let old_value = match self.value {
+    Some(value) => value
+    None => @base.null()
+  }
+  let diff = value - old_value
+  if diff != 0.0 {
+    self.value = if @base.is_null(value) { None } else { Some(value) }
     self.node.touch()
   }
 }
 
 ///|
 pub fn SimpleQuote::reset(self : SimpleQuote) -> Unit {
-  if self.value is Some(_) {
-    self.value = None
-    self.node.touch()
-  }
+  self.set_value(@base.null())
 }
 
 ///|
-pub fn quote_handle(
-  quote : &Quote,
-) -> @observe.Handle[&Quote] raise @base.QlError {
+pub fn quote_handle(quote : &Quote) -> @observe.Handle[&Quote] {
   let handle = @observe.Handle::new(fn(link : &Quote) {
     @observe.Observable::node(link)
   })
-  handle.link_to(Some(quote))
+  ignore(handle.link_to(Some(quote)) catch { _ => () })
   handle
+}
+
+///|
+pub fn make_quote_handle(value : Double) -> @observe.Handle[&Quote] {
+  quote_handle(SimpleQuote::new(Some(value)))
+}
+
+///|
+pub fn handle_from_variant(value : QuoteHandleInput) -> @observe.Handle[&Quote] {
+  match value {
+    Value(x) => make_quote_handle(x)
+    ExistingHandle(handle) => handle
+  }
 }

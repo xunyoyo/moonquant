@@ -7,11 +7,20 @@ import {
 }
 
 // Values
-pub fn quote_handle(&Quote) -> @observe.Handle[&Quote] raise @base.QlError
+pub fn handle_from_variant(QuoteHandleInput) -> @observe.Handle[&Quote]
+
+pub fn make_quote_handle(Double) -> @observe.Handle[&Quote]
+
+pub fn quote_handle(&Quote) -> @observe.Handle[&Quote]
 
 // Errors
 
 // Types and methods
+pub(all) enum QuoteHandleInput {
+  Value(Double)
+  ExistingHandle(@observe.Handle[&Quote])
+}
+
 type SimpleQuote
 pub fn SimpleQuote::new(Double?) -> Self
 pub fn SimpleQuote::reset(Self) -> Unit
@@ -24,4 +33,5 @@ pub impl Quote for SimpleQuote
 // Traits
 pub(open) trait Quote : @observe.Observable {
   fn value(Self) -> Double raise @base.QlError
+  fn is_valid(Self) -> Bool
 }

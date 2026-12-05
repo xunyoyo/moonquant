@@ -6,4 +6,12 @@
 ///|
 pub(open) trait Quote: @observe.Observable {
   fn value(Self) -> Double raise @base.QlError
+  fn is_valid(Self) -> Bool
+}
+
+///|
+/// `std::variant<Real, Handle<Quote>>` maps to this enum, as approved by D0056.
+pub(all) enum QuoteHandleInput {
+  Value(Double)
+  ExistingHandle(@observe.Handle[&Quote])
 }

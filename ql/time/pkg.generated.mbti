@@ -7,19 +7,53 @@ import {
 }
 
 // Values
+pub let apr : Month
+
+pub let aug : Month
+
 pub fn days(Period) -> Double raise @base.QlError
 
+pub fn days_between(Date, Date) -> Double
+
+pub let dec : Month
+
+pub let feb : Month
+
+pub fn formatted_date(Date, String) -> FormattedDateHolder
+
 pub let fri : Weekday
+
+pub fn hash_value(Date) -> Int32
+
+pub fn iso_date(Date) -> IsoDateHolder
+
+pub let jan : Month
+
+pub let jul : Month
+
+pub let jun : Month
+
+pub fn long_date(Date) -> LongDateHolder
 
 pub fn long_period(Period) -> LongPeriodHolder
 
 pub fn long_weekday(Weekday) -> LongWeekdayHolder
 
+pub let mar : Month
+
 pub let mon : Weekday
 
 pub fn months(Period) -> Double raise @base.QlError
 
+pub let nov : Month
+
+pub let oct : Month
+
 pub let sat : Weekday
+
+pub let sep : Month
+
+pub fn short_date(Date) -> ShortDateHolder
 
 pub fn short_period(Period) -> ShortPeriodHolder
 
@@ -54,18 +88,37 @@ pub(all) enum BusinessDayConvention {
 }
 pub impl Show for BusinessDayConvention
 
-#derive(Compare, Eq, @debug.Debug)
+#derive(Compare, Eq, Hash, @debug.Debug)
 type Date
 pub fn Date::add_days(Self, Int32) -> Self raise @base.QlError
+pub fn Date::add_period(Self, Period) -> Self raise @base.QlError
+pub fn Date::calendar_month(Self) -> Month raise @base.QlError
 pub fn Date::day(Self) -> Int32
+pub fn Date::day_of_year(Self) -> Int32
 pub fn Date::days_since(Self, Self) -> Int32
+pub fn Date::end_of_month(Self) -> Self raise @base.QlError
+pub fn Date::from_month(Int32, Month, Int32) -> Self raise @base.QlError
 pub fn Date::from_serial(Int32) -> Self raise @base.QlError
+pub fn Date::is_end_of_month(Self) -> Bool
+pub fn Date::is_leap(Int32) -> Bool raise @base.QlError
+pub fn Date::is_start_of_month(Self) -> Bool
+pub fn Date::max_date() -> Self
+pub fn Date::min_date() -> Self
 pub fn Date::month(Self) -> Int32
 pub fn Date::new(Int32, Int32, Int32) -> Self raise @base.QlError
+pub fn Date::next_weekday(Self, Weekday) -> Self raise @base.QlError
+pub fn Date::nth_weekday(Int32, Weekday, Month, Int32) -> Self raise @base.QlError
 pub fn Date::serial_number(Self) -> Int32
+pub fn Date::start_of_month(Self) -> Self raise @base.QlError
 pub fn Date::sub_days(Self, Int32) -> Self raise @base.QlError
+pub fn Date::sub_period(Self, Period) -> Self raise @base.QlError
+pub fn Date::todays_date() -> Self raise @base.QlError
+pub fn Date::weekday(Self) -> Weekday
 pub fn Date::year(Self) -> Int32
 pub fn Date::year_month_day(Self) -> (Int32, Int32, Int32)
+pub impl Default for Date
+pub impl Show for Date
+pub impl @base.QlNull for Date
 
 #alias(Rule)
 #derive(Eq, @debug.Debug)
@@ -82,6 +135,12 @@ pub(all) enum DateGeneration {
   CDS2015
 }
 pub impl Show for DateGeneration
+
+pub(all) struct FormattedDateHolder {
+  d : Date
+  f : String
+}
+pub impl Show for FormattedDateHolder
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Frequency {
@@ -103,6 +162,16 @@ pub fn Frequency::from_int(Int32) -> Self raise @base.QlError
 pub fn Frequency::to_int(Self) -> Int32
 pub impl Show for Frequency
 
+pub(all) struct IsoDateHolder {
+  d : Date
+}
+pub impl Show for IsoDateHolder
+
+pub(all) struct LongDateHolder {
+  d : Date
+}
+pub impl Show for LongDateHolder
+
 pub(all) struct LongPeriodHolder {
   mut p : Period
 }
@@ -112,6 +181,25 @@ pub(all) struct LongWeekdayHolder {
   mut d : Weekday
 }
 pub impl Show for LongWeekdayHolder
+
+#derive(Compare, Eq, @debug.Debug)
+pub(all) enum Month {
+  January
+  February
+  March
+  April
+  May
+  June
+  July
+  August
+  September
+  October
+  November
+  December
+}
+pub fn Month::from_int(Int32) -> Self raise @base.QlError
+pub fn Month::to_int(Self) -> Int32
+pub impl Show for Month
 
 #derive(@debug.Debug)
 type Period
@@ -140,6 +228,11 @@ pub fn Period::units(Self) -> TimeUnit
 pub impl Default for Period
 pub impl Eq for Period
 pub impl Neg for Period
+
+pub(all) struct ShortDateHolder {
+  d : Date
+}
+pub impl Show for ShortDateHolder
 
 pub(all) struct ShortPeriodHolder {
   mut p : Period
@@ -185,5 +278,8 @@ pub fn Weekday::to_int(Self) -> Int32
 pub impl Show for Weekday
 
 // Type aliases
+pub type Day = Int32
+
+pub type Year = Int32
 
 // Traits

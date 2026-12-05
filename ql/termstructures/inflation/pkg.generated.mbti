@@ -1,0 +1,90 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn inflation_period(@time.Date, @time.Frequency) -> (@time.Date, @time.Date) raise @base.QlError
+
+pub fn inflation_year_fraction(@time.Frequency, Bool, @time.DayCounter, @time.Date, @time.Date) -> Double raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct InflationTermStructureBase {
+  // private fields
+}
+pub fn InflationTermStructureBase::check_range_date(&InflationTermStructure, @time.Date, Bool) -> Unit raise @base.QlError
+pub fn InflationTermStructureBase::check_range_time(&InflationTermStructure, Double, Bool) -> Unit raise @base.QlError
+pub fn InflationTermStructureBase::new(@time.Date, @time.Frequency, day_counter? : @time.DayCounter, seasonality? : &Seasonality, base_rate? : Double) -> Self raise @base.QlError
+pub fn InflationTermStructureBase::set_base_date(Self, @time.Date) -> Unit
+pub fn InflationTermStructureBase::set_base_rate(Self, Double) -> Unit
+pub fn InflationTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn InflationTermStructureBase::with_reference_date(@time.Date, @time.Date, @time.Frequency, day_counter? : @time.DayCounter, seasonality? : &Seasonality, base_rate? : Double) -> Self raise @base.QlError
+pub fn InflationTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.Date, @time.Frequency, day_counter? : @time.DayCounter, seasonality? : &Seasonality, base_rate? : Double) -> Self raise @base.QlError
+
+pub struct KerkhofSeasonality {
+  // private fields
+}
+pub fn KerkhofSeasonality::new(@time.Date, Array[Double]) -> Self raise @base.QlError
+pub impl MultiplicativePriceSeasonality for KerkhofSeasonality
+pub impl Seasonality for KerkhofSeasonality
+
+pub struct MultiplicativePriceSeasonalityBase {
+  // private fields
+}
+pub fn MultiplicativePriceSeasonalityBase::correct_yoy_rate(&MultiplicativePriceSeasonality, @time.Date, Double, &InflationTermStructure) -> Double raise @base.QlError
+pub fn MultiplicativePriceSeasonalityBase::correct_zero_rate(&MultiplicativePriceSeasonality, @time.Date, Double, &InflationTermStructure) -> Double raise @base.QlError
+pub fn MultiplicativePriceSeasonalityBase::is_consistent(&MultiplicativePriceSeasonality, &InflationTermStructure) -> Bool raise @base.QlError
+pub fn MultiplicativePriceSeasonalityBase::new(@time.Date, @time.Frequency, Array[Double]) -> Self raise @base.QlError
+pub impl Default for MultiplicativePriceSeasonalityBase
+pub impl MultiplicativePriceSeasonality for MultiplicativePriceSeasonalityBase
+pub impl Seasonality for MultiplicativePriceSeasonalityBase
+
+// Type aliases
+
+// Traits
+pub(open) trait InflationTermStructure : @curvebase.TermStructure {
+  fn inflation_base(Self) -> InflationTermStructureBase
+  fn frequency(Self) -> @time.Frequency = _
+  fn base_rate(Self) -> Double raise @base.QlError = _
+  fn base_date(Self) -> @time.Date raise @base.QlError = _
+  fn seasonality(Self) -> &Seasonality? = _
+  fn has_seasonality(Self) -> Bool = _
+  fn set_seasonality(Self, &Seasonality?) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait MultiplicativePriceSeasonality : Seasonality {
+  fn multiplicative_base(Self) -> MultiplicativePriceSeasonalityBase
+  fn set(Self, @time.Date, @time.Frequency, Array[Double]) -> Unit raise @base.QlError = _
+  fn seasonality_base_date(Self) -> @time.Date = _
+  fn frequency(Self) -> @time.Frequency = _
+  fn seasonality_factors(Self) -> Array[Double] = _
+  fn seasonality_factor(Self, @time.Date) -> Double raise @base.QlError = _
+  fn validate(Self) -> Unit raise @base.QlError = _
+  fn seasonality_correction(Self, Double, @time.Date, @time.DayCounter, @time.Date, Bool) -> Double raise @base.QlError = _
+}
+
+pub(open) trait Seasonality {
+  fn correct_zero_rate(Self, @time.Date, Double, &InflationTermStructure) -> Double raise @base.QlError
+  fn correct_yoy_rate(Self, @time.Date, Double, &InflationTermStructure) -> Double raise @base.QlError
+  fn is_consistent(Self, &InflationTermStructure) -> Bool raise @base.QlError = _
+}
+
+pub(open) trait YoYInflationTermStructure : InflationTermStructure {
+  fn yoy_rate_impl(Self, Double) -> Double raise @base.QlError
+  fn yoy_rate(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn yoy_rate_with_lag(Self, @time.Date, @time.Period, force_linear_interpolation? : Bool, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn yoy_rate_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+}
+
+pub(open) trait ZeroInflationTermStructure : InflationTermStructure {
+  fn zero_rate_impl(Self, Double) -> Double raise @base.QlError
+  fn zero_rate(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn zero_rate_with_lag(Self, @time.Date, @time.Period, force_linear_interpolation? : Bool, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn zero_rate_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+}

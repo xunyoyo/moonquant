@@ -10,6 +10,12 @@ import {
 // Errors
 
 // Types and methods
+pub struct CumulativeChiSquareDistribution {
+  // private fields
+}
+pub fn CumulativeChiSquareDistribution::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn CumulativeChiSquareDistribution::new(Double) -> Self
+
 pub struct CumulativeGammaDistribution {
   // private fields
 }
@@ -45,6 +51,12 @@ pub fn InverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlE
 pub fn InverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
 pub fn InverseCumulativeNormal::standard_value(Double) -> Double raise @base.QlError
 
+pub struct InverseNonCentralCumulativeChiSquareDistribution {
+  // private fields
+}
+pub fn InverseNonCentralCumulativeChiSquareDistribution::evaluate(Self, Double) -> Double raise
+pub fn InverseNonCentralCumulativeChiSquareDistribution::new(Double, Double, max_evaluations? : Int32, accuracy? : Double) -> Self
+
 pub struct MaddockCumulativeNormal {
   // private fields
 }
@@ -62,6 +74,18 @@ pub struct MoroInverseCumulativeNormal {
 }
 pub fn MoroInverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
 pub fn MoroInverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct NonCentralCumulativeChiSquareDistribution {
+  // private fields
+}
+pub fn NonCentralCumulativeChiSquareDistribution::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn NonCentralCumulativeChiSquareDistribution::new(Double, Double) -> Self
+
+pub struct NonCentralCumulativeChiSquareSankaranApprox {
+  // private fields
+}
+pub fn NonCentralCumulativeChiSquareSankaranApprox::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn NonCentralCumulativeChiSquareSankaranApprox::new(Double, Double) -> Self
 
 #alias(GaussianDistribution)
 pub struct NormalDistribution {

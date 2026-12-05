@@ -130,6 +130,31 @@ pub fn HouseholderTransformation::apply(Self, QlArray) -> QlArray raise @base.Ql
 pub fn HouseholderTransformation::getMatrix(Self) -> Matrix raise @base.QlError
 pub fn HouseholderTransformation::new(QlArray) -> Self
 
+pub struct LinearLeastSquaresRegression {
+  // private fields
+}
+pub fn LinearLeastSquaresRegression::as_general_linear_least_squares(Self) -> GeneralLinearLeastSquares
+pub fn LinearLeastSquaresRegression::coefficients(Self) -> QlArray
+pub fn LinearLeastSquaresRegression::dim(Self) -> Int32
+pub fn LinearLeastSquaresRegression::error(Self) -> QlArray
+pub fn[X] LinearLeastSquaresRegression::new(ArrayView[X], ArrayView[Double], ArrayView[(X) -> Double raise]) -> Self raise
+pub fn LinearLeastSquaresRegression::residuals(Self) -> QlArray
+pub fn LinearLeastSquaresRegression::size(Self) -> Int32
+pub fn LinearLeastSquaresRegression::standardErrors(Self) -> QlArray
+
+pub struct LinearRegression {
+  // private fields
+}
+pub fn LinearRegression::as_general_linear_least_squares(Self) -> GeneralLinearLeastSquares
+pub fn LinearRegression::coefficients(Self) -> QlArray
+pub fn LinearRegression::dim(Self) -> Int32
+pub fn LinearRegression::error(Self) -> QlArray
+pub fn[X] LinearRegression::from_basis(ArrayView[X], ArrayView[Double], ArrayView[(X) -> Double raise]) -> Self raise
+pub fn[X : LinearRegressionInput] LinearRegression::new(ArrayView[X], ArrayView[Double], intercept? : Double) -> Self raise
+pub fn LinearRegression::residuals(Self) -> QlArray
+pub fn LinearRegression::size(Self) -> Int32
+pub fn LinearRegression::standardErrors(Self) -> QlArray
+
 type Matrix
 pub fn Matrix::add_assign(Self, Self) -> Unit raise @base.QlError
 pub fn Matrix::add_checked(Self, Self) -> Self raise @base.QlError
@@ -261,6 +286,7 @@ pub impl Mul for QlArray
 pub impl Neg for QlArray
 pub impl Show for QlArray
 pub impl Sub for QlArray
+pub impl LinearRegressionInput for QlArray
 
 pub struct SVD {
   // private fields
@@ -323,3 +349,14 @@ pub type LmdifCostFunction = (Int32, Int32, FixedArray[Double], FixedArray[Doubl
 pub type MatrixMult = (QlArray) -> QlArray raise
 
 // Traits
+pub(open) trait LinearRegressionInput {
+  fn dimensions(Self) -> Int32
+  fn coordinate(Self, Int32) -> Double raise @base.QlError
+}
+pub impl LinearRegressionInput for Int32
+pub impl LinearRegressionInput for Int64
+pub impl LinearRegressionInput for UInt32
+pub impl LinearRegressionInput for UInt64
+pub impl LinearRegressionInput for Float
+pub impl LinearRegressionInput for Double
+pub impl LinearRegressionInput for Array[Double]

@@ -180,7 +180,7 @@ fn IndexManager::add_fixings(
   dates : ArrayView[@time.Date],
   values : ArrayView[Double],
   force_overwrite : Bool,
-  is_valid_fixing_date : (@time.Date) -> Bool,
+  is_valid_fixing_date : (@time.Date) -> Bool raise @base.QlError,
 ) -> Unit raise @base.QlError {
   let history = self.get_history(name)
   let mut has_invalid_fixing = false

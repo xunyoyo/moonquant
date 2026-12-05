@@ -14,7 +14,7 @@
 pub(open) trait Index: @observe.Observable {
   fn name(Self) -> String
   fn fixing_calendar(Self) -> @time.Calendar
-  fn is_valid_fixing_date(Self, @time.Date) -> Bool
+  fn is_valid_fixing_date(Self, @time.Date) -> Bool raise @base.QlError
   fn fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
   fn allows_native_fixings(Self) -> Bool = _
   fn update(Self) -> Unit = _

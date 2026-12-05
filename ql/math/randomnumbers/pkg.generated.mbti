@@ -13,6 +13,11 @@ pub fn primitive_polynomials(max_dimension? : Int32) -> Array[Array[Int64]] rais
 // Errors
 
 // Types and methods
+pub(all) struct Sample[T] {
+  mut value : T
+  mut weight : Double
+}
+pub fn[T] Sample::new(T, Double) -> Self[T]
 
 // Type aliases
 

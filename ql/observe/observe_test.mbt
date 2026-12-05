@@ -92,6 +92,66 @@ test "handle relinking preserves explicit registration of the old link" {
 }
 
 ///|
+test "relinkable handles remain substitutable and shared with handle views" {
+  let first = @observe.Node::new()
+  let second = @observe.Node::new()
+  let relinkable = @observe.RelinkableHandle::new(fn(node : @observe.Node) {
+    node
+  })
+  let downstream : @observe.Handle[@observe.Node] = relinkable
+  let observer = @observe.Node::new()
+  observer.register_with(@observe.Observable::node(downstream))
+
+  assert_true(downstream.empty())
+  relinkable.link_to(Some(first))
+  assert_true(physical_equal(downstream.get(), first))
+  let first_revision = observer.verify()
+
+  relinkable.link_to(Some(second))
+  assert_true(physical_equal(downstream.get(), second))
+  assert_true(observer.verify() > first_revision)
+  let second_revision = observer.verify()
+  second.touch()
+  assert_true(observer.verify() > second_revision)
+
+  relinkable.reset()
+  assert_true(downstream.empty())
+}
+
+///|
+test "observable value reads and copies own independent arrays" {
+  let value = @observe.ObservableValue::new([1])
+  let cached = @observe.LazyObject::new(fn() { value.value()[0] })
+  @observe.Observable::node(cached).register_with(
+    @observe.Observable::node(value),
+  )
+  assert_eq(cached.get(), 1)
+
+  let extracted = value.value()
+  extracted[0] = 2
+  assert_eq(value.value()[0], 1)
+  assert_eq(cached.get(), 1)
+
+  let copied = @observe.ObservableValue::new_from(value)
+  let assigned = @observe.ObservableValue::new([0])
+  assigned.set_from(value)
+  let copied_array = copied.value()
+  let assigned_array = assigned.value()
+  copied_array[0] = 3
+  assigned_array[0] = 4
+  assert_eq(value.value()[0], 1)
+  assert_eq(copied.value()[0], 1)
+  assert_eq(assigned.value()[0], 1)
+}
+
+///|
+test "observable value supports immutable time dates" {
+  let date = @time.Date::new(2026, 1, 2)
+  let value = @observe.ObservableValue::new(date)
+  assert_true(value.value() == date)
+}
+
+///|
 test "failed cached calculation can be retried in the same revision" {
   let attempts = Ref(0)
   let cached = @observe.LazyObject::new(fn() raise {

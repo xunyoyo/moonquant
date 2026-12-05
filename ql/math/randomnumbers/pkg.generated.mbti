@@ -18,6 +18,19 @@ pub fn ranlux4_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
 // Errors
 
 // Types and methods
+pub(all) enum DirectionIntegers {
+  Unit
+  Jaeckel
+  SobolLevitan
+  SobolLevitanLemieux
+  JoeKuoD5
+  JoeKuoD6
+  JoeKuoD7
+  Kuo
+  Kuo2
+  Kuo3
+}
+
 pub struct FaureRsg {
   dimension : Int32
   base : Int32
@@ -162,6 +175,18 @@ pub struct SeedGenerator {
 pub fn SeedGenerator::get(Self) -> UInt64
 pub fn SeedGenerator::instance() -> Self
 
+pub struct SobolRsg {
+  // private fields
+}
+pub fn SobolRsg::copy(Self) -> Self
+pub fn SobolRsg::dimension(Self) -> Int32
+pub fn SobolRsg::lastSequence(Self) -> Sample[Array[Double]]
+pub fn SobolRsg::new(Int32, seed? : UInt64, direction_integers? : DirectionIntegers, use_gray_code? : Bool) -> Self raise @base.QlError
+pub fn SobolRsg::nextInt32Sequence(Self) -> Array[UInt32] raise @base.QlError
+pub fn SobolRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
+pub fn SobolRsg::skipTo(Self, UInt32) -> Array[UInt32]
+pub impl UniformRsg for SobolRsg
+
 pub struct Xoshiro256StarStarUniformRng {
   mut s0 : UInt64
   mut s1 : UInt64
@@ -178,6 +203,8 @@ pub impl UniformRng for Xoshiro256StarStarUniformRng
 
 // Type aliases
 pub type SampleType = Sample[Double]
+
+pub type SobolRsgSample = Sample[Array[Double]]
 
 // Traits
 pub(open) trait InverseCumulative {

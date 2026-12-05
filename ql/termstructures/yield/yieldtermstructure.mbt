@@ -201,7 +201,8 @@ fn YieldTermStructureBase::set_jumps(
 /// Interest-rate term structure interface.
 pub(open) trait YieldTermStructure: @curvebase.TermStructure {
   fn yield_base(Self) -> YieldTermStructureBase
-  fn discount_impl(Self, Double) -> Double raise @base.QlError
+  fn zero_yield_impl(Self, Double) -> Double raise @base.QlError = _
+  fn discount_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn discount_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn zero_rate_date(
@@ -248,6 +249,24 @@ pub(open) trait YieldTermStructure: @curvebase.TermStructure {
   fn jump_dates(Self) -> Array[@time.Date] = _
   fn jump_times(Self) -> Array[Double] raise @base.QlError = _
   fn update(Self) -> Unit = _
+}
+
+///|
+/// Zero-yield callback used by the default discount implementation. Curves
+/// with another representation override `discount_impl` instead.
+impl YieldTermStructure with fn zero_yield_impl(_, _) raise @base.QlError {
+  @base.ql_fail("zero-yield implementation not provided")
+}
+
+///|
+/// Default discount implementation for curves derived from continuous zero
+/// yields. Concrete yield curves with another representation override it.
+impl YieldTermStructure with fn discount_impl(self, time) raise @base.QlError {
+  if time == 0.0 {
+    1.0
+  } else {
+    @math.exp(-self.zero_yield_impl(time) * time)
+  }
 }
 
 ///|

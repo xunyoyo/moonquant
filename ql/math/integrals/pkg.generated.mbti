@@ -23,6 +23,19 @@ pub fn si_complex(@complex.Complex) -> @complex.Complex raise @base.QlError
 // Errors
 
 // Types and methods
+pub struct BivariateCumulativeNormalDistributionDr78 {
+  // private fields
+}
+pub fn BivariateCumulativeNormalDistributionDr78::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn BivariateCumulativeNormalDistributionDr78::new(Double) -> Self raise @base.QlError
+
+#alias(BivariateCumulativeNormalDistribution)
+pub struct BivariateCumulativeNormalDistributionWe04DP {
+  // private fields
+}
+pub fn BivariateCumulativeNormalDistributionWe04DP::call(Self, Double, Double) -> Double raise
+pub fn BivariateCumulativeNormalDistributionWe04DP::new(Double) -> Self raise @base.QlError
+
 pub struct Default(Unit)
 pub fn Default::new() -> Self
 pub impl TrapezoidIntegrationPolicy for Default

@@ -97,6 +97,7 @@ pub fn TemplateImpl::locate(self : TemplateImpl, x : Double) -> Int32 {
 /// A one-dimensional interpolation with optional range checking.
 pub struct Interpolation {
   priv implementation : &InterpolationImpl?
+  priv cubic_base : CubicInterpolationBaseImpl?
   priv mut extrapolate : Bool
 }
 
@@ -105,7 +106,19 @@ pub struct Interpolation {
 pub fn Interpolation::new(
   implementation~ : &InterpolationImpl? = None,
 ) -> Interpolation {
-  { implementation, extrapolate: false, }
+  { implementation, cubic_base: None, extrapolate: false, }
+}
+
+///|
+fn Interpolation::new_cubic(
+  implementation : &InterpolationImpl,
+  cubic_base : CubicInterpolationBaseImpl,
+) -> Interpolation {
+  {
+    implementation: Some(implementation),
+    cubic_base: Some(cubic_base),
+    extrapolate: false,
+  }
 }
 
 ///|
@@ -137,7 +150,63 @@ pub fn Interpolation::allows_extrapolation(self : Interpolation) -> Bool {
 ///|
 /// Copies the wrapper while sharing its implementation and copying its range flag.
 pub fn Interpolation::copy(self : Interpolation) -> Interpolation {
-  { implementation: self.implementation, extrapolate: self.extrapolate, }
+  {
+    implementation: self.implementation,
+    cubic_base: self.cubic_base,
+    extrapolate: self.extrapolate,
+  }
+}
+
+///|
+/// Returns the cubic polynomial constants associated with this interpolation.
+pub fn Interpolation::primitive_constants(
+  self : Interpolation,
+) -> ArrayView[Double] raise @base.QlError {
+  self.required_cubic_base().primitive_constants()
+}
+
+///|
+pub fn Interpolation::a_coefficients(
+  self : Interpolation,
+) -> ArrayView[Double] raise @base.QlError {
+  self.required_cubic_base().a_coefficients()
+}
+
+///|
+pub fn Interpolation::b_coefficients(
+  self : Interpolation,
+) -> ArrayView[Double] raise @base.QlError {
+  self.required_cubic_base().b_coefficients()
+}
+
+///|
+pub fn Interpolation::c_coefficients(
+  self : Interpolation,
+) -> ArrayView[Double] raise @base.QlError {
+  self.required_cubic_base().c_coefficients()
+}
+
+///|
+pub fn Interpolation::monotonicity_adjustments(
+  self : Interpolation,
+) -> ArrayView[Bool] raise @base.QlError {
+  self.required_cubic_base().monotonicity_adjustments()
+}
+
+///|
+pub fn Interpolation::update_left_condition_value(
+  self : Interpolation,
+  value : Double,
+) -> Unit raise @base.QlError {
+  self.required_cubic_base().update_left_condition_value(value)
+}
+
+///|
+pub fn Interpolation::update_right_condition_value(
+  self : Interpolation,
+  value : Double,
+) -> Unit raise @base.QlError {
+  self.required_cubic_base().update_right_condition_value(value)
 }
 
 ///|
@@ -228,6 +297,16 @@ fn Interpolation::required_implementation(
   match self.implementation {
     Some(implementation) => implementation
     None => @base.ql_fail("empty interpolation")
+  }
+}
+
+///|
+fn Interpolation::required_cubic_base(
+  self : Interpolation,
+) -> CubicInterpolationBaseImpl raise @base.QlError {
+  match self.cubic_base {
+    Some(base) => base
+    None => @base.ql_fail("interpolation is not cubic")
   }
 }
 

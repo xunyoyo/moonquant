@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct InterpolatedCurveBase {
+  // private fields
+}
+pub fn InterpolatedCurveBase::assign_from(Self, Self) -> Unit raise @base.QlError
+pub fn InterpolatedCurveBase::copy(Self) -> Self raise @base.QlError
+pub fn InterpolatedCurveBase::data(Self) -> Array[Double]
+pub fn InterpolatedCurveBase::empty(@interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedCurveBase::interpolation(Self) -> @interpolations.Interpolation
+pub fn InterpolatedCurveBase::interpolator(Self) -> @interpolations.InterpolationFactory
+pub fn InterpolatedCurveBase::max_date(Self) -> @time.Date
+pub fn InterpolatedCurveBase::new(Array[Double], Array[Double], @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedCurveBase::set_data(Self, Array[Double]) -> Unit
+pub fn InterpolatedCurveBase::set_interpolation(Self, @interpolations.Interpolation) -> Unit
+pub fn InterpolatedCurveBase::set_interpolator(Self, @interpolations.InterpolationFactory) -> Unit
+pub fn InterpolatedCurveBase::set_max_date(Self, @time.Date) -> Unit
+pub fn InterpolatedCurveBase::set_times(Self, Array[Double]) -> Unit
+pub fn InterpolatedCurveBase::setup_interpolation(Self) -> Unit raise @base.QlError
+pub fn InterpolatedCurveBase::setup_times(Self, Array[@time.Date], @time.Date, @time.DayCounter) -> Unit raise @base.QlError
+pub fn InterpolatedCurveBase::times(Self) -> Array[Double]
+pub fn InterpolatedCurveBase::with_size(Int32, @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedCurveBase::with_times(Array[Double], @interpolations.InterpolationFactory) -> Self
+
+// Type aliases
+
+// Traits

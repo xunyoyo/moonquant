@@ -60,14 +60,22 @@ pub fn[T : ObservableValueCopy] ObservableValueImpl::set_from(Self[T], Self[T]) 
 pub fn[T : ObservableValueCopy] ObservableValueImpl::value(Self[T]) -> T
 pub impl[T] Observable for ObservableValueImpl[T]
 
+pub struct SavedSettings {
+  snapshot : Settings
+}
+pub fn SavedSettings::new() -> Self
+pub fn SavedSettings::restore(Self) -> Unit
+
 #derive(Eq)
 type Settings
+pub fn Settings::anchor_evaluation_date() -> Unit raise @base.QlError
 pub fn Settings::current() -> Self
 pub fn Settings::enforces_todays_historic_fixings(Self) -> Bool
 pub fn Settings::evaluation_date(Self) -> @time.Date?
 pub fn Settings::include_reference_date_events(Self) -> Bool
 pub fn Settings::include_todays_cash_flows(Self) -> Bool?
 pub fn Settings::node() -> Node
+pub fn Settings::reset_evaluation_date() -> Unit
 pub fn Settings::set(evaluation_date? : @time.Date?, include_reference_date_events? : Bool, include_todays_cash_flows? : Bool?, enforces_todays_historic_fixings? : Bool) -> Unit
 
 pub struct Visitor[T] {

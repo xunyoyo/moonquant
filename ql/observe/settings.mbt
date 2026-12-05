@@ -1,4 +1,5 @@
-// Ported from QuantLib v1.44 `ql/settings.hpp`.
+// Ported from QuantLib v1.44 ql/settings.hpp.
+// Ported from QuantLib v1.44 ql/settings.cpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2007, 2011 Ferdinando Ametrano
 // Copyright (C) 2007 François du Vignaud
@@ -78,8 +79,35 @@ pub fn Settings::enforces_todays_historic_fixings(self : Settings) -> Bool {
 }
 
 ///|
+pub fn Settings::anchor_evaluation_date() -> Unit raise @base.QlError {
+  if settings.val.evaluation_date is None {
+    Settings::set(evaluation_date=Some(@time.Date::todays_date()))
+  }
+}
+
+///|
+pub fn Settings::reset_evaluation_date() -> Unit {
+  Settings::set(evaluation_date=None)
+}
+
+///|
+pub struct SavedSettings {
+  snapshot : Settings
+}
+
+///|
+pub fn SavedSettings::new() -> SavedSettings {
+  { snapshot: Settings::current(), }
+}
+
+///|
+pub fn SavedSettings::restore(self : SavedSettings) -> Unit {
+  Settings::restore(self.snapshot)
+}
+
+///|
 pub fn[T] with_saved_settings(action : () -> T raise?) -> T raise? {
-  let saved = Settings::current()
-  defer Settings::restore(saved)
+  let saved = SavedSettings::new()
+  defer saved.restore()
   action()
 }

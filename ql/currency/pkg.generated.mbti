@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/currency"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Currency {
+  // private fields
+}
+pub fn Currency::code(Self) -> String raise @base.QlError
+pub fn Currency::empty(Self) -> Bool
+pub fn Currency::fraction_symbol(Self) -> String raise @base.QlError
+pub fn Currency::fractions_per_unit(Self) -> Int32 raise @base.QlError
+pub fn Currency::minor_unit_codes(Self) -> Array[String] raise @base.QlError
+pub fn Currency::name(Self) -> String raise @base.QlError
+pub fn Currency::new(String, String, Int32, String, String, Int32, @math.Rounding, triangulation_currency? : Self, minor_unit_codes? : ArrayView[String]) -> Self
+pub fn Currency::numeric_code(Self) -> Int32 raise @base.QlError
+pub fn Currency::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn Currency::symbol(Self) -> String raise @base.QlError
+pub fn Currency::triangulation_currency(Self) -> Self raise @base.QlError
+pub impl Default for Currency
+pub impl Eq for Currency
+pub impl Show for Currency
+
+// Type aliases
+
+// Traits

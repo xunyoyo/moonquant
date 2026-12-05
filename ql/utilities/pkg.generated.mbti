@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/utilities"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DateParser {
+}
+pub fn DateParser::parseFormatted(String, String) -> @time.Date raise @base.QlError
+pub fn DateParser::parseISO(String) -> @time.Date raise @base.QlError
+
+pub struct PeriodParser {
+}
+pub fn PeriodParser::parse(String) -> @time.Period raise @base.QlError
+
+// Type aliases
+
+// Traits

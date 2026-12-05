@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/time/futures_codes"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/sorted_set",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/time",
 }
@@ -12,6 +13,34 @@ import {
 // Errors
 
 // Types and methods
+pub struct ASX {
+}
+pub fn ASX::code(@time.Date) -> String raise @base.QlError
+pub fn ASX::date(String, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn ASX::is_asx_code(String, main_cycle? : Bool) -> Bool
+pub fn ASX::is_asx_date(@time.Date, main_cycle? : Bool) -> Bool
+pub fn ASX::next_code(date? : @time.Date, main_cycle? : Bool) -> String raise @base.QlError
+pub fn ASX::next_code_from_code(String, main_cycle? : Bool, reference_date? : @time.Date) -> String raise @base.QlError
+pub fn ASX::next_date(date? : @time.Date, main_cycle? : Bool) -> @time.Date raise @base.QlError
+pub fn ASX::next_date_from_code(String, main_cycle? : Bool, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+
+pub struct ECB {
+}
+pub fn ECB::add_date(@time.Date) -> Unit
+pub fn ECB::code(@time.Date) -> String raise @base.QlError
+pub fn ECB::date(String, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn ECB::date_month(@time.Month, Int32) -> @time.Date raise @base.QlError
+pub fn ECB::is_ecb_code(String) -> Bool
+pub fn ECB::is_ecb_date(@time.Date) -> Bool raise @base.QlError
+pub fn ECB::known_dates() -> @sorted_set.SortedSet[@time.Date] raise @base.QlError
+pub fn ECB::next_code(date? : @time.Date) -> String raise @base.QlError
+pub fn ECB::next_code_from_code(String) -> String raise @base.QlError
+pub fn ECB::next_date(date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn ECB::next_date_from_code(String, reference_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn ECB::next_dates(date? : @time.Date) -> Array[@time.Date] raise @base.QlError
+pub fn ECB::next_dates_from_code(String, reference_date? : @time.Date) -> Array[@time.Date] raise @base.QlError
+pub fn ECB::remove_date(@time.Date) -> Unit
+
 pub struct IMM {
 }
 pub fn IMM::code(@time.Date) -> String raise @base.QlError

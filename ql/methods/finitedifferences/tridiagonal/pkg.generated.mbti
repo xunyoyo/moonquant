@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/finitedifferences/tridiagonal"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TridiagonalOperator {
+  // private fields
+}
+pub fn TridiagonalOperator::apply_to(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TridiagonalOperator::diagonal(Self) -> @linear_algebra.QlArray
+pub fn TridiagonalOperator::div_scalar(Self, Double) -> Self raise @base.QlError
+pub fn TridiagonalOperator::from_diagonals(@linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn TridiagonalOperator::identity(Int32) -> Self raise @base.QlError
+pub fn TridiagonalOperator::is_time_dependent(Self) -> Bool
+pub fn TridiagonalOperator::lower_diagonal(Self) -> @linear_algebra.QlArray
+pub fn TridiagonalOperator::mul_scalar(Self, Double) -> Self raise @base.QlError
+pub fn TridiagonalOperator::new(size? : Int32) -> Self raise @base.QlError
+pub fn TridiagonalOperator::positive(Self) -> Self
+pub fn TridiagonalOperator::set_first_row(Self, Double, Double) -> Unit
+pub fn TridiagonalOperator::set_last_row(Self, Double, Double) -> Unit
+pub fn TridiagonalOperator::set_mid_row(Self, Int32, Double, Double, Double) -> Unit raise @base.QlError
+pub fn TridiagonalOperator::set_mid_rows(Self, Double, Double, Double) -> Unit
+pub fn TridiagonalOperator::set_time(Self, Double) -> Unit raise
+pub fn TridiagonalOperator::set_time_setter(Self, &TimeSetter) -> Unit
+pub fn TridiagonalOperator::size(Self) -> Int32
+pub fn TridiagonalOperator::solve_for(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TridiagonalOperator::solve_for_into(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TridiagonalOperator::sor(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TridiagonalOperator::swap(Self, Self) -> Unit
+pub fn TridiagonalOperator::upper_diagonal(Self) -> @linear_algebra.QlArray
+pub impl Add for TridiagonalOperator
+pub impl Neg for TridiagonalOperator
+pub impl Sub for TridiagonalOperator
+
+// Type aliases
+
+// Traits
+pub(open) trait TimeSetter {
+  fn set_time(Self, Double, TridiagonalOperator) -> Unit raise
+}

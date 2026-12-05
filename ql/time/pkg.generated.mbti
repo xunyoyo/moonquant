@@ -7,13 +7,21 @@ import {
 }
 
 // Values
+pub fn days(Period) -> Double raise @base.QlError
+
 pub let fri : Weekday
+
+pub fn long_period(Period) -> LongPeriodHolder
 
 pub fn long_weekday(Weekday) -> LongWeekdayHolder
 
 pub let mon : Weekday
 
+pub fn months(Period) -> Double raise @base.QlError
+
 pub let sat : Weekday
+
+pub fn short_period(Period) -> ShortPeriodHolder
 
 pub fn short_weekday(Weekday) -> ShortWeekdayHolder
 
@@ -26,6 +34,10 @@ pub let thu : Weekday
 pub let tue : Weekday
 
 pub let wed : Weekday
+
+pub fn weeks(Period) -> Double raise @base.QlError
+
+pub fn years(Period) -> Double raise @base.QlError
 
 // Errors
 
@@ -91,6 +103,11 @@ pub fn Frequency::from_int(Int32) -> Self raise @base.QlError
 pub fn Frequency::to_int(Self) -> Int32
 pub impl Show for Frequency
 
+pub(all) struct LongPeriodHolder {
+  mut p : Period
+}
+pub fn LongPeriodHolder::format(Self) -> String raise @base.QlError
+
 pub(all) struct LongWeekdayHolder {
   mut d : Weekday
 }
@@ -98,12 +115,36 @@ pub impl Show for LongWeekdayHolder
 
 #derive(@debug.Debug)
 type Period
+pub fn Period::add_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Period::add_checked(Self, Self) -> Self raise @base.QlError
+pub fn Period::copy(Self) -> Self
+pub fn Period::div_assign(Self, Int32) -> Unit raise @base.QlError
+pub fn Period::divide(Self, Int32) -> Self raise @base.QlError
 pub fn Period::equal_checked(Self, Self) -> Bool raise @base.QlError
 pub fn Period::format_short(Self) -> String raise @base.QlError
+pub fn Period::frequency(Self) -> Frequency raise @base.QlError
+pub fn Period::from_frequency(Frequency) -> Self raise @base.QlError
+pub fn Period::greater_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Period::greater_than(Self, Self) -> Bool raise @base.QlError
 pub fn Period::length(Self) -> Int32
+pub fn Period::less_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Period::less_than(Self, Self) -> Bool raise @base.QlError
+pub fn Period::mul_assign(Self, Int32) -> Unit
+pub fn Period::multiply(Self, Int32) -> Self
 pub fn Period::new(Int32, TimeUnit) -> Self
+pub fn Period::normalize(Self) -> Unit raise @base.QlError
+pub fn Period::normalized(Self) -> Self raise @base.QlError
+pub fn Period::sub_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Period::sub_checked(Self, Self) -> Self raise @base.QlError
 pub fn Period::units(Self) -> TimeUnit
+pub impl Default for Period
 pub impl Eq for Period
+pub impl Neg for Period
+
+pub(all) struct ShortPeriodHolder {
+  mut p : Period
+}
+pub fn ShortPeriodHolder::format(Self) -> String raise @base.QlError
 
 pub(all) struct ShortWeekdayHolder {
   mut d : Weekday

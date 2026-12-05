@@ -2,13 +2,54 @@
 package "xunyoyo/moonquant/ql/math"
 
 // Values
+pub fn ceiling_truncation(Int32, digit? : Int32) -> Rounding
+
+pub fn close(Double, Double, n? : Int32) -> Bool
+
+pub fn close_enough(Double, Double, n? : Int32) -> Bool
+
+pub fn closest_rounding(Int32, digit? : Int32) -> Rounding
+
+pub fn down_rounding(Int32, digit? : Int32) -> Rounding
+
 pub fn erf(Double) -> Double
 
 pub fn erfc(Double) -> Double
 
+pub fn floor_truncation(Int32, digit? : Int32) -> Rounding
+
+pub fn up_rounding(Int32, digit? : Int32) -> Rounding
+
 // Errors
 
 // Types and methods
+pub struct ErrorFunction(Unit)
+pub fn ErrorFunction::evaluate(Self, Double) -> Double
+pub fn ErrorFunction::new() -> Self
+
+#alias(CeilingTruncation)
+#alias(ClosestRounding)
+#alias(DownRounding)
+#alias(FloorTruncation)
+#alias(UpRounding)
+pub struct Rounding {
+  // private fields
+}
+pub fn Rounding::new(precision? : Int32, type_? : Type, digit? : Int32) -> Self
+pub fn Rounding::precision(Self) -> Int32
+pub fn Rounding::round(Self, Double) -> Double
+pub fn Rounding::rounding_digit(Self) -> Int32
+pub fn Rounding::rounding_type(Self) -> Type
+
+#derive(Eq)
+pub(all) enum Type {
+  None
+  Up
+  Down
+  Closest
+  Floor
+  Ceiling
+}
 
 // Type aliases
 

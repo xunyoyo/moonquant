@@ -39,6 +39,26 @@ pub fn IndexManager::set_history(Self, String, @fixings.TimeSeries[Double]) -> U
 
 type IndexNotifier
 
+pub struct InterestRate {
+  // private fields
+}
+pub fn InterestRate::compound_factor(Self, Double) -> Double raise @base.QlError
+pub fn InterestRate::compound_factor_between(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+pub fn InterestRate::compounding(Self) -> Compounding
+pub fn InterestRate::day_counter(Self) -> @time.DayCounter
+pub fn InterestRate::discount_factor(Self, Double) -> Double raise @base.QlError
+pub fn InterestRate::discount_factor_between(Self, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Double raise @base.QlError
+pub fn InterestRate::discount_factor_first_derivative(Self, Double) -> Double raise @base.QlError
+pub fn InterestRate::discount_factor_second_derivative(Self, Double) -> Double raise @base.QlError
+pub fn InterestRate::equivalent_rate(Self, Compounding, @time.Frequency, Double) -> Self raise @base.QlError
+pub fn InterestRate::equivalent_rate_between(Self, @time.DayCounter, Compounding, @time.Frequency, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Self raise @base.QlError
+pub fn InterestRate::frequency(Self) -> @time.Frequency
+pub fn InterestRate::from_rate(Double, @time.DayCounter, Compounding, @time.Frequency) -> Self raise @base.QlError
+pub fn InterestRate::implied_rate(Double, @time.DayCounter, Compounding, @time.Frequency, Double) -> Self raise @base.QlError
+pub fn InterestRate::implied_rate_between(Double, @time.DayCounter, Compounding, @time.Frequency, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Self raise @base.QlError
+pub fn InterestRate::new() -> Self
+pub fn InterestRate::rate(Self) -> Double
+
 pub struct TermStructureBase {
   node : @observe.Node
   mut moving : Bool
@@ -65,8 +85,25 @@ pub fn TermStructureBase::with_reference_date(@time.Date, calendar? : @time.Cale
 pub fn TermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter) -> Self raise @base.QlError
 
 // Type aliases
+pub type Rate = Double
 
 // Traits
+pub(open) trait Index : @observe.Observable {
+  fn name(Self) -> String
+  fn fixing_calendar(Self) -> @time.Calendar
+  fn is_valid_fixing_date(Self, @time.Date) -> Bool
+  fn fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
+  fn allows_native_fixings(Self) -> Bool = _
+  fn update(Self) -> Unit = _
+  fn has_historical_fixing(Self, @time.Date) -> Bool = _
+  fn past_fixing(Self, @time.Date) -> Double raise @base.QlError = _
+  fn time_series(Self) -> @fixings.TimeSeries[Double] = _
+  fn add_fixing(Self, @time.Date, Double, force_overwrite? : Bool) -> Unit raise @base.QlError = _
+  fn add_fixings(Self, @fixings.TimeSeries[Double], force_overwrite? : Bool) -> Unit raise @base.QlError = _
+  fn add_fixings_from_arrays(Self, ArrayView[@time.Date], ArrayView[Double], force_overwrite? : Bool) -> Unit raise @base.QlError = _
+  fn clear_fixings(Self) -> Unit raise @base.QlError = _
+}
+
 pub(open) trait TermStructure : @observe.Observable {
   fn base(Self) -> TermStructureBase
   fn max_date(Self) -> @time.Date

@@ -119,6 +119,18 @@ pub fn IndexManager::has_history(self : IndexManager, name : String) -> Bool {
 }
 
 ///|
+fn IndexManager::has_fixing(
+  self : IndexManager,
+  name : String,
+  date : @time.Date,
+) -> Bool {
+  match self.find_history(name) {
+    Some(index) => !@base.is_null(self.histories_.val[index].values[date])
+    None => false
+  }
+}
+
+///|
 /// Returns a named history, creating an empty one if it does not exist.
 pub fn IndexManager::get_history(
   self : IndexManager,
@@ -153,6 +165,73 @@ pub fn IndexManager::set_history(
 }
 
 ///|
+fn IndexManager::clear_history(self : IndexManager, name : String) -> Unit {
+  self.notifier(name).touch()
+  match self.find_history(name) {
+    Some(index) => ignore(self.histories_.val.remove(index))
+    None => ()
+  }
+}
+
+///|
+fn IndexManager::add_fixings(
+  self : IndexManager,
+  name : String,
+  dates : ArrayView[@time.Date],
+  values : ArrayView[Double],
+  force_overwrite : Bool,
+  is_valid_fixing_date : (@time.Date) -> Bool,
+) -> Unit raise @base.QlError {
+  let history = self.get_history(name)
+  let mut has_invalid_fixing = false
+  let mut invalid_date : @time.Date = Default::default()
+  let mut invalid_value = @base.null()
+  let mut has_duplicated_fixing = false
+  let mut duplicated_date : @time.Date = Default::default()
+  let mut duplicated_value = @base.null()
+  for index in 0..<dates.length() {
+    let date = dates[index]
+    let value = values[index]
+    let valid = is_valid_fixing_date(date)
+    let current = history[date]
+    let missing = force_overwrite || @base.is_null(current)
+    if valid {
+      if missing {
+        history[date] = value
+      } else if !@math.close(current, value) {
+        has_duplicated_fixing = true
+        duplicated_date = date
+        duplicated_value = value
+      }
+    } else {
+      has_invalid_fixing = true
+      invalid_date = date
+      invalid_value = value
+    }
+  }
+  self.notifier(name).touch()
+  @base.ql_require(
+    !has_invalid_fixing,
+    "At least one invalid fixing provided: " +
+    Show::to_string(invalid_date.weekday()) +
+    " " +
+    Show::to_string(invalid_date) +
+    ", " +
+    Show::to_string(invalid_value),
+  )
+  @base.ql_require(
+    !has_duplicated_fixing,
+    "At least one duplicated fixing provided: " +
+    Show::to_string(duplicated_date) +
+    ", " +
+    Show::to_string(duplicated_value) +
+    " while " +
+    Show::to_string(history[duplicated_date]) +
+    " value is already present",
+  )
+}
+
+///|
 /// Adds a fixing and notifies observers. Conflicting existing values raise.
 pub fn IndexManager::add_fixing(
   self : IndexManager,
@@ -161,17 +240,5 @@ pub fn IndexManager::add_fixing(
   value : Double,
   force_overwrite~ : Bool = false,
 ) -> Unit raise @base.QlError {
-  let history = self.get_history(name)
-  let current = history[date]
-  self.notifier(name).touch()
-  if force_overwrite || @base.is_null(current) {
-    history[date] = value
-  } else {
-    @base.ql_require(
-      @math.close(current, value),
-      "duplicated fixing date " +
-      Show::to_string(date) +
-      " while a different value is already present",
-    )
-  }
+  self.add_fixings(name, [date][:], [value][:], force_overwrite, _ => true)
 }

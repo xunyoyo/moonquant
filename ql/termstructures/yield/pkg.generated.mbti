@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/termstructures/yield"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
@@ -15,11 +16,37 @@ import {
 // Types and methods
 type FlatForward
 pub fn FlatForward::calculation_count(Self) -> UInt64
-pub fn FlatForward::discount(Self, @time.Date) -> Double raise
+pub fn FlatForward::discount(Self, @time.Date) -> Double raise @base.QlError
 pub fn FlatForward::new(@time.Date, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
 pub fn FlatForward::time_from_reference(Self, @time.Date) -> Double
+pub impl @curvebase.TermStructure for FlatForward
 pub impl @observe.Observable for FlatForward
+pub impl YieldTermStructure for FlatForward
+
+pub struct YieldTermStructureBase {
+  // private fields
+}
+pub fn YieldTermStructureBase::jump_effect(Self, Double) -> Double raise @base.QlError
+pub fn YieldTermStructureBase::new(day_counter? : @time.DayCounter) -> Self
+pub fn YieldTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn YieldTermStructureBase::update_jumps(Self, @time.Date) -> Unit raise @base.QlError
+pub fn YieldTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn YieldTermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
 // Type aliases
 
 // Traits
+pub(open) trait YieldTermStructure : @curvebase.TermStructure {
+  fn yield_base(Self) -> YieldTermStructureBase
+  fn discount_impl(Self, Double) -> Double raise @base.QlError
+  fn discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn discount_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn zero_rate_date(Self, @time.Date, @time.DayCounter, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
+  fn zero_rate(Self, Double, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
+  fn forward_rate_dates(Self, @time.Date, @time.Date, @time.DayCounter, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
+  fn forward_rate_period(Self, @time.Date, @time.Period, @time.DayCounter, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
+  fn forward_rate_times(Self, Double, Double, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
+  fn jump_dates(Self) -> Array[@time.Date] = _
+  fn jump_times(Self) -> Array[Double] raise @base.QlError = _
+  fn update(Self) -> Unit = _
+}

@@ -32,6 +32,14 @@ pub impl @observe.LazyObjectBehavior for FlatForward
 pub impl @observe.Observable for FlatForward
 pub impl YieldTermStructure for FlatForward
 
+pub struct ForwardRateStructureBase {
+  // private fields
+}
+pub fn ForwardRateStructureBase::new(day_counter? : @time.DayCounter) -> Self
+pub fn ForwardRateStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn ForwardRateStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn ForwardRateStructureBase::zero_base(Self) -> ZeroYieldStructureBase
+
 #alias(DiscountCurve)
 pub struct InterpolatedDiscountCurve {
   // private fields
@@ -61,6 +69,64 @@ pub fn InterpolatedDiscountCurveBase::with_reference_date(@time.Date, @time.DayC
 pub fn InterpolatedDiscountCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 pub fn InterpolatedDiscountCurveBase::yield_base(Self) -> YieldTermStructureBase
 
+#alias(ForwardCurve)
+pub struct InterpolatedForwardCurve {
+  // private fields
+}
+pub fn InterpolatedForwardCurve::data(Self) -> Array[Double]
+pub fn InterpolatedForwardCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedForwardCurve::forwards(Self) -> Array[Double]
+pub fn InterpolatedForwardCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedForwardCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedForwardCurve::times(Self) -> Array[Double]
+pub fn InterpolatedForwardCurve::with_calendar_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @time.Calendar, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedForwardCurve::with_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for InterpolatedForwardCurve
+pub impl @observe.Observable for InterpolatedForwardCurve
+pub impl YieldTermStructure for InterpolatedForwardCurve
+pub impl ZeroYieldStructure for InterpolatedForwardCurve
+
+pub struct InterpolatedForwardCurveBase {
+  // private fields
+}
+pub fn InterpolatedForwardCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedForwardCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedForwardCurveBase::new(day_counter? : @time.DayCounter, interpolator? : @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedForwardCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedForwardCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedForwardCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedForwardCurveBase::zero_base(Self) -> ZeroYieldStructureBase
+pub fn InterpolatedForwardCurveBase::zero_yield_impl(Self, Double) -> Double raise @base.QlError
+
+#alias(ZeroCurve)
+pub struct InterpolatedZeroCurve {
+  // private fields
+}
+pub fn InterpolatedZeroCurve::data(Self) -> Array[Double]
+pub fn InterpolatedZeroCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedZeroCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn InterpolatedZeroCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedZeroCurve::times(Self) -> Array[Double]
+pub fn InterpolatedZeroCurve::with_calendar_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @time.Calendar, @interpolations.InterpolationFactory, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn InterpolatedZeroCurve::with_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @interpolations.InterpolationFactory, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn InterpolatedZeroCurve::zero_rates(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedZeroCurve
+pub impl @observe.Observable for InterpolatedZeroCurve
+pub impl YieldTermStructure for InterpolatedZeroCurve
+pub impl ZeroYieldStructure for InterpolatedZeroCurve
+
+pub struct InterpolatedZeroCurveBase {
+  // private fields
+}
+pub fn InterpolatedZeroCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedZeroCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedZeroCurveBase::new(day_counter? : @time.DayCounter, interpolator? : @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedZeroCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedZeroCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedZeroCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedZeroCurveBase::zero_base(Self) -> ZeroYieldStructureBase
+pub fn InterpolatedZeroCurveBase::zero_yield_impl(Self, Double) -> Double raise @base.QlError
+
 pub struct YieldTermStructureBase {
   // private fields
 }
@@ -82,6 +148,11 @@ pub fn ZeroYieldStructureBase::yield_base(Self) -> YieldTermStructureBase
 // Type aliases
 
 // Traits
+pub(open) trait ForwardRateStructure : ZeroYieldStructure {
+  fn forward_impl(Self, Double) -> Double raise @base.QlError
+  fn integrated_zero_yield(Self, Double) -> Double raise @base.QlError = _
+}
+
 pub(open) trait YieldTermStructure : @curvebase.TermStructure {
   fn yield_base(Self) -> YieldTermStructureBase
   fn zero_yield_impl(Self, Double) -> Double raise @base.QlError = _

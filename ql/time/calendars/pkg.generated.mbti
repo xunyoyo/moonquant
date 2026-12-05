@@ -27,6 +27,23 @@ pub fn BespokeCalendar::name(Self) -> String
 pub fn BespokeCalendar::new(name? : String) -> Self
 pub impl @time.CalendarImpl for BespokeCalendar
 
+pub struct China {
+  base : @time.CalendarImplBase
+  market : ChinaMarket
+}
+pub fn China::base(Self) -> @time.CalendarImplBase
+pub fn China::is_business_day(Self, @time.Date) -> Bool
+pub fn China::is_weekend(Self, @time.Weekday) -> Bool
+pub fn China::name(Self) -> String
+pub fn China::new(market? : ChinaMarket) -> Self
+pub impl @time.CalendarImpl for China
+
+#derive(Eq)
+pub(all) enum ChinaMarket {
+  SSE
+  IB
+}
+
 pub struct JointCalendar {
   base : @time.CalendarImplBase
   calendars : Array[@time.Calendar]

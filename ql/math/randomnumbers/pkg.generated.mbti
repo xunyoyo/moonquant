@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/math/randomnumbers"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
 }
 
@@ -10,15 +11,115 @@ pub let max_primitive_polynomial_degree : Int32
 
 pub fn primitive_polynomials(max_dimension? : Int32) -> Array[Array[Int64]] raise @base.QlError
 
+pub fn ranlux3_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
+
+pub fn ranlux4_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
+
 // Errors
 
 // Types and methods
+pub struct InverseCumulativeRng[R, I] {
+  uniform_generator : R
+  icnd : I
+}
+pub fn[R, I : Default] InverseCumulativeRng::new(R) -> Self[R, I]
+pub fn[R : UniformRng, I : InverseCumulative] InverseCumulativeRng::next(Self[R, I]) -> Sample[Double]
+pub fn[R, I] InverseCumulativeRng::with_inverse_cumulative(R, I) -> Self[R, I]
+
+pub struct InverseCumulativeRsg[S, I] {
+  uniform_sequence_generator : S
+  dimension : Int32
+  x : Sample[Array[Double]]
+  icd : I
+}
+pub fn[S, I] InverseCumulativeRsg::dimension(Self[S, I]) -> Int32
+pub fn[S, I] InverseCumulativeRsg::last_sequence(Self[S, I]) -> Sample[Array[Double]]
+pub fn[S : UniformRsg, I : Default] InverseCumulativeRsg::new(S) -> Self[S, I]
+pub fn[S : UniformRsg, I : InverseCumulative] InverseCumulativeRsg::next_sequence(Self[S, I]) -> Sample[Array[Double]]
+pub fn[S : UniformRsg, I] InverseCumulativeRsg::with_inverse_cumulative(S, I) -> Self[S, I]
+
+pub struct LatticeRsg {
+  dimension : Int32
+  modulus : Int32
+  mut index : UInt64
+  z : Array[Double]
+  sequence : Sample[Array[Double]]
+}
+pub fn LatticeRsg::dimension(Self) -> Int32
+pub fn LatticeRsg::lastSequence(Self) -> Sample[Array[Double]]
+pub fn LatticeRsg::new(Int32, Array[Double], Int32) -> Self
+pub fn LatticeRsg::nextSequence(Self) -> Sample[Array[Double]]
+pub fn LatticeRsg::skipTo(Self, UInt64) -> Unit
+pub impl UniformRsg for LatticeRsg
+
+pub struct MersenneTwisterUniformRng {
+  state : Array[UInt32]
+  mut index : Int32
+}
+pub fn MersenneTwisterUniformRng::copy(Self) -> Self
+pub fn MersenneTwisterUniformRng::from_seeds(Array[UInt64]) -> Self
+pub fn MersenneTwisterUniformRng::new(seed? : UInt64) -> Self
+pub fn MersenneTwisterUniformRng::nextInt32(Self) -> UInt32
+pub fn MersenneTwisterUniformRng::nextReal(Self) -> Double
+pub impl UniformInt32Rng for MersenneTwisterUniformRng
+pub impl UniformRng for MersenneTwisterUniformRng
+
+pub struct RandomSequenceGenerator[R] {
+  dimension : Int32
+  rng : R
+  sequence : Sample[Array[Double]]
+  integers : Array[UInt64]
+}
+pub fn[R] RandomSequenceGenerator::dimension(Self[R]) -> Int32
+pub fn RandomSequenceGenerator::from_seed(Int32, seed? : UInt64) -> Self[MersenneTwisterUniformRng]
+pub fn[R] RandomSequenceGenerator::last_sequence(Self[R]) -> Sample[Array[Double]]
+pub fn[R] RandomSequenceGenerator::new(Int32, R) -> Self[R] raise @base.QlError
+pub fn[R : UniformInt32Rng] RandomSequenceGenerator::next_int32_sequence(Self[R]) -> Array[UInt64]
+pub fn[R : UniformRng] RandomSequenceGenerator::next_sequence(Self[R]) -> Sample[Array[Double]]
+pub impl[R : UniformRng] UniformRsg for RandomSequenceGenerator[R]
+
+pub struct Ranlux64UniformRng {
+  period : Int32
+  returned : Int32
+  state : Array[UInt64]
+  mut carry : UInt64
+  mut index : Int32
+  mut outputs_left : Int32
+}
+pub fn Ranlux64UniformRng::copy(Self) -> Self
+pub fn Ranlux64UniformRng::new(Int32, Int32, seed? : UInt64) -> Self
+pub fn Ranlux64UniformRng::next(Self) -> Sample[Double]
+pub impl UniformRng for Ranlux64UniformRng
+
 pub(all) struct Sample[T] {
   mut value : T
   mut weight : Double
 }
 pub fn[T] Sample::new(T, Double) -> Self[T]
 
+pub struct SeedGenerator {
+  rng : @ref.Ref[MersenneTwisterUniformRng]
+}
+pub fn SeedGenerator::get(Self) -> UInt64
+pub fn SeedGenerator::instance() -> Self
+
 // Type aliases
+pub type SampleType = Sample[Double]
 
 // Traits
+pub(open) trait InverseCumulative {
+  fn call(Self, Double) -> Double
+}
+
+pub(open) trait UniformInt32Rng {
+  fn next_int32(Self) -> UInt64
+}
+
+pub(open) trait UniformRng {
+  fn next(Self) -> Sample[Double]
+}
+
+pub(open) trait UniformRsg {
+  fn next_sequence(Self) -> Sample[Array[Double]]
+  fn dimension(Self) -> Int32
+}

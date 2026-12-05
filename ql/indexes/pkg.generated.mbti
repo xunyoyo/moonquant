@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/indexes"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum Region {
+  CustomRegion(String, String)
+  AustraliaRegion
+  EURegion
+  FranceRegion
+  UKRegion
+  USRegion
+  ZARegion
+}
+pub fn Region::code(Self) -> String
+pub fn Region::name(Self) -> String
+pub impl Eq for Region
+
+// Type aliases
+
+// Traits

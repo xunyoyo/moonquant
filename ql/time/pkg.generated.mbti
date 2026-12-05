@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/time"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/sorted_set",
   "xunyoyo/moonquant/ql/base",
 }
 
@@ -88,6 +89,38 @@ pub(all) enum BusinessDayConvention {
 }
 pub impl Show for BusinessDayConvention
 
+pub struct Calendar {
+  // private fields
+}
+pub fn Calendar::add_holiday(Self, Date) -> Unit raise @base.QlError
+pub fn Calendar::added_holidays(Self) -> @sorted_set.SortedSet[Date] raise @base.QlError
+pub fn Calendar::adjust(Self, Date, convention? : BusinessDayConvention) -> Date raise @base.QlError
+pub fn Calendar::advance(Self, Date, Int32, TimeUnit, convention? : BusinessDayConvention, end_of_month? : Bool) -> Date raise @base.QlError
+pub fn Calendar::advance_period(Self, Date, Period, convention? : BusinessDayConvention, end_of_month? : Bool) -> Date raise @base.QlError
+pub fn Calendar::business_day_list(Self, Date, Date) -> Array[Date] raise @base.QlError
+pub fn Calendar::business_days_between(Self, Date, Date, include_first? : Bool, include_last? : Bool) -> Int32 raise @base.QlError
+pub fn Calendar::empty(Self) -> Bool
+pub fn Calendar::end_of_month(Self, Date) -> Date raise @base.QlError
+pub fn Calendar::equal(Self, Self) -> Bool
+pub fn Calendar::holiday_list(Self, Date, Date, include_week_ends? : Bool) -> Array[Date] raise @base.QlError
+pub fn Calendar::is_business_day(Self, Date) -> Bool raise @base.QlError
+pub fn Calendar::is_end_of_month(Self, Date) -> Bool raise @base.QlError
+pub fn Calendar::is_holiday(Self, Date) -> Bool raise @base.QlError
+pub fn Calendar::is_start_of_month(Self, Date) -> Bool raise @base.QlError
+pub fn Calendar::is_weekend(Self, Weekday) -> Bool raise @base.QlError
+pub fn Calendar::name(Self) -> String raise @base.QlError
+pub fn Calendar::new(implementation? : &CalendarImpl?) -> Self
+pub fn Calendar::not_equal(Self, Self) -> Bool
+pub fn Calendar::remove_holiday(Self, Date) -> Unit raise @base.QlError
+pub fn Calendar::removed_holidays(Self) -> @sorted_set.SortedSet[Date] raise @base.QlError
+pub fn Calendar::reset_added_and_removed_holidays(Self) -> Unit
+pub fn Calendar::start_of_month(Self, Date) -> Date raise @base.QlError
+
+pub struct CalendarImplBase {
+  // private fields
+}
+pub fn CalendarImplBase::new() -> Self
+
 #derive(Compare, Eq, Hash, @debug.Debug)
 type Date
 pub fn Date::add_days(Self, Int32) -> Self raise @base.QlError
@@ -135,6 +168,17 @@ pub(all) enum DateGeneration {
   CDS2015
 }
 pub impl Show for DateGeneration
+
+pub struct DayCounter {
+  // private fields
+}
+pub fn DayCounter::day_count(Self, Date, Date) -> Int32 raise @base.QlError
+pub fn DayCounter::empty(Self) -> Bool
+pub fn DayCounter::equal(Self, Self) -> Bool
+pub fn DayCounter::name(Self) -> String raise @base.QlError
+pub fn DayCounter::new(implementation? : &DayCounterImpl?) -> Self
+pub fn DayCounter::not_equal(Self, Self) -> Bool
+pub fn DayCounter::year_fraction(Self, Date, Date, reference_period_start? : Date, reference_period_end? : Date) -> Double raise @base.QlError
 
 pub(all) struct FormattedDateHolder {
   d : Date
@@ -200,6 +244,14 @@ pub(all) enum Month {
 pub fn Month::from_int(Int32) -> Self raise @base.QlError
 pub fn Month::to_int(Self) -> Int32
 pub impl Show for Month
+
+pub struct OrthodoxImpl {
+  base : CalendarImplBase
+}
+pub fn OrthodoxImpl::base(Self) -> CalendarImplBase
+pub fn OrthodoxImpl::easter_monday(Int32) -> Int32 raise @base.QlError
+pub fn OrthodoxImpl::is_weekend(Self, Weekday) -> Bool
+pub fn OrthodoxImpl::new() -> Self
 
 #derive(@debug.Debug)
 type Period
@@ -277,9 +329,29 @@ pub fn Weekday::from_int(Int32) -> Self raise @base.QlError
 pub fn Weekday::to_int(Self) -> Int32
 pub impl Show for Weekday
 
+pub struct WesternImpl {
+  base : CalendarImplBase
+}
+pub fn WesternImpl::base(Self) -> CalendarImplBase
+pub fn WesternImpl::easter_monday(Int32) -> Int32 raise @base.QlError
+pub fn WesternImpl::is_weekend(Self, Weekday) -> Bool
+pub fn WesternImpl::new() -> Self
+
 // Type aliases
 pub type Day = Int32
 
 pub type Year = Int32
 
 // Traits
+pub(open) trait CalendarImpl {
+  fn base(Self) -> CalendarImplBase
+  fn name(Self) -> String
+  fn is_business_day(Self, Date) -> Bool
+  fn is_weekend(Self, Weekday) -> Bool
+}
+
+pub(open) trait DayCounterImpl {
+  fn name(Self) -> String
+  fn day_count(Self, Date, Date) -> Int32 raise @base.QlError = _
+  fn year_fraction(Self, Date, Date, Date, Date) -> Double raise @base.QlError
+}

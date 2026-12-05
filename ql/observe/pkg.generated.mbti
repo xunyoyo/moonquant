@@ -14,10 +14,13 @@ pub fn[T] with_saved_settings(() -> T raise?) -> T raise?
 // Errors
 
 // Types and methods
+#alias(RelinkableHandle)
 type Handle[T]
+pub fn[T] Handle::empty(Self[T]) -> Bool
 pub fn[T] Handle::get(Self[T]) -> T raise @base.QlError
-pub fn[T] Handle::link_to(Self[T], T?) -> Unit raise @base.QlError
+pub fn[T] Handle::link_to(Self[T], T?, register_as_observer? : Bool) -> Unit raise @base.QlError
 pub fn[T] Handle::new((T) -> Node) -> Self[T]
+pub fn[T] Handle::reset(Self[T]) -> Unit raise @base.QlError
 pub impl[T] Observable for Handle[T]
 
 type LazyObject[T]
@@ -47,6 +50,16 @@ pub fn ObservableSettings::enable_updates() -> Unit
 pub fn ObservableSettings::updates_deferred() -> Bool
 pub fn ObservableSettings::updates_enabled() -> Bool
 
+#alias(ObservableValue)
+type ObservableValueImpl[T]
+pub fn[T : ObservableValueCopy] ObservableValueImpl::new(T) -> Self[T]
+pub fn[T : Default + ObservableValueCopy] ObservableValueImpl::new_default() -> Self[T]
+pub fn[T : ObservableValueCopy] ObservableValueImpl::new_from(Self[T]) -> Self[T]
+pub fn[T : ObservableValueCopy] ObservableValueImpl::set(Self[T], T) -> Unit
+pub fn[T : ObservableValueCopy] ObservableValueImpl::set_from(Self[T], Self[T]) -> Unit
+pub fn[T : ObservableValueCopy] ObservableValueImpl::value(Self[T]) -> T
+pub impl[T] Observable for ObservableValueImpl[T]
+
 #derive(Eq)
 type Settings
 pub fn Settings::current() -> Self
@@ -71,3 +84,21 @@ pub(open) trait AcyclicVisitor {
 pub(open) trait Observable {
   fn node(Self) -> Node
 }
+
+pub(open) trait ObservableValueCopy {
+  fn copy_value(Self) -> Self
+}
+pub impl ObservableValueCopy for Bool
+pub impl ObservableValueCopy for Byte
+pub impl ObservableValueCopy for Char
+pub impl ObservableValueCopy for Int32
+pub impl ObservableValueCopy for Int16
+pub impl ObservableValueCopy for Int64
+pub impl ObservableValueCopy for UInt32
+pub impl ObservableValueCopy for UInt16
+pub impl ObservableValueCopy for UInt64
+pub impl ObservableValueCopy for Float
+pub impl ObservableValueCopy for Double
+pub impl ObservableValueCopy for String
+pub impl[T : ObservableValueCopy] ObservableValueCopy for Array[T]
+pub impl ObservableValueCopy for @time.Date

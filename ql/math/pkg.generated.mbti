@@ -1,6 +1,11 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/math"
 
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/base",
+}
+
 // Values
 pub fn ceiling_truncation(Int32, digit? : Int32) -> Rounding
 
@@ -16,7 +21,11 @@ pub fn erf(Double) -> Double
 
 pub fn erfc(Double) -> Double
 
+pub fn expm1(Complex) -> Complex
+
 pub fn floor_truncation(Int32, digit? : Int32) -> Rounding
+
+pub fn log1p(Complex) -> Complex
 
 pub fn[T : Mul] squared(T) -> T
 
@@ -25,9 +34,78 @@ pub fn up_rounding(Int32, digit? : Int32) -> Rounding
 // Errors
 
 // Types and methods
+pub struct AbcdMathFunction {
+  // private fields
+}
+pub fn AbcdMathFunction::a(Self) -> Double
+pub fn AbcdMathFunction::b(Self) -> Double
+pub fn AbcdMathFunction::c(Self) -> Double
+pub fn AbcdMathFunction::coefficients(Self) -> Array[Double]
+pub fn AbcdMathFunction::d(Self) -> Double
+pub fn AbcdMathFunction::definite_derivative_coefficients(Self, Double, Double) -> Array[Double]
+pub fn AbcdMathFunction::definite_integral(Self, Double, Double) -> Double
+pub fn AbcdMathFunction::definite_integral_coefficients(Self, Double, Double) -> Array[Double]
+pub fn AbcdMathFunction::derivative(Self, Double) -> Double
+pub fn AbcdMathFunction::derivative_coefficients(Self) -> Array[Double]
+pub fn AbcdMathFunction::evaluate(Self, Double) -> Double
+pub fn AbcdMathFunction::from_coefficients(ArrayView[Double]) -> Self raise @base.QlError
+pub fn AbcdMathFunction::long_term_value(Self) -> Double
+pub fn AbcdMathFunction::maximum_location(Self) -> Double
+pub fn AbcdMathFunction::maximum_value(Self) -> Double
+pub fn AbcdMathFunction::new(a? : Double, b? : Double, c? : Double, d? : Double) -> Self raise @base.QlError
+pub fn AbcdMathFunction::primitive(Self, Double) -> Double
+pub fn AbcdMathFunction::validate(Double, Double, Double, Double) -> Unit raise @base.QlError
+
+pub struct BSpline {
+  // private fields
+}
+pub fn BSpline::evaluate(Self, Int32, Double) -> Double raise @base.QlError
+pub fn BSpline::new(Int32, Int32, ArrayView[Double]) -> Self raise @base.QlError
+
+pub struct Complex {
+  // private fields
+}
+pub fn Complex::abs(Self) -> Double
+pub fn Complex::arg(Self) -> Double
+pub fn Complex::exp(Self) -> Self
+pub fn Complex::imag(Self) -> Double
+pub fn Complex::log(Self) -> Self
+pub fn Complex::new(Double, imag? : Double) -> Self
+pub fn Complex::real(Self) -> Double
+pub impl Add for Complex
+pub impl Div for Complex
+pub impl Mul for Complex
+pub impl Sub for Complex
+pub impl FftInput for Complex
+
 pub struct ErrorFunction(Unit)
 pub fn ErrorFunction::evaluate(Self, Double) -> Double
 pub fn ErrorFunction::new() -> Self
+
+pub struct FastFourierTransform {
+  // private fields
+}
+pub fn[T : FftInput] FastFourierTransform::inverse_transform(Self, ArrayView[T], Array[Complex]) -> Unit raise @base.QlError
+pub fn FastFourierTransform::min_order(Int32) -> Int32
+pub fn FastFourierTransform::new(Int32) -> Self raise @base.QlError
+pub fn FastFourierTransform::output_size(Self) -> Int32
+pub fn[T : FftInput] FastFourierTransform::transform(Self, ArrayView[T], Array[Complex]) -> Unit raise @base.QlError
+
+pub struct PascalTriangle(Unit)
+pub fn PascalTriangle::get(Int32) -> Array[UInt64] raise @base.QlError
+
+pub struct PrimeNumbers(Unit)
+pub fn PrimeNumbers::get(Int32) -> UInt64 raise @base.QlError
+
+pub struct Quadratic {
+  // private fields
+}
+pub fn Quadratic::discriminant(Self) -> Double
+pub fn Quadratic::evaluate(Self, Double) -> Double
+pub fn Quadratic::new(Double, Double, Double) -> Self
+pub fn Quadratic::roots(Self, @ref.Ref[Double], @ref.Ref[Double]) -> Bool
+pub fn Quadratic::turning_point(Self) -> Double
+pub fn Quadratic::value_at_turning_point(Self) -> Double
 
 #alias(CeilingTruncation)
 #alias(ClosestRounding)
@@ -56,3 +134,7 @@ pub(all) enum Type {
 // Type aliases
 
 // Traits
+pub(open) trait FftInput {
+  fn to_complex(Self) -> Complex
+}
+pub impl FftInput for Double

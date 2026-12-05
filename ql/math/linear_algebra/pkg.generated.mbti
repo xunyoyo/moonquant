@@ -36,24 +36,57 @@ pub impl Neg for Matrix
 pub impl Sub for Matrix
 
 type QlArray
+pub fn QlArray::abs(Self) -> Self
+pub fn QlArray::add_assign(Self, Self) -> Unit raise @base.QlError
 pub fn QlArray::add_checked(Self, Self) -> Self raise @base.QlError
+pub fn QlArray::add_scalar(Self, Double) -> Self
+pub fn QlArray::add_scalar_assign(Self, Double) -> Unit
 #alias("_[_]")
 pub fn QlArray::at(Self, Int32) -> Double
+pub fn QlArray::back(Self) -> Double
 pub fn QlArray::copy(Self) -> Self
+pub fn QlArray::div_assign(Self, Self) -> Unit raise @base.QlError
 pub fn QlArray::div_checked(Self, Self) -> Self raise @base.QlError
+pub fn QlArray::div_scalar(Self, Double) -> Self
+pub fn QlArray::div_scalar_assign(Self, Double) -> Unit
+pub fn QlArray::dot_product(Self, Self) -> Double raise @base.QlError
+pub fn QlArray::exp(Self) -> Self
 pub fn QlArray::from_buffer(FixedArray[Double]) -> Self
+pub fn QlArray::from_iter(Iter[Double]) -> Self
+pub fn QlArray::front(Self) -> Double
 pub fn QlArray::get_checked(Self, Int32) -> Double raise @base.QlError
+pub fn QlArray::is_empty(Self) -> Bool
+pub fn QlArray::iter(Self) -> Iter[Double]
 pub fn QlArray::length(Self) -> Int32
+pub fn QlArray::log(Self) -> Self
+pub fn QlArray::mul_assign(Self, Self) -> Unit raise @base.QlError
 pub fn QlArray::mul_checked(Self, Self) -> Self raise @base.QlError
-pub fn QlArray::new(Int32, fill? : Double) -> Self raise @base.QlError
+pub fn QlArray::mul_scalar(Self, Double) -> Self
+pub fn QlArray::mul_scalar_assign(Self, Double) -> Unit
+pub fn QlArray::new(Int32, fill? : Double, increment? : Double) -> Self raise @base.QlError
+pub fn QlArray::norm2(Self) -> Double
+pub fn QlArray::positive(Self) -> Self
+pub fn QlArray::pow(Self, Double) -> Self
+pub fn QlArray::resize(Self, Int32) -> Unit raise @base.QlError
+pub fn QlArray::rev_iter(Self) -> Iter[Double]
+pub fn QlArray::scalar_add(Self, Double) -> Self
+pub fn QlArray::scalar_div(Self, Double) -> Self
+pub fn QlArray::scalar_mul(Self, Double) -> Self
+pub fn QlArray::scalar_sub(Self, Double) -> Self
 #alias("_[_]=_")
 pub fn QlArray::set(Self, Int32, Double) -> Unit
 pub fn QlArray::set_checked(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn QlArray::sqrt(Self) -> Self
+pub fn QlArray::sub_assign(Self, Self) -> Unit raise @base.QlError
 pub fn QlArray::sub_checked(Self, Self) -> Self raise @base.QlError
+pub fn QlArray::sub_scalar(Self, Double) -> Self
+pub fn QlArray::sub_scalar_assign(Self, Double) -> Unit
 pub impl Add for QlArray
 pub impl Div for QlArray
+pub impl Eq for QlArray
 pub impl Mul for QlArray
 pub impl Neg for QlArray
+pub impl Show for QlArray
 pub impl Sub for QlArray
 
 // Type aliases

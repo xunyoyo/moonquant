@@ -23,6 +23,8 @@ pub fn convolutions(QlArray, Int32) -> QlArray raise @base.QlError
 
 pub fn determinant(Matrix) -> Double raise @base.QlError
 
+pub fn factor_reduction(Matrix, max_iters? : Int32) -> Array[Double] raise @base.QlError
+
 pub fn inverse(Matrix) -> Matrix raise @base.QlError
 
 pub fn lmdif(Int32, Int32, FixedArray[Double], FixedArray[Double], Double, Double, Double, Int32, Double, FixedArray[Double], Int32, Double, Int32, @ref.Ref[Int32], @ref.Ref[Int32], FixedArray[Double], Int32, FixedArray[Int32], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], (Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise, ((Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise)?) -> Unit raise
@@ -48,6 +50,17 @@ pub fn transpose(Matrix) -> Matrix
 // Errors
 
 // Types and methods
+pub struct BasisIncompleteOrdered {
+  basis : Array[QlArray]
+  euclidean_dimension : Int32
+  workspace : QlArray
+}
+pub fn BasisIncompleteOrdered::add_vector(Self, QlArray) -> Bool raise @base.QlError
+pub fn BasisIncompleteOrdered::basis_size(Self) -> Int32
+pub fn BasisIncompleteOrdered::euclidean_dimension(Self) -> Int32
+pub fn BasisIncompleteOrdered::get_basis_as_rows_in_matrix(Self) -> Matrix raise @base.QlError
+pub fn BasisIncompleteOrdered::new(Int32) -> Self raise @base.QlError
+
 pub(all) struct BiCGStabResult {
   iterations : Int32
   error : Double
@@ -72,6 +85,24 @@ pub(all) enum EigenVectorCalculation {
   WithoutEigenVector
   OnlyFirstRowEigenVector
 }
+
+pub struct GMRES {
+  a : (QlArray) -> QlArray raise
+  preconditioner : ((QlArray) -> QlArray raise)?
+  max_iter : Int32
+  rel_tol : Double
+}
+pub fn GMRES::new((QlArray) -> QlArray raise, Int32, Double, preconditioner? : (QlArray) -> QlArray raise) -> Self raise @base.QlError
+pub fn GMRES::solve(Self, QlArray, x0? : QlArray) -> GMRESResult raise
+pub fn GMRES::solve_impl(Self, QlArray, QlArray) -> GMRESResult raise
+pub fn GMRES::solve_with_restart(Self, Int32, QlArray, x0? : QlArray) -> GMRESResult raise
+
+pub(all) struct GMRESResult {
+  errors : Array[Double]
+  x : QlArray
+}
+pub fn GMRESResult::errors(Self) -> Array[Double]
+pub fn GMRESResult::x(Self) -> QlArray
 
 pub struct HouseholderReflection {
   e : QlArray
@@ -134,6 +165,37 @@ pub impl Neg for Matrix
 pub impl Show for Matrix
 pub impl Sub for Matrix
 
+pub struct OrthogonalProjections {
+  valid : Array[Bool]
+  projected : Array[Array[Double]]
+  number_valid : Int32
+}
+pub fn OrthogonalProjections::get_vector(Self, Int32) -> Array[Double]
+pub fn OrthogonalProjections::new(Matrix, Double, Double) -> Self raise @base.QlError
+pub fn OrthogonalProjections::number_valid_vectors(Self) -> Int32
+pub fn OrthogonalProjections::valid_vectors(Self) -> Array[Bool]
+
+pub struct PolynomialFunction {
+  order_ : Int32
+  c_ : Array[Double]
+  der_c_ : Array[Double]
+  pr_c_ : Array[Double]
+  k_ : Double
+  eqs_ : Matrix
+}
+pub fn PolynomialFunction::call(Self, Double) -> Double
+pub fn PolynomialFunction::coefficients(Self) -> Array[Double]
+pub fn PolynomialFunction::definite_derivative_coefficients(Self, Double, Double) -> Array[Double] raise @base.QlError
+pub fn PolynomialFunction::definite_integral(Self, Double, Double) -> Double
+pub fn PolynomialFunction::definite_integral_coefficients(Self, Double, Double) -> Array[Double] raise @base.QlError
+pub fn PolynomialFunction::derivative(Self, Double) -> Double
+pub fn PolynomialFunction::derivative_coefficients(Self) -> Array[Double]
+pub fn PolynomialFunction::evaluate(Self, Double) -> Double
+pub fn PolynomialFunction::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn PolynomialFunction::order(Self) -> Int32
+pub fn PolynomialFunction::primitive(Self, Double) -> Double
+pub fn PolynomialFunction::primitive_coefficients(Self) -> Array[Double]
+
 type QlArray
 pub fn QlArray::abs(Self) -> Self
 pub fn QlArray::add_assign(Self, Self) -> Unit raise @base.QlError
@@ -194,6 +256,14 @@ pub(all) enum ShiftStrategy {
   Overrelaxation
   CloseEigenValue
 }
+
+pub struct SparseILUPreconditioner {
+  // private fields
+}
+pub fn SparseILUPreconditioner::apply(Self, QlArray) -> QlArray raise @base.QlError
+pub fn SparseILUPreconditioner::l(Self) -> SparseMatrix raise @base.QlError
+pub fn SparseILUPreconditioner::new(SparseMatrix, lfil? : Int32) -> Self raise @base.QlError
+pub fn SparseILUPreconditioner::u(Self) -> SparseMatrix raise @base.QlError
 
 #alias(SparseMatrixReference)
 pub struct SparseMatrix {

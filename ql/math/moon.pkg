@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/math/complex",
 }
 
 import {

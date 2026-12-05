@@ -5,15 +5,15 @@
 ///|
 fn double_ft_impl(
   data : QlArray,
-) -> Array[@ql_math.Complex] raise @base.QlError {
+) -> Array[@complex.Complex] raise @base.QlError {
   let order = @ql_math.FastFourierTransform::min_order(data.length()) + 1
   let fft = @ql_math.FastFourierTransform::new(order)
-  let transformed = Array::make(fft.output_size(), @ql_math.Complex::new(0.0))
+  let transformed = Array::make(fft.output_size(), @complex.Complex::new(0.0))
   fft.transform(data.data[:], transformed)
   let power = QlArray::new(transformed.length())
   for i, z in transformed {
     power.set(i, z.real() * z.real() + z.imag() * z.imag())
-    transformed[i] = @ql_math.Complex::new(0.0)
+    transformed[i] = @complex.Complex::new(0.0)
   }
   fft.transform(power.data[:], transformed)
   transformed

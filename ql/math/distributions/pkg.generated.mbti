@@ -3,7 +3,7 @@ package "xunyoyo/moonquant/ql/math/distributions"
 
 import {
   "xunyoyo/moonquant/ql/base",
-  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/complex",
 }
 
 // Values
@@ -25,19 +25,19 @@ pub fn incomplete_gamma_function_series_repr(Double, Double, accuracy? : Double,
 
 pub fn modified_bessel_function_i(Double, Double) -> Double raise @base.QlError
 
-pub fn modified_bessel_function_i_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
+pub fn modified_bessel_function_i_complex(Double, @complex.Complex) -> @complex.Complex raise @base.QlError
 
 pub fn modified_bessel_function_i_exponentially_weighted(Double, Double) -> Double raise @base.QlError
 
-pub fn modified_bessel_function_i_exponentially_weighted_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
+pub fn modified_bessel_function_i_exponentially_weighted_complex(Double, @complex.Complex) -> @complex.Complex raise @base.QlError
 
 pub fn modified_bessel_function_k(Double, Double) -> Double raise @base.QlError
 
-pub fn modified_bessel_function_k_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
+pub fn modified_bessel_function_k_complex(Double, @complex.Complex) -> @complex.Complex raise @base.QlError
 
 pub fn modified_bessel_function_k_exponentially_weighted(Double, Double) -> Double raise @base.QlError
 
-pub fn modified_bessel_function_k_exponentially_weighted_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
+pub fn modified_bessel_function_k_exponentially_weighted_complex(Double, @complex.Complex) -> @complex.Complex raise @base.QlError
 
 pub fn peizer_pratt_method2_inversion(Double, UInt64) -> Double raise @base.QlError
 

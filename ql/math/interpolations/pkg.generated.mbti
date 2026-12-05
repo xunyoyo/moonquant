@@ -6,11 +6,29 @@ import {
 }
 
 // Values
+pub const BACKWARD_FLAT_GLOBAL : Bool = false
+
+pub const BACKWARD_FLAT_REQUIRED_POINTS : Int32 = 1
+
+pub const FORWARD_FLAT_GLOBAL : Bool = false
+
+pub const FORWARD_FLAT_REQUIRED_POINTS : Int32 = 2
+
+pub const LINEAR_GLOBAL : Bool = false
+
+pub const LINEAR_REQUIRED_POINTS : Int32 = 2
+
 pub fn interpolate_without_update(InterpolationFactory, Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct BackwardFlat(Unit)
+pub fn BackwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct BackwardFlatInterpolation(Unit)
+pub fn BackwardFlatInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
 pub struct DataTable {
   // private fields
 }
@@ -24,6 +42,12 @@ pub fn Extrapolator::allows_extrapolation(Self) -> Bool
 pub fn Extrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Extrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
 pub fn Extrapolator::new() -> Self
+
+pub struct ForwardFlat(Unit)
+pub fn ForwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct ForwardFlatInterpolation(Unit)
+pub fn ForwardFlatInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
 pub struct Interpolation {
   // private fields
@@ -50,6 +74,12 @@ pub struct InterpolationFactory {
 }
 pub fn InterpolationFactory::with_update_flag((Array[Double], Array[Double], Bool) -> Interpolation raise @base.QlError) -> Self
 pub fn InterpolationFactory::without_update_flag((Array[Double], Array[Double]) -> Interpolation raise @base.QlError) -> Self
+
+pub struct Linear(Unit)
+pub fn Linear::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LinearInterpolation(Unit)
+pub fn LinearInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
 pub struct MultiCubicSpline {
   // private fields

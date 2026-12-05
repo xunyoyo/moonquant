@@ -8,6 +8,9 @@ import {
 }
 
 // Values
+pub fn round_to_day_start(@time.Date) -> @time.Date
+
+pub fn year_fraction_to_date(@time.DayCounter, @time.Date, Double) -> @time.Date raise @base.QlError
 
 // Errors
 

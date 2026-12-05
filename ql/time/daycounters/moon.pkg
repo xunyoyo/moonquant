@@ -1,6 +1,13 @@
 import {
+  "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/schedules",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/observe",
+} for "test"

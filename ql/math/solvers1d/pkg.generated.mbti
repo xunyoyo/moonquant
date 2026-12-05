@@ -28,6 +28,17 @@ pub fn Brent::solveImpl(Self, &SolverFunction, Double) -> Double raise
 pub fn Brent::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
 pub fn Brent::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
 
+pub struct Newton {
+  solver : Solver1D
+}
+pub fn Newton::new() -> Self
+pub fn Newton::set_lower_bound(Self, Double) -> Unit
+pub fn Newton::set_max_evaluations(Self, Int32) -> Unit
+pub fn Newton::set_upper_bound(Self, Double) -> Unit
+pub fn Newton::solveImpl(Self, &SolverFunction, Double) -> Double raise
+pub fn Newton::solve_with_bracket(Self, &SolverFunction, Double, Double, Double, Double) -> Double raise
+pub fn Newton::solve_with_step(Self, &SolverFunction, Double, Double, Double) -> Double raise
+
 pub struct NewtonSafe {
   solver : Solver1D
 }

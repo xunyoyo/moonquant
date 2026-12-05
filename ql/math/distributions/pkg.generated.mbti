@@ -11,6 +11,10 @@ pub fn beta_continued_fraction(Double, Double, Double, accuracy? : Double, max_i
 
 pub fn beta_function(Double, Double) -> Double raise @base.QlError
 
+pub fn binomial_coefficient(UInt64, UInt64) -> Double raise @base.QlError
+
+pub fn binomial_coefficient_ln(UInt64, UInt64) -> Double raise @base.QlError
+
 pub fn incomplete_beta_function(Double, Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
 
 pub fn incomplete_gamma_function(Double, Double, accuracy? : Double, max_iteration? : Int32) -> Double raise @base.QlError
@@ -35,14 +39,31 @@ pub fn modified_bessel_function_k_exponentially_weighted(Double, Double) -> Doub
 
 pub fn modified_bessel_function_k_exponentially_weighted_complex(Double, @math.Complex) -> @math.Complex raise @base.QlError
 
+pub fn peizer_pratt_method2_inversion(Double, UInt64) -> Double raise @base.QlError
+
 // Errors
 
 // Types and methods
+pub struct BernsteinPolynomial(Unit)
+pub fn BernsteinPolynomial::get(UInt32, UInt32, Double) -> Double raise @base.QlError
+
+pub struct BinomialDistribution {
+  // private fields
+}
+pub fn BinomialDistribution::evaluate(Self, UInt64) -> Double raise @base.QlError
+pub fn BinomialDistribution::new(Double, UInt64) -> Self raise @base.QlError
+
 pub struct BivariateCumulativeStudentDistribution {
   // private fields
 }
 pub fn BivariateCumulativeStudentDistribution::evaluate(Self, Double, Double) -> Double
 pub fn BivariateCumulativeStudentDistribution::new(UInt32, Double) -> Self raise @base.QlError
+
+pub struct CumulativeBinomialDistribution {
+  // private fields
+}
+pub fn CumulativeBinomialDistribution::evaluate(Self, UInt64) -> Double raise @base.QlError
+pub fn CumulativeBinomialDistribution::new(Double, UInt64) -> Self raise @base.QlError
 
 pub struct CumulativeChiSquareDistribution {
   // private fields
@@ -62,6 +83,18 @@ pub struct CumulativeNormalDistribution {
 pub fn CumulativeNormalDistribution::derivative(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::evaluate(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct CumulativePoissonDistribution {
+  // private fields
+}
+pub fn CumulativePoissonDistribution::evaluate(Self, UInt64) -> Double raise @base.QlError
+pub fn CumulativePoissonDistribution::new(Double) -> Self
+
+pub struct CumulativeStudentDistribution {
+  // private fields
+}
+pub fn CumulativeStudentDistribution::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn CumulativeStudentDistribution::new(Int32) -> Self raise @base.QlError
 
 pub struct Factorial(Unit)
 pub fn Factorial::get(UInt32) -> Double raise @base.QlError
@@ -88,6 +121,18 @@ pub struct InverseCumulativeNormal {
 pub fn InverseCumulativeNormal::evaluate(Self, Double) -> Double raise @base.QlError
 pub fn InverseCumulativeNormal::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
 pub fn InverseCumulativeNormal::standard_value(Double) -> Double raise @base.QlError
+
+pub struct InverseCumulativePoisson {
+  // private fields
+}
+pub fn InverseCumulativePoisson::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn InverseCumulativePoisson::new(lambda? : Double) -> Self raise @base.QlError
+
+pub struct InverseCumulativeStudent {
+  // private fields
+}
+pub fn InverseCumulativeStudent::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn InverseCumulativeStudent::new(Int32, solver_accuracy? : Double, max_evaluations? : Int32) -> Self raise @base.QlError
 
 pub struct InverseNonCentralCumulativeChiSquareDistribution {
   // private fields
@@ -132,6 +177,23 @@ pub struct NormalDistribution {
 pub fn NormalDistribution::derivative(Self, Double) -> Double
 pub fn NormalDistribution::evaluate(Self, Double) -> Double
 pub fn NormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
+
+pub struct PeizerPrattMethod2Inversion(Unit)
+pub fn PeizerPrattMethod2Inversion::call(Self, Double, UInt64) -> Double raise @base.QlError
+pub fn PeizerPrattMethod2Inversion::evaluate(Self, Double, UInt64) -> Double raise @base.QlError
+pub fn PeizerPrattMethod2Inversion::new() -> Self
+
+pub struct PoissonDistribution {
+  // private fields
+}
+pub fn PoissonDistribution::evaluate(Self, UInt64) -> Double raise @base.QlError
+pub fn PoissonDistribution::new(Double) -> Self raise @base.QlError
+
+pub struct StudentDistribution {
+  // private fields
+}
+pub fn StudentDistribution::evaluate(Self, Double) -> Double raise @base.QlError
+pub fn StudentDistribution::new(Int32) -> Self raise @base.QlError
 
 // Type aliases
 

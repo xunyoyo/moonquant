@@ -22,6 +22,18 @@ pub const LINEAR_GLOBAL : Bool = false
 
 pub const LINEAR_REQUIRED_POINTS : Int32 = 2
 
+pub const LOG_CUBIC_GLOBAL : Bool = true
+
+pub const LOG_CUBIC_REQUIRED_POINTS : Int32 = 2
+
+pub const LOG_LINEAR_GLOBAL : Bool = false
+
+pub const LOG_LINEAR_REQUIRED_POINTS : Int32 = 2
+
+pub const LOG_MIXED_LINEAR_CUBIC_GLOBAL : Bool = true
+
+pub const LOG_MIXED_LINEAR_CUBIC_REQUIRED_POINTS : Int32 = 3
+
 pub const MIXED_LINEAR_CUBIC_GLOBAL : Bool = true
 
 pub const MIXED_LINEAR_CUBIC_REQUIRED_POINTS : Int32 = 3
@@ -93,6 +105,18 @@ pub fn DataTable::new(Array[Array[Double]]) -> Self raise @base.QlError
 pub fn DataTable::set(Self, Array[Int32], Double) -> Unit raise @base.QlError
 pub fn DataTable::shape(Self) -> Array[Int32]
 
+pub struct DefaultLogCubic {
+  // private fields
+}
+pub fn DefaultLogCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn DefaultLogCubic::new() -> Self
+
+pub struct DefaultLogMixedLinearCubic {
+  // private fields
+}
+pub fn DefaultLogMixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn DefaultLogMixedLinearCubic::new(Int32, behavior? : Behavior) -> Self
+
 #derive(Eq)
 pub(all) enum DerivativeApprox {
   Spline
@@ -121,8 +145,14 @@ pub fn ForwardFlatInterpolation::new(Array[Double], Array[Double], update? : Boo
 pub struct FritschButlandCubic(Unit)
 pub fn FritschButlandCubic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
+pub struct FritschButlandLogCubic(Unit)
+pub fn FritschButlandLogCubic::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+
 pub struct HarmonicCubic(Unit)
 pub fn HarmonicCubic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct HarmonicLogCubic(Unit)
+pub fn HarmonicLogCubic::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 pub struct Interpolation {
   // private fields
@@ -160,11 +190,59 @@ pub fn InterpolationFactory::without_update_flag((Array[Double], Array[Double]) 
 pub struct KrugerCubic(Unit)
 pub fn KrugerCubic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
+pub struct KrugerLog {
+  // private fields
+}
+pub fn KrugerLog::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn KrugerLog::new() -> Self
+
+pub struct KrugerLogCubic(Unit)
+pub fn KrugerLogCubic::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+
+pub struct KrugerLogMixedLinearCubic {
+  // private fields
+}
+pub fn KrugerLogMixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn KrugerLogMixedLinearCubic::new(Int32, behavior? : Behavior) -> Self
+
 pub struct Linear(Unit)
 pub fn Linear::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
 pub struct LinearInterpolation(Unit)
 pub fn LinearInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LogCubic {
+  // private fields
+}
+pub fn LogCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn LogCubic::new(DerivativeApprox, monotonic? : Bool, left_condition? : BoundaryCondition, left_condition_value? : Double, right_condition? : BoundaryCondition, right_condition_value? : Double) -> Self
+
+pub struct LogCubicInterpolation(Unit)
+pub fn LogCubicInterpolation::new(Array[Double], Array[Double], DerivativeApprox, Bool, BoundaryCondition, Double, BoundaryCondition, Double, update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LogCubicNaturalSpline(Unit)
+pub fn LogCubicNaturalSpline::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+
+pub struct LogLinear(Unit)
+pub fn LogLinear::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LogLinearInterpolation(Unit)
+pub fn LogLinearInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LogMixedLinearCubic {
+  // private fields
+}
+pub fn LogMixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn LogMixedLinearCubic::new(Int32, Behavior, DerivativeApprox, monotonic? : Bool, left_condition? : BoundaryCondition, left_condition_value? : Double, right_condition? : BoundaryCondition, right_condition_value? : Double) -> Self
+
+pub struct LogMixedLinearCubicInterpolation(Unit)
+pub fn LogMixedLinearCubicInterpolation::new(Array[Double], Array[Double], Int32, Behavior, DerivativeApprox, Bool, BoundaryCondition, Double, BoundaryCondition, Double, update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct LogMixedLinearCubicNaturalSpline(Unit)
+pub fn LogMixedLinearCubicNaturalSpline::new(Array[Double], Array[Double], Int32, behavior? : Behavior) -> Interpolation raise @base.QlError
+
+pub struct LogParabolic(Unit)
+pub fn LogParabolic::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 pub struct MixedInterpolation(Unit)
 
@@ -197,6 +275,24 @@ pub fn MixedLinearParabolic::new(Array[Double], Array[Double], Int32, behavior? 
 
 pub struct MonotonicCubicNaturalSpline(Unit)
 pub fn MonotonicCubicNaturalSpline::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+
+pub struct MonotonicLogCubic {
+  // private fields
+}
+pub fn MonotonicLogCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn MonotonicLogCubic::new() -> Self
+
+pub struct MonotonicLogCubicNaturalSpline(Unit)
+pub fn MonotonicLogCubicNaturalSpline::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+
+pub struct MonotonicLogMixedLinearCubic {
+  // private fields
+}
+pub fn MonotonicLogMixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn MonotonicLogMixedLinearCubic::new(Int32, behavior? : Behavior) -> Self
+
+pub struct MonotonicLogParabolic(Unit)
+pub fn MonotonicLogParabolic::new(Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 pub struct MonotonicParabolic(Unit)
 pub fn MonotonicParabolic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError

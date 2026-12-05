@@ -3,11 +3,18 @@ package "xunyoyo/moonquant/ql/quotes"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
 pub fn handle_from_variant(QuoteHandleInput) -> @observe.Handle[&Quote]
+
+pub fn make_composite_quote(@observe.Handle[&Quote], @observe.Handle[&Quote], (Double, Double) -> Double raise) -> CompositeQuote raise @base.QlError
+
+pub fn make_derived_quote(@observe.Handle[&Quote], (Double) -> Double raise) -> DerivedQuote raise @base.QlError
 
 pub fn make_quote_handle(Double) -> @observe.Handle[&Quote]
 
@@ -16,6 +23,83 @@ pub fn quote_handle(&Quote) -> @observe.Handle[&Quote]
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) enum AtmType {
+  AtmNull
+  AtmSpot
+  AtmFwd
+  AtmDeltaNeutral
+  AtmVegaMax
+  AtmGammaMax
+  AtmPutCall50
+}
+
+type CompositeQuote
+pub fn CompositeQuote::is_valid(Self) -> Bool
+pub fn CompositeQuote::new(@observe.Handle[&Quote], @observe.Handle[&Quote], (Double, Double) -> Double raise) -> Self raise @base.QlError
+pub fn CompositeQuote::update(Self) -> Unit
+pub fn CompositeQuote::value(Self) -> Double raise
+pub fn CompositeQuote::value1(Self) -> Double raise @base.QlError
+pub fn CompositeQuote::value2(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for CompositeQuote
+pub impl Quote for CompositeQuote
+
+#derive(Eq)
+pub(all) enum DeltaType {
+  Spot
+  Fwd
+  PaSpot
+  PaFwd
+}
+
+type DeltaVolQuote
+pub fn DeltaVolQuote::atm_type(Self) -> AtmType
+pub fn DeltaVolQuote::delta(Self) -> Double
+pub fn DeltaVolQuote::delta_type(Self) -> DeltaType
+pub fn DeltaVolQuote::is_valid(Self) -> Bool
+pub fn DeltaVolQuote::maturity(Self) -> Double
+pub fn DeltaVolQuote::new(Double, @observe.Handle[&Quote], Double, DeltaType) -> Self raise @base.QlError
+pub fn DeltaVolQuote::update(Self) -> Unit
+pub fn DeltaVolQuote::value(Self) -> Double raise @base.QlError
+pub fn DeltaVolQuote::with_atm(@observe.Handle[&Quote], DeltaType, Double, AtmType) -> Self raise @base.QlError
+pub impl @observe.Observable for DeltaVolQuote
+pub impl Quote for DeltaVolQuote
+
+type DerivedQuote
+pub fn DerivedQuote::is_valid(Self) -> Bool
+pub fn DerivedQuote::new(@observe.Handle[&Quote], (Double) -> Double raise) -> Self raise @base.QlError
+pub fn DerivedQuote::update(Self) -> Unit
+pub fn DerivedQuote::value(Self) -> Double raise
+pub impl @observe.Observable for DerivedQuote
+pub impl Quote for DerivedQuote
+
+type ForwardValueQuote
+pub fn ForwardValueQuote::is_valid(Self) -> Bool
+pub fn ForwardValueQuote::new(&@curvebase.Index, @time.Date) -> Self raise @base.QlError
+pub fn ForwardValueQuote::update(Self) -> Unit
+pub fn ForwardValueQuote::value(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for ForwardValueQuote
+pub impl Quote for ForwardValueQuote
+
+type LastFixingQuote
+pub fn LastFixingQuote::index(Self) -> &@curvebase.Index
+pub fn LastFixingQuote::is_valid(Self) -> Bool
+pub fn LastFixingQuote::new(&@curvebase.Index) -> Self raise @base.QlError
+pub fn LastFixingQuote::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn LastFixingQuote::update(Self) -> Unit
+pub fn LastFixingQuote::value(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for LastFixingQuote
+pub impl Quote for LastFixingQuote
+
+type MultiCompositeQuote
+pub fn MultiCompositeQuote::input_value(Self, Int32) -> Double raise @base.QlError
+pub fn MultiCompositeQuote::is_valid(Self) -> Bool
+pub fn MultiCompositeQuote::new(ArrayView[@observe.Handle[&Quote]], (@linear_algebra.QlArray) -> Double raise) -> Self raise @base.QlError
+pub fn MultiCompositeQuote::update(Self) -> Unit
+pub fn MultiCompositeQuote::value(Self) -> Double raise
+pub impl @observe.Observable for MultiCompositeQuote
+pub impl Quote for MultiCompositeQuote
+
 pub(all) enum QuoteHandleInput {
   Value(Double)
   ExistingHandle(@observe.Handle[&Quote])

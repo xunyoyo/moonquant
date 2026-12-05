@@ -109,3 +109,187 @@ pub fn ci(x : Double) -> Double raise @base.QlError {
     exponential_integral_g(x) * @core_math.cos(x)
   }
 }
+
+///|
+fn exponential_integral_complex_sign(value : Double) -> Double {
+  if value > 0.0 {
+    1.0
+  } else if value < 0.0 {
+    -1.0
+  } else {
+    0.0
+  }
+}
+
+///|
+fn exponential_integral_complex_match(
+  left : @complex.Complex,
+  right : @complex.Complex,
+) -> Bool {
+  let difference = left - right
+  let max_error = 5.0 * @base.QL_EPSILON
+  difference.real().abs() <= max_error * left.real().abs() &&
+  difference.imag().abs() <= max_error * left.imag().abs()
+}
+
+///|
+fn exponential_integral_complex_ei_with_accumulator(
+  z : @complex.Complex,
+  acc : @complex.Complex,
+) -> @complex.Complex raise @base.QlError {
+  if z.real() == 0.0 && z.imag() == 0.0 {
+    return @complex.Complex::new(@double.neg_infinity)
+  }
+
+  let dist = 4.5
+  let max_error = 5.0 * @base.QL_EPSILON
+  let z_inf = @core_math.ln(0.01 * @base.QL_MAX_REAL) + @core_math.ln(100.0)
+  @base.ql_require(z.real() < z_inf, "argument error \{z}")
+  let z_asym = 2.0 - 1.035 * @core_math.ln(max_error)
+  let abs_z = z.abs()
+
+  if z.real() > z_inf {
+    z.exp() / z + acc
+  } else if abs_z > 1.1 * z_asym {
+    let mut ei = acc +
+      @complex.Complex::new(
+        0.0,
+        imag=exponential_integral_complex_sign(z.imag()) * @base.M_PI,
+      )
+    let mut term = z.exp() / z
+    let mut result = ei
+    let mut matched = false
+    let mut index = 1
+    while index <= @core_math.floor(abs_z).to_int() + 1 && !matched {
+      result = ei + term
+      matched = exponential_integral_complex_match(result, ei)
+      if !matched {
+        ei = result
+        term = term * @complex.Complex::new(index.to_double()) / z
+        index = index + 1
+      }
+    }
+    if matched {
+      result
+    } else {
+      @base.ql_fail("series conversion issue for Ei(\{z})")
+    }
+  } else if abs_z > dist && (z.real() < 0.0 || z.imag().abs() > dist) {
+    let mut continued_fraction = @complex.Complex::new(0.0)
+    for k = 47; k >= 1; k = k - 1 {
+      let numerator = @complex.Complex::new(-(k * k).to_double())
+      continued_fraction = numerator /
+        (
+          @complex.Complex::new((2 * k + 1).to_double()) -
+          z +
+          continued_fraction
+        )
+    }
+    acc +
+    @complex.Complex::new(
+      0.0,
+      imag=exponential_integral_complex_sign(z.imag()) * @base.M_PI,
+    ) -
+    z.exp() / (@complex.Complex::new(1.0) - z + continued_fraction)
+  } else {
+    let mut sum = @complex.Complex::new(0.0)
+    let mut term = z
+    let mut harmonic = 1.0
+    let mut n = 2
+    while n < 1000 && sum + term.mul_real(harmonic) != sum {
+      sum = sum + term.mul_real(harmonic)
+      if n % 2 != 0 {
+        harmonic = harmonic + 1.0 / (2.0 * (n / 2).to_double() + 1.0)
+      }
+      term = term *
+        z.mul_real(-1.0) /
+        @complex.Complex::new((2 * n).to_double())
+      n = n + 1
+    }
+    @base.ql_require(n < 1000, "series conversion issue for Ei(\{z})")
+    let result = @complex.Complex::new(0.5772156649015328606065121) +
+      acc +
+      z.log() +
+      z.mul_real(0.5).exp() * sum
+    if z.imag() != 0.0 {
+      result
+    } else {
+      @complex.Complex::new(result.real(), imag=acc.imag())
+    }
+  }
+}
+
+///|
+/// Exponential integral Ei of a complex argument.
+pub fn ei(z : @complex.Complex) -> @complex.Complex raise @base.QlError {
+  exponential_integral_complex_ei_with_accumulator(
+    z,
+    @complex.Complex::new(0.0),
+  )
+}
+
+///|
+/// Exponential integral E1 of a complex argument.
+pub fn e1(z : @complex.Complex) -> @complex.Complex raise @base.QlError {
+  if z.imag() < 0.0 {
+    -exponential_integral_complex_ei_with_accumulator(
+      -z,
+      @complex.Complex::new(0.0, imag=-@base.M_PI),
+    )
+  } else if z.imag() > 0.0 || z.real() < 0.0 {
+    -exponential_integral_complex_ei_with_accumulator(
+      -z,
+      @complex.Complex::new(0.0, imag=@base.M_PI),
+    )
+  } else {
+    -ei(-z)
+  }
+}
+
+///|
+/// Sine integral of a complex argument.
+pub fn si_complex(z : @complex.Complex) -> @complex.Complex raise @base.QlError {
+  if z.abs() <= 0.2 {
+    let mut sum = @complex.Complex::new(0.0)
+    let mut term = z
+    let mut k = 2
+    while k < 100 && sum != sum + term {
+      sum = sum + term
+      let numerator = (2 * k - 3).to_double()
+      let denominator = ((2 * k - 2) * (2 * k - 1) * (2 * k - 1)).to_double()
+      term = term * z * z.mul_real(-numerator / denominator)
+      k = k + 1
+    }
+    @base.ql_require(k < 100, "series conversion issue for Si(\{z})")
+    sum
+  } else {
+    let imaginary_unit = @complex.Complex::new(0.0, imag=1.0)
+    let branch = if (z.real() >= 0.0 && z.imag() >= 0.0) ||
+      (z.real() > 0.0 && z.imag() < 0.0) {
+      @base.M_PI
+    } else {
+      -@base.M_PI
+    }
+    imaginary_unit.mul_real(0.5) *
+    (
+      e1(-imaginary_unit * z) -
+      e1(imaginary_unit * z) -
+      @complex.Complex::new(0.0, imag=branch)
+    )
+  }
+}
+
+///|
+/// Cosine integral of a complex argument.
+pub fn ci_complex(z : @complex.Complex) -> @complex.Complex raise @base.QlError {
+  let imaginary_unit = @complex.Complex::new(0.0, imag=1.0)
+  let accumulator = if z.real() < 0.0 && z.imag() >= 0.0 {
+    @complex.Complex::new(0.0, imag=@base.M_PI)
+  } else if z.real() <= 0.0 && z.imag() <= 0.0 {
+    @complex.Complex::new(0.0, imag=-@base.M_PI)
+  } else {
+    @complex.Complex::new(0.0)
+  }
+  (e1(-imaginary_unit * z) + e1(imaginary_unit * z)).mul_real(-0.5) +
+  accumulator
+}

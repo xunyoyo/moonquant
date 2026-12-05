@@ -3,12 +3,21 @@ package "xunyoyo/moonquant/ql/math/integrals"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/complex",
 }
 
 // Values
 pub fn ci(Double) -> Double raise @base.QlError
 
+pub fn ci_complex(@complex.Complex) -> @complex.Complex raise @base.QlError
+
+pub fn e1(@complex.Complex) -> @complex.Complex raise @base.QlError
+
+pub fn ei(@complex.Complex) -> @complex.Complex raise @base.QlError
+
 pub fn si(Double) -> Double
+
+pub fn si_complex(@complex.Complex) -> @complex.Complex raise @base.QlError
 
 // Errors
 

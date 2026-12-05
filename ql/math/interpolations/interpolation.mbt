@@ -98,6 +98,7 @@ pub fn TemplateImpl::locate(self : TemplateImpl, x : Double) -> Int32 {
 pub struct Interpolation {
   priv implementation : &InterpolationImpl?
   priv cubic_base : CubicInterpolationBaseImpl?
+  priv convex_monotone : ConvexMonotoneImpl?
   priv mut extrapolate : Bool
 }
 
@@ -106,7 +107,12 @@ pub struct Interpolation {
 pub fn Interpolation::new(
   implementation~ : &InterpolationImpl? = None,
 ) -> Interpolation {
-  { implementation, cubic_base: None, extrapolate: false, }
+  {
+    implementation,
+    cubic_base: None,
+    convex_monotone: None,
+    extrapolate: false,
+  }
 }
 
 ///|
@@ -117,7 +123,34 @@ fn Interpolation::new_cubic(
   {
     implementation: Some(implementation),
     cubic_base: Some(cubic_base),
+    convex_monotone: None,
     extrapolate: false,
+  }
+}
+
+///|
+/// Creates an interpolation that retains the convex-monotone implementation
+/// for local curve extension.
+fn Interpolation::new_convex_monotone(
+  implementation : ConvexMonotoneImpl,
+) -> Interpolation {
+  let implementation_ref : &InterpolationImpl = implementation
+  {
+    implementation: Some(implementation_ref),
+    cubic_base: None,
+    convex_monotone: Some(implementation),
+    extrapolate: false,
+  }
+}
+
+///|
+/// Recovers the retained implementation used by QuantLib's local interpolation.
+fn Interpolation::convex_monotone_implementation(
+  self : Interpolation,
+) -> ConvexMonotoneImpl raise @base.QlError {
+  match self.convex_monotone {
+    Some(implementation) => implementation
+    None => @base.ql_fail("interpolation is not convex-monotone")
   }
 }
 
@@ -153,6 +186,7 @@ pub fn Interpolation::copy(self : Interpolation) -> Interpolation {
   {
     implementation: self.implementation,
     cubic_base: self.cubic_base,
+    convex_monotone: self.convex_monotone,
     extrapolate: self.extrapolate,
   }
 }

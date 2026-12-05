@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/math/interpolations"
 
 import {
+  "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
 }
 
@@ -9,6 +10,12 @@ import {
 pub const BACKWARD_FLAT_GLOBAL : Bool = false
 
 pub const BACKWARD_FLAT_REQUIRED_POINTS : Int32 = 1
+
+pub const CONVEX_MONOTONE_DATA_SIZE_ADJUSTMENT : Int32 = 1
+
+pub const CONVEX_MONOTONE_GLOBAL : Bool = true
+
+pub const CONVEX_MONOTONE_REQUIRED_POINTS : Int32 = 2
 
 pub const CUBIC_GLOBAL : Bool = true
 
@@ -66,6 +73,74 @@ pub(all) enum BoundaryCondition {
   Periodic
   Lagrange
 }
+
+pub struct ComboHelper {
+  // private fields
+}
+pub fn ComboHelper::new(&SectionHelper, &SectionHelper, Double) -> Self raise @base.QlError
+
+pub struct ConstantGradHelper {
+  // private fields
+}
+pub fn ConstantGradHelper::new(Double, Double, Double, Double, Double) -> Self
+
+pub struct ConvexMonotone {
+  quadraticity : Double
+  monotonicity : Double
+  force_positive : Bool
+}
+pub fn ConvexMonotone::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
+pub fn ConvexMonotone::local_interpolate(Self, Array[Double], Array[Double], Int32, Interpolation, Int32) -> Interpolation raise @base.QlError
+pub fn ConvexMonotone::new(quadraticity? : Double, monotonicity? : Double, force_positive? : Bool) -> Self
+
+pub struct ConvexMonotone2Helper {
+  // private fields
+}
+pub fn ConvexMonotone2Helper::new(Double, Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ConvexMonotone3Helper {
+  // private fields
+}
+pub fn ConvexMonotone3Helper::new(Double, Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ConvexMonotone4Helper {
+  // private fields
+}
+pub fn ConvexMonotone4Helper::new(Double, Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ConvexMonotone4MinHelper {
+  // private fields
+}
+pub fn ConvexMonotone4MinHelper::new(Double, Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ConvexMonotoneImpl {
+  // private fields
+}
+pub fn ConvexMonotoneImpl::get_existing_helpers(Self) -> @sorted_map.SortedMap[Double, &SectionHelper]
+pub fn ConvexMonotoneImpl::new(Array[Double], Array[Double], Double, Double, Bool, Bool, @sorted_map.SortedMap[Double, &SectionHelper]) -> Self raise @base.QlError
+
+pub struct ConvexMonotoneInterpolation {
+  // private fields
+}
+pub fn ConvexMonotoneInterpolation::allows_extrapolation(Self) -> Bool
+pub fn ConvexMonotoneInterpolation::as_interpolation(Self) -> Interpolation
+pub fn ConvexMonotoneInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn ConvexMonotoneInterpolation::empty(Self) -> Bool
+pub fn ConvexMonotoneInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn ConvexMonotoneInterpolation::from_interpolation(Interpolation) -> Self raise @base.QlError
+pub fn ConvexMonotoneInterpolation::get_existing_helpers(Self) -> @sorted_map.SortedMap[Double, &SectionHelper]
+pub fn ConvexMonotoneInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn ConvexMonotoneInterpolation::new(Array[Double], Array[Double], Double, Double, Bool, flat_final_period? : Bool, pre_existing_helpers? : @sorted_map.SortedMap[Double, &SectionHelper], update? : Bool) -> Self raise @base.QlError
+pub fn ConvexMonotoneInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn ConvexMonotoneInterpolation::value(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn ConvexMonotoneInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn ConvexMonotoneInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
 
 pub struct Cubic {
   // private fields
@@ -129,6 +204,11 @@ pub(all) enum DerivativeApprox {
   Kruger
   Harmonic
 }
+
+pub struct EverywhereConstantHelper {
+  // private fields
+}
+pub fn EverywhereConstantHelper::new(Double, Double, Double) -> Self
 
 type Extrapolator
 pub fn Extrapolator::allows_extrapolation(Self) -> Bool
@@ -309,6 +389,24 @@ pub fn MultiCubicSpline::set_shared_increments(Self) -> Unit raise @base.QlError
 pub struct Parabolic(Unit)
 pub fn Parabolic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
+pub struct QuadraticHelper {
+  // private fields
+}
+pub fn QuadraticHelper::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct QuadraticMinHelper {
+  // private fields
+}
+pub fn QuadraticMinHelper::new(Double, Double, Double, Double, Double, Double) -> Self
+
+#derive(Eq)
+pub(all) enum SectionType {
+  EverywhereConstant
+  ConstantGradient
+  QuadraticMinimum
+  QuadraticMaximum
+}
+
 pub struct TemplateImpl {
   // private fields
 }
@@ -335,4 +433,10 @@ pub(open) trait InterpolationImpl {
   fn primitive(Self, Double) -> Double raise @base.QlError
   fn derivative(Self, Double) -> Double raise @base.QlError
   fn second_derivative(Self, Double) -> Double raise @base.QlError
+}
+
+pub(open) trait SectionHelper {
+  fn value(Self, Double) -> Double
+  fn primitive(Self, Double) -> Double
+  fn f_next(Self) -> Double
 }

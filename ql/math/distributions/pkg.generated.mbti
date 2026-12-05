@@ -17,6 +17,15 @@ pub fn CumulativeNormalDistribution::derivative(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::evaluate(Self, Double) -> Double
 pub fn CumulativeNormalDistribution::new(average? : Double, sigma? : Double) -> Self raise @base.QlError
 
+pub struct GaussianKernel {
+  // private fields
+}
+pub fn GaussianKernel::derivative(Self, Double) -> Double
+pub fn GaussianKernel::evaluate(Self, Double) -> Double
+pub fn GaussianKernel::new(Double, Double) -> Self raise @base.QlError
+pub fn GaussianKernel::primitive(Self, Double) -> Double
+pub impl KernelFunction for GaussianKernel
+
 #alias(InvCumulativeNormalDistribution)
 pub struct InverseCumulativeNormal {
   // private fields
@@ -54,3 +63,6 @@ pub fn NormalDistribution::new(average? : Double, sigma? : Double) -> Self raise
 // Type aliases
 
 // Traits
+pub(open) trait KernelFunction {
+  fn evaluate(Self, Double) -> Double
+}

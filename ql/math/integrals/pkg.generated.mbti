@@ -13,6 +13,13 @@ pub fn si(Double) -> Double
 // Errors
 
 // Types and methods
+pub struct ExpSinhIntegral {
+  // private fields
+}
+pub fn ExpSinhIntegral::integrate(Self, (Double) -> Double raise) -> Double raise
+pub fn ExpSinhIntegral::new(relative_tolerance? : Double, max_refinements? : Int32) -> Self raise @base.QlError
+pub impl Integrator for ExpSinhIntegral
+
 pub struct IntegratorBase {
   // private fields
 }

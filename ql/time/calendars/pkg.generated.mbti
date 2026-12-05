@@ -157,6 +157,26 @@ pub(all) enum CzechRepublicMarket {
   PSE
 }
 
+pub struct Denmark {
+  base : @time.CalendarImplBase
+}
+pub fn Denmark::base(Self) -> @time.CalendarImplBase
+pub fn Denmark::is_business_day(Self, @time.Date) -> Bool
+pub fn Denmark::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Denmark::name(Self) -> String
+pub fn Denmark::new() -> Self
+pub impl @time.CalendarImpl for Denmark
+
+pub struct Finland {
+  base : @time.CalendarImplBase
+}
+pub fn Finland::base(Self) -> @time.CalendarImplBase
+pub fn Finland::is_business_day(Self, @time.Date) -> Bool
+pub fn Finland::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Finland::name(Self) -> String
+pub fn Finland::new() -> Self
+pub impl @time.CalendarImpl for Finland
+
 pub struct France {
   base : @time.CalendarImplBase
   market : FranceMarket
@@ -193,6 +213,16 @@ pub(all) enum GermanyMarket {
   Eurex
   Euwax
 }
+
+pub struct Hungary {
+  base : @time.CalendarImplBase
+}
+pub fn Hungary::base(Self) -> @time.CalendarImplBase
+pub fn Hungary::is_business_day(Self, @time.Date) -> Bool
+pub fn Hungary::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Hungary::name(Self) -> String
+pub fn Hungary::new() -> Self
+pub impl @time.CalendarImpl for Hungary
 
 pub struct Italy {
   base : @time.CalendarImplBase
@@ -247,6 +277,82 @@ pub(all) enum Market {
   Metals
 }
 
+pub struct Mexico {
+  base : @time.CalendarImplBase
+  market : MexicoMarket
+}
+pub fn Mexico::base(Self) -> @time.CalendarImplBase
+pub fn Mexico::is_business_day(Self, @time.Date) -> Bool
+pub fn Mexico::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Mexico::name(Self) -> String
+pub fn Mexico::new(market? : MexicoMarket) -> Self
+pub impl @time.CalendarImpl for Mexico
+
+#derive(Eq)
+pub(all) enum MexicoMarket {
+  BMV
+}
+
+pub struct NewZealand {
+  base : @time.CalendarImplBase
+  market : NewZealandMarket
+}
+pub fn NewZealand::base(Self) -> @time.CalendarImplBase
+pub fn NewZealand::is_business_day(Self, @time.Date) -> Bool
+pub fn NewZealand::is_weekend(Self, @time.Weekday) -> Bool
+pub fn NewZealand::name(Self) -> String
+pub fn NewZealand::new(market? : NewZealandMarket) -> Self
+pub impl @time.CalendarImpl for NewZealand
+
+#derive(Eq)
+pub(all) enum NewZealandMarket {
+  Wellington
+  Auckland
+}
+
+pub struct Norway {
+  base : @time.CalendarImplBase
+}
+pub fn Norway::base(Self) -> @time.CalendarImplBase
+pub fn Norway::is_business_day(Self, @time.Date) -> Bool
+pub fn Norway::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Norway::name(Self) -> String
+pub fn Norway::new() -> Self
+pub impl @time.CalendarImpl for Norway
+
+pub struct Philippines {
+  base : @time.CalendarImplBase
+  market : PhilippinesMarket
+}
+pub fn Philippines::base(Self) -> @time.CalendarImplBase
+pub fn Philippines::is_business_day(Self, @time.Date) -> Bool
+pub fn Philippines::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Philippines::name(Self) -> String
+pub fn Philippines::new(market? : PhilippinesMarket) -> Self
+pub impl @time.CalendarImpl for Philippines
+
+#derive(Eq)
+pub(all) enum PhilippinesMarket {
+  PSE
+}
+
+pub struct Poland {
+  base : @time.CalendarImplBase
+  market : PolandMarket
+}
+pub fn Poland::base(Self) -> @time.CalendarImplBase
+pub fn Poland::is_business_day(Self, @time.Date) -> Bool
+pub fn Poland::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Poland::name(Self) -> String
+pub fn Poland::new(market? : PolandMarket) -> Self
+pub impl @time.CalendarImpl for Poland
+
+#derive(Eq)
+pub(all) enum PolandMarket {
+  Settlement
+  WSE
+}
+
 pub struct Singapore {
   base : @time.CalendarImplBase
 }
@@ -261,6 +367,16 @@ pub impl @time.CalendarImpl for Singapore
 pub(all) enum SingaporeMarket {
   SGX
 }
+
+pub struct Sweden {
+  base : @time.CalendarImplBase
+}
+pub fn Sweden::base(Self) -> @time.CalendarImplBase
+pub fn Sweden::is_business_day(Self, @time.Date) -> Bool
+pub fn Sweden::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Sweden::name(Self) -> String
+pub fn Sweden::new() -> Self
+pub impl @time.CalendarImpl for Sweden
 
 pub struct Switzerland {
   base : @time.CalendarImplBase

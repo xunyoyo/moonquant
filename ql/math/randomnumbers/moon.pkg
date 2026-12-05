@@ -1,4 +1,10 @@
 import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/math",
   "moonbitlang/core/env",
   "xunyoyo/moonquant/ql/base",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

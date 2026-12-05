@@ -11,6 +11,18 @@ pub fn accept_default(&Payoff, @observe.Visitor[&Payoff]) -> Unit raise
 // Errors
 
 // Types and methods
+pub struct GenericEngine[A, R] {
+  node : @observe.Node
+  arguments : A
+  results : R
+}
+pub fn[A, R] GenericEngine::get_arguments(Self[A, R]) -> A
+pub fn[A, R] GenericEngine::get_results(Self[A, R]) -> R
+pub fn[A, R] GenericEngine::new(A, R) -> Self[A, R]
+pub fn[A, R : PricingEngineResults] GenericEngine::reset(Self[A, R]) -> Unit
+pub fn[A, R] GenericEngine::update(Self[A, R]) -> Unit
+pub impl[A, R] @observe.Observable for GenericEngine[A, R]
+
 #alias(Type)
 #derive(Eq)
 pub(all) enum Position {
@@ -28,9 +40,22 @@ pub impl[A, R] @observe.Observable for PricingEngine[A, R]
 // Type aliases
 
 // Traits
+pub(open) trait AbstractPricingEngine : @observe.Observable {
+  fn reset(Self) -> Unit
+  fn calculate(Self) -> Unit raise
+}
+
 pub(open) trait Payoff {
   fn name(Self) -> String
   fn description(Self) -> String
   fn evaluate(Self, Double) -> Double raise
   fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
+}
+
+pub(open) trait PricingEngineArguments {
+  fn validate(Self) -> Unit raise
+}
+
+pub(open) trait PricingEngineResults {
+  fn reset(Self) -> Unit
 }

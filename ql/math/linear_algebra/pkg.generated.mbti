@@ -7,32 +7,72 @@ import {
 }
 
 // Values
+pub fn determinant(Matrix) -> Double raise @base.QlError
+
+pub fn inverse(Matrix) -> Matrix raise @base.QlError
+
 pub fn lmdif(Int32, Int32, FixedArray[Double], FixedArray[Double], Double, Double, Double, Int32, Double, FixedArray[Double], Int32, Double, Int32, @ref.Ref[Int32], @ref.Ref[Int32], FixedArray[Double], Int32, FixedArray[Int32], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], (Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise, ((Int32, Int32, FixedArray[Double], FixedArray[Double], @ref.Ref[Int32]) -> Unit raise)?) -> Unit raise
+
+pub fn outer_product(QlArray, QlArray) -> Matrix raise @base.QlError
+
+pub fn outer_product_from_iter(Iter[Double], Iter[Double]) -> Matrix raise @base.QlError
 
 pub fn qrfac(Int32, Int32, FixedArray[Double], Int32, Int32, FixedArray[Int32], Int32, FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
 
 pub fn qrsolv(Int32, FixedArray[Double], Int32, FixedArray[Int32], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double]) -> Unit
 
+pub fn swap(Matrix, Matrix) -> Unit
+
+pub fn transpose(Matrix) -> Matrix
+
 // Errors
 
 // Types and methods
 type Matrix
+pub fn Matrix::add_assign(Self, Self) -> Unit raise @base.QlError
 pub fn Matrix::add_checked(Self, Self) -> Self raise @base.QlError
+pub fn Matrix::assign(Self, Self) -> Unit
 #alias("_[_]")
 pub fn Matrix::at(Self, (Int32, Int32)) -> Double
+pub fn Matrix::column_iter(Self, Int32) -> Iter[Double] raise @base.QlError
+pub fn Matrix::column_rev_iter(Self, Int32) -> Iter[Double] raise @base.QlError
 pub fn Matrix::columns(Self) -> Int32
 pub fn Matrix::copy(Self) -> Self
+pub fn Matrix::diagonal(Self) -> QlArray
+pub fn Matrix::diagonal_iter(Self) -> Iter[Double]
+pub fn Matrix::div_scalar(Self, Double) -> Self
+pub fn Matrix::div_scalar_assign(Self, Double) -> Unit
+pub fn Matrix::from_iter(Int32, Int32, Iter[Double]) -> Self raise @base.QlError
+pub fn Matrix::from_rows(ArrayView[Array[Double]]) -> Self raise @base.QlError
 pub fn Matrix::get_checked(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn Matrix::is_empty(Self) -> Bool
+pub fn Matrix::iter(Self) -> Iter[Double]
 pub fn Matrix::mul_checked(Self, Self) -> Self raise @base.QlError
+pub fn Matrix::mul_scalar(Self, Double) -> Self
+pub fn Matrix::mul_scalar_assign(Self, Double) -> Unit
+pub fn Matrix::mul_vector(Self, QlArray) -> QlArray raise @base.QlError
 pub fn Matrix::new(Int32, Int32, fill? : Double) -> Self raise @base.QlError
+pub fn Matrix::rev_iter(Self) -> Iter[Double]
+pub fn Matrix::row(Self, Int32) -> MutArrayView[Double] raise @base.QlError
+pub fn Matrix::row_iter(Self, Int32) -> Iter[Double] raise @base.QlError
+pub fn Matrix::row_rev_iter(Self, Int32) -> Iter[Double] raise @base.QlError
 pub fn Matrix::rows(Self) -> Int32
+pub fn Matrix::scalar_mul(Self, Double) -> Self
 #alias("_[_]=_")
 pub fn Matrix::set(Self, (Int32, Int32), Double) -> Unit
 pub fn Matrix::set_checked(Self, Int32, Int32, Double) -> Unit raise @base.QlError
+pub fn Matrix::size1(Self) -> Int32
+pub fn Matrix::size2(Self) -> Int32
+pub fn Matrix::sub_assign(Self, Self) -> Unit raise @base.QlError
 pub fn Matrix::sub_checked(Self, Self) -> Self raise @base.QlError
+pub fn Matrix::swap(Self, Self) -> Unit
+pub fn Matrix::vector_mul(Self, QlArray) -> QlArray raise @base.QlError
 pub impl Add for Matrix
+pub impl Default for Matrix
+pub impl Eq for Matrix
 pub impl Mul for Matrix
 pub impl Neg for Matrix
+pub impl Show for Matrix
 pub impl Sub for Matrix
 
 type QlArray

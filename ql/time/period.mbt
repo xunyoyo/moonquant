@@ -1,11 +1,13 @@
-// Ported from QuantLib v1.44 `ql/time/period.hpp`.
-// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
+// The Period implementation in this supporting file was originally ported
+// from QuantLib v1.44 ql/time/period.hpp and ql/time/period.cpp.
+// Original copyright notices are retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2004, 2005, 2006, 2007, 2008 Ferdinando Ametrano
 // Copyright (C) 2006 Katiuscia Manzoni
 // Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
 // Copyright (C) 2003, 2004, 2005, 2006, 2007 StatPro Italia srl
 //
-// Ported from QuantLib v1.44 ql/time/period.cpp.
+// Existing Period operations were originally ported from
+// QuantLib v1.44 ql/time/period.cpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2004, 2005, 2006, 2007, 2008, 2014 Ferdinando Ametrano
 // Copyright (C) 2006 Katiuscia Manzoni
@@ -13,21 +15,6 @@
 // Copyright (C) 2003, 2004, 2005, 2006, 2008 StatPro Italia srl
 // Copyright (C) 2014 Paolo Mazzocchi
 //
-// Ported from QuantLib v1.44 `ql/time/timeunit.hpp`.
-// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
-// Copyright (C) 2004, 2005, 2006, 2007 Ferdinando Ametrano
-// Copyright (C) 2006 Katiuscia Manzoni
-// Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
-// Copyright (C) 2003, 2004, 2005, 2006 StatPro Italia srl
-
-///|
-#derive(Eq, Debug)
-pub(all) enum TimeUnit {
-  Days
-  Weeks
-  Months
-  Years
-}
 
 ///|
 #derive(Debug)
@@ -56,13 +43,14 @@ pub impl Eq for Period with fn equal(self, other) {
 }
 
 ///|
-fn Period::day_bounds(self : Period) -> (Int64, Int64) {
+fn Period::day_bounds(self : Period) -> (Int64, Int64) raise @base.QlError {
   let length = self.length.to_int64()
   let (shortest, longest) = match self.units {
     Days => (length, length)
     Weeks => (7L * length, 7L * length)
     Months => (28L * length, 31L * length)
     Years => (365L * length, 366L * length)
+    _ => @base.ql_fail("unknown time unit (\{self.units.to_int()})")
   }
   if length < 0L {
     (longest, shortest)
@@ -88,6 +76,13 @@ pub fn Period::equal_checked(
           @base.ql_fail("undecidable comparison between periods")
         }
       }
+      (left_unit, right_unit) if left_unit != right_unit &&
+        (left_unit.is_intraday() || right_unit.is_intraday()) =>
+        if left_unit.is_intraday() {
+          @base.ql_fail("unknown time unit (\{left_unit.to_int()})")
+        } else {
+          @base.ql_fail("unknown time unit (\{right_unit.to_int()})")
+        }
       _ => ()
     }
   }
@@ -107,4 +102,45 @@ pub fn Period::length(self : Period) -> Int32 {
 ///|
 pub fn Period::units(self : Period) -> TimeUnit {
   self.units
+}
+
+///|
+/// Formats a period using QuantLib's short-period stream representation.
+/// Raises for milliseconds and microseconds.
+pub fn Period::format_short(self : Period) -> String raise @base.QlError {
+  let length = self.length
+  match self.units {
+    Hours => "\{length}h"
+    Minutes => "\{length}m"
+    Seconds => "\{length}s"
+    Days => "\{length}D"
+    Weeks => "\{length}W"
+    Months => "\{length}M"
+    Years => "\{length}Y"
+    Milliseconds | Microseconds =>
+      @base.ql_fail("unknown time unit (\{self.units.to_int()})")
+  }
+}
+
+///|
+fn TimeUnit::to_int(self : TimeUnit) -> Int32 {
+  match self {
+    Days => 0
+    Weeks => 1
+    Months => 2
+    Years => 3
+    Hours => 4
+    Minutes => 5
+    Seconds => 6
+    Milliseconds => 7
+    Microseconds => 8
+  }
+}
+
+///|
+fn TimeUnit::is_intraday(self : TimeUnit) -> Bool {
+  match self {
+    Hours | Minutes | Seconds | Milliseconds | Microseconds => true
+    _ => false
+  }
 }

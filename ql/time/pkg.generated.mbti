@@ -7,10 +7,41 @@ import {
 }
 
 // Values
+pub let fri : Weekday
+
+pub fn long_weekday(Weekday) -> LongWeekdayHolder
+
+pub let mon : Weekday
+
+pub let sat : Weekday
+
+pub fn short_weekday(Weekday) -> ShortWeekdayHolder
+
+pub fn shortest_weekday(Weekday) -> ShortestWeekdayHolder
+
+pub let sun : Weekday
+
+pub let thu : Weekday
+
+pub let tue : Weekday
+
+pub let wed : Weekday
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BusinessDayConvention {
+  Following
+  ModifiedFollowing
+  Preceding
+  ModifiedPreceding
+  Unadjusted
+  HalfMonthModifiedFollowing
+  Nearest
+}
+pub impl Show for BusinessDayConvention
+
 #derive(Compare, Eq, @debug.Debug)
 type Date
 pub fn Date::add_days(Self, Int32) -> Self raise @base.QlError
@@ -24,13 +55,65 @@ pub fn Date::sub_days(Self, Int32) -> Self raise @base.QlError
 pub fn Date::year(Self) -> Int32
 pub fn Date::year_month_day(Self) -> (Int32, Int32, Int32)
 
+#alias(Rule)
+#derive(Eq, @debug.Debug)
+pub(all) enum DateGeneration {
+  Backward
+  Forward
+  Zero
+  ThirdWednesday
+  ThirdWednesdayInclusive
+  Twentieth
+  TwentiethIMM
+  OldCDS
+  CDS
+  CDS2015
+}
+pub impl Show for DateGeneration
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Frequency {
+  NoFrequency
+  Once
+  Annual
+  Semiannual
+  EveryFourthMonth
+  Quarterly
+  Bimonthly
+  Monthly
+  EveryFourthWeek
+  Biweekly
+  Weekly
+  Daily
+  OtherFrequency
+}
+pub fn Frequency::from_int(Int32) -> Self raise @base.QlError
+pub fn Frequency::to_int(Self) -> Int32
+pub impl Show for Frequency
+
+pub(all) struct LongWeekdayHolder {
+  mut d : Weekday
+}
+pub impl Show for LongWeekdayHolder
+
 #derive(@debug.Debug)
 type Period
 pub fn Period::equal_checked(Self, Self) -> Bool raise @base.QlError
+pub fn Period::format_short(Self) -> String raise @base.QlError
 pub fn Period::length(Self) -> Int32
 pub fn Period::new(Int32, TimeUnit) -> Self
 pub fn Period::units(Self) -> TimeUnit
 pub impl Eq for Period
+
+pub(all) struct ShortWeekdayHolder {
+  mut d : Weekday
+}
+pub impl Show for ShortWeekdayHolder
+
+pub(all) struct ShortestWeekdayHolder {
+  mut d : Weekday
+}
+pub impl Show for ShortestWeekdayHolder
 
 #derive(Eq, @debug.Debug)
 pub(all) enum TimeUnit {
@@ -38,7 +121,27 @@ pub(all) enum TimeUnit {
   Weeks
   Months
   Years
+  Hours
+  Minutes
+  Seconds
+  Milliseconds
+  Microseconds
 }
+pub impl Show for TimeUnit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Weekday {
+  Sunday
+  Monday
+  Tuesday
+  Wednesday
+  Thursday
+  Friday
+  Saturday
+}
+pub fn Weekday::from_int(Int32) -> Self raise @base.QlError
+pub fn Weekday::to_int(Self) -> Int32
+pub impl Show for Weekday
 
 // Type aliases
 

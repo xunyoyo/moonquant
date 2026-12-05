@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/complex"
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub struct Complex {
+  // private fields
+}
+pub fn Complex::abs(Self) -> Double
+pub fn Complex::add_real(Self, Double) -> Self
+pub fn Complex::arg(Self) -> Double
+pub fn Complex::conj(Self) -> Self
+pub fn Complex::cos(Self) -> Self
+pub fn Complex::cosh(Self) -> Self
+pub fn Complex::div_real(Self, Double) -> Self
+pub fn Complex::exp(Self) -> Self
+pub fn Complex::imag(Self) -> Double
+pub fn Complex::log(Self) -> Self
+pub fn Complex::log10(Self) -> Self
+pub fn Complex::mul_real(Self, Double) -> Self
+pub fn Complex::new(Double, imag? : Double) -> Self
+pub fn Complex::norm(Self) -> Double
+pub fn Complex::polar(Double, theta? : Double) -> Self
+pub fn Complex::pow(Self, Self) -> Self
+pub fn Complex::pow_real(Self, Double) -> Self
+pub fn Complex::real(Self) -> Double
+pub fn Complex::real_div(Double, Self) -> Self
+pub fn Complex::real_sub(Double, Self) -> Self
+pub fn Complex::sin(Self) -> Self
+pub fn Complex::sinh(Self) -> Self
+pub fn Complex::sqrt(Self) -> Self
+pub fn Complex::sub_real(Self, Double) -> Self
+pub fn Complex::tan(Self) -> Self
+pub fn Complex::tanh(Self) -> Self
+pub impl Add for Complex
+pub impl Div for Complex
+pub impl Mul for Complex
+pub impl Neg for Complex
+pub impl Show for Complex
+pub impl Sub for Complex
+
+// Type aliases
+
+// Traits

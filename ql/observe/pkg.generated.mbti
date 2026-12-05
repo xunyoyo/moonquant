@@ -78,6 +78,14 @@ pub fn Settings::node() -> Node
 pub fn Settings::reset_evaluation_date() -> Unit
 pub fn Settings::set(evaluation_date? : @time.Date?, include_reference_date_events? : Bool, include_todays_cash_flows? : Bool?, enforces_todays_historic_fixings? : Bool) -> Unit
 
+pub struct SimpleEvent {
+  event_date : @time.Date
+  event_node : Node
+}
+pub fn SimpleEvent::new(@time.Date) -> Self
+pub impl Event for SimpleEvent
+pub impl Observable for SimpleEvent
+
 pub struct Visitor[T] {
   visit : (T) -> Unit raise
 }
@@ -87,6 +95,12 @@ pub fn[T] Visitor::new((T) -> Unit raise) -> Self[T]
 
 // Traits
 pub(open) trait AcyclicVisitor {
+}
+
+pub(open) trait Event : Observable {
+  fn date(Self) -> @time.Date
+  fn has_occurred(Self, ref_date? : @time.Date, include_ref_date? : Bool?) -> Bool raise @base.QlError = _
+  fn accept(Self, Visitor[&Event]) -> Unit raise = _
 }
 
 pub(open) trait Observable {

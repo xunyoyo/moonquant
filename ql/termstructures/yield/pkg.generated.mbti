@@ -4,8 +4,10 @@ package "xunyoyo/moonquant/ql/termstructures/yield"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -16,12 +18,48 @@ import {
 // Types and methods
 type FlatForward
 pub fn FlatForward::calculation_count(Self) -> UInt64
-pub fn FlatForward::discount(Self, @time.Date) -> Double raise @base.QlError
-pub fn FlatForward::new(@time.Date, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn FlatForward::compounding(Self) -> @curvebase.Compounding
+pub fn FlatForward::compounding_frequency(Self) -> @time.Frequency
+pub fn FlatForward::discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn FlatForward::new(@time.Date, @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
 pub fn FlatForward::time_from_reference(Self, @time.Date) -> Double
+pub fn FlatForward::update(Self) -> Unit
+pub fn FlatForward::with_rate(@time.Date, Double, @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn FlatForward::with_settlement_days(Int32, @time.Calendar, @observe.Handle[&@quotes.Quote], @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn FlatForward::with_settlement_days_rate(Int32, @time.Calendar, Double, @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
 pub impl @curvebase.TermStructure for FlatForward
+pub impl @observe.LazyObjectBehavior for FlatForward
 pub impl @observe.Observable for FlatForward
 pub impl YieldTermStructure for FlatForward
+
+#alias(DiscountCurve)
+pub struct InterpolatedDiscountCurve {
+  // private fields
+}
+pub fn InterpolatedDiscountCurve::data(Self) -> Array[Double]
+pub fn InterpolatedDiscountCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedDiscountCurve::discounts(Self) -> Array[Double]
+pub fn InterpolatedDiscountCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDiscountCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedDiscountCurve::times(Self) -> Array[Double]
+pub fn InterpolatedDiscountCurve::with_calendar_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @time.Calendar, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDiscountCurve::with_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for InterpolatedDiscountCurve
+pub impl @observe.Observable for InterpolatedDiscountCurve
+pub impl YieldTermStructure for InterpolatedDiscountCurve
+
+pub struct InterpolatedDiscountCurveBase {
+  // private fields
+}
+pub fn InterpolatedDiscountCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedDiscountCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedDiscountCurveBase::discount_impl(Self, Double) -> Double raise @base.QlError
+pub fn InterpolatedDiscountCurveBase::initialize(Self) -> Unit raise @base.QlError
+pub fn InterpolatedDiscountCurveBase::new(day_counter? : @time.DayCounter, interpolator? : @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedDiscountCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedDiscountCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDiscountCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDiscountCurveBase::yield_base(Self) -> YieldTermStructureBase
 
 pub struct YieldTermStructureBase {
   // private fields
@@ -33,12 +71,21 @@ pub fn YieldTermStructureBase::update_jumps(Self, @time.Date) -> Unit raise @bas
 pub fn YieldTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn YieldTermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
+pub struct ZeroYieldStructureBase {
+  // private fields
+}
+pub fn ZeroYieldStructureBase::new(day_counter? : @time.DayCounter) -> Self
+pub fn ZeroYieldStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn ZeroYieldStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn ZeroYieldStructureBase::yield_base(Self) -> YieldTermStructureBase
+
 // Type aliases
 
 // Traits
 pub(open) trait YieldTermStructure : @curvebase.TermStructure {
   fn yield_base(Self) -> YieldTermStructureBase
-  fn discount_impl(Self, Double) -> Double raise @base.QlError
+  fn zero_yield_impl(Self, Double) -> Double raise @base.QlError = _
+  fn discount_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn discount_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn zero_rate_date(Self, @time.Date, @time.DayCounter, @curvebase.Compounding, frequency? : @time.Frequency, extrapolate? : Bool) -> @curvebase.InterestRate raise @base.QlError = _
@@ -49,4 +96,8 @@ pub(open) trait YieldTermStructure : @curvebase.TermStructure {
   fn jump_dates(Self) -> Array[@time.Date] = _
   fn jump_times(Self) -> Array[Double] raise @base.QlError = _
   fn update(Self) -> Unit = _
+}
+
+pub(open) trait ZeroYieldStructure : YieldTermStructure {
+  fn zero_base(Self) -> ZeroYieldStructureBase
 }

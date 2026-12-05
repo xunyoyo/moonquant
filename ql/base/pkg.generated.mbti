@@ -66,9 +66,17 @@ pub const QL_MIN_POSITIVE_REAL : Double = 2.2250738585072014e-308
 
 pub const QL_MIN_REAL : Double = -1.7976931348623157e308
 
+pub fn[T] checknull(T) -> NullChecker[T]
+
 pub fn[T : QlNull + Eq] is_null(T) -> Bool
 
 pub fn[T : QlNull] null() -> T
+
+pub fn ordinal(Int32) -> OrdinalHolder
+
+pub fn percent(Double) -> PercentHolder
+
+pub fn[T] power_of_two(T) -> PowerOfTwoHolder[T]
 
 pub fn ql_assert(Bool, String) -> Unit raise QlError
 
@@ -77,6 +85,12 @@ pub fn ql_ensure(Bool, String) -> Unit raise QlError
 pub fn[T] ql_fail(String) -> T raise QlError
 
 pub fn ql_require(Bool, String) -> Unit raise QlError
+
+pub fn rate(Double) -> PercentHolder
+
+pub fn[T] sequence(ArrayView[T]) -> SequenceHolder[T]
+
+pub fn volatility(Double) -> PercentHolder
 
 // Errors
 #derive(@debug.Debug)
@@ -89,8 +103,34 @@ pub suberror QlError {
 pub fn QlError::message(Self) -> String
 
 // Types and methods
+pub struct NullChecker[T] {
+  value : T
+}
+pub impl[T : QlNull + Eq + Show] Show for NullChecker[T]
+
+pub struct OrdinalHolder {
+  n : Int32
+}
+pub impl Show for OrdinalHolder
+
+pub struct PercentHolder {
+  value : Double
+}
+pub fn PercentHolder::format(Self, precision? : Int32, width? : Int32) -> String
+pub impl Show for PercentHolder
+
+pub struct PowerOfTwoHolder[T] {
+  n : T
+}
+pub impl[T : QlNull + Eq + Default + Shl + Shr + Show] Show for PowerOfTwoHolder[T]
+
 pub(all) struct Protection {
 }
+
+pub struct SequenceHolder[T] {
+  values : ArrayView[T]
+}
+pub impl[T : Show] Show for SequenceHolder[T]
 
 #derive(Eq)
 pub(all) enum Side {

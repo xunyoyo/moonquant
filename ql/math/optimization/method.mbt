@@ -6,5 +6,5 @@
 
 ///|
 pub(open) trait OptimizationMethod {
-  fn minimize(Self, Problem, EndCriteria) -> Type raise @base.QlError
+  fn minimize(Self, Problem, EndCriteria) -> Type raise
 }

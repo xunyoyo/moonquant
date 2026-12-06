@@ -1,4 +1,4 @@
-// 移植自 QuantLib v1.44 的 problem.hpp 和 problem.cpp。该单元尚未登记入来源台账，暂用普通注释。
+// Ported from QuantLib v1.44 ql/math/optimization/problem.hpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2007 Ferdinando Ametrano
 // Copyright (C) 2007 François du Vignaud
@@ -49,7 +49,7 @@ pub fn Problem::reset(self : Problem) -> Unit {
 pub fn Problem::value(
   self : Problem,
   x : @linear_algebra.QlArray,
-) -> Double raise @base.QlError {
+) -> Double raise {
   self.function_evaluation += 1
   self.cost_function.value(x)
 }
@@ -58,7 +58,7 @@ pub fn Problem::value(
 pub fn Problem::values(
   self : Problem,
   x : @linear_algebra.QlArray,
-) -> @linear_algebra.QlArray raise @base.QlError {
+) -> @linear_algebra.QlArray raise {
   self.function_evaluation += 1
   self.cost_function.values(x).copy()
 }
@@ -68,7 +68,7 @@ pub fn Problem::values(
 pub fn Problem::gradient(
   self : Problem,
   x : @linear_algebra.QlArray,
-) -> Array[Double] raise @base.QlError {
+) -> Array[Double] raise {
   self.gradient_evaluation += 1
   let gradient = @linear_algebra.QlArray::new(x.length())
   self.cost_function.gradient(gradient, x)
@@ -80,7 +80,7 @@ pub fn Problem::gradient(
 pub fn Problem::value_and_gradient(
   self : Problem,
   x : @linear_algebra.QlArray,
-) -> (Double, Array[Double]) raise @base.QlError {
+) -> (Double, Array[Double]) raise {
   self.function_evaluation += 1
   self.gradient_evaluation += 1
   let gradient = @linear_algebra.QlArray::new(x.length())

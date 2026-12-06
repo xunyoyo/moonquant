@@ -4,18 +4,37 @@ package "xunyoyo/moonquant/ql/cashflows/core"
 import {
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
 pub fn[T : Coupon] coupon_cast(T) -> &Coupon
+
+pub fn dividend_vector(ArrayView[@time.Date], ArrayView[Double]) -> Array[&Dividend] raise @base.QlError
 
 pub fn earlier_than_cash_flow(&CashFlow, &CashFlow) -> Bool
 
 // Errors
 
 // Types and methods
+pub struct AmortizingPayment {
+  cashflow : CashFlowBase
+  amount_ : Double
+  date_ : @time.Date
+}
+pub fn AmortizingPayment::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn AmortizingPayment::accept_simple_cash_flow(Self, @observe.Visitor[SimpleCashFlow]) -> Unit raise
+pub fn AmortizingPayment::amount(Self) -> Double
+pub fn AmortizingPayment::date(Self) -> @time.Date
+pub fn AmortizingPayment::new(Double, @time.Date) -> Self raise @base.QlError
+pub impl CashFlow for AmortizingPayment
+pub impl @observe.Event for AmortizingPayment
+pub impl @observe.LazyObjectBehavior for AmortizingPayment
+pub impl @observe.Observable for AmortizingPayment
+
 pub struct CashFlowBase {
   lazy_base : @observe.LazyObjectBase
   ex_coupon_date : @time.Date
@@ -53,12 +72,138 @@ pub(all) enum DurationType {
 }
 pub impl Show for DurationType
 
+pub struct FixedDividend {
+  cashflow : CashFlowBase
+  amount_ : Double
+  date_ : @time.Date
+}
+pub fn FixedDividend::accept(Self, @observe.Visitor[&Dividend]) -> Unit raise
+pub fn FixedDividend::amount(Self) -> Double
+pub fn FixedDividend::amount_for(Self, Double) -> Double
+pub fn FixedDividend::date(Self) -> @time.Date
+pub fn FixedDividend::new(Double, @time.Date) -> Self
+pub impl CashFlow for FixedDividend
+pub impl Dividend for FixedDividend
+pub impl @observe.Event for FixedDividend
+pub impl @observe.LazyObjectBehavior for FixedDividend
+pub impl @observe.Observable for FixedDividend
+
+pub struct FixedRateCoupon {
+  coupon : CouponBase
+  rate_ : @curvebase.InterestRate
+  mut amount_ : Double
+}
+pub fn FixedRateCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FixedRateCoupon::accrued_amount(Self, @time.Date) -> Double raise @base.QlError
+pub fn FixedRateCoupon::amount(Self) -> Double raise @base.QlError
+pub fn FixedRateCoupon::day_counter(Self) -> @time.DayCounter
+pub fn FixedRateCoupon::interest_rate(Self) -> @curvebase.InterestRate
+pub fn FixedRateCoupon::new(@time.Date, Double, Double, @time.DayCounter, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self raise @base.QlError
+pub fn FixedRateCoupon::rate(Self) -> Double
+pub fn FixedRateCoupon::with_interest_rate(@time.Date, Double, @curvebase.InterestRate, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self
+pub impl CashFlow for FixedRateCoupon
+pub impl Coupon for FixedRateCoupon
+pub impl @observe.Event for FixedRateCoupon
+pub impl @observe.LazyObjectBehavior for FixedRateCoupon
+pub impl @observe.Observable for FixedRateCoupon
+
+pub struct FixedRateLeg {
+  schedule : @schedules.Schedule
+  mut notionals : Array[Double]
+  mut rates : Array[@curvebase.InterestRate]
+  mut first_period_day_counter : @time.DayCounter
+  mut last_period_day_counter : @time.DayCounter
+  mut payment_calendar : @time.Calendar
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut payment_lag : Int32
+  mut ex_coupon_period : @time.Period
+  mut ex_coupon_calendar : @time.Calendar
+  mut ex_coupon_adjustment : @time.BusinessDayConvention
+  mut ex_coupon_end_of_month : Bool
+}
+pub fn FixedRateLeg::build(Self) -> Array[&CashFlow] raise @base.QlError
+pub fn FixedRateLeg::new(@schedules.Schedule) -> Self
+pub fn FixedRateLeg::with_coupon_rate(Self, Double, @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn FixedRateLeg::with_coupon_rates(Self, Array[Double], @time.DayCounter, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn FixedRateLeg::with_ex_coupon_period(Self, @time.Period, @time.Calendar, @time.BusinessDayConvention, end_of_month? : Bool) -> Self
+pub fn FixedRateLeg::with_first_period_day_counter(Self, @time.DayCounter) -> Self
+pub fn FixedRateLeg::with_interest_rate(Self, @curvebase.InterestRate) -> Self
+pub fn FixedRateLeg::with_interest_rates(Self, Array[@curvebase.InterestRate]) -> Self
+pub fn FixedRateLeg::with_last_period_day_counter(Self, @time.DayCounter) -> Self
+pub fn FixedRateLeg::with_notional(Self, Double) -> Self
+pub fn FixedRateLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn FixedRateLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn FixedRateLeg::with_payment_calendar(Self, @time.Calendar) -> Self
+pub fn FixedRateLeg::with_payment_lag(Self, Int32) -> Self
+
+pub struct FractionalDividend {
+  cashflow : CashFlowBase
+  rate_ : Double
+  nominal_ : Double
+  date_ : @time.Date
+}
+pub fn FractionalDividend::accept(Self, @observe.Visitor[&Dividend]) -> Unit raise
+pub fn FractionalDividend::amount(Self) -> Double raise @base.QlError
+pub fn FractionalDividend::amount_for(Self, Double) -> Double
+pub fn FractionalDividend::date(Self) -> @time.Date
+pub fn FractionalDividend::new(Double, @time.Date) -> Self
+pub fn FractionalDividend::nominal(Self) -> Double
+pub fn FractionalDividend::rate(Self) -> Double
+pub fn FractionalDividend::with_nominal(Double, Double, @time.Date) -> Self
+pub impl CashFlow for FractionalDividend
+pub impl Dividend for FractionalDividend
+pub impl @observe.Event for FractionalDividend
+pub impl @observe.LazyObjectBehavior for FractionalDividend
+pub impl @observe.Observable for FractionalDividend
+
+pub struct IndexedCashFlow {
+  cashflow : CashFlowBase
+  mut amount_ : Double
+  notional_ : Double
+  index_ : &@curvebase.Index
+  base_date : @time.Date
+  fixing_date_ : @time.Date
+  payment_date : @time.Date
+  growth_only : Bool
+  overrides : &IndexedCashFlowOverrides?
+}
+pub fn IndexedCashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn IndexedCashFlow::amount(Self) -> Double raise @base.QlError
+pub fn IndexedCashFlow::base_date(Self) -> @time.Date
+pub fn IndexedCashFlow::base_fixing(Self) -> Double raise @base.QlError
+pub fn IndexedCashFlow::date(Self) -> @time.Date
+pub fn IndexedCashFlow::fixing_date(Self) -> @time.Date
+pub fn IndexedCashFlow::growth_only(Self) -> Bool
+pub fn IndexedCashFlow::index(Self) -> &@curvebase.Index
+pub fn IndexedCashFlow::index_fixing(Self) -> Double raise @base.QlError
+pub fn IndexedCashFlow::new(Double, &@curvebase.Index, @time.Date, @time.Date, @time.Date, growth_only? : Bool, overrides? : &IndexedCashFlowOverrides) -> Self raise @base.QlError
+pub fn IndexedCashFlow::notional(Self) -> Double
+pub impl CashFlow for IndexedCashFlow
+pub impl @observe.Event for IndexedCashFlow
+pub impl @observe.LazyObjectBehavior for IndexedCashFlow
+pub impl @observe.Observable for IndexedCashFlow
+
 #alias(Type)
 #derive(Eq)
 pub(all) enum RateAveraging {
   Simple
   Compound
 }
+
+pub struct Redemption {
+  cashflow : CashFlowBase
+  amount_ : Double
+  date_ : @time.Date
+}
+pub fn Redemption::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn Redemption::accept_simple_cash_flow(Self, @observe.Visitor[SimpleCashFlow]) -> Unit raise
+pub fn Redemption::amount(Self) -> Double
+pub fn Redemption::date(Self) -> @time.Date
+pub fn Redemption::new(Double, @time.Date) -> Self raise @base.QlError
+pub impl CashFlow for Redemption
+pub impl @observe.Event for Redemption
+pub impl @observe.LazyObjectBehavior for Redemption
+pub impl @observe.Observable for Redemption
 
 pub struct Replication {
 }
@@ -70,6 +215,20 @@ pub(all) enum ReplicationType {
   Super
 }
 pub impl Show for ReplicationType
+
+pub struct SimpleCashFlow {
+  cashflow : CashFlowBase
+  amount_ : Double
+  date_ : @time.Date
+}
+pub fn SimpleCashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn SimpleCashFlow::amount(Self) -> Double
+pub fn SimpleCashFlow::date(Self) -> @time.Date
+pub fn SimpleCashFlow::new(Double, @time.Date) -> Self raise @base.QlError
+pub impl CashFlow for SimpleCashFlow
+pub impl @observe.Event for SimpleCashFlow
+pub impl @observe.LazyObjectBehavior for SimpleCashFlow
+pub impl @observe.Observable for SimpleCashFlow
 
 pub struct TimeBasket {
   values : @sorted_map.SortedMap[@time.Date, Double]
@@ -123,4 +282,17 @@ pub(open) trait Coupon : CashFlow {
   fn rate(Self) -> Double raise @base.QlError
   fn day_counter(Self) -> @time.DayCounter
   fn accrued_amount(Self, @time.Date) -> Double raise @base.QlError
+}
+
+pub(open) trait Dividend : CashFlow {
+  fn date(Self) -> @time.Date
+  fn amount_for(Self, Double) -> Double
+  fn accept_dividend(Self, @observe.Visitor[&Dividend]) -> Unit raise = _
+}
+
+pub(open) trait IndexedCashFlowOverrides {
+  fn notional(Self, IndexedCashFlow) -> Double = _
+  fn base_date(Self, IndexedCashFlow) -> @time.Date = _
+  fn base_fixing(Self, IndexedCashFlow) -> Double raise @base.QlError = _
+  fn index_fixing(Self, IndexedCashFlow) -> Double raise @base.QlError = _
 }

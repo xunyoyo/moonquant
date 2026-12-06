@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/math/optimization"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
 }
 
 // Values
@@ -12,6 +13,33 @@ pub fn sphere_cylinder_optimizer_closest(Double, Double, Double, Double, Double,
 // Errors
 
 // Types and methods
+pub struct BoundaryConstraint {
+  // private fields
+}
+pub fn BoundaryConstraint::new(Double, Double) -> Constraint
+
+pub struct CompositeConstraint {
+  // private fields
+}
+pub fn CompositeConstraint::new(Constraint, Constraint) -> Constraint
+
+pub struct Constraint {
+  // private fields
+}
+pub fn Constraint::empty(Self) -> Bool
+pub fn Constraint::lower_bound(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn Constraint::new(implementation? : &ConstraintImpl) -> Self
+pub fn Constraint::test_parameters(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError
+pub fn Constraint::update(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double) -> Double raise @base.QlError
+pub fn Constraint::upper_bound(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+
+pub struct CostFunctionView {
+  // private fields
+}
+pub fn CostFunctionView::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn CostFunctionView::values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub impl CostFunction for CostFunctionView
+
 pub struct EndCriteria {
   // private fields
 }
@@ -28,6 +56,54 @@ pub fn EndCriteria::max_stationary_state_iterations(Self) -> Int32
 pub fn EndCriteria::new(Int32, Int32, Double, Double, Double) -> Self raise @base.QlError
 pub fn EndCriteria::root_epsilon(Self) -> Double
 pub fn EndCriteria::succeeded(Type) -> Bool
+
+pub struct NoConstraint(Unit)
+pub fn NoConstraint::new() -> Constraint
+
+pub struct NonhomogeneousBoundaryConstraint {
+  // private fields
+}
+pub fn NonhomogeneousBoundaryConstraint::new(@linear_algebra.QlArray, @linear_algebra.QlArray) -> Constraint raise @base.QlError
+
+pub struct PositiveConstraint(Unit)
+pub fn PositiveConstraint::new() -> Constraint
+
+pub struct Problem {
+  // private fields
+}
+pub fn Problem::constraint(Self) -> Constraint
+pub fn Problem::cost_function(Self) -> CostFunctionView
+pub fn Problem::current_value(Self) -> @linear_algebra.QlArray
+pub fn Problem::function_evaluation(Self) -> Int32
+pub fn Problem::function_value(Self) -> Double
+pub fn Problem::gradient(Self, @linear_algebra.QlArray) -> Array[Double] raise @base.QlError
+pub fn Problem::gradient_evaluation(Self) -> Int32
+pub fn Problem::gradient_norm_value(Self) -> Double
+pub fn Problem::new(&CostFunction, Constraint, initial_value? : @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn Problem::reset(Self) -> Unit
+pub fn Problem::set_current_value(Self, @linear_algebra.QlArray) -> Unit
+pub fn Problem::set_function_value(Self, Double) -> Unit
+pub fn Problem::set_gradient_norm_value(Self, Double) -> Unit
+pub fn Problem::value(Self, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn Problem::value_and_gradient(Self, @linear_algebra.QlArray) -> (Double, Array[Double]) raise @base.QlError
+pub fn Problem::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+
+pub struct ProjectionBase {
+  // private fields
+}
+pub fn ProjectionBase::actual_parameters(Self) -> @linear_algebra.QlArray
+pub fn ProjectionBase::fix_parameters(Self) -> Array[Bool]
+pub fn ProjectionBase::fixed_parameters(Self) -> @linear_algebra.QlArray
+pub fn ProjectionBase::map_free_parameters(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn ProjectionBase::new(@linear_algebra.QlArray, fix_parameters? : ArrayView[Bool]) -> Self raise @base.QlError
+pub fn ProjectionBase::number_of_free_parameters(Self) -> Int32
+pub impl Projection for ProjectionBase
+
+pub struct SimpleCostFunction {
+  // private fields
+}
+pub fn SimpleCostFunction::new((@linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError) -> Self
+pub impl CostFunction for SimpleCostFunction
 
 pub struct SphereCylinderOptimizer {
   // private fields
@@ -52,3 +128,33 @@ pub impl Show for Type
 // Type aliases
 
 // Traits
+pub(open) trait ConstraintImpl {
+  fn is_satisfied(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError
+  fn upper_bound(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn lower_bound(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+}
+
+pub(open) trait CostFunction {
+  fn value(Self, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+  fn values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError = _
+  fn value_and_gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+  fn jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> Unit raise @base.QlError = _
+  fn values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn finite_difference_epsilon(Self) -> Double = _
+}
+
+pub(open) trait OptimizationMethod {
+  fn minimize(Self, Problem, EndCriteria) -> Type raise @base.QlError
+}
+
+pub(open) trait ParametersTransformation {
+  fn direct(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn inverse(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+}
+
+pub(open) trait Projection {
+  fn base(Self) -> ProjectionBase
+  fn project(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn include(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+}

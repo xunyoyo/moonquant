@@ -120,18 +120,18 @@ fn interpolation_2d_axis_contains(
 /// The protected virtual implementation interface, with defaults supplied by the grid.
 pub(open) trait Interpolation2DImpl {
   fn base(Self) -> Template2DImpl
-  fn calculate(Self) -> Unit raise @base.QlError
-  fn value(Self, Double, Double) -> Double raise @base.QlError
-  fn x_min(Self) -> Double = _
-  fn x_max(Self) -> Double = _
-  fn y_min(Self) -> Double = _
-  fn y_max(Self) -> Double = _
-  fn x_values(Self) -> Array[Double] = _
-  fn y_values(Self) -> Array[Double] = _
-  fn z_data(Self) -> @linear_algebra.Matrix = _
-  fn locate_x(Self, Double) -> Int32 = _
-  fn locate_y(Self, Double) -> Int32 = _
-  fn is_in_range(Self, Double, Double) -> Bool = _
+  fn calculate(Self) -> Unit raise
+  fn value(Self, Double, Double) -> Double raise
+  fn x_min(Self) -> Double raise @base.QlError = _
+  fn x_max(Self) -> Double raise @base.QlError = _
+  fn y_min(Self) -> Double raise @base.QlError = _
+  fn y_max(Self) -> Double raise @base.QlError = _
+  fn x_values(Self) -> Array[Double] raise @base.QlError = _
+  fn y_values(Self) -> Array[Double] raise @base.QlError = _
+  fn z_data(Self) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn locate_x(Self, Double) -> Int32 raise @base.QlError = _
+  fn locate_y(Self, Double) -> Int32 raise @base.QlError = _
+  fn is_in_range(Self, Double, Double) -> Bool raise @base.QlError = _
 }
 
 ///|
@@ -235,7 +235,7 @@ pub fn Interpolation2D::call(
   x : Double,
   y : Double,
   allow_extrapolation~ : Bool = false,
-) -> Double raise @base.QlError {
+) -> Double raise {
   self.check_range(x, y, allow_extrapolation)
   self.required_implementation().value(x, y)
 }
@@ -334,8 +334,6 @@ pub fn Interpolation2D::is_in_range(
 }
 
 ///|
-pub fn Interpolation2D::update(
-  self : Interpolation2D,
-) -> Unit raise @base.QlError {
+pub fn Interpolation2D::update(self : Interpolation2D) -> Unit raise {
   self.required_implementation().calculate()
 }

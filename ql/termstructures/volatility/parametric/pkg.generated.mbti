@@ -2,7 +2,11 @@
 package "xunyoyo/moonquant/ql/termstructures/volatility/parametric"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/termstructures/volatility",
 }
 
@@ -28,7 +32,65 @@ pub fn validate_sabr_parameters(Double, Double, Double, Double) -> Unit raise @b
 // Errors
 
 // Types and methods
+pub(all) struct XABRCoeffHolder {
+  model : &XABRModel
+  mut expiry_time : Double
+  forward : @ref.Ref[Double]
+  parameters : @linear_algebra.QlArray
+  parameter_is_fixed : Array[Bool]
+  mut weights : @linear_algebra.QlArray
+  mut error : Double
+  mut max_error : Double
+  mut end_criteria : @optimization.Type
+  mut model_instance : &XABRModelInstance
+  mut add_parameters : @linear_algebra.QlArray
+}
+pub fn XABRCoeffHolder::new(&XABRModel, Double, @ref.Ref[Double], @linear_algebra.QlArray, Array[Bool], add_parameters? : @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn XABRCoeffHolder::update_model_instance(Self) -> Unit raise @base.QlError
+
+type XABRError
+
+pub struct XABRInterpolationImpl {
+  // private fields
+}
+pub fn XABRInterpolationImpl::add_parameters(Self) -> @linear_algebra.QlArray
+pub fn XABRInterpolationImpl::derivative(Self, Double) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::end_criteria(Self) -> @optimization.Type
+pub fn XABRInterpolationImpl::error(Self) -> Double
+pub fn XABRInterpolationImpl::expiry_time(Self) -> Double
+pub fn XABRInterpolationImpl::forward(Self) -> @ref.Ref[Double]
+pub fn XABRInterpolationImpl::interpolation_error(Self) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::interpolation_errors(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub fn XABRInterpolationImpl::interpolation_max_error(Self) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::interpolation_squared_error(Self) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::max_error(Self) -> Double
+pub fn XABRInterpolationImpl::model_instance(Self) -> &XABRModelInstance
+pub fn XABRInterpolationImpl::new(Array[Double], Array[Double], &XABRModel, Double, @ref.Ref[Double], @linear_algebra.QlArray, Array[Bool], vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32, add_parameters? : @linear_algebra.QlArray, volatility_type? : @volatility.VolatilityType) -> Self raise @base.QlError
+pub fn XABRInterpolationImpl::parameter_is_fixed(Self) -> Array[Bool]
+pub fn XABRInterpolationImpl::parameters(Self) -> @linear_algebra.QlArray
+pub fn XABRInterpolationImpl::primitive(Self, Double) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::second_derivative(Self, Double) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::set_add_parameters(Self, @linear_algebra.QlArray) -> Unit
+pub fn XABRInterpolationImpl::set_expiry_time(Self, Double) -> Unit
+pub fn XABRInterpolationImpl::update(Self) -> Unit raise @base.QlError
+pub fn XABRInterpolationImpl::update_model_instance(Self) -> Unit raise @base.QlError
+pub fn XABRInterpolationImpl::value(Self, Double) -> Double raise @base.QlError
+pub fn XABRInterpolationImpl::weights(Self) -> @linear_algebra.QlArray
+pub impl @interpolations.InterpolationImpl for XABRInterpolationImpl
 
 // Type aliases
 
 // Traits
+pub(open) trait XABRModel {
+  fn dimension(Self) -> Int32
+  fn default_values(Self, @linear_algebra.QlArray, Array[Bool], Double, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn instance(Self, Double, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> &XABRModelInstance raise @base.QlError
+  fn weight(Self, Double, Double, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+  fn guess(Self, @linear_algebra.QlArray, Array[Bool], Double, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn inverse(Self, @linear_algebra.QlArray, Array[Bool], @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+  fn direct(Self, @linear_algebra.QlArray, Array[Bool], @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+}
+
+pub(open) trait XABRModelInstance {
+  fn volatility(Self, Double, @volatility.VolatilityType) -> Double raise @base.QlError
+}

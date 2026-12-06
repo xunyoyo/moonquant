@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/ode"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+pub fn[T : OdeValue] riemann_liouville_integral(ArrayView[T], Double, Double) -> T raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct AdaptiveRungeKutta {
+  // private fields
+}
+pub fn[T : RungeKuttaValue] AdaptiveRungeKutta::evaluate(Self, (Double, ArrayView[T]) -> Array[T] raise, ArrayView[T], Double, Double) -> Array[T] raise
+pub fn[T : RungeKuttaValue] AdaptiveRungeKutta::evaluate_scalar(Self, (Double, T) -> T raise, T, Double, Double) -> T raise
+pub fn AdaptiveRungeKutta::new(eps? : Double, h1? : Double, hmin? : Double) -> Self
+
+pub struct FractionalAdams {
+  // private fields
+}
+pub fn FractionalAdams::new(Double) -> Self raise @base.QlError
+pub fn[T : OdeValue] FractionalAdams::solve(Self, (Double, T) -> T raise, T, Double, Int32) -> Array[T] raise
+
+pub struct FractionalKernelApproximation {
+  // private fields
+}
+pub fn FractionalKernelApproximation::evaluate(Self, Double) -> Double
+pub fn FractionalKernelApproximation::new(Double, Int32, Double) -> Self raise @base.QlError
+pub fn FractionalKernelApproximation::rates(Self) -> @linear_algebra.QlArray
+pub fn FractionalKernelApproximation::size(Self) -> Int32
+pub fn FractionalKernelApproximation::weights(Self) -> @linear_algebra.QlArray
+
+pub struct RiemannLiouvilleWeights {
+  // private fields
+}
+pub fn RiemannLiouvilleWeights::alpha(Self) -> Double
+pub fn[T : OdeValue] RiemannLiouvilleWeights::integrate(Self, ArrayView[T], Double) -> T raise @base.QlError
+pub fn RiemannLiouvilleWeights::new(Double, Int32) -> Self raise @base.QlError
+
+// Type aliases
+pub type OdeFct[T] = (Double, ArrayView[T]) -> Array[T] raise
+
+pub type OdeFct1d[T] = (Double, T) -> T raise
+
+// Traits
+pub(open) trait OdeValue : Add {
+  fn scale(Self, Double) -> Self
+  fn zero() -> Self raise @base.QlError
+  fn copy(Self) -> Self
+}
+pub impl OdeValue for Double
+pub impl OdeValue for @complex.Complex
+pub impl OdeValue for @linear_algebra.QlArray
+
+pub(open) trait RungeKuttaValue : OdeValue {
+  fn magnitude(Self) -> Double
+  fn divide_by_real(Self, Double) -> Self
+}
+pub impl RungeKuttaValue for Double
+pub impl RungeKuttaValue for @complex.Complex

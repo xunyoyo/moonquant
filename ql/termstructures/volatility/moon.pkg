@@ -3,7 +3,14 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/solvers1d",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

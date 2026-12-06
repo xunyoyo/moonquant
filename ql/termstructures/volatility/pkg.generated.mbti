@@ -4,7 +4,9 @@ package "xunyoyo/moonquant/ql/termstructures/volatility"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -13,6 +15,76 @@ import {
 // Errors
 
 // Types and methods
+pub struct AtmAdjustedSmileSection {
+  source_ : &SmileSection
+  adjustment_ : Double
+  atm_level_ : Double
+}
+pub fn AtmAdjustedSmileSection::adjusted_strike(Self, Double) -> Double
+pub fn AtmAdjustedSmileSection::atm_level(Self) -> Double
+pub fn AtmAdjustedSmileSection::base(Self) -> SmileSectionBase
+pub fn AtmAdjustedSmileSection::max_strike(Self) -> Double
+pub fn AtmAdjustedSmileSection::min_strike(Self) -> Double
+pub fn AtmAdjustedSmileSection::new(&SmileSection, atm? : Double, recenter_smile? : Bool) -> Self raise @base.QlError
+pub impl SmileSection for AtmAdjustedSmileSection
+
+pub struct AtmSmileSection {
+  source_ : &SmileSection
+  atm_level_ : Double
+}
+pub fn AtmSmileSection::atm_level(Self) -> Double
+pub fn AtmSmileSection::base(Self) -> SmileSectionBase
+pub fn AtmSmileSection::max_strike(Self) -> Double
+pub fn AtmSmileSection::min_strike(Self) -> Double
+pub fn AtmSmileSection::new(&SmileSection, atm? : Double) -> Self raise @base.QlError
+pub impl SmileSection for AtmSmileSection
+
+pub struct FlatSmileSection {
+  base_ : SmileSectionBase
+  volatility_ : Double
+  atm_level_ : Double
+}
+pub fn FlatSmileSection::atm_level(Self) -> Double
+pub fn FlatSmileSection::base(Self) -> SmileSectionBase
+pub fn FlatSmileSection::max_strike(Self) -> Double
+pub fn FlatSmileSection::min_strike(Self) -> Double
+pub fn FlatSmileSection::volatility_impl(Self, Double) -> Double
+pub fn FlatSmileSection::with_exercise_date(@time.Date, Double, @time.DayCounter, reference_date? : @time.Date, atm_level? : Double, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn FlatSmileSection::with_exercise_time(Double, Double, @time.DayCounter, atm_level? : Double, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub impl SmileSection for FlatSmileSection
+
+pub struct InterpolatedSmileSection {
+  base_ : SmileSectionBase
+  strikes_ : Array[Double]
+  std_devs_ : Array[Double]
+  std_dev_handles_ : Array[@observe.Handle[&@quotes.Quote]]
+  atm_handle_ : @observe.Handle[&@quotes.Quote]?
+  atm_level_ : Double
+  interpolation_ : @interpolations.Interpolation
+  vols_ : Array[Double]
+  exercise_time_square_root_ : Double
+  flat_strike_extrapolation_ : Bool
+  quote_nodes_ : Array[@observe.Node]
+  quote_revisions_ : Array[UInt64]
+  mut calculated_ : Bool
+  mut frozen_ : Bool
+}
+pub fn InterpolatedSmileSection::atm_level(Self) -> Double raise @base.QlError
+pub fn InterpolatedSmileSection::base(Self) -> SmileSectionBase
+pub fn InterpolatedSmileSection::freeze(Self) -> Unit
+pub fn InterpolatedSmileSection::max_strike(Self) -> Double
+pub fn InterpolatedSmileSection::min_strike(Self) -> Double
+pub fn InterpolatedSmileSection::new(Double, Array[Double], Array[Double], Double, interpolator? : @interpolations.InterpolationFactory, day_counter? : @time.DayCounter, volatility_type? : VolatilityType, shift? : Double, flat_strike_extrapolation? : Bool) -> Self raise @base.QlError
+pub fn InterpolatedSmileSection::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn InterpolatedSmileSection::unfreeze(Self) -> Unit
+pub fn InterpolatedSmileSection::update(Self) -> Unit
+pub fn InterpolatedSmileSection::variance_impl(Self, Double) -> Double raise @base.QlError
+pub fn InterpolatedSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn InterpolatedSmileSection::with_expiry_date(@time.Date, Array[Double], Array[Double], Double, day_counter? : @time.DayCounter, reference_date? : @time.Date, volatility_type? : VolatilityType, shift? : Double, interpolator? : @interpolations.InterpolationFactory, flat_strike_extrapolation? : Bool) -> Self raise @base.QlError
+pub fn InterpolatedSmileSection::with_expiry_date_and_handles(@time.Date, Array[Double], Array[@observe.Handle[&@quotes.Quote]], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, reference_date? : @time.Date, volatility_type? : VolatilityType, shift? : Double, interpolator? : @interpolations.InterpolationFactory, flat_strike_extrapolation? : Bool) -> Self raise @base.QlError
+pub fn InterpolatedSmileSection::with_handles(Double, Array[Double], Array[@observe.Handle[&@quotes.Quote]], @observe.Handle[&@quotes.Quote], interpolator? : @interpolations.InterpolationFactory, day_counter? : @time.DayCounter, volatility_type? : VolatilityType, shift? : Double, flat_strike_extrapolation? : Bool) -> Self raise @base.QlError
+pub impl SmileSection for InterpolatedSmileSection
+
 pub(all) enum OptionType {
   Call
   Put
@@ -21,12 +93,44 @@ pub(all) enum OptionType {
 pub struct SmileSectionBase {
   // private fields
 }
+pub fn SmileSectionBase::exercise_time(Self) -> Double
 pub fn SmileSectionBase::initialize_exercise_time(Self) -> Unit raise @base.QlError
 pub fn SmileSectionBase::new() -> Self
 pub fn SmileSectionBase::node(Self) -> @observe.Node
 pub fn SmileSectionBase::refresh(Self) -> Unit raise @base.QlError
+pub fn SmileSectionBase::shift(Self) -> Double
 pub fn SmileSectionBase::with_exercise_date(@time.Date, day_counter? : @time.DayCounter, reference_date? : @time.Date, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
 pub fn SmileSectionBase::with_exercise_time(Double, day_counter? : @time.DayCounter, volatility_type? : VolatilityType, shift? : Double) -> Self raise @base.QlError
+
+pub struct SmileSectionUtils {
+  money_grid_ : Array[Double]
+  call_prices_ : Array[Double]
+  strike_grid_ : Array[Double]
+  left_index_ : Int32
+  right_index_ : Int32
+  atm_level_ : Double
+}
+pub fn SmileSectionUtils::arbitragefree_indices(Self) -> (Int32, Int32)
+pub fn SmileSectionUtils::arbitragefree_region(Self) -> (Double, Double)
+pub fn SmileSectionUtils::atm_level(Self) -> Double
+pub fn SmileSectionUtils::call_prices(Self) -> Array[Double]
+pub fn SmileSectionUtils::money_grid(Self) -> Array[Double]
+pub fn SmileSectionUtils::new(&SmileSection, moneyness_grid? : Array[Double], atm? : Double, delete_arbitrage_points? : Bool) -> Self raise @base.QlError
+pub fn SmileSectionUtils::strike_grid(Self) -> Array[Double]
+
+pub struct SpreadedSmileSection {
+  underlying_ : &SmileSection
+  spread_ : @observe.Handle[&@quotes.Quote]
+  node_ : @observe.Node
+}
+pub fn SpreadedSmileSection::atm_level(Self) -> Double raise @base.QlError
+pub fn SpreadedSmileSection::base(Self) -> SmileSectionBase
+pub fn SpreadedSmileSection::max_strike(Self) -> Double
+pub fn SpreadedSmileSection::min_strike(Self) -> Double
+pub fn SpreadedSmileSection::new(&SmileSection, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn SpreadedSmileSection::update(Self) -> Unit
+pub fn SpreadedSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub impl SmileSection for SpreadedSmileSection
 
 pub struct VolatilityTermStructureBase {
   term_structure : @curvebase.TermStructureBase
@@ -53,7 +157,7 @@ pub(open) trait SmileSection : @observe.Observable {
   fn base(Self) -> SmileSectionBase
   fn min_strike(Self) -> Double
   fn max_strike(Self) -> Double
-  fn atm_level(Self) -> Double
+  fn atm_level(Self) -> Double raise @base.QlError
   fn volatility_impl(Self, Double) -> Double raise @base.QlError
   fn variance_impl(Self, Double) -> Double raise @base.QlError = _
   fn variance(Self, Double) -> Double raise @base.QlError = _

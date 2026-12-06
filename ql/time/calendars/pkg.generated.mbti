@@ -701,6 +701,16 @@ pub(all) enum TaiwanMarket {
   TSEC
 }
 
+pub struct Thailand {
+  base : @time.CalendarImplBase
+}
+pub fn Thailand::base(Self) -> @time.CalendarImplBase
+pub fn Thailand::is_business_day(Self, @time.Date) -> Bool
+pub fn Thailand::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Thailand::name(Self) -> String
+pub fn Thailand::new() -> Self
+pub impl @time.CalendarImpl for Thailand
+
 pub struct Turkey {
   base : @time.CalendarImplBase
 }

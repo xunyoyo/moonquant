@@ -3,7 +3,10 @@ package "xunyoyo/moonquant/ql/termstructures/inflation"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -15,6 +18,25 @@ pub fn inflation_year_fraction(@time.Frequency, Bool, @time.DayCounter, @time.Da
 // Errors
 
 // Types and methods
+pub struct CPI {
+}
+pub fn CPI::is_interpolated(InterpolationType, index? : YoYInflationIndex) -> Bool
+pub fn CPI::lagged_fixing(ZeroInflationIndex, @time.Date, @time.Period, InterpolationType) -> Double raise @base.QlError
+pub fn CPI::lagged_yoy_rate(YoYInflationIndex, @time.Date, @time.Period, InterpolationType) -> Double raise @base.QlError
+
+pub struct InflationIndexBase {
+  node : @observe.Node
+  reference_date_ : @time.Date
+  family_name_ : String
+  region_ : @indexes.Region
+  revised_ : Bool
+  frequency_ : @time.Frequency
+  availability_lag_ : @time.Period
+  currency_ : @currency.Currency
+  // private fields
+}
+pub fn InflationIndexBase::new(String, @indexes.Region, Bool, @time.Frequency, @time.Period, @currency.Currency) -> Self raise @base.QlError
+
 pub struct InflationTermStructureBase {
   // private fields
 }
@@ -26,6 +48,13 @@ pub fn InflationTermStructureBase::set_base_rate(Self, Double) -> Unit
 pub fn InflationTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
 pub fn InflationTermStructureBase::with_reference_date(@time.Date, @time.Date, @time.Frequency, day_counter? : @time.DayCounter, seasonality? : &Seasonality, base_rate? : Double) -> Self raise @base.QlError
 pub fn InflationTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.Date, @time.Frequency, day_counter? : @time.DayCounter, seasonality? : &Seasonality, base_rate? : Double) -> Self raise @base.QlError
+
+#derive(Eq)
+pub(all) enum InterpolationType {
+  AsIndex
+  Flat
+  Linear
+}
 
 pub struct KerkhofSeasonality {
   // private fields
@@ -45,9 +74,57 @@ pub impl Default for MultiplicativePriceSeasonalityBase
 pub impl MultiplicativePriceSeasonality for MultiplicativePriceSeasonalityBase
 pub impl Seasonality for MultiplicativePriceSeasonalityBase
 
+pub struct YoYInflationIndex {
+  inflation_base : InflationIndexBase
+  // private fields
+}
+pub fn YoYInflationIndex::clone(Self, @observe.Handle[&YoYInflationTermStructure]) -> Self raise @base.QlError
+pub fn YoYInflationIndex::from_underlying(ZeroInflationIndex, term_structure? : @observe.Handle[&YoYInflationTermStructure]) -> Self raise @base.QlError
+pub fn YoYInflationIndex::interpolated(Self) -> Bool
+pub fn YoYInflationIndex::last_fixing_date(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationIndex::needs_forecast(Self, @time.Date) -> Bool raise @base.QlError
+pub fn YoYInflationIndex::new(String, @indexes.Region, Bool, @time.Frequency, @time.Period, @currency.Currency, term_structure? : @observe.Handle[&YoYInflationTermStructure]) -> Self raise @base.QlError
+pub fn YoYInflationIndex::ratio(Self) -> Bool
+pub fn YoYInflationIndex::set_interpolated(Self, Bool) -> Unit
+pub fn YoYInflationIndex::underlying_index(Self) -> ZeroInflationIndex?
+pub fn YoYInflationIndex::yoy_inflation_term_structure(Self) -> @observe.Handle[&YoYInflationTermStructure]
+pub impl @curvebase.Index for YoYInflationIndex
+pub impl @observe.Observable for YoYInflationIndex
+pub impl InflationIndex for YoYInflationIndex
+
+pub struct ZeroInflationIndex {
+  inflation_base : InflationIndexBase
+  // private fields
+}
+pub fn ZeroInflationIndex::clone(Self, @observe.Handle[&ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub fn ZeroInflationIndex::last_fixing_date(Self) -> @time.Date raise @base.QlError
+pub fn ZeroInflationIndex::needs_forecast(Self, @time.Date) -> Bool raise @base.QlError
+pub fn ZeroInflationIndex::new(String, @indexes.Region, Bool, @time.Frequency, @time.Period, @currency.Currency, term_structure? : @observe.Handle[&ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub fn ZeroInflationIndex::zero_inflation_term_structure(Self) -> @observe.Handle[&ZeroInflationTermStructure]
+pub impl @curvebase.Index for ZeroInflationIndex
+pub impl @observe.Observable for ZeroInflationIndex
+pub impl InflationIndex for ZeroInflationIndex
+
 // Type aliases
 
 // Traits
+pub(open) trait InflationIndex : @curvebase.Index {
+  fn base(Self) -> InflationIndexBase
+  fn node(Self) -> @observe.Node = _
+  fn name(Self) -> String = _
+  fn fixing_calendar(Self) -> @time.Calendar = _
+  fn is_valid_fixing_date(Self, @time.Date) -> Bool raise @base.QlError = _
+  fn fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
+  fn past_fixing(Self, @time.Date) -> Double raise @base.QlError
+  fn add_fixing(Self, @time.Date, Double, force_overwrite? : Bool) -> Unit raise @base.QlError = _
+  fn family_name(Self) -> String = _
+  fn region(Self) -> @indexes.Region = _
+  fn revised(Self) -> Bool = _
+  fn frequency(Self) -> @time.Frequency = _
+  fn availability_lag(Self) -> @time.Period = _
+  fn currency(Self) -> @currency.Currency = _
+}
+
 pub(open) trait InflationTermStructure : @curvebase.TermStructure {
   fn inflation_base(Self) -> InflationTermStructureBase
   fn frequency(Self) -> @time.Frequency = _

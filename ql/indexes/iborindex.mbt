@@ -331,42 +331,45 @@ pub fn OvernightIndex::clone(
 }
 
 ///|
-impl InterestRateIndex for IborIndex with fn base(self) {
+pub impl InterestRateIndex for IborIndex with fn base(self) {
   self.ibor_base.interest_rate_index
 }
 
 ///|
-impl InterestRateIndex for IborIndex with fn maturity_date(self, value_date) raise @base.QlError {
+pub impl InterestRateIndex for IborIndex with fn maturity_date(self, value_date) raise @base.QlError {
   self.maturity_date(value_date)
 }
 
 ///|
-impl InterestRateIndex for IborIndex with fn forecast_fixing(self, fixing_date) raise @base.QlError {
+pub impl InterestRateIndex for IborIndex with fn forecast_fixing(
+  self,
+  fixing_date,
+) raise @base.QlError {
   self.forecast_fixing(fixing_date)
 }
 
 ///|
-impl @observe.Observable for IborIndex with fn node(self) {
+pub impl @observe.Observable for IborIndex with fn node(self) {
   self.ibor_base.interest_rate_index.node
 }
 
 ///|
-impl @curvebase.Index for IborIndex with fn name(self) {
+pub impl @curvebase.Index for IborIndex with fn name(self) {
   self.ibor_base.interest_rate_index.name_
 }
 
 ///|
-impl @curvebase.Index for IborIndex with fn fixing_calendar(self) {
+pub impl @curvebase.Index for IborIndex with fn fixing_calendar(self) {
   self.ibor_base.interest_rate_index.fixing_calendar_
 }
 
 ///|
-impl @curvebase.Index for IborIndex with fn is_valid_fixing_date(self, date) raise @base.QlError {
+pub impl @curvebase.Index for IborIndex with fn is_valid_fixing_date(self, date) raise @base.QlError {
   self.ibor_base.interest_rate_index.fixing_calendar_.is_business_day(date)
 }
 
 ///|
-impl @curvebase.Index for IborIndex with fn fixing(
+pub impl @curvebase.Index for IborIndex with fn fixing(
   self,
   date,
   forecast_todays_fixing~ = false,
@@ -375,22 +378,22 @@ impl @curvebase.Index for IborIndex with fn fixing(
 }
 
 ///|
-impl @observe.Observable for OvernightIndex with fn node(self) {
+pub impl @observe.Observable for OvernightIndex with fn node(self) {
   self.index.ibor_base.interest_rate_index.node
 }
 
 ///|
-impl @curvebase.Index for OvernightIndex with fn name(self) {
+pub impl @curvebase.Index for OvernightIndex with fn name(self) {
   self.index.ibor_base.interest_rate_index.name_
 }
 
 ///|
-impl @curvebase.Index for OvernightIndex with fn fixing_calendar(self) {
+pub impl @curvebase.Index for OvernightIndex with fn fixing_calendar(self) {
   self.index.ibor_base.interest_rate_index.fixing_calendar_
 }
 
 ///|
-impl @curvebase.Index for OvernightIndex with fn is_valid_fixing_date(
+pub impl @curvebase.Index for OvernightIndex with fn is_valid_fixing_date(
   self,
   date,
 ) raise @base.QlError {
@@ -400,7 +403,7 @@ impl @curvebase.Index for OvernightIndex with fn is_valid_fixing_date(
 }
 
 ///|
-impl @curvebase.Index for OvernightIndex with fn fixing(
+pub impl @curvebase.Index for OvernightIndex with fn fixing(
   self,
   date,
   forecast_todays_fixing~ = false,
@@ -409,12 +412,12 @@ impl @curvebase.Index for OvernightIndex with fn fixing(
 }
 
 ///|
-impl InterestRateIndex for OvernightIndex with fn base(self) {
+pub impl InterestRateIndex for OvernightIndex with fn base(self) {
   self.index.ibor_base.interest_rate_index
 }
 
 ///|
-impl InterestRateIndex for OvernightIndex with fn maturity_date(
+pub impl InterestRateIndex for OvernightIndex with fn maturity_date(
   self,
   value_date,
 ) raise @base.QlError {
@@ -422,7 +425,7 @@ impl InterestRateIndex for OvernightIndex with fn maturity_date(
 }
 
 ///|
-impl InterestRateIndex for OvernightIndex with fn forecast_fixing(
+pub impl InterestRateIndex for OvernightIndex with fn forecast_fixing(
   self,
   fixing_date,
 ) raise @base.QlError {

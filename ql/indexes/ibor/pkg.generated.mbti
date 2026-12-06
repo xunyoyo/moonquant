@@ -1,0 +1,482 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/indexes/ibor"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Aonia {
+  // private fields
+}
+pub fn Aonia::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Aonia::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Aonia::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Aonia::end_of_month(Self) -> Bool
+pub fn Aonia::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Aonia::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Aonia
+pub impl @indexes.InterestRateIndex for Aonia
+pub impl @observe.Observable for Aonia
+
+pub struct Bbsw {
+  // private fields
+}
+pub fn Bbsw::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw::end_of_month(Self) -> Bool
+pub fn Bbsw::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw
+pub impl @indexes.InterestRateIndex for Bbsw
+pub impl @observe.Observable for Bbsw
+
+pub struct Bbsw1M {
+  // private fields
+}
+pub fn Bbsw1M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw1M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw1M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw1M::end_of_month(Self) -> Bool
+pub fn Bbsw1M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw1M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw1M
+pub impl @indexes.InterestRateIndex for Bbsw1M
+pub impl @observe.Observable for Bbsw1M
+
+pub struct Bbsw2M {
+  // private fields
+}
+pub fn Bbsw2M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw2M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw2M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw2M::end_of_month(Self) -> Bool
+pub fn Bbsw2M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw2M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw2M
+pub impl @indexes.InterestRateIndex for Bbsw2M
+pub impl @observe.Observable for Bbsw2M
+
+pub struct Bbsw3M {
+  // private fields
+}
+pub fn Bbsw3M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw3M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw3M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw3M::end_of_month(Self) -> Bool
+pub fn Bbsw3M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw3M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw3M
+pub impl @indexes.InterestRateIndex for Bbsw3M
+pub impl @observe.Observable for Bbsw3M
+
+pub struct Bbsw4M {
+  // private fields
+}
+pub fn Bbsw4M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw4M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw4M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw4M::end_of_month(Self) -> Bool
+pub fn Bbsw4M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw4M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw4M
+pub impl @indexes.InterestRateIndex for Bbsw4M
+pub impl @observe.Observable for Bbsw4M
+
+pub struct Bbsw5M {
+  // private fields
+}
+pub fn Bbsw5M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw5M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw5M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw5M::end_of_month(Self) -> Bool
+pub fn Bbsw5M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw5M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw5M
+pub impl @indexes.InterestRateIndex for Bbsw5M
+pub impl @observe.Observable for Bbsw5M
+
+pub struct Bbsw6M {
+  // private fields
+}
+pub fn Bbsw6M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bbsw6M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bbsw6M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bbsw6M::end_of_month(Self) -> Bool
+pub fn Bbsw6M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bbsw6M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bbsw6M
+pub impl @indexes.InterestRateIndex for Bbsw6M
+pub impl @observe.Observable for Bbsw6M
+
+pub struct Bkbm {
+  // private fields
+}
+pub fn Bkbm::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm::end_of_month(Self) -> Bool
+pub fn Bkbm::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm
+pub impl @indexes.InterestRateIndex for Bkbm
+pub impl @observe.Observable for Bkbm
+
+pub struct Bkbm1M {
+  // private fields
+}
+pub fn Bkbm1M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm1M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm1M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm1M::end_of_month(Self) -> Bool
+pub fn Bkbm1M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm1M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm1M
+pub impl @indexes.InterestRateIndex for Bkbm1M
+pub impl @observe.Observable for Bkbm1M
+
+pub struct Bkbm2M {
+  // private fields
+}
+pub fn Bkbm2M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm2M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm2M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm2M::end_of_month(Self) -> Bool
+pub fn Bkbm2M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm2M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm2M
+pub impl @indexes.InterestRateIndex for Bkbm2M
+pub impl @observe.Observable for Bkbm2M
+
+pub struct Bkbm3M {
+  // private fields
+}
+pub fn Bkbm3M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm3M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm3M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm3M::end_of_month(Self) -> Bool
+pub fn Bkbm3M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm3M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm3M
+pub impl @indexes.InterestRateIndex for Bkbm3M
+pub impl @observe.Observable for Bkbm3M
+
+pub struct Bkbm4M {
+  // private fields
+}
+pub fn Bkbm4M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm4M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm4M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm4M::end_of_month(Self) -> Bool
+pub fn Bkbm4M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm4M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm4M
+pub impl @indexes.InterestRateIndex for Bkbm4M
+pub impl @observe.Observable for Bkbm4M
+
+pub struct Bkbm5M {
+  // private fields
+}
+pub fn Bkbm5M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm5M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm5M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm5M::end_of_month(Self) -> Bool
+pub fn Bkbm5M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm5M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm5M
+pub impl @indexes.InterestRateIndex for Bkbm5M
+pub impl @observe.Observable for Bkbm5M
+
+pub struct Bkbm6M {
+  // private fields
+}
+pub fn Bkbm6M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Bkbm6M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Bkbm6M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Bkbm6M::end_of_month(Self) -> Bool
+pub fn Bkbm6M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Bkbm6M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Bkbm6M
+pub impl @indexes.InterestRateIndex for Bkbm6M
+pub impl @observe.Observable for Bkbm6M
+
+pub struct Cdi {
+  // private fields
+}
+pub fn Cdi::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Cdi::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Cdi::end_of_month(Self) -> Bool
+pub fn Cdi::forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
+pub fn Cdi::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Cdi::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Cdi
+pub impl @indexes.InterestRateIndex for Cdi
+pub impl @observe.Observable for Cdi
+
+pub struct Cdor {
+  // private fields
+}
+pub fn Cdor::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Cdor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Cdor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Cdor::end_of_month(Self) -> Bool
+pub fn Cdor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Cdor::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Cdor
+pub impl @indexes.InterestRateIndex for Cdor
+pub impl @observe.Observable for Cdor
+
+pub struct Corra {
+  // private fields
+}
+pub fn Corra::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Corra::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Corra::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Corra::end_of_month(Self) -> Bool
+pub fn Corra::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Corra::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Corra
+pub impl @indexes.InterestRateIndex for Corra
+pub impl @observe.Observable for Corra
+
+pub struct CustomIborIndex {
+  // private fields
+}
+pub fn CustomIborIndex::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn CustomIborIndex::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn CustomIborIndex::end_of_month(Self) -> Bool
+pub fn CustomIborIndex::fixing_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn CustomIborIndex::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn CustomIborIndex::maturity_calendar(Self) -> @time.Calendar
+pub fn CustomIborIndex::maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn CustomIborIndex::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.Calendar, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn CustomIborIndex::value_calendar(Self) -> @time.Calendar
+pub fn CustomIborIndex::value_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub impl @curvebase.Index for CustomIborIndex
+pub impl @indexes.InterestRateIndex for CustomIborIndex
+pub impl @observe.Observable for CustomIborIndex
+
+pub struct DailyTenorLibor {
+  // private fields
+}
+pub fn DailyTenorLibor::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn DailyTenorLibor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn DailyTenorLibor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn DailyTenorLibor::end_of_month(Self) -> Bool
+pub fn DailyTenorLibor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn DailyTenorLibor::new(String, Int32, @currency.Currency, @time.Calendar, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for DailyTenorLibor
+pub impl @indexes.InterestRateIndex for DailyTenorLibor
+pub impl @observe.Observable for DailyTenorLibor
+
+pub struct Destr {
+  // private fields
+}
+pub fn Destr::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Destr::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Destr::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Destr::end_of_month(Self) -> Bool
+pub fn Destr::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Destr::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Destr
+pub impl @indexes.InterestRateIndex for Destr
+pub impl @observe.Observable for Destr
+
+pub struct Eonia {
+  // private fields
+}
+pub fn Eonia::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Eonia::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Eonia::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Eonia::end_of_month(Self) -> Bool
+pub fn Eonia::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Eonia::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Eonia
+pub impl @indexes.InterestRateIndex for Eonia
+pub impl @observe.Observable for Eonia
+
+pub struct Estr {
+  // private fields
+}
+pub fn Estr::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Estr::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Estr::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Estr::end_of_month(Self) -> Bool
+pub fn Estr::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Estr::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Estr
+pub impl @indexes.InterestRateIndex for Estr
+pub impl @observe.Observable for Estr
+
+pub struct Euribor {
+  // private fields
+}
+pub fn Euribor::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor::end_of_month(Self) -> Bool
+pub fn Euribor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor
+pub impl @indexes.InterestRateIndex for Euribor
+pub impl @observe.Observable for Euribor
+
+pub struct Euribor1M {
+  // private fields
+}
+pub fn Euribor1M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor1M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor1M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor1M::end_of_month(Self) -> Bool
+pub fn Euribor1M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor1M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor1M
+pub impl @indexes.InterestRateIndex for Euribor1M
+pub impl @observe.Observable for Euribor1M
+
+pub struct Euribor1W {
+  // private fields
+}
+pub fn Euribor1W::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor1W::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor1W::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor1W::end_of_month(Self) -> Bool
+pub fn Euribor1W::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor1W::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor1W
+pub impl @indexes.InterestRateIndex for Euribor1W
+pub impl @observe.Observable for Euribor1W
+
+pub struct Euribor1Y {
+  // private fields
+}
+pub fn Euribor1Y::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor1Y::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor1Y::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor1Y::end_of_month(Self) -> Bool
+pub fn Euribor1Y::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor1Y::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor1Y
+pub impl @indexes.InterestRateIndex for Euribor1Y
+pub impl @observe.Observable for Euribor1Y
+
+pub struct Euribor365 {
+  // private fields
+}
+pub fn Euribor365::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor365::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor365::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor365::end_of_month(Self) -> Bool
+pub fn Euribor365::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor365::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor365
+pub impl @indexes.InterestRateIndex for Euribor365
+pub impl @observe.Observable for Euribor365
+
+pub struct Euribor3M {
+  // private fields
+}
+pub fn Euribor3M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor3M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor3M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor3M::end_of_month(Self) -> Bool
+pub fn Euribor3M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor3M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor3M
+pub impl @indexes.InterestRateIndex for Euribor3M
+pub impl @observe.Observable for Euribor3M
+
+pub struct Euribor6M {
+  // private fields
+}
+pub fn Euribor6M::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Euribor6M::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Euribor6M::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn Euribor6M::end_of_month(Self) -> Bool
+pub fn Euribor6M::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Euribor6M::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Euribor6M
+pub impl @indexes.InterestRateIndex for Euribor6M
+pub impl @observe.Observable for Euribor6M
+
+pub struct FedFunds {
+  // private fields
+}
+pub fn FedFunds::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn FedFunds::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn FedFunds::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn FedFunds::end_of_month(Self) -> Bool
+pub fn FedFunds::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn FedFunds::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for FedFunds
+pub impl @indexes.InterestRateIndex for FedFunds
+pub impl @observe.Observable for FedFunds
+
+pub struct Libor {
+  // private fields
+}
+pub fn Libor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Libor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn Libor::end_of_month(Self) -> Bool
+pub fn Libor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Libor::joint_calendar(Self) -> @time.Calendar
+pub fn Libor::maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn Libor::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn Libor::value_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub impl @curvebase.Index for Libor
+pub impl @indexes.InterestRateIndex for Libor
+pub impl @observe.Observable for Libor
+
+pub struct Shibor {
+  // private fields
+}
+pub fn Shibor::as_ibor_index(Self) -> @indexes.IborIndex
+pub fn Shibor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Shibor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn Shibor::end_of_month(Self) -> Bool
+pub fn Shibor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Shibor::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Shibor
+pub impl @indexes.InterestRateIndex for Shibor
+pub impl @observe.Observable for Shibor
+
+pub struct Sofr {
+  // private fields
+}
+pub fn Sofr::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Sofr::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Sofr::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Sofr::end_of_month(Self) -> Bool
+pub fn Sofr::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Sofr::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Sofr
+pub impl @indexes.InterestRateIndex for Sofr
+pub impl @observe.Observable for Sofr
+
+pub struct Sonia {
+  // private fields
+}
+pub fn Sonia::as_overnight_index(Self) -> @indexes.OvernightIndex
+pub fn Sonia::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn Sonia::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.OvernightIndex raise @base.QlError
+pub fn Sonia::end_of_month(Self) -> Bool
+pub fn Sonia::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn Sonia::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for Sonia
+pub impl @indexes.InterestRateIndex for Sonia
+pub impl @observe.Observable for Sonia
+
+// Type aliases
+
+// Traits

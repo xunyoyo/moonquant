@@ -294,6 +294,23 @@ pub(all) enum IndiaMarket {
   NSE
 }
 
+pub struct Indonesia {
+  base : @time.CalendarImplBase
+}
+pub fn Indonesia::base(Self) -> @time.CalendarImplBase
+pub fn Indonesia::is_business_day(Self, @time.Date) -> Bool raise @base.QlError
+pub fn Indonesia::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Indonesia::name(Self) -> String
+pub fn Indonesia::new(market? : IndonesiaMarket) -> Self
+pub impl @time.CalendarImpl for Indonesia
+
+#derive(Eq)
+pub(all) enum IndonesiaMarket {
+  BEJ
+  JSX
+  IDX
+}
+
 pub struct Italy {
   base : @time.CalendarImplBase
   market : ItalyMarket

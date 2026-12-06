@@ -3,7 +3,10 @@ package "xunyoyo/moonquant/ql/termstructures"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -12,6 +15,34 @@ import {
 // Errors
 
 // Types and methods
+pub struct BootstrapHelperBase {
+  node : @observe.Node
+  mut term_structure_ : &@curvebase.TermStructure?
+  mut earliest_date_ : @time.Date
+  mut latest_date_ : @time.Date
+  mut maturity_date_ : @time.Date
+  mut latest_relevant_date_ : @time.Date
+  mut pillar_date_ : @time.Date
+  // private fields
+}
+pub fn BootstrapHelperBase::new(@quotes.QuoteHandleInput) -> Self raise @base.QlError
+pub fn BootstrapHelperBase::set_earliest_date(Self, @time.Date) -> Unit
+pub fn BootstrapHelperBase::set_latest_date(Self, @time.Date) -> Unit
+pub fn BootstrapHelperBase::set_latest_relevant_date(Self, @time.Date) -> Unit
+pub fn BootstrapHelperBase::set_maturity_date(Self, @time.Date) -> Unit
+pub fn BootstrapHelperBase::set_pillar_date(Self, @time.Date) -> Unit
+
+pub struct BootstrapHelperSorter(Unit)
+pub fn[H : BootstrapHelper] BootstrapHelperSorter::call(Self, H, H) -> Bool raise @base.QlError
+pub fn[H : BootstrapHelper] BootstrapHelperSorter::less(Self, H, H) -> Bool raise @base.QlError
+pub fn BootstrapHelperSorter::new() -> Self
+
+pub(all) enum Choice {
+  MaturityDate
+  LastRelevantDate
+  CustomDate
+}
+
 pub struct InterpolatedCurveBase {
   // private fields
 }
@@ -34,6 +65,37 @@ pub fn InterpolatedCurveBase::times(Self) -> Array[Double]
 pub fn InterpolatedCurveBase::with_size(Int32, @interpolations.InterpolationFactory) -> Self
 pub fn InterpolatedCurveBase::with_times(Array[Double], @interpolations.InterpolationFactory) -> Self
 
+pub struct Pillar(Unit)
+
+pub struct RelativeDateBootstrapHelperBase {
+  node : @observe.Node
+  mut evaluation_date_ : @time.Date?
+  update_dates_ : Bool
+  initialize_dates_ : () -> Unit raise @base.QlError
+  // private fields
+}
+pub fn RelativeDateBootstrapHelperBase::new(BootstrapHelperBase, () -> Unit raise @base.QlError, update_dates? : Bool) -> Self raise @base.QlError
+
 // Type aliases
 
 // Traits
+pub(open) trait BootstrapHelper : @observe.Observable {
+  fn base(Self) -> BootstrapHelperBase
+  fn implied_quote(Self) -> Double raise @base.QlError
+  fn quote(Self) -> @observe.Handle[&@quotes.Quote] raise @base.QlError = _
+  fn quote_error(Self) -> Double raise @base.QlError = _
+  fn set_term_structure(Self, &@curvebase.TermStructure?) -> Unit raise @base.QlError = _
+  fn earliest_date(Self) -> @time.Date raise @base.QlError = _
+  fn latest_date(Self) -> @time.Date raise @base.QlError = _
+  fn latest_relevant_date(Self) -> @time.Date raise @base.QlError = _
+  fn maturity_date(Self) -> @time.Date raise @base.QlError = _
+  fn pillar_date(Self) -> @time.Date raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&BootstrapHelper]) -> Unit raise = _
+  fn update(Self) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait RelativeDateBootstrapHelper : BootstrapHelper {
+  fn relative_date_base(Self) -> RelativeDateBootstrapHelperBase
+  fn synchronize_dates(Self) -> Unit raise @base.QlError = _
+  fn update(Self) -> Unit raise @base.QlError = _
+}

@@ -131,6 +131,16 @@ pub impl @observe.Observable for LocalConstantVol
 pub impl @volatility.VolatilityTermStructure for LocalConstantVol
 pub impl LocalVolTermStructure for LocalConstantVol
 
+pub struct LocalVolCurve {
+  // private fields
+}
+pub fn LocalVolCurve::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn LocalVolCurve::new(@observe.Handle[&BlackVarianceTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for LocalVolCurve
+pub impl @observe.Observable for LocalVolCurve
+pub impl @volatility.VolatilityTermStructure for LocalVolCurve
+pub impl LocalVolTermStructure for LocalVolCurve
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {
   FlatVolatility

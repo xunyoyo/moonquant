@@ -1,0 +1,125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/base"
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AssetOrNothingPayoff {
+  base : StrikedTypePayoffBase
+}
+pub fn AssetOrNothingPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn AssetOrNothingPayoff::new(@valuation.OptionType, Double) -> Self
+pub impl StrikedTypePayoff for AssetOrNothingPayoff
+pub impl TypePayoff for AssetOrNothingPayoff
+pub impl @valuation.Payoff for AssetOrNothingPayoff
+
+pub struct CashOrNothingPayoff {
+  base : StrikedTypePayoffBase
+  cash_payoff : Double
+}
+pub fn CashOrNothingPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CashOrNothingPayoff::cash_payoff(Self) -> Double
+pub fn CashOrNothingPayoff::new(@valuation.OptionType, Double, Double) -> Self
+pub impl StrikedTypePayoff for CashOrNothingPayoff
+pub impl TypePayoff for CashOrNothingPayoff
+pub impl @valuation.Payoff for CashOrNothingPayoff
+
+pub struct FloatingTypePayoff {
+  type_payoff_base : TypePayoffBase
+}
+pub fn FloatingTypePayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FloatingTypePayoff::evaluate_at(Self, Double, Double) -> Double raise
+pub fn FloatingTypePayoff::new(@valuation.OptionType) -> Self
+pub impl TypePayoff for FloatingTypePayoff
+pub impl @valuation.Payoff for FloatingTypePayoff
+
+pub struct GapPayoff {
+  base : StrikedTypePayoffBase
+  second_strike : Double
+}
+pub fn GapPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn GapPayoff::new(@valuation.OptionType, Double, Double) -> Self
+pub fn GapPayoff::second_strike(Self) -> Double
+pub impl StrikedTypePayoff for GapPayoff
+pub impl TypePayoff for GapPayoff
+pub impl @valuation.Payoff for GapPayoff
+
+pub struct NullPayoff {
+}
+pub fn NullPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn NullPayoff::new() -> Self
+pub impl @valuation.Payoff for NullPayoff
+
+pub struct PercentageStrikePayoff {
+  base : StrikedTypePayoffBase
+}
+pub fn PercentageStrikePayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn PercentageStrikePayoff::new(@valuation.OptionType, Double) -> Self
+pub impl StrikedTypePayoff for PercentageStrikePayoff
+pub impl TypePayoff for PercentageStrikePayoff
+pub impl @valuation.Payoff for PercentageStrikePayoff
+
+pub struct PlainVanillaPayoff {
+  base : StrikedTypePayoffBase
+}
+pub fn PlainVanillaPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn PlainVanillaPayoff::new(@valuation.OptionType, Double) -> Self
+pub impl StrikedTypePayoff for PlainVanillaPayoff
+pub impl TypePayoff for PlainVanillaPayoff
+pub impl @valuation.Payoff for PlainVanillaPayoff
+
+pub struct StrikedTypePayoffBase {
+  type_payoff_base : TypePayoffBase
+  strike : Double
+}
+pub fn StrikedTypePayoffBase::new(@valuation.OptionType, Double) -> Self
+
+pub struct SuperFundPayoff {
+  base : StrikedTypePayoffBase
+  second_strike : Double
+}
+pub fn SuperFundPayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn SuperFundPayoff::new(Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SuperFundPayoff::second_strike(Self) -> Double
+pub impl StrikedTypePayoff for SuperFundPayoff
+pub impl TypePayoff for SuperFundPayoff
+pub impl @valuation.Payoff for SuperFundPayoff
+
+pub struct SuperSharePayoff {
+  base : StrikedTypePayoffBase
+  second_strike : Double
+  cash_payoff : Double
+}
+pub fn SuperSharePayoff::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn SuperSharePayoff::cash_payoff(Self) -> Double
+pub fn SuperSharePayoff::new(Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SuperSharePayoff::second_strike(Self) -> Double
+pub impl StrikedTypePayoff for SuperSharePayoff
+pub impl TypePayoff for SuperSharePayoff
+pub impl @valuation.Payoff for SuperSharePayoff
+
+pub struct TypePayoffBase {
+  option_type : @valuation.OptionType
+}
+pub fn TypePayoffBase::new(@valuation.OptionType) -> Self
+
+// Type aliases
+pub using @valuation {type OptionType}
+
+// Traits
+pub(open) trait StrikedTypePayoff : TypePayoff {
+  fn striked_type_payoff_base(Self) -> StrikedTypePayoffBase
+  fn strike(Self) -> Double = _
+}
+
+pub(open) trait TypePayoff : @valuation.Payoff {
+  fn type_payoff_base(Self) -> TypePayoffBase
+  fn option_type(Self) -> @valuation.OptionType = _
+}

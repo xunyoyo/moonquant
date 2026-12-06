@@ -94,11 +94,71 @@ pub impl UniformRng for Ranlux64UniformRng with fn next(self) {
 }
 
 ///|
-pub fn ranlux3_uniform_rng(seed~ : UInt64 = 19780503UL) -> Ranlux64UniformRng {
-  Ranlux64UniformRng::new(223, 24, seed~)
+pub struct Ranlux3UniformRng {
+  priv engine : Ranlux64UniformRng
 }
 
 ///|
-pub fn ranlux4_uniform_rng(seed~ : UInt64 = 19780503UL) -> Ranlux64UniformRng {
-  Ranlux64UniformRng::new(389, 24, seed~)
+pub fn Ranlux3UniformRng::new(seed~ : UInt64 = 19780503UL) -> Ranlux3UniformRng {
+  { engine: Ranlux64UniformRng::new(223, 24, seed~), }
+}
+
+///|
+pub fn Ranlux3UniformRng::next(self : Ranlux3UniformRng) -> Sample[Double] {
+  self.engine.next()
+}
+
+///|
+pub fn Ranlux3UniformRng::copy(self : Ranlux3UniformRng) -> Ranlux3UniformRng {
+  { engine: self.engine.copy(), }
+}
+
+///|
+pub impl UniformRng for Ranlux3UniformRng with fn next(self) {
+  Ranlux3UniformRng::next(self)
+}
+
+///|
+pub impl SeededUniformRng for Ranlux3UniformRng with fn specialization() {
+  ("Ranlux3UniformRng", 223, 24)
+}
+
+///|
+pub fn ranlux3_uniform_rng(seed~ : UInt64 = 19780503UL) -> Ranlux3UniformRng {
+  Ranlux3UniformRng::new(seed~)
+}
+
+///|
+pub struct Ranlux4UniformRng {
+  priv engine : Ranlux64UniformRng
+}
+
+///|
+pub fn Ranlux4UniformRng::new(seed~ : UInt64 = 19780503UL) -> Ranlux4UniformRng {
+  { engine: Ranlux64UniformRng::new(389, 24, seed~), }
+}
+
+///|
+pub fn Ranlux4UniformRng::next(self : Ranlux4UniformRng) -> Sample[Double] {
+  self.engine.next()
+}
+
+///|
+pub fn Ranlux4UniformRng::copy(self : Ranlux4UniformRng) -> Ranlux4UniformRng {
+  { engine: self.engine.copy(), }
+}
+
+///|
+pub impl SeededUniformRng for Ranlux4UniformRng with fn specialization() {
+  ("Ranlux4UniformRng", 389, 24)
+}
+
+///|
+pub impl UniformRng for Ranlux4UniformRng with fn next(self) {
+  Ranlux4UniformRng::next(self)
+}
+
+///|
+pub fn ranlux4_uniform_rng(seed~ : UInt64 = 19780503UL) -> Ranlux4UniformRng {
+  Ranlux4UniformRng::new(seed~)
 }

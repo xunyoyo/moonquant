@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/distributions",
   "moonbitlang/core/env",
   "xunyoyo/moonquant/ql/base",
 }

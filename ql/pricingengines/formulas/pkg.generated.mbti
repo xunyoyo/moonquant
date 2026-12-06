@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/formulas"
+
+import {
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn bachelier_black_formula(@valuation.OptionType, Double, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_asset_itm_probability(@valuation.OptionType, Double, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_asset_itm_probability_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_forward_derivative(@valuation.OptionType, Double, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_forward_derivative_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_implied_vol(@valuation.OptionType, Double, Double, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_implied_vol_choi(@valuation.OptionType, Double, Double, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_std_dev_derivative(Double, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn bachelier_black_formula_std_dev_derivative_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_asset_itm_probability(@valuation.OptionType, Double, Double, Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_asset_itm_probability_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_cash_itm_probability(@valuation.OptionType, Double, Double, Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_cash_itm_probability_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_forward_derivative(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_forward_derivative_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double, guess? : Double, accuracy? : Double, max_iterations? : UInt32) -> Double raise
+
+pub fn black_formula_implied_std_dev_approximation(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_approximation_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_approximation_rs(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_approximation_rs_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_chambers(@valuation.OptionType, Double, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_chambers_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double, guess? : Double, accuracy? : Double, max_iterations? : UInt32) -> Double raise
+
+pub fn black_formula_implied_std_dev_li_rs(@valuation.OptionType, Double, Double, Double, discount? : Double, displacement? : Double, guess? : Double, omega? : Double, accuracy? : Double, max_iterations? : UInt32) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_implied_std_dev_li_rs_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double, guess? : Double, omega? : Double, accuracy? : Double, max_iterations? : UInt32) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_std_dev_derivative(Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_std_dev_derivative_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_std_dev_second_derivative(Double, Double, Double, discount~ : Double, displacement~ : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_std_dev_second_derivative_from_payoff(@xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub fn black_formula_vol_derivative(Double, Double, Double, Double, discount? : Double, displacement? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

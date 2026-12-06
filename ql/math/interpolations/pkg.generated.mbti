@@ -60,11 +60,58 @@ pub fn BackwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -
 pub struct BackwardFlatInterpolation(Unit)
 pub fn BackwardFlatInterpolation::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
+pub struct BackwardflatLinear(Unit)
+pub fn BackwardflatLinear::interpolate(Array[Double], Array[Double], @linear_algebra.Matrix) -> Interpolation2D raise @base.QlError
+
+pub struct BackwardflatLinearInterpolation(Unit)
+pub fn BackwardflatLinearInterpolation::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Interpolation2D raise @base.QlError
+
+pub struct BackwardflatLinearInterpolationImpl {
+  // private fields
+}
+pub fn BackwardflatLinearInterpolationImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise @base.QlError
+pub impl Interpolation2DImpl for BackwardflatLinearInterpolationImpl
+
 #derive(Eq)
 pub(all) enum Behavior {
   ShareRanges
   SplitRanges
 }
+
+pub struct Bicubic(Unit)
+pub fn Bicubic::interpolate(Array[Double], Array[Double], @linear_algebra.Matrix) -> Interpolation2D raise
+
+pub struct BicubicSpline {
+  // private fields
+}
+pub fn BicubicSpline::as_interpolation(Self) -> Interpolation2D
+pub fn BicubicSpline::derivativeX(Self, Double, Double) -> Double raise
+pub fn BicubicSpline::derivativeXY(Self, Double, Double) -> Double raise
+pub fn BicubicSpline::derivativeY(Self, Double, Double) -> Double raise
+pub fn BicubicSpline::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise
+pub fn BicubicSpline::secondDerivativeX(Self, Double, Double) -> Double raise
+pub fn BicubicSpline::secondDerivativeY(Self, Double, Double) -> Double raise
+pub fn BicubicSpline::update(Self) -> Unit raise
+pub fn BicubicSpline::value(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise
+
+pub struct BicubicSplineImpl {
+  // private fields
+}
+pub fn BicubicSplineImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise
+pub impl BicubicSplineDerivatives for BicubicSplineImpl
+pub impl Interpolation2DImpl for BicubicSplineImpl
+
+pub struct Bilinear(Unit)
+pub fn Bilinear::interpolate(Array[Double], Array[Double], @linear_algebra.Matrix) -> Interpolation2D raise @base.QlError
+
+pub struct BilinearInterpolation(Unit)
+pub fn BilinearInterpolation::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Interpolation2D raise @base.QlError
+
+pub struct BilinearInterpolationImpl {
+  // private fields
+}
+pub fn BilinearInterpolationImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise @base.QlError
+pub impl Interpolation2DImpl for BilinearInterpolationImpl
 
 #derive(Eq)
 pub(all) enum BoundaryCondition {
@@ -74,6 +121,18 @@ pub(all) enum BoundaryCondition {
   Periodic
   Lagrange
 }
+
+pub struct ChebyshevInterpolation {
+  // private fields
+}
+pub fn ChebyshevInterpolation::as_interpolation(Self) -> Interpolation
+pub fn ChebyshevInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ChebyshevInterpolation::from_function(Int32, (Double) -> Double raise, points_type? : PointsType) -> Self raise
+pub fn ChebyshevInterpolation::new(Array[Double], points_type? : PointsType) -> Self raise @base.QlError
+pub fn ChebyshevInterpolation::nodes(Self) -> Array[Double]
+pub fn ChebyshevInterpolation::nodes_for(Int32, PointsType) -> Array[Double] raise @base.QlError
+pub fn ChebyshevInterpolation::updateY(Self, Array[Double]) -> Unit raise @base.QlError
+pub fn ChebyshevInterpolation::value(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
 
 pub struct ComboHelper {
   // private fields
@@ -237,6 +296,17 @@ pub fn FlatExtrapolator::x_values(Self) -> Array[Double] raise @base.QlError
 pub fn FlatExtrapolator::y_values(Self) -> Array[Double] raise @base.QlError
 pub impl FlatExtrapolationSource for FlatExtrapolator
 
+pub struct FlatExtrapolator2D {
+  // private fields
+}
+pub fn FlatExtrapolator2D::as_interpolation(Self) -> Interpolation2D
+pub fn FlatExtrapolator2D::new(Interpolation2D) -> Self raise
+
+pub struct FlatExtrapolator2DImpl {
+  // private fields
+}
+pub fn FlatExtrapolator2DImpl::new(Interpolation2D) -> Self raise
+
 pub struct ForwardFlat(Unit)
 pub fn ForwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
@@ -287,7 +357,7 @@ pub struct Interpolation2D {
   // private fields
 }
 pub fn Interpolation2D::allows_extrapolation(Self) -> Bool
-pub fn Interpolation2D::call(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation2D::call(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise
 pub fn Interpolation2D::check_range(Self, Double, Double, Bool) -> Unit raise @base.QlError
 pub fn Interpolation2D::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Interpolation2D::enable_extrapolation(Self, enabled? : Bool) -> Unit
@@ -295,7 +365,7 @@ pub fn Interpolation2D::is_in_range(Self, Double, Double) -> Bool raise @base.Ql
 pub fn Interpolation2D::locate_x(Self, Double) -> Int32 raise @base.QlError
 pub fn Interpolation2D::locate_y(Self, Double) -> Int32 raise @base.QlError
 pub fn Interpolation2D::new(implementation? : &Interpolation2DImpl?) -> Self
-pub fn Interpolation2D::update(Self) -> Unit raise @base.QlError
+pub fn Interpolation2D::update(Self) -> Unit raise
 pub fn Interpolation2D::x_max(Self) -> Double raise @base.QlError
 pub fn Interpolation2D::x_min(Self) -> Double raise @base.QlError
 pub fn Interpolation2D::x_values(Self) -> Array[Double] raise @base.QlError
@@ -329,6 +399,22 @@ pub fn KernelInterpolation::x_min(Self) -> Double
 pub fn KernelInterpolation::x_values(Self) -> Array[Double]
 pub fn KernelInterpolation::y_values(Self) -> Array[Double]
 pub impl FlatExtrapolationSource for KernelInterpolation
+
+pub struct KernelInterpolation2D {
+  // private fields
+}
+pub fn KernelInterpolation2D::as_interpolation(Self) -> Interpolation2D
+pub fn KernelInterpolation2D::new(Array[Double], Array[Double], @linear_algebra.Matrix, (Double) -> Double raise) -> Self raise
+pub fn KernelInterpolation2D::setInverseResultPrecision(Self, Double) -> Unit
+pub fn KernelInterpolation2D::update(Self) -> Unit raise
+pub fn KernelInterpolation2D::value(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise
+
+pub struct KernelInterpolation2DImpl {
+  // private fields
+}
+pub fn KernelInterpolation2DImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix, (Double) -> Double raise) -> Self raise
+pub fn KernelInterpolation2DImpl::setInverseResultPrecision(Self, Double) -> Unit
+pub impl Interpolation2DImpl for KernelInterpolation2DImpl
 
 pub struct KrugerCubic(Unit)
 pub fn KrugerCubic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
@@ -474,6 +560,12 @@ pub fn MultiCubicSpline::set_shared_increments(Self) -> Unit raise @base.QlError
 pub struct Parabolic(Unit)
 pub fn Parabolic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
+#derive(Eq)
+pub(all) enum PointsType {
+  FirstKind
+  SecondKind
+}
+
 pub struct QuadraticHelper {
   // private fields
 }
@@ -527,6 +619,14 @@ pub fn UpdatedYInterpolation::updated_value(Self, Double) -> Double
 pub type SplineGrid = Array[Array[Double]]
 
 // Traits
+pub(open) trait BicubicSplineDerivatives {
+  fn derivativeX(Self, Double, Double) -> Double raise
+  fn derivativeY(Self, Double, Double) -> Double raise
+  fn derivativeXY(Self, Double, Double) -> Double raise
+  fn secondDerivativeX(Self, Double, Double) -> Double raise
+  fn secondDerivativeY(Self, Double, Double) -> Double raise
+}
+
 pub(open) trait FlatExtrapolationSource {
   fn update(Self) -> Unit raise
   fn x_min(Self) -> Double raise @base.QlError
@@ -542,18 +642,18 @@ pub(open) trait FlatExtrapolationSource {
 
 pub(open) trait Interpolation2DImpl {
   fn base(Self) -> Template2DImpl
-  fn calculate(Self) -> Unit raise @base.QlError
-  fn value(Self, Double, Double) -> Double raise @base.QlError
-  fn x_min(Self) -> Double = _
-  fn x_max(Self) -> Double = _
-  fn y_min(Self) -> Double = _
-  fn y_max(Self) -> Double = _
-  fn x_values(Self) -> Array[Double] = _
-  fn y_values(Self) -> Array[Double] = _
-  fn z_data(Self) -> @linear_algebra.Matrix = _
-  fn locate_x(Self, Double) -> Int32 = _
-  fn locate_y(Self, Double) -> Int32 = _
-  fn is_in_range(Self, Double, Double) -> Bool = _
+  fn calculate(Self) -> Unit raise
+  fn value(Self, Double, Double) -> Double raise
+  fn x_min(Self) -> Double raise @base.QlError = _
+  fn x_max(Self) -> Double raise @base.QlError = _
+  fn y_min(Self) -> Double raise @base.QlError = _
+  fn y_max(Self) -> Double raise @base.QlError = _
+  fn x_values(Self) -> Array[Double] raise @base.QlError = _
+  fn y_values(Self) -> Array[Double] raise @base.QlError = _
+  fn z_data(Self) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn locate_x(Self, Double) -> Int32 raise @base.QlError = _
+  fn locate_y(Self, Double) -> Int32 raise @base.QlError = _
+  fn is_in_range(Self, Double, Double) -> Bool raise @base.QlError = _
 }
 
 pub(open) trait InterpolationImpl {

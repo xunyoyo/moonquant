@@ -197,6 +197,18 @@ pub fn OneAssetOptionResults::new() -> Self
 pub impl @valuation.InstrumentEngineResults for OneAssetOptionResults
 pub impl @valuation.PricingEngineResults for OneAssetOptionResults
 
+#derive(Eq)
+pub(all) enum PayoffKind {
+  PlainVanilla
+  PercentageStrike
+  AssetOrNothing
+  CashOrNothing
+  Gap
+  SuperFund
+  SuperShare
+  Custom
+}
+
 pub struct PercentageStrikePayoff {
   base : StrikedTypePayoffBase
 }
@@ -323,6 +335,7 @@ pub(open) trait StickyRatchetPayoff : @valuation.Payoff {
 pub(open) trait StrikedTypePayoff : TypePayoff {
   fn striked_type_payoff_base(Self) -> StrikedTypePayoffBase
   fn strike(Self) -> Double = _
+  fn payoff_kind(Self) -> PayoffKind = _
 }
 
 pub(open) trait TypePayoff : @valuation.Payoff {

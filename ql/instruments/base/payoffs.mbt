@@ -10,6 +10,20 @@
 pub using @valuation {type OptionType}
 
 ///|
+/// Explicit payoff classification used in place of C++ RTTI.
+#derive(Eq)
+pub(all) enum PayoffKind {
+  PlainVanilla
+  PercentageStrike
+  AssetOrNothing
+  CashOrNothing
+  Gap
+  SuperFund
+  SuperShare
+  Custom
+}
+
+///|
 /// Shared state for the protected C++ `TypePayoff` base class.
 pub struct TypePayoffBase {
   option_type : @valuation.OptionType
@@ -55,11 +69,19 @@ pub fn StrikedTypePayoffBase::new(
 pub(open) trait StrikedTypePayoff: TypePayoff {
   fn striked_type_payoff_base(Self) -> StrikedTypePayoffBase
   fn strike(Self) -> Double = _
+  fn payoff_kind(Self) -> PayoffKind = _
 }
 
 ///|
 impl StrikedTypePayoff with fn strike(self) {
   self.striked_type_payoff_base().strike
+}
+
+///|
+/// External implementations default to Custom even when their diagnostic names
+/// match built-in payoffs. They can opt into a kind through the trait method.
+impl StrikedTypePayoff with fn payoff_kind(_) {
+  Custom
 }
 
 ///|
@@ -170,6 +192,11 @@ pub impl StrikedTypePayoff for PlainVanillaPayoff with fn striked_type_payoff_ba
 }
 
 ///|
+pub impl StrikedTypePayoff for PlainVanillaPayoff with fn payoff_kind(_) {
+  PlainVanilla
+}
+
+///|
 pub impl TypePayoff for PlainVanillaPayoff with fn type_payoff_base(self) {
   self.base.type_payoff_base
 }
@@ -215,6 +242,11 @@ pub impl StrikedTypePayoff for PercentageStrikePayoff with fn striked_type_payof
   self,
 ) {
   self.base
+}
+
+///|
+pub impl StrikedTypePayoff for PercentageStrikePayoff with fn payoff_kind(_) {
+  PercentageStrike
 }
 
 ///|
@@ -266,6 +298,11 @@ pub impl StrikedTypePayoff for AssetOrNothingPayoff with fn striked_type_payoff_
   self,
 ) {
   self.base
+}
+
+///|
+pub impl StrikedTypePayoff for AssetOrNothingPayoff with fn payoff_kind(_) {
+  AssetOrNothing
 }
 
 ///|
@@ -332,6 +369,11 @@ pub impl StrikedTypePayoff for CashOrNothingPayoff with fn striked_type_payoff_b
 }
 
 ///|
+pub impl StrikedTypePayoff for CashOrNothingPayoff with fn payoff_kind(_) {
+  CashOrNothing
+}
+
+///|
 pub impl TypePayoff for CashOrNothingPayoff with fn type_payoff_base(self) {
   self.base.type_payoff_base
 }
@@ -395,6 +437,11 @@ pub fn GapPayoff::new(
 ///|
 pub impl StrikedTypePayoff for GapPayoff with fn striked_type_payoff_base(self) {
   self.base
+}
+
+///|
+pub impl StrikedTypePayoff for GapPayoff with fn payoff_kind(_) {
+  Gap
 }
 
 ///|
@@ -477,6 +524,11 @@ pub impl StrikedTypePayoff for SuperFundPayoff with fn striked_type_payoff_base(
 }
 
 ///|
+pub impl StrikedTypePayoff for SuperFundPayoff with fn payoff_kind(_) {
+  SuperFund
+}
+
+///|
 pub impl TypePayoff for SuperFundPayoff with fn type_payoff_base(self) {
   self.base.type_payoff_base
 }
@@ -543,6 +595,11 @@ pub impl StrikedTypePayoff for SuperSharePayoff with fn striked_type_payoff_base
   self,
 ) {
   self.base
+}
+
+///|
+pub impl StrikedTypePayoff for SuperSharePayoff with fn payoff_kind(_) {
+  SuperShare
 }
 
 ///|

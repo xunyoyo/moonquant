@@ -75,6 +75,42 @@ pub fn black_formula_vol_derivative(Double, Double, Double, Double, discount? : 
 // Errors
 
 // Types and methods
+pub struct AmericanPayoffAtExpiry {
+  discount : Double
+  k : Double
+  x : Double
+  cum_d1 : Double
+  y : Double
+  cum_d2 : Double
+}
+pub fn AmericanPayoffAtExpiry::new(Double, Double, Double, Double, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, knock_in? : Bool) -> Self raise
+pub fn AmericanPayoffAtExpiry::value(Self) -> Double
+
+pub struct AmericanPayoffAtHit {
+  k : Double
+  forward : Double
+  alpha : Double
+  x : Double
+  beta : Double
+  spot : Double
+  standard_deviation : Double
+  d1 : Double
+  d2 : Double
+  d_alpha_d_d1 : Double
+  d_beta_d_d2 : Double
+  mu : Double
+  lambda : Double
+  mu_plus_lambda : Double
+  mu_minus_lambda : Double
+  log_h_s : Double
+  in_the_money : Bool
+  variance : Double
+}
+pub fn AmericanPayoffAtHit::delta(Self) -> Double
+pub fn AmericanPayoffAtHit::gamma(Self) -> Double
+pub fn AmericanPayoffAtHit::new(Double, Double, Double, Double, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff) -> Self raise
+pub fn AmericanPayoffAtHit::rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AmericanPayoffAtHit::value(Self) -> Double
 
 // Type aliases
 

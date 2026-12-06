@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/lattice"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TimeGrid {
+  // private fields
+}
+pub fn TimeGrid::at(Self, Int32) -> Double raise @base.QlError
+pub fn TimeGrid::back(Self) -> Double
+pub fn TimeGrid::closest_index(Self, Double) -> Int32
+pub fn TimeGrid::closest_time(Self, Double) -> Double
+pub fn TimeGrid::default() -> Self
+pub fn TimeGrid::dt(Self, Int32) -> Double
+pub fn TimeGrid::empty(Self) -> Bool
+pub fn TimeGrid::from_iter(Iter[Double]) -> Self raise @base.QlError
+pub fn TimeGrid::from_iter_with_steps(Iter[Double], Int32) -> Self raise @base.QlError
+pub fn TimeGrid::front(Self) -> Double
+#alias("_[_]")
+pub fn TimeGrid::get(Self, Int32) -> Double
+pub fn TimeGrid::index(Self, Double) -> Int32 raise @base.QlError
+pub fn TimeGrid::iter(Self) -> Iter[Double]
+pub fn TimeGrid::mandatory_times(Self) -> Array[Double]
+pub fn TimeGrid::new(Double, Int32) -> Self raise @base.QlError
+pub fn TimeGrid::rev_iter(Self) -> Iter[Double]
+pub fn TimeGrid::size(Self) -> Int32
+pub impl Default for TimeGrid
+
+// Type aliases
+
+// Traits

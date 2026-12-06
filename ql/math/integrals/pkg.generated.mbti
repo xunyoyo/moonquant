@@ -40,12 +40,43 @@ pub struct Default(Unit)
 pub fn Default::new() -> Self
 pub impl TrapezoidIntegrationPolicy for Default
 
+pub struct DiscreteSimpsonIntegral(Unit)
+pub fn DiscreteSimpsonIntegral::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn DiscreteSimpsonIntegral::new() -> Self
+
+pub struct DiscreteSimpsonIntegrator {
+  // private fields
+}
+pub fn DiscreteSimpsonIntegrator::new(Int32) -> Self raise @base.QlError
+pub impl Integrator for DiscreteSimpsonIntegrator
+
+pub struct DiscreteTrapezoidIntegral(Unit)
+pub fn DiscreteTrapezoidIntegral::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn DiscreteTrapezoidIntegral::new() -> Self
+
+pub struct DiscreteTrapezoidIntegrator {
+  // private fields
+}
+pub fn DiscreteTrapezoidIntegrator::new(Int32) -> Self raise @base.QlError
+pub impl Integrator for DiscreteTrapezoidIntegrator
+
 pub struct ExpSinhIntegral {
   // private fields
 }
 pub fn ExpSinhIntegral::integrate(Self, (Double) -> Double raise) -> Double raise
 pub fn ExpSinhIntegral::new(relative_tolerance? : Double, max_refinements? : Int32) -> Self raise @base.QlError
 pub impl Integrator for ExpSinhIntegral
+
+pub struct FilonIntegral {
+  // private fields
+}
+pub fn FilonIntegral::new(FilonIntegralType, Double, Int32) -> Self raise @base.QlError
+pub impl Integrator for FilonIntegral
+
+pub(all) enum FilonIntegralType {
+  Sine
+  Cosine
+}
 
 pub struct GaussChebyshev2ndIntegration {
   // private fields
@@ -191,6 +222,14 @@ pub struct MidPoint(Unit)
 pub fn MidPoint::new() -> Self
 pub impl TrapezoidIntegrationPolicy for MidPoint
 
+pub struct MomentBasedGaussianPolynomial[T] {
+  // private fields
+}
+pub fn[T] MomentBasedGaussianPolynomial::moment(Self[T], Int32) -> T raise @base.QlError
+pub fn MomentBasedGaussianPolynomial::new((Int32) -> Double raise @base.QlError, (Double) -> Double) -> Self[Double]
+pub fn[T : MomentBasedGaussianPrecision] MomentBasedGaussianPolynomial::with_precision((Int32) -> T raise @base.QlError, (Double) -> Double, (T) -> Double) -> Self[T]
+pub impl[T : MomentBasedGaussianPrecision] GaussianOrthogonalPolynomial for MomentBasedGaussianPolynomial[T]
+
 pub struct MultiDimGaussianIntegration {
   // private fields
 }
@@ -204,6 +243,12 @@ pub struct SegmentIntegral {
 }
 pub fn SegmentIntegral::new(Int32) -> Self raise @base.QlError
 pub impl Integrator for SegmentIntegral
+
+pub struct SimpsonIntegral {
+  // private fields
+}
+pub fn SimpsonIntegral::new(Double, Int32) -> Self raise @base.QlError
+pub impl Integrator for SimpsonIntegral
 
 pub struct TabulatedGaussLegendre {
   // private fields
@@ -261,6 +306,14 @@ pub(open) trait Integrator {
   fn number_of_evaluations(Self) -> Int32 = _
   fn integration_success(Self) -> Bool = _
 }
+
+pub(open) trait MomentBasedGaussianPrecision : Add + Sub + Mul + Div + Neg {
+  fn zero() -> Self
+  fn one() -> Self
+  fn is_nan(Self) -> Bool
+  fn real_value(Self) -> Double? = _
+}
+pub impl MomentBasedGaussianPrecision for Double
 
 pub(open) trait QuadratureRule {
   fn from_order(Int32) -> Self raise @base.QlError

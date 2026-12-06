@@ -10,5 +10,6 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/internal/testkit",
 } for "test"

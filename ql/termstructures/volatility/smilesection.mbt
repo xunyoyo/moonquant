@@ -104,6 +104,16 @@ pub fn SmileSectionBase::node(self : SmileSectionBase) -> @observe.Node {
 }
 
 ///|
+pub fn SmileSectionBase::exercise_time(self : SmileSectionBase) -> Double {
+  self.exercise_time_
+}
+
+///|
+pub fn SmileSectionBase::shift(self : SmileSectionBase) -> Double {
+  self.shift_
+}
+
+///|
 /// Initializes exercise time from dates. This corresponds to a protected C++ method.
 pub fn SmileSectionBase::initialize_exercise_time(
   self : SmileSectionBase,
@@ -154,7 +164,7 @@ pub(open) trait SmileSection: @observe.Observable {
   fn base(Self) -> SmileSectionBase
   fn min_strike(Self) -> Double
   fn max_strike(Self) -> Double
-  fn atm_level(Self) -> Double
+  fn atm_level(Self) -> Double raise @base.QlError
   fn volatility_impl(Self, Double) -> Double raise @base.QlError
   fn variance_impl(Self, Double) -> Double raise @base.QlError = _
   fn variance(Self, Double) -> Double raise @base.QlError = _

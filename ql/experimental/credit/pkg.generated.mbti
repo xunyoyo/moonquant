@@ -1,0 +1,48 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/credit"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Distribution {
+  // private fields
+}
+pub fn Distribution::add(Self, Double) -> Unit
+pub fn Distribution::add_average(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn Distribution::add_density(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn Distribution::average(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::confidence_level(Self, Double) -> Double raise @base.QlError
+pub fn Distribution::cumulative(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::cumulative_density(Self, Double) -> Double raise @base.QlError
+pub fn Distribution::cumulative_excess(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::cumulative_excess_probability(Self, Double, Double) -> Double raise @base.QlError
+pub fn Distribution::density(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::dx(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::dx_at(Self, Double) -> Double raise @base.QlError
+pub fn Distribution::dx_values(Self) -> Array[Double]
+pub fn Distribution::excess(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::expected_shortfall(Self, Double) -> Double raise @base.QlError
+pub fn Distribution::expected_value(Self) -> Double
+pub fn Distribution::expected_value_with(Self, (Double) -> Double raise) -> Double raise
+pub fn Distribution::locate(Self, Double) -> Int32 raise @base.QlError
+pub fn Distribution::new(size? : Int32, xmin? : Double, xmax? : Double) -> Self raise @base.QlError
+pub fn Distribution::normalize(Self) -> Unit
+pub fn Distribution::size(Self) -> Int32
+pub fn Distribution::tranche(Self, Double, Double) -> Unit raise @base.QlError
+pub fn Distribution::tranche_expected_value(Self, Double, Double) -> Double raise @base.QlError
+pub fn Distribution::x(Self, Int32) -> Double raise @base.QlError
+pub fn Distribution::x_values(Self) -> Array[Double]
+
+pub struct ManipulateDistribution {
+}
+pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribution raise @base.QlError
+
+// Type aliases
+
+// Traits

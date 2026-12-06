@@ -6,12 +6,12 @@
 ///|
 /// Cost function inputs are read-only. Derivative buffers are writable outputs.
 pub(open) trait CostFunction {
-  fn value(Self, @linear_algebra.QlArray) -> Double raise @base.QlError = _
-  fn values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
-  fn gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError = _
-  fn value_and_gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise @base.QlError = _
-  fn jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> Unit raise @base.QlError = _
-  fn values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn value(Self, @linear_algebra.QlArray) -> Double raise = _
+  fn values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
+  fn gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise = _
+  fn value_and_gradient(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise = _
+  fn jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> Unit raise = _
+  fn values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise = _
   fn finite_difference_epsilon(Self) -> Double = _
 }
 

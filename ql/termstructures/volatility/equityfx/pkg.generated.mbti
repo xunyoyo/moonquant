@@ -5,6 +5,8 @@ import {
   "moonbitlang/core/debug",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
@@ -33,6 +35,42 @@ pub impl @volatility.VolatilityTermStructure for BlackConstantVol
 pub impl BlackVolTermStructure for BlackConstantVol
 pub impl BlackVolatilityTermStructure for BlackConstantVol
 
+pub struct BlackVarianceCurve {
+  // private fields
+}
+pub fn BlackVarianceCurve::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BlackVarianceCurve::day_counter(Self) -> @time.DayCounter
+pub fn BlackVarianceCurve::max_date(Self) -> @time.Date
+pub fn BlackVarianceCurve::new(@time.Date, Array[@time.Date], Array[Double], @time.DayCounter, force_monotone_variance? : Bool, time_extrapolation_type? : Type) -> Self raise @base.QlError
+pub fn BlackVarianceCurve::set_interpolation(Self, @interpolations.InterpolationFactory) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for BlackVarianceCurve
+pub impl @observe.Observable for BlackVarianceCurve
+pub impl @volatility.VolatilityTermStructure for BlackVarianceCurve
+pub impl BlackVarianceTermStructure for BlackVarianceCurve
+pub impl BlackVolTermStructure for BlackVarianceCurve
+
+pub struct BlackVarianceSurface {
+  // private fields
+}
+pub fn BlackVarianceSurface::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BlackVarianceSurface::day_counter(Self) -> @time.DayCounter
+pub fn BlackVarianceSurface::max_date(Self) -> @time.Date
+pub fn BlackVarianceSurface::max_strike(Self) -> Double
+pub fn BlackVarianceSurface::min_strike(Self) -> Double
+pub fn BlackVarianceSurface::new(@time.Date, @time.Calendar, Array[@time.Date], Array[Double], @linear_algebra.Matrix, @time.DayCounter, lower_extrapolation? : BlackVarianceSurfaceExtrapolation, upper_extrapolation? : BlackVarianceSurfaceExtrapolation) -> Self raise @base.QlError
+pub fn BlackVarianceSurface::set_interpolation(Self, (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for BlackVarianceSurface
+pub impl @observe.Observable for BlackVarianceSurface
+pub impl @volatility.VolatilityTermStructure for BlackVarianceSurface
+pub impl BlackVarianceTermStructure for BlackVarianceSurface
+pub impl BlackVolTermStructure for BlackVarianceSurface
+
+#derive(Eq)
+pub(all) enum BlackVarianceSurfaceExtrapolation {
+  ConstantExtrapolation
+  InterpolatorDefaultExtrapolation
+}
+
 pub struct BlackVolTermStructureBase {
   // private fields
 }
@@ -40,6 +78,58 @@ pub fn BlackVolTermStructureBase::new(business_day_convention? : @time.BusinessD
 pub fn BlackVolTermStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
 pub fn BlackVolTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn BlackVolTermStructureBase::with_settlement_days(Int32, @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+pub struct FixedLocalVolSurface {
+  // private fields
+}
+pub fn FixedLocalVolSurface::max_date(Self) -> @time.Date
+pub fn FixedLocalVolSurface::max_strike(Self) -> Double
+pub fn FixedLocalVolSurface::max_time(Self) -> Double
+pub fn FixedLocalVolSurface::min_strike(Self) -> Double
+pub fn FixedLocalVolSurface::new(@time.Date, Array[@time.Date], Array[Double], @linear_algebra.Matrix, @time.DayCounter, lower_extrapolation? : FixedLocalVolSurfaceExtrapolation, upper_extrapolation? : FixedLocalVolSurfaceExtrapolation) -> Self raise @base.QlError
+pub fn FixedLocalVolSurface::set_interpolation(Self, @interpolations.InterpolationFactory) -> Unit raise @base.QlError
+pub fn FixedLocalVolSurface::with_times(@time.Date, Array[Double], Array[Double], @linear_algebra.Matrix, @time.DayCounter, lower_extrapolation? : FixedLocalVolSurfaceExtrapolation, upper_extrapolation? : FixedLocalVolSurfaceExtrapolation) -> Self raise @base.QlError
+pub fn FixedLocalVolSurface::with_times_and_strike_grids(@time.Date, Array[Double], Array[Array[Double]], @linear_algebra.Matrix, @time.DayCounter, lower_extrapolation? : FixedLocalVolSurfaceExtrapolation, upper_extrapolation? : FixedLocalVolSurfaceExtrapolation) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for FixedLocalVolSurface
+pub impl @observe.Observable for FixedLocalVolSurface
+pub impl @volatility.VolatilityTermStructure for FixedLocalVolSurface
+pub impl LocalVolTermStructure for FixedLocalVolSurface
+
+#derive(Eq)
+pub(all) enum FixedLocalVolSurfaceExtrapolation {
+  ConstantExtrapolation
+  InterpolatorDefaultExtrapolation
+}
+
+pub struct ImpliedVolTermStructure {
+  // private fields
+}
+pub fn ImpliedVolTermStructure::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ImpliedVolTermStructure::day_counter(Self) -> @time.DayCounter
+pub fn ImpliedVolTermStructure::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn ImpliedVolTermStructure::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn ImpliedVolTermStructure::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn ImpliedVolTermStructure::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn ImpliedVolTermStructure::new(@observe.Handle[&BlackVolTermStructure], @time.Date) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ImpliedVolTermStructure
+pub impl @observe.Observable for ImpliedVolTermStructure
+pub impl @volatility.VolatilityTermStructure for ImpliedVolTermStructure
+pub impl BlackVarianceTermStructure for ImpliedVolTermStructure
+pub impl BlackVolTermStructure for ImpliedVolTermStructure
+
+pub struct LocalConstantVol {
+  // private fields
+}
+pub fn LocalConstantVol::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn LocalConstantVol::day_counter(Self) -> @time.DayCounter
+pub fn LocalConstantVol::new(@time.Date, Double, @time.DayCounter) -> Self
+pub fn LocalConstantVol::with_reference_date_quote(@time.Date, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub fn LocalConstantVol::with_settlement_days(Int32, @time.Calendar, Double, @time.DayCounter) -> Self raise @base.QlError
+pub fn LocalConstantVol::with_settlement_days_quote(Int32, @time.Calendar, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for LocalConstantVol
+pub impl @observe.Observable for LocalConstantVol
+pub impl @volatility.VolatilityTermStructure for LocalConstantVol
+pub impl LocalVolTermStructure for LocalConstantVol
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {

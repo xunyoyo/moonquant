@@ -4,20 +4,39 @@ package "xunyoyo/moonquant/ql/math/randomnumbers"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/distributions",
 }
 
 // Values
+pub fn low_discrepancy() -> GenericLowDiscrepancy[SobolRsg, @distributions.InverseCumulativeNormal]
+
 pub let max_primitive_polynomial_degree : Int32
+
+pub fn poisson_pseudo_random() -> GenericPseudoRandom[MersenneTwisterUniformRng, @distributions.InverseCumulativePoisson]
 
 pub fn primitive_polynomials(max_dimension? : Int32) -> Array[Array[Int64]] raise @base.QlError
 
-pub fn ranlux3_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
+pub fn pseudo_random() -> GenericPseudoRandom[MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal]
 
-pub fn ranlux4_uniform_rng(seed? : UInt64) -> Ranlux64UniformRng
+pub fn ranlux3_uniform_rng(seed? : UInt64) -> Ranlux3UniformRng
+
+pub fn ranlux4_uniform_rng(seed? : UInt64) -> Ranlux4UniformRng
 
 // Errors
 
 // Types and methods
+pub struct Burley2020SobolRsg {
+  // private fields
+}
+pub fn Burley2020SobolRsg::dimension(Self) -> Int32
+pub fn Burley2020SobolRsg::lastSequence(Self) -> Sample[Array[Double]]
+pub fn Burley2020SobolRsg::new(Int32, seed? : UInt64, direction_integers? : DirectionIntegers, scramble_seed? : UInt64) -> Self raise @base.QlError
+pub fn Burley2020SobolRsg::nextInt32Sequence(Self) -> Array[UInt32] raise @base.QlError
+pub fn Burley2020SobolRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
+pub fn Burley2020SobolRsg::skipTo(Self, UInt32) -> Array[UInt32] raise @base.QlError
+pub impl SeededUniformRsg for Burley2020SobolRsg
+pub impl UniformRsg for Burley2020SobolRsg
+
 pub(all) enum DirectionIntegers {
   Unit
   Jaeckel
@@ -49,6 +68,24 @@ pub fn FaureRsg::new(Int32) -> Self raise @base.QlError
 pub fn FaureRsg::nextIntSequence(Self) -> Array[Int64] raise @base.QlError
 pub fn FaureRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
 pub impl UniformRsg for FaureRsg
+
+pub struct GenericLowDiscrepancy[S, I] {
+  // private fields
+}
+pub fn[S, I] GenericLowDiscrepancy::allows_error_estimate(Self[S, I]) -> Bool
+pub fn[S, I] GenericLowDiscrepancy::ic_instance(Self[S, I]) -> &InverseCumulative?
+pub fn[S : UniformRsg, I : InverseCumulative] GenericLowDiscrepancy::make_sequence_generator(Self[S, I], Int32, seed? : UInt64) -> InverseCumulativeRsg[S, &InverseCumulative] raise
+pub fn[S : SeededUniformRsg, I : RngTraitsInverseCumulative] GenericLowDiscrepancy::new((Int32, UInt64) -> S raise, I) -> Self[S, I]
+pub fn[S, I : InverseCumulative] GenericLowDiscrepancy::set_ic_instance(Self[S, I], I?) -> Unit
+
+pub struct GenericPseudoRandom[R, I] {
+  // private fields
+}
+pub fn[R, I] GenericPseudoRandom::allows_error_estimate(Self[R, I]) -> Bool
+pub fn[R, I] GenericPseudoRandom::ic_instance(Self[R, I]) -> &InverseCumulative?
+pub fn[R : UniformRng, I : InverseCumulative] GenericPseudoRandom::make_sequence_generator(Self[R, I], Int32, seed? : UInt64) -> InverseCumulativeRsg[RandomSequenceGenerator[R], &InverseCumulative] raise @base.QlError
+pub fn[R : SeededUniformRng, I : RngTraitsInverseCumulative] GenericPseudoRandom::new((UInt64) -> R, I) -> Self[R, I]
+pub fn[R, I : InverseCumulative] GenericPseudoRandom::set_ic_instance(Self[R, I], I?) -> Unit
 
 pub struct InverseCumulativeRng[R, I] {
   uniform_generator : R
@@ -125,6 +162,7 @@ pub fn MersenneTwisterUniformRng::from_seeds(Array[UInt64]) -> Self
 pub fn MersenneTwisterUniformRng::new(seed? : UInt64) -> Self
 pub fn MersenneTwisterUniformRng::nextInt32(Self) -> UInt32
 pub fn MersenneTwisterUniformRng::nextReal(Self) -> Double
+pub impl SeededUniformRng for MersenneTwisterUniformRng
 pub impl UniformInt32Rng for MersenneTwisterUniformRng
 pub impl UniformRng for MersenneTwisterUniformRng
 
@@ -159,6 +197,24 @@ pub fn[L : UniformRsg, P : UniformRsg] RandomizedLDS::new(L, P, copy_lds~ : (L) 
 pub fn[L, P : UniformRsg] RandomizedLDS::nextRandomizer(Self[L, P]) -> Unit
 pub fn[L : UniformRsg, P] RandomizedLDS::nextSequence(Self[L, P]) -> Sample[Array[Double]] raise @base.QlError
 pub fn RandomizedLDS::with_lds(FaureRsg) -> Self[FaureRsg, RandomSequenceGenerator[MersenneTwisterUniformRng]] raise @base.QlError
+
+pub struct Ranlux3UniformRng {
+  // private fields
+}
+pub fn Ranlux3UniformRng::copy(Self) -> Self
+pub fn Ranlux3UniformRng::new(seed? : UInt64) -> Self
+pub fn Ranlux3UniformRng::next(Self) -> Sample[Double]
+pub impl SeededUniformRng for Ranlux3UniformRng
+pub impl UniformRng for Ranlux3UniformRng
+
+pub struct Ranlux4UniformRng {
+  // private fields
+}
+pub fn Ranlux4UniformRng::copy(Self) -> Self
+pub fn Ranlux4UniformRng::new(seed? : UInt64) -> Self
+pub fn Ranlux4UniformRng::next(Self) -> Sample[Double]
+pub impl SeededUniformRng for Ranlux4UniformRng
+pub impl UniformRng for Ranlux4UniformRng
 
 pub struct Ranlux64UniformRng {
   period : Int32
@@ -195,6 +251,7 @@ pub fn SobolRsg::new(Int32, seed? : UInt64, direction_integers? : DirectionInteg
 pub fn SobolRsg::nextInt32Sequence(Self) -> Array[UInt32] raise @base.QlError
 pub fn SobolRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
 pub fn SobolRsg::skipTo(Self, UInt32) -> Array[UInt32]
+pub impl SeededUniformRsg for SobolRsg
 pub impl UniformRsg for SobolRsg
 
 pub struct Xoshiro256StarStarUniformRng {
@@ -212,6 +269,12 @@ pub fn Xoshiro256StarStarUniformRng::nextReal(Self) -> Double
 pub impl UniformRng for Xoshiro256StarStarUniformRng
 
 // Type aliases
+pub type LowDiscrepancy = GenericLowDiscrepancy[SobolRsg, @distributions.InverseCumulativeNormal]
+
+pub type PoissonPseudoRandom = GenericPseudoRandom[MersenneTwisterUniformRng, @distributions.InverseCumulativePoisson]
+
+pub type PseudoRandom = GenericPseudoRandom[MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal]
+
 pub type SampleType = Sample[Double]
 
 pub type SobolRsgSample = Sample[Array[Double]]
@@ -219,6 +282,22 @@ pub type SobolRsgSample = Sample[Array[Double]]
 // Traits
 pub(open) trait InverseCumulative {
   fn call(Self, Double) -> Double
+}
+pub impl InverseCumulative for @distributions.InverseCumulativeNormal
+pub impl InverseCumulative for @distributions.InverseCumulativePoisson
+
+pub(open) trait RngTraitsInverseCumulative : InverseCumulative {
+  fn specialization() -> String
+}
+pub impl RngTraitsInverseCumulative for @distributions.InverseCumulativeNormal
+pub impl RngTraitsInverseCumulative for @distributions.InverseCumulativePoisson
+
+pub(open) trait SeededUniformRng : UniformRng {
+  fn specialization() -> (String, Int32, Int32)
+}
+
+pub(open) trait SeededUniformRsg : UniformRsg {
+  fn specialization() -> String
 }
 
 pub(open) trait UniformInt32Rng {

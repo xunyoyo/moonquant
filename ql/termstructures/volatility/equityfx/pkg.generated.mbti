@@ -17,6 +17,14 @@ pub fn extrapolated_variance_surface(Type, Double, Double, Array[Double], (Doubl
 // Errors
 
 // Types and methods
+pub struct BlackVolTermStructureBase {
+  // private fields
+}
+pub fn BlackVolTermStructureBase::new(business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn BlackVolTermStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+pub fn BlackVolTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn BlackVolTermStructureBase::with_settlement_days(Int32, @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {
   FlatVolatility
@@ -27,6 +35,34 @@ pub(all) enum Type {
 // Type aliases
 
 // Traits
+pub(open) trait BlackVarianceTermStructure : BlackVolTermStructure {
+  fn accept(Self, @observe.Visitor[&BlackVarianceTermStructure]) -> Unit raise = _
+}
+
+pub(open) trait BlackVolTermStructure : @volatility.VolatilityTermStructure {
+  fn black_vol_base(Self) -> BlackVolTermStructureBase
+  fn volatility_base(Self) -> @volatility.VolatilityTermStructureBase = _
+  fn black_variance_impl(Self, Double, Double) -> Double raise @base.QlError = _
+  fn black_vol_impl(Self, Double, Double) -> Double raise @base.QlError = _
+  fn smile_section_impl(Self, Double) -> &@volatility.SmileSection raise @base.QlError = _
+  fn atm_level(Self, Double) -> Double = _
+  fn black_vol(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_vol_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_forward_vol(Self, @time.Date, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_forward_vol_time(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_forward_variance(Self, @time.Date, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_forward_variance_time(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn smile_section(Self, @time.Date, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_time(Self, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&BlackVolTermStructure]) -> Unit raise = _
+}
+
+pub(open) trait BlackVolatilityTermStructure : BlackVolTermStructure {
+  fn accept(Self, @observe.Visitor[&BlackVolatilityTermStructure]) -> Unit raise = _
+}
+
 pub(open) trait LocalVolTermStructure : @volatility.VolatilityTermStructure {
   fn local_vol_impl(Self, Double, Double) -> Double raise @base.QlError
   fn local_vol(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _

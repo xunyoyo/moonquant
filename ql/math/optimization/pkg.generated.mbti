@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
 }
 
 // Values
@@ -30,10 +31,42 @@ pub struct BoundaryConstraint {
 }
 pub fn BoundaryConstraint::new(Double, Double) -> Constraint
 
+pub struct Candidate {
+  mut values : @linear_algebra.QlArray
+  mut cost : Double
+}
+pub fn Candidate::new(size? : Int32) -> Self raise
+
 pub struct CompositeConstraint {
   // private fields
 }
 pub fn CompositeConstraint::new(Constraint, Constraint) -> Constraint
+
+pub struct Configuration {
+  mut strategy : Strategy
+  mut crossover_type : CrossoverType
+  mut population_members : Int32
+  mut stepsize_weight : Double
+  mut crossover_probability : Double
+  mut seed : UInt64
+  mut apply_bounds : Bool
+  mut crossover_is_adaptive : Bool
+  mut initial_population : Array[@linear_algebra.QlArray]
+  mut upper_bound : @linear_algebra.QlArray
+  mut lower_bound : @linear_algebra.QlArray
+}
+pub fn Configuration::new() -> Self raise
+pub fn Configuration::with_adaptive_crossover(Self, enabled? : Bool) -> Self
+pub fn Configuration::with_bounds(Self, enabled? : Bool) -> Self
+pub fn Configuration::with_crossover_probability(Self, Double) -> Self raise @base.QlError
+pub fn Configuration::with_crossover_type(Self, CrossoverType) -> Self
+pub fn Configuration::with_initial_population(Self, ArrayView[@linear_algebra.QlArray]) -> Self
+pub fn Configuration::with_lower_bound(Self, @linear_algebra.QlArray) -> Self
+pub fn Configuration::with_population_members(Self, Int32) -> Self raise @base.QlError
+pub fn Configuration::with_seed(Self, UInt64) -> Self
+pub fn Configuration::with_stepsize_weight(Self, Double) -> Self raise @base.QlError
+pub fn Configuration::with_strategy(Self, Strategy) -> Self
+pub fn Configuration::with_upper_bound(Self, @linear_algebra.QlArray) -> Self
 
 pub struct Constraint {
   // private fields
@@ -51,6 +84,22 @@ pub struct CostFunctionView {
 pub fn CostFunctionView::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub fn CostFunctionView::values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub impl CostFunction for CostFunctionView
+
+#derive(Eq)
+pub(all) enum CrossoverType {
+  Normal
+  Binomial
+  Exponential
+}
+
+pub struct DifferentialEvolution {
+  configuration_ : Configuration
+  rng : @randomnumbers.MersenneTwisterUniformRng
+}
+pub fn DifferentialEvolution::configuration(Self) -> Configuration
+pub fn DifferentialEvolution::minimize(Self, Problem, EndCriteria) -> Type raise
+pub fn DifferentialEvolution::new(configuration? : Configuration) -> Self raise
+pub impl OptimizationMethod for DifferentialEvolution
 
 pub struct EndCriteria {
   // private fields
@@ -76,6 +125,28 @@ pub fn FrobeniusCostFunction::new(@linear_algebra.Matrix, (@linear_algebra.QlArr
 pub fn FrobeniusCostFunction::value(Self, @linear_algebra.QlArray) -> Double raise
 pub fn FrobeniusCostFunction::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub impl CostFunction for FrobeniusCostFunction
+
+pub struct LevenbergMarquardt {
+  epsfcn : Double
+  xtol : Double
+  gtol : Double
+  use_cost_functions_jacobian : Bool
+}
+pub fn LevenbergMarquardt::minimize(Self, Problem, EndCriteria) -> Type raise
+pub fn LevenbergMarquardt::new(epsfcn? : Double, xtol? : Double, gtol? : Double, use_cost_functions_jacobian? : Bool) -> Self
+pub impl OptimizationMethod for LevenbergMarquardt
+
+pub struct LineSearchBase {
+  // private fields
+}
+pub fn LineSearchBase::new(_initial_step? : Double) -> Self raise
+pub fn LineSearchBase::set_last_function_value(Self, Double) -> Unit
+pub fn LineSearchBase::set_last_gradient(Self, @linear_algebra.QlArray) -> Unit
+pub fn LineSearchBase::set_last_gradient_norm2(Self, Double) -> Unit
+pub fn LineSearchBase::set_last_x(Self, @linear_algebra.QlArray) -> Unit
+pub fn LineSearchBase::set_search_direction(Self, @linear_algebra.QlArray) -> Unit
+pub fn LineSearchBase::set_succeed(Self, Bool) -> Unit
+pub fn LineSearchBase::update(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, Constraint) -> Double raise
 
 pub struct NoConstraint(Unit)
 pub fn NoConstraint::new() -> Constraint
@@ -139,6 +210,14 @@ pub struct SimpleCostFunction {
 pub fn SimpleCostFunction::new((@linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError) -> Self
 pub impl CostFunction for SimpleCostFunction
 
+pub struct Simplex {
+  lambda_ : Double
+}
+pub fn Simplex::lambda(Self) -> Double
+pub fn Simplex::minimize(Self, Problem, EndCriteria) -> Type raise
+pub fn Simplex::new(Double) -> Self
+pub impl OptimizationMethod for Simplex
+
 pub struct SphereCylinderOptimizer {
   // private fields
 }
@@ -146,6 +225,17 @@ pub fn SphereCylinderOptimizer::find_by_projection(Self, @ref.Ref[Double], @ref.
 pub fn SphereCylinderOptimizer::find_closest(Self, Int32, Double, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Unit
 pub fn SphereCylinderOptimizer::is_intersection_non_empty(Self) -> Bool
 pub fn SphereCylinderOptimizer::new(Double, Double, Double, Double, Double, Double, zweight? : Double) -> Self raise @base.QlError
+
+#derive(Eq)
+pub(all) enum Strategy {
+  Rand1Standard
+  BestMemberWithJitter
+  CurrentToBest2Diffs
+  Rand1DiffWithPerVectorDither
+  Rand1DiffWithDither
+  EitherOrWithOptimalRecombination
+  Rand1SelfadaptiveWithRotation
+}
 
 pub(all) enum Type {
   None
@@ -176,6 +266,19 @@ pub(open) trait CostFunction {
   fn jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> Unit raise = _
   fn values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise = _
   fn finite_difference_epsilon(Self) -> Double = _
+}
+
+pub(open) trait LineSearch {
+  fn base(Self) -> LineSearchBase
+  fn search(Self, Problem, @ref.Ref[Type], EndCriteria, Double) -> Double raise
+  fn last_x(Self) -> @linear_algebra.QlArray = _
+  fn last_function_value(Self) -> Double = _
+  fn last_gradient(Self) -> @linear_algebra.QlArray = _
+  fn last_gradient_norm2(Self) -> Double = _
+  fn search_direction(Self) -> @linear_algebra.QlArray = _
+  fn search_direction_copy(Self) -> @linear_algebra.QlArray = _
+  fn update(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, Constraint) -> Double raise = _
+  fn succeed(Self) -> Bool = _
 }
 
 pub(open) trait OptimizationMethod {

@@ -132,6 +132,11 @@ pub impl CostFunction for CostFunctionView with fn value_and_gradient(
 }
 
 ///|
+pub impl CostFunction for CostFunctionView with fn jacobian(self, jacobian, x) {
+  self.inner.jacobian(jacobian, x)
+}
+
+///|
 pub extend CostFunctionView with CostFunction::{values, values_and_jacobian}
 
 ///|

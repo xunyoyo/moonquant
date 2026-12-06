@@ -69,6 +69,12 @@ pub fn Libor::joint_calendar(self : Libor) -> @time.Calendar {
 }
 
 ///|
+/// Returns the underlying IborIndex.
+pub fn Libor::as_ibor_index(self : Libor) -> @indexes.IborIndex {
+  self.index
+}
+
+///|
 /// Advances on the London calendar, then adjusts on the joint calendar.
 pub fn Libor::value_date(
   self : Libor,

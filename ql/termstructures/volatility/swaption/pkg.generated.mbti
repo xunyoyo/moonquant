@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/swaption"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SwaptionVolatilityStructureBase {
+  volatility_base_ : @volatility.VolatilityTermStructureBase
+}
+pub fn SwaptionVolatilityStructureBase::new(@time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn SwaptionVolatilityStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+pub fn SwaptionVolatilityStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn SwaptionVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait SwaptionVolatilityStructure : @volatility.VolatilityTermStructure {
+  fn swaption_base(Self) -> SwaptionVolatilityStructureBase
+  fn max_swap_tenor_parts(Self) -> (Int32, @time.TimeUnit)
+  fn max_swap_tenor(Self) -> @time.Period = _
+  fn volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+  fn smile_section_impl(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+  fn volatility_impl_date_tenor(Self, @time.Date, @time.Period, Double) -> Double raise @base.QlError = _
+  fn shift_impl_date_tenor(Self, @time.Date, @time.Period) -> Double raise @base.QlError = _
+  fn smile_section_impl_date_tenor(Self, @time.Date, @time.Period) -> &@volatility.SmileSection raise @base.QlError = _
+  fn volatility_type(Self) -> @volatility.VolatilityType = _
+  fn shift_impl(Self, Double, Double) -> Double raise @base.QlError = _
+  fn max_swap_length(Self) -> Double raise @base.QlError = _
+  fn swap_length_tenor(Self, @time.Period) -> Double raise @base.QlError = _
+  fn swap_length_dates(Self, @time.Date, @time.Date) -> Double raise @base.QlError = _
+  fn check_swap_tenor(Self, @time.Period, Bool) -> Unit raise @base.QlError = _
+  fn check_swap_length(Self, Double, Bool) -> Unit raise @base.QlError = _
+  fn volatility_date_tenor(Self, @time.Date, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_date_length(Self, @time.Date, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_period_tenor(Self, @time.Period, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_period_length(Self, @time.Period, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time_tenor(Self, Double, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time_length(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_time_length(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_date_tenor(Self, @time.Date, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_date_length(Self, @time.Date, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_time_tenor(Self, Double, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_period_tenor(Self, @time.Period, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_period_length(Self, @time.Period, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_time_length(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_date_tenor(Self, @time.Date, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_date_length(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_time_tenor(Self, Double, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_period_tenor(Self, @time.Period, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn shift_period_length(Self, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn smile_section_time_length(Self, Double, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_date_tenor(Self, @time.Date, @time.Period, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_date_length(Self, @time.Date, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_time_tenor(Self, Double, @time.Period, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_period_tenor(Self, @time.Period, @time.Period, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_period_length(Self, @time.Period, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+}

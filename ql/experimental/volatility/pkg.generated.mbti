@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/volatility"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct D0Interpolator {
+  // private fields
+}
+pub fn D0Interpolator::call(Self) -> Double raise @base.QlError
+pub fn D0Interpolator::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct NoArbSabrModel {
+  // private fields
+}
+pub fn NoArbSabrModel::absorption_probability(Self) -> Double
+pub fn NoArbSabrModel::alpha(Self) -> Double
+pub fn NoArbSabrModel::beta(Self) -> Double
+pub fn NoArbSabrModel::density(Self, Double) -> Double raise @base.QlError
+pub fn NoArbSabrModel::digital_option_price(Self, Double) -> Double raise
+pub fn NoArbSabrModel::expiry_time(Self) -> Double
+pub fn NoArbSabrModel::forward(Self) -> Double
+pub fn NoArbSabrModel::new(Double, Double, Double, Double, Double, Double) -> Self raise
+pub fn NoArbSabrModel::nu(Self) -> Double
+pub fn NoArbSabrModel::numerical_forward(Self) -> Double
+pub fn NoArbSabrModel::option_price(Self, Double) -> Double raise
+pub fn NoArbSabrModel::rho(Self) -> Double
+
+// Type aliases
+
+// Traits

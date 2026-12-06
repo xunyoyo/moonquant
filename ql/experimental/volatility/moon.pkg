@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+}
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

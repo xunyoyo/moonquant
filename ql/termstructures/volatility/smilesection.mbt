@@ -1,21 +1,9 @@
-// 移植自 QuantLib v1.44 的 smilesection.hpp 和 smilesection.cpp。该单元尚未登记入来源台账，暂用普通注释。
+// Ported from QuantLib v1.44 ql/termstructures/volatility/smilesection.hpp.
+// Ported from QuantLib v1.44 ql/termstructures/volatility/smilesection.cpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2006 Mario Pucci
 // Copyright (C) 2013, 2015 Peter Caspers
 // Copyright (C) 2026 Yassine Idyiahia
-//
-// 定价与隐含波动率辅助函数移植自 QuantLib v1.44 的 blackformula.cpp。
-// Copyright (C) 2001, 2002, 2003 Sadruddin Rejeb
-// Copyright (C) 2003, 2004, 2005, 2006, 2007, 2008, 2012 Ferdinando Ametrano
-// Copyright (C) 2006 Mark Joshi
-// Copyright (C) 2006 StatPro Italia srl
-// Copyright (C) 2007 Cristina Duminuco
-// Copyright (C) 2007 Chiara Fornarola
-// Copyright (C) 2013 Gary Kennedy
-// Copyright (C) 2015, 2024 Peter Caspers
-// Copyright (C) 2017 Klaus Spanderen
-// Copyright (C) 2019 Wojciech Ślusarski
-// Copyright (C) 2020 Marcin Rybacki
 
 ///|
 /// Option side used in smile-section pricing.

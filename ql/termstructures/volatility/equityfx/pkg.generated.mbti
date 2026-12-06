@@ -4,7 +4,9 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/equityfx"
 import {
   "moonbitlang/core/debug",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -17,6 +19,20 @@ pub fn extrapolated_variance_surface(Type, Double, Double, Array[Double], (Doubl
 // Errors
 
 // Types and methods
+pub struct BlackConstantVol {
+  // private fields
+}
+pub fn BlackConstantVol::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BlackConstantVol::new(@time.Date, @time.Calendar, Double, @time.DayCounter) -> Self
+pub fn BlackConstantVol::with_reference_date_quote(@time.Date, @time.Calendar, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub fn BlackConstantVol::with_settlement_days(Int32, @time.Calendar, Double, @time.DayCounter) -> Self raise @base.QlError
+pub fn BlackConstantVol::with_settlement_days_quote(Int32, @time.Calendar, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for BlackConstantVol
+pub impl @observe.Observable for BlackConstantVol
+pub impl @volatility.VolatilityTermStructure for BlackConstantVol
+pub impl BlackVolTermStructure for BlackConstantVol
+pub impl BlackVolatilityTermStructure for BlackConstantVol
+
 pub struct BlackVolTermStructureBase {
   // private fields
 }

@@ -1,11 +1,39 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/cashflows/core"
 
+import {
+  "moonbitlang/core/sorted_map",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
 // Values
+pub fn[T : Coupon] coupon_cast(T) -> &Coupon
+
+pub fn earlier_than_cash_flow(&CashFlow, &CashFlow) -> Bool
 
 // Errors
 
 // Types and methods
+pub struct CashFlowBase {
+  lazy_base : @observe.LazyObjectBase
+  ex_coupon_date : @time.Date
+}
+pub fn CashFlowBase::new() -> Self
+
+pub struct CouponBase {
+  cashflow : CashFlowBase
+  payment_date : @time.Date
+  nominal : Double
+  accrual_start_date : @time.Date
+  accrual_end_date : @time.Date
+  reference_period_start : @time.Date
+  reference_period_end : @time.Date
+  mut accrual_period : Double?
+}
+pub fn CouponBase::new(@time.Date, Double, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self
+
 pub struct DigitalReplication {
   gap : Double
   replication_type : ReplicationType
@@ -43,6 +71,56 @@ pub(all) enum ReplicationType {
 }
 pub impl Show for ReplicationType
 
+pub struct TimeBasket {
+  values : @sorted_map.SortedMap[@time.Date, Double]
+}
+pub fn TimeBasket::add_assign(Self, Self) -> Unit
+#alias("_[_]")
+pub fn TimeBasket::get(Self, @time.Date) -> Double
+pub fn TimeBasket::has_date(Self, @time.Date) -> Bool
+pub fn TimeBasket::iter(Self) -> Iter[(@time.Date, Double)]
+pub fn TimeBasket::new(dates? : ArrayView[@time.Date], values? : ArrayView[Double]) -> Self raise @base.QlError
+pub fn TimeBasket::rebin(Self, ArrayView[@time.Date]) -> Self raise @base.QlError
+pub fn TimeBasket::rev_iter(Self) -> Iter[(@time.Date, Double)]
+#alias("_[_]=_")
+pub fn TimeBasket::set(Self, @time.Date, Double) -> Unit
+pub fn TimeBasket::size(Self) -> Int32
+pub fn TimeBasket::sub_assign(Self, Self) -> Unit
+pub impl Add for TimeBasket
+pub impl Sub for TimeBasket
+
 // Type aliases
+pub type Leg = Array[&CashFlow]
 
 // Traits
+pub(open) trait CashFlow : @observe.Event + @observe.LazyObjectBehavior {
+  fn cashflow_base(Self) -> CashFlowBase
+  fn amount(Self) -> Double raise @base.QlError
+  fn ex_coupon_date(Self) -> @time.Date = _
+  fn as_coupon(Self) -> &Coupon? = _
+  fn has_occurred(Self, ref_date? : @time.Date, include_ref_date? : Bool?) -> Bool raise @base.QlError = _
+  fn perform_calculations(Self) -> Unit raise = _
+  fn trading_ex_coupon(Self, ref_date? : @time.Date) -> Bool raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&CashFlow]) -> Unit raise = _
+}
+
+pub(open) trait Coupon : CashFlow {
+  fn coupon_base(Self) -> CouponBase
+  fn cashflow_base(Self) -> CashFlowBase = _
+  fn date(Self) -> @time.Date = _
+  fn ex_coupon_date(Self) -> @time.Date = _
+  fn as_coupon(Self) -> &Coupon? = _
+  fn accept_coupon(Self, @observe.Visitor[&Coupon]) -> Unit raise = _
+  fn nominal(Self) -> Double = _
+  fn accrual_start_date(Self) -> @time.Date = _
+  fn accrual_end_date(Self) -> @time.Date = _
+  fn reference_period_start(Self) -> @time.Date = _
+  fn reference_period_end(Self) -> @time.Date = _
+  fn accrual_period(Self) -> Double raise @base.QlError = _
+  fn accrual_days(Self) -> Int32 raise @base.QlError = _
+  fn accrued_period(Self, @time.Date) -> Double raise @base.QlError = _
+  fn accrued_days(Self, @time.Date) -> Int32 raise @base.QlError = _
+  fn rate(Self) -> Double raise @base.QlError
+  fn day_counter(Self) -> @time.DayCounter
+  fn accrued_amount(Self, @time.Date) -> Double raise @base.QlError
+}

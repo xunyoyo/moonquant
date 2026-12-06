@@ -686,6 +686,21 @@ pub fn TARGET::name(Self) -> String
 pub fn TARGET::new() -> Self
 pub impl @time.CalendarImpl for TARGET
 
+pub struct Taiwan {
+  base : @time.CalendarImplBase
+}
+pub fn Taiwan::base(Self) -> @time.CalendarImplBase
+pub fn Taiwan::is_business_day(Self, @time.Date) -> Bool
+pub fn Taiwan::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Taiwan::name(Self) -> String
+pub fn Taiwan::new(market? : TaiwanMarket) -> Self
+pub impl @time.CalendarImpl for Taiwan
+
+#derive(Eq)
+pub(all) enum TaiwanMarket {
+  TSEC
+}
+
 pub struct Turkey {
   base : @time.CalendarImplBase
 }

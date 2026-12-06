@@ -98,6 +98,8 @@ pub(open) trait Instrument: @observe.Observable {
   fn forward_first_notification_only(Self) -> Unit = _
   fn always_forward_notifications(Self) -> Unit = _
   fn update(Self) -> Unit = _
+  // QuantLib Observer::deepUpdate is virtual and defaults to update().
+  fn deep_update(Self) -> Unit = _
 }
 
 ///|
@@ -215,4 +217,9 @@ impl Instrument with fn always_forward_notifications(self) {
 ///|
 impl Instrument with fn update(self) {
   self.base().lazy_state.update()
+}
+
+///|
+impl Instrument with fn deep_update(self) {
+  self.update()
 }

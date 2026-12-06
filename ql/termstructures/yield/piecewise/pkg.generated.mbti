@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/yield/piecewise"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IterativeBootstrap {
+  // private fields
+}
+pub fn IterativeBootstrap::calculate(Self) -> Unit raise
+pub fn IterativeBootstrap::new(accuracy? : Double, min_value? : Double, max_value? : Double, max_attempts? : Int32, max_factor? : Double, min_factor? : Double, dont_throw? : Bool, dont_throw_steps? : Int32, max_evaluations? : Int32) -> Self raise @base.QlError
+pub fn IterativeBootstrap::setup(Self, &BootstrapCurve) -> Unit raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait BootstrapCurve : @curvebase.TermStructure {
+  fn instruments(Self) -> Array[&@termstructures.BootstrapHelper]
+  fn set_instruments(Self, Array[&@termstructures.BootstrapHelper]) -> Unit
+  fn dates(Self) -> Array[@time.Date]
+  fn set_dates(Self, Array[@time.Date]) -> Unit
+  fn times(Self) -> Array[Double]
+  fn set_times(Self, Array[Double]) -> Unit
+  fn accuracy(Self) -> Double
+  fn set_max_date(Self, @time.Date) -> Unit
+  fn data(Self) -> Array[Double]
+  fn set_data(Self, Array[Double]) -> Unit
+  fn interpolation(Self) -> @interpolations.Interpolation
+  fn set_interpolation(Self, @interpolations.Interpolation) -> Unit
+  fn interpolator(Self) -> @interpolations.InterpolationFactory
+  fn interpolator_type(Self) -> &BootstrapInterpolator
+  fn traits(Self) -> &BootstrapTraits
+}
+
+pub(open) trait BootstrapInterpolator {
+  fn global(Self) -> Bool
+  fn required_points(Self) -> Int32
+}
+
+pub(open) trait BootstrapTraits {
+  fn initial_date(Self, &BootstrapCurve) -> @time.Date raise @base.QlError
+  fn initial_value(Self, &BootstrapCurve) -> Double
+  fn min_value_after(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
+  fn max_value_after(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
+  fn guess(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
+  fn update_guess(Self, Array[Double], Double, Int32) -> Unit
+  fn max_iterations(Self) -> Int32
+}

@@ -6,8 +6,10 @@ import {
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
@@ -15,11 +17,50 @@ import {
 // Errors
 
 // Types and methods
+pub struct BMAIndex {
+  // private fields
+}
+pub fn BMAIndex::fixing_schedule(Self, @time.Date, @time.Date) -> @schedules.Schedule raise @base.QlError
+pub fn BMAIndex::forwarding_term_structure(Self) -> ForwardingTermStructure
+pub fn BMAIndex::is_valid_fixing_date(Self, @time.Date) -> Bool raise @base.QlError
+pub fn BMAIndex::maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn BMAIndex::new(forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for BMAIndex
+pub impl InterestRateIndex for BMAIndex
+pub impl @observe.Observable for BMAIndex
+
+pub struct EquityIndex {
+  // private fields
+}
+pub fn[I : EquityCurveLink, D : EquityCurveLink, S : EquitySpotLink] EquityIndex::clone(Self, I, D, S) -> Self raise @base.QlError
+pub fn EquityIndex::currency(Self) -> @currency.Currency
+pub fn EquityIndex::default_forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
+pub fn EquityIndex::equity_dividend_curve(Self) -> ForwardingTermStructure
+pub fn EquityIndex::equity_interest_rate_curve(Self) -> ForwardingTermStructure
+pub fn EquityIndex::fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
+pub fn EquityIndex::fixing_calendar(Self) -> @time.Calendar
+pub fn EquityIndex::forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
+pub fn EquityIndex::is_valid_fixing_date(Self, @time.Date) -> Bool raise @base.QlError
+pub fn EquityIndex::name(Self) -> String
+pub fn EquityIndex::new(String, @time.Calendar, @currency.Currency, interest? : @observe.Handle[&@yield.YieldTermStructure], dividend? : @observe.Handle[&@yield.YieldTermStructure], spot? : @observe.Handle[&@quotes.Quote], forecast? : &EquityIndexForecast) -> Self raise @base.QlError
+pub fn EquityIndex::spot(Self) -> EquitySpot
+pub impl @curvebase.Index for EquityIndex
+pub impl @observe.Observable for EquityIndex
+
+pub struct EquitySpot {
+  // private fields
+}
+pub fn EquitySpot::empty(Self) -> Bool
+pub fn EquitySpot::get(Self) -> &@quotes.Quote raise @base.QlError
+pub impl EquitySpotLink for EquitySpot
+pub impl @observe.Observable for EquitySpot
+
 pub struct ForwardingTermStructure {
   // private fields
 }
 pub fn ForwardingTermStructure::empty(Self) -> Bool
 pub fn ForwardingTermStructure::get(Self) -> &@yield.YieldTermStructure raise @base.QlError
+pub impl EquityCurveLink for ForwardingTermStructure
 pub impl @observe.Observable for ForwardingTermStructure
 
 pub struct IborIndex {
@@ -82,6 +123,20 @@ pub impl Eq for Region
 // Type aliases
 
 // Traits
+pub trait EquityCurveLink {
+  fn as_equity_curve_link(Self) -> ForwardingTermStructure
+}
+pub impl EquityCurveLink for @observe.Handle[&@yield.YieldTermStructure]
+
+pub(open) trait EquityIndexForecast {
+  fn forecast_fixing(Self, EquityIndex, @time.Date) -> Double raise @base.QlError
+}
+
+pub trait EquitySpotLink {
+  fn as_equity_spot_link(Self) -> EquitySpot
+}
+pub impl EquitySpotLink for @observe.Handle[&@quotes.Quote]
+
 pub(open) trait InterestRateIndex : @curvebase.Index {
   fn base(Self) -> InterestRateIndexBase
   fn maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError

@@ -3,6 +3,8 @@ package "xunyoyo/moonquant/ql/lattice"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -10,6 +12,54 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) enum CouponAdjustment {
+  Pre
+  Post
+}
+
+pub struct DiscretizedAssetBase {
+  // private fields
+}
+pub fn DiscretizedAssetBase::is_on_time(Self, Double) -> Bool raise @base.QlError
+pub fn DiscretizedAssetBase::latest_post_adjustment(Self) -> Double
+pub fn DiscretizedAssetBase::latest_pre_adjustment(Self) -> Double
+pub fn DiscretizedAssetBase::new() -> Self
+pub fn DiscretizedAssetBase::set_latest_post_adjustment(Self, Double) -> Unit
+pub fn DiscretizedAssetBase::set_latest_pre_adjustment(Self, Double) -> Unit
+
+pub struct DiscretizedDiscountBond {
+  // private fields
+}
+pub fn DiscretizedDiscountBond::new() -> Self
+pub impl DiscretizedAsset for DiscretizedDiscountBond
+
+pub struct DiscretizedOption {
+  // private fields
+}
+pub fn DiscretizedOption::apply_exercise_condition(Self) -> Unit raise @base.QlError
+pub fn DiscretizedOption::exercise_times(Self) -> Array[Double]
+pub fn DiscretizedOption::exercise_type(Self) -> @valuation.ExerciseType
+pub fn DiscretizedOption::new(&DiscretizedAsset, @valuation.ExerciseType, ArrayView[Double]) -> Self
+pub fn DiscretizedOption::reset_values(Self, Int32) -> Unit raise @base.QlError
+pub fn DiscretizedOption::set_exercise_times(Self, ArrayView[Double]) -> Unit
+pub fn DiscretizedOption::set_exercise_type(Self, @valuation.ExerciseType) -> Unit
+pub fn DiscretizedOption::set_underlying(Self, &DiscretizedAsset) -> Unit
+pub fn DiscretizedOption::underlying(Self) -> &DiscretizedAsset
+pub impl DiscretizedAsset for DiscretizedOption
+
+pub struct LatticeBase {
+  // private fields
+}
+pub fn LatticeBase::new(TimeGrid) -> Self
+pub fn LatticeBase::set_time_grid(Self, TimeGrid) -> Unit
+pub fn LatticeBase::time_grid(Self) -> TimeGrid
+
+pub struct LatticeIdentity {
+  // private fields
+}
+pub fn LatticeIdentity::new() -> Self
+
 pub struct TimeGrid {
   // private fields
 }
@@ -36,3 +86,34 @@ pub impl Default for TimeGrid
 // Type aliases
 
 // Traits
+pub(open) trait DiscretizedAsset {
+  fn base(Self) -> DiscretizedAssetBase
+  fn time(Self) -> Double = _
+  fn set_time(Self, Double) -> Unit = _
+  fn values(Self) -> @linear_algebra.QlArray = _
+  fn values_mut(Self) -> @linear_algebra.QlArray = _
+  fn set_values(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError = _
+  fn method_(Self) -> &Lattice? = _
+  fn initialize(Self, &Lattice, Double) -> Unit raise = _
+  fn rollback(Self, Double) -> Unit raise = _
+  fn partial_rollback(Self, Double) -> Unit raise = _
+  fn present_value(Self) -> Double raise = _
+  fn reset(Self, Int32) -> Unit raise
+  fn pre_adjust_values(Self) -> Unit raise = _
+  fn post_adjust_values(Self) -> Unit raise = _
+  fn adjust_values(Self) -> Unit raise = _
+  fn mandatory_times(Self) -> Array[Double] raise @base.QlError
+  fn pre_adjust_values_impl(Self) -> Unit raise = _
+  fn post_adjust_values_impl(Self) -> Unit raise = _
+}
+
+pub(open) trait Lattice {
+  fn base(Self) -> LatticeBase
+  fn identity(Self) -> LatticeIdentity
+  fn time_grid(Self) -> TimeGrid = _
+  fn initialize(Self, &DiscretizedAsset, Double) -> Unit raise
+  fn rollback(Self, &DiscretizedAsset, Double) -> Unit raise
+  fn partial_rollback(Self, &DiscretizedAsset, Double) -> Unit raise
+  fn present_value(Self, &DiscretizedAsset) -> Double raise
+  fn grid(Self, Double) -> @linear_algebra.QlArray raise
+}

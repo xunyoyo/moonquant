@@ -66,6 +66,33 @@ pub struct InverseCumulativeStudent {
 }
 
 ///|
+fn inverse_student_beta_lower_tail(
+  a : Double,
+  b : Double,
+  probability : Double,
+) -> Double raise @base.QlError {
+  let mut lower_log_x = -1.0
+  while incomplete_beta_function(a, b, @core_math.exp(lower_log_x)) >
+        probability {
+    lower_log_x *= 2.0
+  }
+  let mut upper_log_x = 0.0
+  for _ in 0..<200 {
+    let midpoint = lower_log_x + (upper_log_x - lower_log_x) * 0.5
+    if midpoint == lower_log_x || midpoint == upper_log_x {
+      break
+    }
+    let beta_value = incomplete_beta_function(a, b, @core_math.exp(midpoint))
+    if beta_value < probability {
+      lower_log_x = midpoint
+    } else {
+      upper_log_x = midpoint
+    }
+  }
+  @core_math.exp(lower_log_x + (upper_log_x - lower_log_x) * 0.5)
+}
+
+///|
 pub fn InverseCumulativeStudent::new(
   n : Int32,
   solver_accuracy? : Double,
@@ -94,25 +121,38 @@ pub fn InverseCumulativeStudent::evaluate(
   if y == 0.5 {
     return 0.0
   }
-  let distribution = CumulativeStudentDistribution::new(self.n)
-  let mut lower = -1.0
-  let mut upper = 1.0
-  while distribution.evaluate(lower) > y {
-    lower *= 2.0
-  }
-  while distribution.evaluate(upper) < y {
-    upper *= 2.0
-  }
-  for _i in 0..<200 {
-    let midpoint = lower + (upper - lower) * 0.5
-    if midpoint == lower || midpoint == upper {
-      return midpoint
+  let lower_tail_probability = if y < 0.5 { y } else { 1.0 - y }
+  let sign = if y < 0.5 { -1.0 } else { 1.0 }
+  let n = self.n.to_double()
+
+  // In the extreme tails these closed forms are algebraically exact. They
+  // avoid loss when forming the tiny incomplete-beta argument for n=1 or 2.
+  if lower_tail_probability < 1.0e-6 {
+    if self.n == 1 {
+      return sign / @core_math.tan(@base.M_PI * lower_tail_probability)
     }
-    if distribution.evaluate(midpoint) < y {
-      lower = midpoint
-    } else {
-      upper = midpoint
+    if self.n == 2 {
+      return sign *
+        (1.0 - 2.0 * lower_tail_probability) /
+        (2.0 * lower_tail_probability * (1.0 - lower_tail_probability)).sqrt()
     }
   }
-  lower + (upper - lower) * 0.5
+
+  // Invert the smaller incomplete-beta tail. Near the median this solves for
+  // 1-x directly, preserving quantiles whose squared size is below the ulp at 1.
+  let beta_probability = 2.0 * lower_tail_probability
+  let a = 0.5 * n
+  if beta_probability <= 0.5 {
+    let beta_argument = inverse_student_beta_lower_tail(
+      a, 0.5, beta_probability,
+    )
+    sign * (n * (1.0 - beta_argument) / beta_argument).sqrt()
+  } else {
+    let beta_complement = inverse_student_beta_lower_tail(
+      0.5,
+      a,
+      1.0 - beta_probability,
+    )
+    sign * (n * beta_complement / (1.0 - beta_complement)).sqrt()
+  }
 }

@@ -87,6 +87,15 @@ pub fn[R : UniformRng, I : InverseCumulative] GenericPseudoRandom::make_sequence
 pub fn[R : SeededUniformRng, I : RngTraitsInverseCumulative] GenericPseudoRandom::new((UInt64) -> R, I) -> Self[R, I]
 pub fn[R, I : InverseCumulative] GenericPseudoRandom::set_ic_instance(Self[R, I], I?) -> Unit
 
+pub struct HaltonRsg {
+  // private fields
+}
+pub fn HaltonRsg::dimension(Self) -> Int32
+pub fn HaltonRsg::lastSequence(Self) -> Sample[Array[Double]]
+pub fn HaltonRsg::new(Int32, seed? : UInt64, random_start? : Bool, random_shift? : Bool) -> Self raise @base.QlError
+pub fn HaltonRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
+pub impl UniformRsg for HaltonRsg
+
 pub struct InverseCumulativeRng[R, I] {
   uniform_generator : R
   icnd : I
@@ -253,6 +262,13 @@ pub fn SobolRsg::nextSequence(Self) -> Sample[Array[Double]] raise @base.QlError
 pub fn SobolRsg::skipTo(Self, UInt32) -> Array[UInt32]
 pub impl SeededUniformRsg for SobolRsg
 pub impl UniformRsg for SobolRsg
+
+pub struct StochasticCollocationInvCDF {
+  // private fields
+}
+pub fn StochasticCollocationInvCDF::call(Self, Double) -> Double raise @base.QlError
+pub fn StochasticCollocationInvCDF::new((Double) -> Double raise, Int32, p_max? : Double, p_min? : Double) -> Self raise
+pub fn StochasticCollocationInvCDF::value(Self, Double) -> Double raise @base.QlError
 
 pub struct Xoshiro256StarStarUniformRng {
   mut s0 : UInt64

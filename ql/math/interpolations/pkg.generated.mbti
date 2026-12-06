@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/math/interpolations"
 import {
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
 }
 
 // Values
@@ -141,6 +142,7 @@ pub fn ConvexMonotoneInterpolation::x_max(Self) -> Double raise @base.QlError
 pub fn ConvexMonotoneInterpolation::x_min(Self) -> Double raise @base.QlError
 pub fn ConvexMonotoneInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
 pub fn ConvexMonotoneInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
+pub impl FlatExtrapolationSource for ConvexMonotoneInterpolation
 
 pub struct Cubic {
   // private fields
@@ -216,6 +218,25 @@ pub fn Extrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Extrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
 pub fn Extrapolator::new() -> Self
 
+pub struct FlatExtrapolator {
+  // private fields
+}
+pub fn FlatExtrapolator::allows_extrapolation(Self) -> Bool
+pub fn FlatExtrapolator::call(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn FlatExtrapolator::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn FlatExtrapolator::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn FlatExtrapolator::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn FlatExtrapolator::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn FlatExtrapolator::new(&FlatExtrapolationSource) -> Self raise
+pub fn FlatExtrapolator::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn FlatExtrapolator::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn FlatExtrapolator::update(Self) -> Unit raise
+pub fn FlatExtrapolator::x_max(Self) -> Double raise @base.QlError
+pub fn FlatExtrapolator::x_min(Self) -> Double raise @base.QlError
+pub fn FlatExtrapolator::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn FlatExtrapolator::y_values(Self) -> Array[Double] raise @base.QlError
+pub impl FlatExtrapolationSource for FlatExtrapolator
+
 pub struct ForwardFlat(Unit)
 pub fn ForwardFlat::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 
@@ -260,12 +281,54 @@ pub fn Interpolation::x_max(Self) -> Double raise @base.QlError
 pub fn Interpolation::x_min(Self) -> Double raise @base.QlError
 pub fn Interpolation::x_values(Self) -> Array[Double] raise @base.QlError
 pub fn Interpolation::y_values(Self) -> Array[Double] raise @base.QlError
+pub impl FlatExtrapolationSource for Interpolation
+
+pub struct Interpolation2D {
+  // private fields
+}
+pub fn Interpolation2D::allows_extrapolation(Self) -> Bool
+pub fn Interpolation2D::call(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn Interpolation2D::check_range(Self, Double, Double, Bool) -> Unit raise @base.QlError
+pub fn Interpolation2D::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn Interpolation2D::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn Interpolation2D::is_in_range(Self, Double, Double) -> Bool raise @base.QlError
+pub fn Interpolation2D::locate_x(Self, Double) -> Int32 raise @base.QlError
+pub fn Interpolation2D::locate_y(Self, Double) -> Int32 raise @base.QlError
+pub fn Interpolation2D::new(implementation? : &Interpolation2DImpl?) -> Self
+pub fn Interpolation2D::update(Self) -> Unit raise @base.QlError
+pub fn Interpolation2D::x_max(Self) -> Double raise @base.QlError
+pub fn Interpolation2D::x_min(Self) -> Double raise @base.QlError
+pub fn Interpolation2D::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn Interpolation2D::y_max(Self) -> Double raise @base.QlError
+pub fn Interpolation2D::y_min(Self) -> Double raise @base.QlError
+pub fn Interpolation2D::y_values(Self) -> Array[Double] raise @base.QlError
+pub fn Interpolation2D::z_data(Self) -> @linear_algebra.Matrix raise @base.QlError
 
 pub struct InterpolationFactory {
   // private fields
 }
 pub fn InterpolationFactory::with_update_flag((Array[Double], Array[Double], Bool) -> Interpolation raise @base.QlError) -> Self
 pub fn InterpolationFactory::without_update_flag((Array[Double], Array[Double]) -> Interpolation raise @base.QlError) -> Self
+
+pub struct KernelInterpolation {
+  // private fields
+}
+pub fn KernelInterpolation::allows_extrapolation(Self) -> Bool
+pub fn KernelInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn KernelInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn KernelInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn KernelInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn KernelInterpolation::is_in_range(Self, Double) -> Bool
+pub fn KernelInterpolation::new(Array[Double], Array[Double], (Double) -> Double raise, epsilon? : Double) -> Self raise
+pub fn KernelInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn KernelInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn KernelInterpolation::update(Self) -> Unit raise
+pub fn KernelInterpolation::value(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn KernelInterpolation::x_max(Self) -> Double
+pub fn KernelInterpolation::x_min(Self) -> Double
+pub fn KernelInterpolation::x_values(Self) -> Array[Double]
+pub fn KernelInterpolation::y_values(Self) -> Array[Double]
+pub impl FlatExtrapolationSource for KernelInterpolation
 
 pub struct KrugerCubic(Unit)
 pub fn KrugerCubic::new(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
@@ -284,6 +347,28 @@ pub struct KrugerLogMixedLinearCubic {
 }
 pub fn KrugerLogMixedLinearCubic::interpolate(Self, Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
 pub fn KrugerLogMixedLinearCubic::new(Int32, behavior? : Behavior) -> Self
+
+pub struct LagrangeInterpolation {
+  // private fields
+}
+pub fn LagrangeInterpolation::allows_extrapolation(Self) -> Bool
+pub fn LagrangeInterpolation::as_interpolation(Self) -> Interpolation
+pub fn LagrangeInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn LagrangeInterpolation::empty(Self) -> Bool
+pub fn LagrangeInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn LagrangeInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn LagrangeInterpolation::new(Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn LagrangeInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn LagrangeInterpolation::value(Self, ArrayView[Double], Double) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn LagrangeInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn LagrangeInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
+pub impl FlatExtrapolationSource for LagrangeInterpolation
 
 pub struct Linear(Unit)
 pub fn Linear::interpolate(Array[Double], Array[Double], update? : Bool) -> Interpolation raise @base.QlError
@@ -407,6 +492,20 @@ pub(all) enum SectionType {
   QuadraticMaximum
 }
 
+pub struct Template2DImpl {
+  // private fields
+}
+pub fn Template2DImpl::locate_x(Self, Double) -> Int32
+pub fn Template2DImpl::locate_y(Self, Double) -> Int32
+pub fn Template2DImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn Template2DImpl::x_max(Self) -> Double
+pub fn Template2DImpl::x_min(Self) -> Double
+pub fn Template2DImpl::x_values(Self) -> Array[Double]
+pub fn Template2DImpl::y_max(Self) -> Double
+pub fn Template2DImpl::y_min(Self) -> Double
+pub fn Template2DImpl::y_values(Self) -> Array[Double]
+pub fn Template2DImpl::z_data(Self) -> @linear_algebra.Matrix
+
 pub struct TemplateImpl {
   // private fields
 }
@@ -418,10 +517,45 @@ pub fn TemplateImpl::x_min(Self) -> Double
 pub fn TemplateImpl::x_values(Self) -> Array[Double]
 pub fn TemplateImpl::y_values(Self) -> Array[Double]
 
+pub struct UpdatedYInterpolation {
+  // private fields
+}
+pub fn UpdatedYInterpolation::new(LagrangeInterpolation, ArrayView[Double]) -> Self raise @base.QlError
+pub fn UpdatedYInterpolation::updated_value(Self, Double) -> Double
+
 // Type aliases
 pub type SplineGrid = Array[Array[Double]]
 
 // Traits
+pub(open) trait FlatExtrapolationSource {
+  fn update(Self) -> Unit raise
+  fn x_min(Self) -> Double raise @base.QlError
+  fn x_max(Self) -> Double raise @base.QlError
+  fn x_values(Self) -> Array[Double] raise @base.QlError
+  fn y_values(Self) -> Array[Double] raise @base.QlError
+  fn is_in_range(Self, Double) -> Bool raise @base.QlError
+  fn value(Self, Double) -> Double raise
+  fn primitive(Self, Double) -> Double raise
+  fn derivative(Self, Double) -> Double raise
+  fn second_derivative(Self, Double) -> Double raise
+}
+
+pub(open) trait Interpolation2DImpl {
+  fn base(Self) -> Template2DImpl
+  fn calculate(Self) -> Unit raise @base.QlError
+  fn value(Self, Double, Double) -> Double raise @base.QlError
+  fn x_min(Self) -> Double = _
+  fn x_max(Self) -> Double = _
+  fn y_min(Self) -> Double = _
+  fn y_max(Self) -> Double = _
+  fn x_values(Self) -> Array[Double] = _
+  fn y_values(Self) -> Array[Double] = _
+  fn z_data(Self) -> @linear_algebra.Matrix = _
+  fn locate_x(Self, Double) -> Int32 = _
+  fn locate_y(Self, Double) -> Int32 = _
+  fn is_in_range(Self, Double, Double) -> Bool = _
+}
+
 pub(open) trait InterpolationImpl {
   fn update(Self) -> Unit raise @base.QlError
   fn x_min(Self) -> Double

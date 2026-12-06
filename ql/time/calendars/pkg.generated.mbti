@@ -239,6 +239,21 @@ pub(all) enum GermanyMarket {
   Euwax
 }
 
+pub struct HongKong {
+  base : @time.CalendarImplBase
+}
+pub fn HongKong::base(Self) -> @time.CalendarImplBase
+pub fn HongKong::is_business_day(Self, @time.Date) -> Bool
+pub fn HongKong::is_weekend(Self, @time.Weekday) -> Bool
+pub fn HongKong::name(Self) -> String
+pub fn HongKong::new(market? : HongKongMarket) -> Self
+pub impl @time.CalendarImpl for HongKong
+
+#derive(Eq)
+pub(all) enum HongKongMarket {
+  HKEx
+}
+
 pub struct Hungary {
   base : @time.CalendarImplBase
 }

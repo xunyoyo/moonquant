@@ -9,6 +9,9 @@ import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {

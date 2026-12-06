@@ -85,6 +85,64 @@ pub fn InterpolatedSmileSection::with_expiry_date_and_handles(@time.Date, Array[
 pub fn InterpolatedSmileSection::with_handles(Double, Array[Double], Array[@observe.Handle[&@quotes.Quote]], @observe.Handle[&@quotes.Quote], interpolator? : @interpolations.InterpolationFactory, day_counter? : @time.DayCounter, volatility_type? : VolatilityType, shift? : Double, flat_strike_extrapolation? : Bool) -> Self raise @base.QlError
 pub impl SmileSection for InterpolatedSmileSection
 
+pub struct KahaleAHelper {
+  k0_ : Double
+  k1_ : Double
+  c0_ : Double
+  c1_ : Double
+  c0p_ : Double
+  c1p_ : Double
+  mut s_ : Double
+  mut f_ : Double
+  mut b_ : Double
+}
+pub fn KahaleAHelper::call(Self, Double) -> Double raise @base.QlError
+pub fn KahaleAHelper::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct KahaleCFunction {
+  f_ : Double
+  s_ : Double
+  a_ : Double
+  b_ : Double
+  exponential_ : Bool
+}
+pub fn KahaleCFunction::call(Self, Double) -> Double raise @base.QlError
+pub fn KahaleCFunction::exponential(Double, Double) -> Self
+pub fn KahaleCFunction::new(Double, Double, Double, Double) -> Self
+
+pub struct KahaleSHelper {
+  k0_ : Double
+  c0_ : Double
+  c0p_ : Double
+  mut f_ : Double
+}
+pub fn KahaleSHelper::call(Self, Double) -> Double raise @base.QlError
+pub fn KahaleSHelper::new(Double, Double, Double) -> Self
+
+pub struct KahaleSHelper1 {
+  k1_ : Double
+  c0_ : Double
+  c1_ : Double
+  c1p_ : Double
+  mut f_ : Double
+  mut b_ : Double
+}
+pub fn KahaleSHelper1::call(Self, Double) -> Double raise @base.QlError
+pub fn KahaleSHelper1::new(Double, Double, Double, Double) -> Self
+
+pub struct KahaleSmileSection {
+  // private fields
+}
+pub fn KahaleSmileSection::atm_level(Self) -> Double
+pub fn KahaleSmileSection::base(Self) -> SmileSectionBase
+pub fn KahaleSmileSection::core_indices(Self) -> (Int32, Int32)
+pub fn KahaleSmileSection::left_core_strike(Self) -> Double
+pub fn KahaleSmileSection::max_strike(Self) -> Double
+pub fn KahaleSmileSection::min_strike(Self) -> Double
+pub fn KahaleSmileSection::new(&SmileSection, atm? : Double, interpolate? : Bool, exponential_extrapolation? : Bool, delete_arbitrage_points? : Bool, moneyness_grid? : Array[Double], gap? : Double, forced_left_index? : Int32, forced_right_index? : Int32) -> Self raise @base.QlError
+pub fn KahaleSmileSection::right_core_strike(Self) -> Double
+pub impl SmileSection for KahaleSmileSection
+
 pub(all) enum OptionType {
   Call
   Put

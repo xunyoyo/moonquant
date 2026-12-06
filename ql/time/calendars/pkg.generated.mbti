@@ -76,6 +76,16 @@ pub fn BespokeCalendar::name(Self) -> String
 pub fn BespokeCalendar::new(name? : String) -> Self
 pub impl @time.CalendarImpl for BespokeCalendar
 
+pub struct Botswana {
+  base : @time.CalendarImplBase
+}
+pub fn Botswana::base(Self) -> @time.CalendarImplBase
+pub fn Botswana::is_business_day(Self, @time.Date) -> Bool
+pub fn Botswana::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Botswana::name(Self) -> String
+pub fn Botswana::new() -> Self
+pub impl @time.CalendarImpl for Botswana
+
 pub struct Brazil {
   base : @time.CalendarImplBase
   market : BrazilMarket
@@ -260,7 +270,7 @@ pub fn JointCalendar::base(Self) -> @time.CalendarImplBase
 pub fn JointCalendar::from_four(@time.Calendar, @time.Calendar, @time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
 pub fn JointCalendar::from_three(@time.Calendar, @time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
 pub fn JointCalendar::from_two(@time.Calendar, @time.Calendar, rule? : JointCalendarRule) -> Self
-pub fn JointCalendar::is_business_day(Self, @time.Date) -> Bool
+pub fn JointCalendar::is_business_day(Self, @time.Date) -> Bool raise @base.QlError
 pub fn JointCalendar::is_weekend(Self, @time.Weekday) -> Bool raise @base.QlError
 pub fn JointCalendar::name(Self) -> String raise @base.QlError
 pub fn JointCalendar::new(Array[@time.Calendar], rule? : JointCalendarRule) -> Self
@@ -353,6 +363,56 @@ pub(all) enum PolandMarket {
   WSE
 }
 
+pub struct Romania {
+  base : @time.CalendarImplBase
+  market : RomaniaMarket
+}
+pub fn Romania::base(Self) -> @time.CalendarImplBase
+pub fn Romania::is_business_day(Self, @time.Date) -> Bool
+pub fn Romania::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Romania::name(Self) -> String
+pub fn Romania::new(market? : RomaniaMarket) -> Self
+pub impl @time.CalendarImpl for Romania
+
+#derive(Eq)
+pub(all) enum RomaniaMarket {
+  Public
+  BVB
+}
+
+pub struct Russia {
+  base : @time.CalendarImplBase
+  market : RussiaMarket
+}
+pub fn Russia::base(Self) -> @time.CalendarImplBase
+pub fn Russia::is_business_day(Self, @time.Date) -> Bool raise @base.QlError
+pub fn Russia::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Russia::name(Self) -> String
+pub fn Russia::new(market? : RussiaMarket) -> Self
+pub impl @time.CalendarImpl for Russia
+
+#derive(Eq)
+pub(all) enum RussiaMarket {
+  Settlement
+  MOEX
+}
+
+pub struct SaudiArabia {
+  base : @time.CalendarImplBase
+  market : SaudiArabiaMarket
+}
+pub fn SaudiArabia::base(Self) -> @time.CalendarImplBase
+pub fn SaudiArabia::is_business_day(Self, @time.Date) -> Bool
+pub fn SaudiArabia::is_weekend(Self, @time.Weekday) -> Bool
+pub fn SaudiArabia::name(Self) -> String
+pub fn SaudiArabia::new(market? : SaudiArabiaMarket) -> Self
+pub impl @time.CalendarImpl for SaudiArabia
+
+#derive(Eq)
+pub(all) enum SaudiArabiaMarket {
+  Tadawul
+}
+
 pub struct Singapore {
   base : @time.CalendarImplBase
 }
@@ -367,6 +427,16 @@ pub impl @time.CalendarImpl for Singapore
 pub(all) enum SingaporeMarket {
   SGX
 }
+
+pub struct SouthAfrica {
+  base : @time.CalendarImplBase
+}
+pub fn SouthAfrica::base(Self) -> @time.CalendarImplBase
+pub fn SouthAfrica::is_business_day(Self, @time.Date) -> Bool
+pub fn SouthAfrica::is_weekend(Self, @time.Weekday) -> Bool
+pub fn SouthAfrica::name(Self) -> String
+pub fn SouthAfrica::new() -> Self
+pub impl @time.CalendarImpl for SouthAfrica
 
 pub struct Sweden {
   base : @time.CalendarImplBase
@@ -397,6 +467,16 @@ pub fn TARGET::is_weekend(Self, @time.Weekday) -> Bool
 pub fn TARGET::name(Self) -> String
 pub fn TARGET::new() -> Self
 pub impl @time.CalendarImpl for TARGET
+
+pub struct Turkey {
+  base : @time.CalendarImplBase
+}
+pub fn Turkey::base(Self) -> @time.CalendarImplBase
+pub fn Turkey::is_business_day(Self, @time.Date) -> Bool
+pub fn Turkey::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Turkey::name(Self) -> String
+pub fn Turkey::new() -> Self
+pub impl @time.CalendarImpl for Turkey
 
 pub struct UnitedKingdom {
   base : @time.CalendarImplBase

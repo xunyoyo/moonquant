@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/instruments/base"
 
 import {
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/valuation",
@@ -313,6 +314,8 @@ pub struct TypePayoffBase {
 pub fn TypePayoffBase::new(@valuation.OptionType) -> Self
 
 // Type aliases
+pub type DividendSchedule = Array[&@core.Dividend]
+
 pub using @valuation {type OptionType}
 
 // Traits

@@ -78,6 +78,27 @@ pub(all) enum FilonIntegralType {
   Cosine
 }
 
+pub struct FourierIntegration {
+  // private fields
+}
+pub fn FourierIntegration::andersen_piterbarg_integration_limit(Double, Double, Double, Double) -> Double raise
+pub fn FourierIntegration::calculate(Self, Double, (Double) -> Double raise, max_bound? : () -> Double raise, scaling? : Double) -> Double raise
+pub fn FourierIntegration::calculate_with_bound(Self, Double, (Double) -> Double raise, Double) -> Double raise
+pub fn FourierIntegration::discrete_simpson(evaluations? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::discrete_trapezoid(evaluations? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::exp_sinh(rel_tolerance? : Double) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_chebyshev(integration_order? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_chebyshev2nd(integration_order? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_kronrod(Double, max_evaluations? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_laguerre(integration_order? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_legendre(integration_order? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::gauss_lobatto(Double, Double, max_evaluations? : Int32, use_convergence_estimate? : Bool) -> Self raise @base.QlError
+pub fn FourierIntegration::is_adaptive_integration(Self) -> Bool
+pub fn FourierIntegration::number_of_evaluations(Self) -> Int32
+pub fn FourierIntegration::simpson(Double, max_evaluations? : Int32) -> Self raise @base.QlError
+pub fn FourierIntegration::tanh_sinh(rel_tolerance? : Double) -> Self raise @base.QlError
+pub fn FourierIntegration::trapezoid(Double, max_evaluations? : Int32) -> Self raise @base.QlError
+
 pub struct GaussChebyshev2ndIntegration {
   // private fields
 }
@@ -162,6 +183,15 @@ pub fn GaussKronrodNonAdaptive::relative_accuracy(Self) -> Double
 pub fn GaussKronrodNonAdaptive::set_relative_accuracy(Self, Double) -> Unit
 pub impl Integrator for GaussKronrodNonAdaptive
 
+pub struct GaussLaguerreCosinePolynomial[T] {
+  // private fields
+}
+pub fn[T] GaussLaguerreCosinePolynomial::base(Self[T]) -> GaussLaguerreTrigonometricBase[T]
+pub fn[T] GaussLaguerreCosinePolynomial::moment(Self[T], Int32) -> T raise @base.QlError
+pub fn GaussLaguerreCosinePolynomial::new(Double) -> Self[Double]
+pub fn[T : MomentBasedGaussianPrecision] GaussLaguerreCosinePolynomial::with_precision(Double, (Double) -> T, (T) -> Double) -> Self[T]
+pub impl[T : MomentBasedGaussianPrecision] GaussianOrthogonalPolynomial for GaussLaguerreCosinePolynomial[T]
+
 pub struct GaussLaguerreIntegration {
   // private fields
 }
@@ -173,6 +203,27 @@ pub struct GaussLaguerrePolynomial {
 }
 pub fn GaussLaguerrePolynomial::new(s? : Double) -> Self raise @base.QlError
 pub impl GaussianOrthogonalPolynomial for GaussLaguerrePolynomial
+
+pub struct GaussLaguerreSinePolynomial[T] {
+  // private fields
+}
+pub fn[T] GaussLaguerreSinePolynomial::base(Self[T]) -> GaussLaguerreTrigonometricBase[T]
+pub fn[T] GaussLaguerreSinePolynomial::moment(Self[T], Int32) -> T raise @base.QlError
+pub fn GaussLaguerreSinePolynomial::new(Double) -> Self[Double]
+pub fn[T : MomentBasedGaussianPrecision] GaussLaguerreSinePolynomial::with_precision(Double, (Double) -> T, (T) -> Double) -> Self[T]
+pub impl[T : MomentBasedGaussianPrecision] GaussianOrthogonalPolynomial for GaussLaguerreSinePolynomial[T]
+
+pub struct GaussLaguerreTrigonometricBase[T] {
+  // private fields
+}
+pub fn[T : MomentBasedGaussianPrecision] GaussLaguerreTrigonometricBase::fact(Self[T], Int32) -> T raise @base.QlError
+pub fn[T] GaussLaguerreTrigonometricBase::m0(Self[T]) -> T
+pub fn[T] GaussLaguerreTrigonometricBase::m1(Self[T]) -> T
+pub fn[T] GaussLaguerreTrigonometricBase::moment(Self[T], Int32) -> T raise @base.QlError
+pub fn[T : MomentBasedGaussianPrecision] GaussLaguerreTrigonometricBase::moment_(Self[T], Int32) -> T raise @base.QlError
+pub fn[T : MomentBasedGaussianPrecision] GaussLaguerreTrigonometricBase::new(Double, () -> T, () -> T, (Int32, (Int32) -> T raise @base.QlError, (Int32) -> T raise @base.QlError) -> T raise @base.QlError, (Double) -> Double, (Double) -> T, (T) -> Double) -> Self[T]
+pub fn[T] GaussLaguerreTrigonometricBase::u(Self[T]) -> Double
+pub impl[T : MomentBasedGaussianPrecision] GaussianOrthogonalPolynomial for GaussLaguerreTrigonometricBase[T]
 
 pub struct GaussLegendreIntegration {
   // private fields

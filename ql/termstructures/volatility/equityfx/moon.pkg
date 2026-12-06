@@ -4,3 +4,8 @@ import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/termstructures/volatility",
 }
+
+import {
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

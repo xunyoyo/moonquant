@@ -1,0 +1,18 @@
+import {
+  "moonbitlang/core/math",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/math" @ql_math,
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

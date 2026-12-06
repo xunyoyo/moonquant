@@ -377,6 +377,21 @@ pub(all) enum JointCalendarRule {
   JoinBusinessDays
 }
 
+pub struct Malaysia {
+  base : @time.CalendarImplBase
+}
+pub fn Malaysia::base(Self) -> @time.CalendarImplBase
+pub fn Malaysia::is_business_day(Self, @time.Date) -> Bool
+pub fn Malaysia::is_weekend(Self, @time.Weekday) -> Bool
+pub fn Malaysia::name(Self) -> String
+pub fn Malaysia::new(market? : MalaysiaMarket) -> Self
+pub impl @time.CalendarImpl for Malaysia
+
+#derive(Eq)
+pub(all) enum MalaysiaMarket {
+  KLSE
+}
+
 pub struct Malta {
   base : @time.CalendarImplBase
 }

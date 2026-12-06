@@ -95,6 +95,24 @@ pub fn[A, R : PricingEngineResults] GenericEngine::reset(Self[A, R]) -> Unit
 pub fn[A, R] GenericEngine::update(Self[A, R]) -> Unit
 pub impl[A, R] @observe.Observable for GenericEngine[A, R]
 
+pub struct Greeks {
+  mut delta : Double?
+  mut gamma : Double?
+  mut theta : Double?
+  mut vega : Double?
+  mut rho : Double?
+  mut dividend_rho : Double?
+}
+pub fn Greeks::new() -> Self
+pub fn Greeks::reset(Self) -> Unit
+pub fn Greeks::set_delta(Self, Double?) -> Unit
+pub fn Greeks::set_dividend_rho(Self, Double?) -> Unit
+pub fn Greeks::set_gamma(Self, Double?) -> Unit
+pub fn Greeks::set_rho(Self, Double?) -> Unit
+pub fn Greeks::set_theta(Self, Double?) -> Unit
+pub fn Greeks::set_vega(Self, Double?) -> Unit
+pub impl PricingEngineResults for Greeks
+
 pub struct InstrumentBase {
   // private fields
 }
@@ -113,6 +131,47 @@ pub fn InstrumentResults::new(value? : Double, error_estimate? : Double, valuati
 pub fn InstrumentResults::set_values(Self, value? : Double, error_estimate? : Double, valuation_date? : @time.Date) -> Unit
 pub impl InstrumentEngineResults for InstrumentResults
 pub impl PricingEngineResults for InstrumentResults
+
+pub struct MoreGreeks {
+  mut itm_cash_probability : Double?
+  mut delta_forward : Double?
+  mut elasticity : Double?
+  mut theta_per_day : Double?
+  mut strike_sensitivity : Double?
+}
+pub fn MoreGreeks::new() -> Self
+pub fn MoreGreeks::reset(Self) -> Unit
+pub fn MoreGreeks::set_delta_forward(Self, Double?) -> Unit
+pub fn MoreGreeks::set_elasticity(Self, Double?) -> Unit
+pub fn MoreGreeks::set_itm_cash_probability(Self, Double?) -> Unit
+pub fn MoreGreeks::set_strike_sensitivity(Self, Double?) -> Unit
+pub fn MoreGreeks::set_theta_per_day(Self, Double?) -> Unit
+pub impl PricingEngineResults for MoreGreeks
+
+pub struct OptionArguments {
+  mut payoff : &Payoff?
+  mut exercise : &Exercise?
+}
+pub fn OptionArguments::new(payoff? : &Payoff, exercise? : &Exercise) -> Self
+pub fn OptionArguments::set_exercise(Self, &Exercise?) -> Unit
+pub fn OptionArguments::set_payoff(Self, &Payoff?) -> Unit
+pub impl PricingEngineArguments for OptionArguments
+
+pub struct OptionBase {
+  // private fields
+}
+pub fn OptionBase::exercise(Self) -> &Exercise
+pub fn OptionBase::instrument_base(Self) -> InstrumentBase
+pub fn OptionBase::new(&Payoff, &Exercise) -> Self raise @base.QlError
+pub fn OptionBase::payoff(Self) -> &Payoff
+pub fn OptionBase::setup_arguments(Self, OptionArguments) -> Unit
+
+#derive(Eq)
+pub(all) enum OptionType {
+  Put
+  Call
+}
+pub impl Show for OptionType
 
 #alias(Type)
 #derive(Eq)
@@ -184,6 +243,13 @@ pub(open) trait Instrument : @observe.Observable {
 
 pub(open) trait InstrumentEngineResults {
   fn instrument_results(Self) -> InstrumentResults
+}
+
+pub(open) trait OptionInstrument : Instrument {
+  fn option_base(Self) -> OptionBase
+  fn payoff(Self) -> &Payoff = _
+  fn exercise(Self) -> &Exercise = _
+  fn setup_arguments(Self, OptionArguments) -> Unit = _
 }
 
 pub(open) trait Payoff {

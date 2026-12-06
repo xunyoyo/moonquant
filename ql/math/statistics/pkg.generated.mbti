@@ -1,0 +1,126 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/statistics"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ConvergenceStatistics[T, U] {
+  statistics_ : T
+  mut table_ : Array[(Int32, Double)]
+  mut next_sample_size_ : Int32
+  rule_ : U
+}
+pub fn[T : ConvergenceStatisticsBase, U : ConvergenceSamplingRule] ConvergenceStatistics::add(Self[T, U], Double, weight? : Double) -> Unit raise
+pub fn[T : ConvergenceStatisticsBase, U : ConvergenceSamplingRule] ConvergenceStatistics::add_sequence(Self[T, U], ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise
+pub fn[T, U] ConvergenceStatistics::base_statistics(Self[T, U]) -> T
+pub fn[T, U] ConvergenceStatistics::convergence_table(Self[T, U]) -> Array[(Int32, Double)]
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::error_estimate(Self[T, U]) -> Double raise
+pub fn[T, U : ConvergenceSamplingRule] ConvergenceStatistics::initial_samples(Self[T, U]) -> Int32
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::kurtosis(Self[T, U]) -> Double raise
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::max(Self[T, U]) -> Double raise @base.QlError
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::mean(Self[T, U]) -> Double raise
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::min(Self[T, U]) -> Double raise @base.QlError
+pub fn[T : ConvergenceStatisticsBase, U : ConvergenceSamplingRule] ConvergenceStatistics::new(T, U) -> Self[T, U]
+pub fn[T, U : ConvergenceSamplingRule] ConvergenceStatistics::next_samples(Self[T, U], Int32) -> Int32
+pub fn[T : ConvergenceStatisticsBase, U : ConvergenceSamplingRule] ConvergenceStatistics::reset(Self[T, U]) -> Unit
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::samples(Self[T, U]) -> Int32
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::skewness(Self[T, U]) -> Double raise
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::standard_deviation(Self[T, U]) -> Double raise
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::variance(Self[T, U]) -> Double raise
+pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::weight_sum(Self[T, U]) -> Double
+pub fn[T : ConvergenceStatisticsBase] ConvergenceStatistics::with_doubling_steps(T) -> Self[T, DoublingConvergenceSteps]
+
+pub(all) struct DoublingConvergenceSteps {
+}
+pub fn DoublingConvergenceSteps::initial_samples(Self) -> Int32
+pub fn DoublingConvergenceSteps::new() -> Self
+pub fn DoublingConvergenceSteps::next_samples(Self, Int32) -> Int32
+pub impl ConvergenceSamplingRule for DoublingConvergenceSteps
+
+pub struct GeneralStatistics {
+  mut samples_ : Array[(Double, Double)]
+  mut sorted_ : Bool
+}
+pub fn GeneralStatistics::add(Self, Double, weight? : Double) -> Unit raise @base.QlError
+pub fn GeneralStatistics::add_sequence(Self, ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn GeneralStatistics::data(Self) -> Array[(Double, Double)]
+pub fn GeneralStatistics::error_estimate(Self) -> Double raise
+pub fn GeneralStatistics::expectation_value(Self, (Double) -> Double raise, in_range? : (Double) -> Bool raise) -> (Double, Int32) raise
+pub fn GeneralStatistics::kurtosis(Self) -> Double raise
+pub fn GeneralStatistics::max(Self) -> Double raise @base.QlError
+pub fn GeneralStatistics::mean(Self) -> Double raise
+pub fn GeneralStatistics::min(Self) -> Double raise @base.QlError
+pub fn GeneralStatistics::new() -> Self
+pub fn GeneralStatistics::percentile(Self, Double) -> Double raise @base.QlError
+pub fn GeneralStatistics::reserve(Self, Int32) -> Unit
+pub fn GeneralStatistics::reset(Self) -> Unit
+pub fn GeneralStatistics::samples(Self) -> Int32
+pub fn GeneralStatistics::skewness(Self) -> Double raise
+pub fn GeneralStatistics::sort(Self) -> Unit
+pub fn GeneralStatistics::standard_deviation(Self) -> Double raise
+pub fn GeneralStatistics::top_percentile(Self, Double) -> Double raise @base.QlError
+pub fn GeneralStatistics::variance(Self) -> Double raise
+pub fn GeneralStatistics::weight_sum(Self) -> Double
+pub impl ConvergenceStatisticsBase for GeneralStatistics
+
+pub struct IncrementalStatistics {
+  mut samples_ : Int32
+  mut weight_sum_ : Double
+  mut mean_ : Double
+  mut central_moment_2_ : Double
+  mut central_moment_3_ : Double
+  mut central_moment_4_ : Double
+  mut min_ : Double
+  mut max_ : Double
+  mut downside_samples_ : Int32
+  mut downside_weight_sum_ : Double
+  mut downside_weighted_sum_2_ : Double
+}
+pub fn IncrementalStatistics::add(Self, Double, weight? : Double) -> Unit raise @base.QlError
+pub fn IncrementalStatistics::add_sequence(Self, ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn IncrementalStatistics::downside_deviation(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::downside_samples(Self) -> Int32
+pub fn IncrementalStatistics::downside_variance(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::downside_weight_sum(Self) -> Double
+pub fn IncrementalStatistics::error_estimate(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::kurtosis(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::max(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::mean(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::min(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::new() -> Self
+pub fn IncrementalStatistics::reset(Self) -> Unit
+pub fn IncrementalStatistics::samples(Self) -> Int32
+pub fn IncrementalStatistics::skewness(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::standard_deviation(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::variance(Self) -> Double raise @base.QlError
+pub fn IncrementalStatistics::weight_sum(Self) -> Double
+pub impl ConvergenceStatisticsBase for IncrementalStatistics
+
+// Type aliases
+
+// Traits
+pub(open) trait ConvergenceSamplingRule {
+  fn initial_samples(Self) -> Int32
+  fn next_samples(Self, Int32) -> Int32
+}
+
+pub(open) trait ConvergenceStatisticsBase {
+  fn add_sample(Self, Double, Double) -> Unit raise
+  fn samples(Self) -> Int32
+  fn weight_sum(Self) -> Double
+  fn mean(Self) -> Double raise
+  fn variance(Self) -> Double raise
+  fn standard_deviation(Self) -> Double raise
+  fn error_estimate(Self) -> Double raise
+  fn skewness(Self) -> Double raise
+  fn kurtosis(Self) -> Double raise
+  fn min(Self) -> Double raise @base.QlError
+  fn max(Self) -> Double raise @base.QlError
+  fn reset(Self) -> Unit
+}

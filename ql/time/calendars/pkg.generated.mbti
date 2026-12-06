@@ -588,6 +588,23 @@ pub fn SouthAfrica::name(Self) -> String
 pub fn SouthAfrica::new() -> Self
 pub impl @time.CalendarImpl for SouthAfrica
 
+pub struct SouthKorea {
+  base : @time.CalendarImplBase
+  market : SouthKoreaMarket
+}
+pub fn SouthKorea::base(Self) -> @time.CalendarImplBase
+pub fn SouthKorea::is_business_day(Self, @time.Date) -> Bool
+pub fn SouthKorea::is_weekend(Self, @time.Weekday) -> Bool
+pub fn SouthKorea::name(Self) -> String
+pub fn SouthKorea::new(market? : SouthKoreaMarket) -> Self
+pub impl @time.CalendarImpl for SouthKorea
+
+#derive(Eq)
+pub(all) enum SouthKoreaMarket {
+  Settlement
+  KRX
+}
+
 pub struct Sweden {
   base : @time.CalendarImplBase
 }

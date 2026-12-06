@@ -76,6 +76,9 @@ pub fn IborIndex::ibor_base(Self) -> IborIndexBase
 pub fn IborIndex::is_overnight(Self) -> Bool
 pub fn IborIndex::maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
 pub fn IborIndex::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for IborIndex
+pub impl InterestRateIndex for IborIndex
+pub impl @observe.Observable for IborIndex
 
 pub struct IborIndexBase {
   interest_rate_index : InterestRateIndexBase
@@ -106,6 +109,9 @@ pub fn OvernightIndex::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) 
 pub fn OvernightIndex::from_ibor_index(IborIndex) -> Self?
 pub fn OvernightIndex::ibor_base(Self) -> IborIndexBase
 pub fn OvernightIndex::new(String, Int32, @currency.Currency, @time.Calendar, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for OvernightIndex
+pub impl InterestRateIndex for OvernightIndex
+pub impl @observe.Observable for OvernightIndex
 
 pub(all) enum Region {
   CustomRegion(String, String)

@@ -126,6 +126,14 @@ pub fn FrobeniusCostFunction::value(Self, @linear_algebra.QlArray) -> Double rai
 pub fn FrobeniusCostFunction::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub impl CostFunction for FrobeniusCostFunction
 
+pub struct LBFGSB {
+  // private fields
+}
+pub fn LBFGSB::minimize(Self, Problem, EndCriteria) -> Type raise
+pub fn LBFGSB::new(memory? : Int32, pg_tol? : Double, f_tol? : Double) -> Self raise @base.QlError
+pub fn LBFGSB::with_bounds(@linear_algebra.QlArray, @linear_algebra.QlArray, memory? : Int32, pg_tol? : Double, f_tol? : Double) -> Self raise @base.QlError
+pub impl OptimizationMethod for LBFGSB
+
 pub struct LevenbergMarquardt {
   epsfcn : Double
   xtol : Double

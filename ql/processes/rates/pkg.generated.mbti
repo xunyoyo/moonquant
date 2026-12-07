@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/processes/rates"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/processes",
 }
 
 // Values
@@ -11,6 +12,20 @@ import {
 // Errors
 
 // Types and methods
+pub struct ForwardMeasureProcess1DBase {
+  process : @processes.StochasticProcess1DBase
+  mut forward_measure_time : Double
+}
+pub fn ForwardMeasureProcess1DBase::new(forward_measure_time? : Double, discretization? : &@processes.StochasticProcess1DDiscretization?) -> Self
+pub fn ForwardMeasureProcess1DBase::process_base(Self) -> @processes.StochasticProcess1DBase
+
+pub struct ForwardMeasureProcessBase {
+  process : @processes.StochasticProcessBase
+  mut forward_measure_time : Double
+}
+pub fn ForwardMeasureProcessBase::new(forward_measure_time? : Double, discretization? : &@processes.StochasticProcessDiscretization?) -> Self
+pub fn ForwardMeasureProcessBase::process_base(Self) -> @processes.StochasticProcessBase
+
 pub struct GsrProcessCore {
   // private fields
 }
@@ -28,3 +43,14 @@ pub fn GsrProcessCore::y(Self, Double) -> Double
 // Type aliases
 
 // Traits
+pub(open) trait ForwardMeasureProcess : @processes.StochasticProcess {
+  fn forward_measure_base(Self) -> ForwardMeasureProcessBase
+  fn getForwardMeasureTime(Self) -> Double = _
+  fn setForwardMeasureTime(Self, Double) -> Unit = _
+}
+
+pub(open) trait ForwardMeasureProcess1D : @processes.StochasticProcess1D {
+  fn forward_measure_base(Self) -> ForwardMeasureProcess1DBase
+  fn getForwardMeasureTime(Self) -> Double = _
+  fn setForwardMeasureTime(Self, Double) -> Unit = _
+}

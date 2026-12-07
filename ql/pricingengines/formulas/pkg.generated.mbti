@@ -237,6 +237,45 @@ pub fn BlackDeltaPremiumAdjustedSolverClass::from_market_parameters(@valuation.O
 pub fn BlackDeltaPremiumAdjustedSolverClass::new(BlackDeltaCalculator, Double) -> Self
 pub impl @solvers1d.SolverFunction for BlackDeltaPremiumAdjustedSolverClass
 
+pub struct BlackScholesCalculator {
+  base : BlackScholesCalculatorBase
+}
+pub fn BlackScholesCalculator::alpha(Self) -> Double
+pub fn BlackScholesCalculator::base(Self) -> BlackScholesCalculatorBase
+pub fn BlackScholesCalculator::beta(Self) -> Double
+pub fn BlackScholesCalculator::black_calculator(Self) -> BlackCalculator
+pub fn BlackScholesCalculator::delta(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::delta_at_spot(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::delta_forward(Self) -> Double
+pub fn BlackScholesCalculator::dividend_rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::elasticity(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::elasticity_at_spot(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::elasticity_forward(Self) -> Double
+pub fn BlackScholesCalculator::from_payoff(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double, Double, Double, Double) -> Self raise
+pub fn BlackScholesCalculator::gamma(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::gamma_at_spot(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::gamma_forward(Self) -> Double
+pub fn BlackScholesCalculator::itm_asset_probability(Self) -> Double
+pub fn BlackScholesCalculator::itm_cash_probability(Self) -> Double
+pub fn BlackScholesCalculator::new(@valuation.OptionType, Double, Double, Double, Double, Double) -> Self raise
+pub fn BlackScholesCalculator::rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::strike_gamma(Self) -> Double
+pub fn BlackScholesCalculator::strike_sensitivity(Self) -> Double
+pub fn BlackScholesCalculator::theta(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::theta_at_spot(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::theta_per_day(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::theta_per_day_at_spot(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::value(Self) -> Double
+pub fn BlackScholesCalculator::vanna(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::vega(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackScholesCalculator::volga(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct BlackScholesCalculatorBase {
+  black_calculator : BlackCalculator
+  spot : Double
+  growth : Double
+}
+
 // Type aliases
 
 // Traits

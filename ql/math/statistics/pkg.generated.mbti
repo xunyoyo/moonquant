@@ -78,6 +78,7 @@ pub fn GeneralStatistics::weight_sum(Self) -> Double
 pub impl ConvergenceStatisticsBase for GeneralStatistics
 pub impl GaussianSampleAccumulator for GeneralStatistics
 pub impl GaussianStatisticsBase for GeneralStatistics
+pub impl RiskStatisticsBase for GeneralStatistics
 
 pub struct GenericGaussianStatistics[S] {
   statistics_ : S
@@ -119,6 +120,27 @@ pub fn GenericGaussianStatistics::top_percentile(Self[GeneralStatistics], Double
 pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::variance(Self[S]) -> Double raise
 pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::weight_sum(Self[S]) -> Double
 pub fn[S] GenericGaussianStatistics::with_statistics(S) -> Self[S]
+pub impl[S : GaussianSampleAccumulator] GaussianSampleAccumulator for GenericGaussianStatistics[S]
+pub impl RiskStatisticsBase for GenericGaussianStatistics[GeneralStatistics]
+
+pub struct GenericRiskStatistics[S] {
+  statistics_ : S
+}
+pub fn[S : GaussianSampleAccumulator] GenericRiskStatistics::add(Self[S], Double, weight? : Double) -> Unit raise @base.QlError
+pub fn[S : GaussianSampleAccumulator] GenericRiskStatistics::add_sequence(Self[S], ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::averageShortfall(Self[S], Double) -> Double raise
+pub fn[S] GenericRiskStatistics::base_statistics(Self[S]) -> S
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::downsideDeviation(Self[S]) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::downsideVariance(Self[S]) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::expectedShortfall(Self[S], Double) -> Double raise
+pub fn GenericRiskStatistics::new() -> Self[GenericGaussianStatistics[GeneralStatistics]]
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::potentialUpside(Self[S], Double) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::regret(Self[S], Double) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::semiDeviation(Self[S]) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::semiVariance(Self[S]) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::shortfall(Self[S], Double) -> Double raise
+pub fn[S : RiskStatisticsBase] GenericRiskStatistics::valueAtRisk(Self[S], Double) -> Double raise
+pub fn[S] GenericRiskStatistics::with_statistics(S) -> Self[S]
 
 pub struct Histogram {
   // private fields
@@ -181,6 +203,8 @@ pub impl GaussianStatisticsBase for StatsHolder
 // Type aliases
 pub type GaussianStatistics = GenericGaussianStatistics[GeneralStatistics]
 
+pub type RiskStatistics = GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+
 // Traits
 pub(open) trait ConvergenceSamplingRule {
   fn initial_samples(Self) -> Int32
@@ -210,4 +234,11 @@ pub(open) trait GaussianSampleAccumulator {
 pub(open) trait GaussianStatisticsBase {
   fn mean(Self) -> Double raise
   fn standard_deviation(Self) -> Double raise
+}
+
+pub(open) trait RiskStatisticsBase {
+  fn mean(Self) -> Double raise
+  fn percentile(Self, Double) -> Double raise @base.QlError
+  fn samples(Self) -> Int32
+  fn expectation_value(Self, (Double) -> Double raise, (Double) -> Bool raise) -> (Double, Int32) raise
 }

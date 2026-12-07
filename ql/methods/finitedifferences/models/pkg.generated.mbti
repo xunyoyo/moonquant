@@ -3,10 +3,14 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -14,6 +18,31 @@ import {
 // Errors
 
 // Types and methods
+pub struct EscrowedDividendAdjustment {
+  // private fields
+}
+pub fn EscrowedDividendAdjustment::dividend_adjustment(Self, Double) -> Double raise
+pub fn EscrowedDividendAdjustment::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn EscrowedDividendAdjustment::new(ArrayView[&@core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
+pub fn EscrowedDividendAdjustment::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+
+pub struct FdmArithmeticAverageCondition {
+  // private fields
+}
+pub fn FdmArithmeticAverageCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @base.QlError
+pub fn FdmArithmeticAverageCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmArithmeticAverageCondition::new(ArrayView[Double], Double, UInt32, &@grid.FdmMesher, Int32) -> Self raise @base.QlError
+
+pub struct FdmDividendHandler {
+  // private fields
+}
+pub fn FdmDividendHandler::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @base.QlError
+pub fn FdmDividendHandler::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmDividendHandler::dividend_dates(Self) -> Array[@time.Date]
+pub fn FdmDividendHandler::dividend_times(Self) -> Array[Double]
+pub fn FdmDividendHandler::dividends(Self) -> Array[Double]
+pub fn FdmDividendHandler::new(ArrayView[&@core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @base.QlError
+
 pub struct FdmQuantoHelper {
   r_ts_ : &@yield.YieldTermStructure
   f_ts_ : &@yield.YieldTermStructure
@@ -31,6 +60,15 @@ pub fn FdmQuantoHelper::quanto_adjustment(Self, Double, Double, Double) -> Doubl
 pub fn FdmQuantoHelper::quanto_adjustment_array(Self, @linear_algebra.QlArray, Double, Double) -> @linear_algebra.QlArray raise @base.QlError
 pub fn FdmQuantoHelper::r_ts(Self) -> &@yield.YieldTermStructure
 pub impl @observe.Observable for FdmQuantoHelper
+
+pub struct FdmSnapshotCondition {
+  // private fields
+}
+pub fn FdmSnapshotCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit
+pub fn FdmSnapshotCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmSnapshotCondition::get_time(Self) -> Double
+pub fn FdmSnapshotCondition::get_values(Self) -> @linear_algebra.QlArray
+pub fn FdmSnapshotCondition::new(Double) -> Self
 
 // Type aliases
 

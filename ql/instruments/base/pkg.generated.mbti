@@ -338,6 +338,7 @@ pub(open) trait StickyRatchetPayoff : @valuation.Payoff {
 pub(open) trait StrikedTypePayoff : TypePayoff {
   fn striked_type_payoff_base(Self) -> StrikedTypePayoffBase
   fn strike(Self) -> Double = _
+  fn second_strike(Self) -> Double? = _
   fn payoff_kind(Self) -> PayoffKind = _
 }
 

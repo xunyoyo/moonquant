@@ -69,12 +69,18 @@ pub fn StrikedTypePayoffBase::new(
 pub(open) trait StrikedTypePayoff: TypePayoff {
   fn striked_type_payoff_base(Self) -> StrikedTypePayoffBase
   fn strike(Self) -> Double = _
+  fn second_strike(Self) -> Double? = _
   fn payoff_kind(Self) -> PayoffKind = _
 }
 
 ///|
 impl StrikedTypePayoff with fn strike(self) {
   self.striked_type_payoff_base().strike
+}
+
+///|
+impl StrikedTypePayoff with fn second_strike(_) {
+  None
 }
 
 ///|
@@ -445,6 +451,11 @@ pub impl StrikedTypePayoff for GapPayoff with fn payoff_kind(_) {
 }
 
 ///|
+pub impl StrikedTypePayoff for GapPayoff with fn second_strike(self) {
+  Some(self.second_strike)
+}
+
+///|
 pub impl TypePayoff for GapPayoff with fn type_payoff_base(self) {
   self.base.type_payoff_base
 }
@@ -526,6 +537,11 @@ pub impl StrikedTypePayoff for SuperFundPayoff with fn striked_type_payoff_base(
 ///|
 pub impl StrikedTypePayoff for SuperFundPayoff with fn payoff_kind(_) {
   SuperFund
+}
+
+///|
+pub impl StrikedTypePayoff for SuperFundPayoff with fn second_strike(self) {
+  Some(self.second_strike)
 }
 
 ///|

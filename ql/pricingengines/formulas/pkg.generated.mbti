@@ -157,6 +157,54 @@ pub struct BachelierCalculatorBase {
   dx_d_spot : Double
 }
 
+pub struct BlackCalculator {
+  base : BlackCalculatorBase
+}
+pub fn BlackCalculator::alpha(Self) -> Double
+pub fn BlackCalculator::base(Self) -> BlackCalculatorBase
+pub fn BlackCalculator::beta(Self) -> Double
+pub fn BlackCalculator::delta(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::delta_forward(Self) -> Double
+pub fn BlackCalculator::dividend_rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::elasticity(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::elasticity_forward(Self) -> Double
+pub fn BlackCalculator::from_payoff(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double, Double, discount? : Double) -> Self raise
+pub fn BlackCalculator::gamma(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::gamma_forward(Self) -> Double
+pub fn BlackCalculator::itm_asset_probability(Self) -> Double
+pub fn BlackCalculator::itm_cash_probability(Self) -> Double
+pub fn BlackCalculator::new(@valuation.OptionType, Double, Double, Double, discount? : Double) -> Self raise
+pub fn BlackCalculator::rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::strike_gamma(Self) -> Double
+pub fn BlackCalculator::strike_sensitivity(Self) -> Double
+pub fn BlackCalculator::theta(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::theta_per_day(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::value(Self) -> Double
+pub fn BlackCalculator::vanna(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::vega(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackCalculator::volga(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct BlackCalculatorBase {
+  strike : Double
+  forward : Double
+  std_dev : Double
+  discount : Double
+  variance : Double
+  d1 : Double
+  d2 : Double
+  alpha : Double
+  beta : Double
+  d_alpha_d_d1 : Double
+  d_beta_d_d2 : Double
+  n_d1 : Double
+  cum_d1 : Double
+  n_d2 : Double
+  cum_d2 : Double
+  x : Double
+  dx_d_spot : Double
+  dx_d_strike : Double
+}
+
 // Type aliases
 
 // Traits

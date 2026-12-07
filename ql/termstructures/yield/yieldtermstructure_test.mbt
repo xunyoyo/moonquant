@@ -63,7 +63,8 @@ test "moving yield curve refreshes jump times on the next discount lookup" {
     let first_evaluation_date = @time.Date::new(2025, 1, 2)
     @observe.Settings::set(evaluation_date=Some(first_evaluation_date))
     let jump_date = @time.Date::new(2025, 1, 6)
-    let jump = @quotes.make_quote_handle(0.98)
+    let quote = @quotes.SimpleQuote::new(Some(0.98))
+    let jump = @quotes.quote_handle(quote)
     let base = YieldTermStructureBase::with_settlement_days(
       0,
       null_calendar(),
@@ -78,6 +79,11 @@ test "moving yield curve refreshes jump times on the next discount lookup" {
     assert_eq(
       YieldTermStructure::discount(curve, @time.Date::new(2025, 1, 7)),
       0.98,
+    )
+    quote.set_value(0.97)
+    assert_eq(
+      YieldTermStructure::discount(curve, @time.Date::new(2025, 1, 7)),
+      0.97,
     )
   })
 }

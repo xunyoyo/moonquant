@@ -55,9 +55,7 @@ pub fn YieldTermStructureBase::with_reference_date(
     latest_reference_: reference_date,
   }
   base.set_jumps(reference_date)
-  for jump in jumps {
-    term_structure.node.register_with(@observe.Observable::node(jump))
-  }
+  base.register_jumps()
   base
 }
 
@@ -94,10 +92,18 @@ pub fn YieldTermStructureBase::with_settlement_days(
     @time.Days,
   )
   base.set_jumps(reference_date)
-  for jump in jumps {
-    term_structure.node.register_with(@observe.Observable::node(jump))
-  }
+  base.register_jumps()
   base
+}
+
+///|
+fn YieldTermStructureBase::register_jumps(
+  self : YieldTermStructureBase,
+) -> Unit raise @base.QlError {
+  // 通知时刻采样按拉取式处理，见 K0046。
+  for jump in self.jumps_ {
+    self.term_structure.node.register_with(@observe.Observable::node(jump))
+  }
 }
 
 ///|
@@ -294,7 +300,7 @@ impl YieldTermStructure with fn discount_time(self, time, extrapolate?) raise @b
   let extrapolate = extrapolate.unwrap_or(false)
   let reference_date = @curvebase.TermStructure::reference_date(self)
   self.yield_base().update_jumps(reference_date)
-  self.yield_base().term_structure().check_range_time(self, time, extrapolate)
+  @curvebase.TermStructure::base(self).check_range_time(self, time, extrapolate)
   self.yield_base().jump_effect(time) * self.discount_impl(time)
 }
 
@@ -361,10 +367,9 @@ impl YieldTermStructure with fn forward_rate_dates(
   let frequency = frequency.unwrap_or(@time.Annual)
   let extrapolate = extrapolate.unwrap_or(false)
   if first == second {
-    self
-    .yield_base()
-    .term_structure()
-    .check_range_date(self, first, extrapolate)
+    @curvebase.TermStructure::base(self).check_range_date(
+      self, first, extrapolate,
+    )
     let first_time = @curvebase.TermStructure::time_from_reference(self, first)
     let t1 = if first_time > 0.0001 / 2.0 {
       first_time - 0.0001 / 2.0
@@ -422,7 +427,7 @@ impl YieldTermStructure with fn forward_rate_times(
   let mut t1 = first_time
   let mut t2 = second_time
   let compound = if t2 == t1 {
-    self.yield_base().term_structure().check_range_time(self, t1, extrapolate)
+    @curvebase.TermStructure::base(self).check_range_time(self, t1, extrapolate)
     t1 = if t1 > 0.0001 / 2.0 { t1 - 0.0001 / 2.0 } else { 0.0 }
     t2 = t1 + 0.0001
     self.discount_time(t1, extrapolate=true) /
@@ -445,7 +450,7 @@ impl YieldTermStructure with fn forward_rate_times(
 
 ///|
 impl YieldTermStructure with fn update(self) {
-  @curvebase.TermStructure::update(self)
+  self.yield_base().term_structure().update()
   let reference_date = @curvebase.TermStructure::reference_date(self) catch {
     _ => return
   }

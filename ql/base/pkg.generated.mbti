@@ -88,6 +88,8 @@ pub fn[T] ql_fail(String) -> T raise QlError
 
 pub fn ql_require(Bool, String) -> Unit raise QlError
 
+pub fn[T] ql_wrap(() -> T raise) -> T raise QlError
+
 pub fn rate(Double) -> PercentHolder
 
 pub fn[T] sequence(ArrayView[T]) -> SequenceHolder[T]

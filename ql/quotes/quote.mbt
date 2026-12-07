@@ -4,6 +4,7 @@
 // Copyright (C) 2000, 2001, 2002, 2003 RiskMap srl
 
 ///|
+/// An observable market quote.
 pub(open) trait Quote: @observe.Observable {
   fn value(Self) -> Double raise @base.QlError
   fn is_valid(Self) -> Bool

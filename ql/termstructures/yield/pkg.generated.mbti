@@ -12,10 +12,42 @@ import {
 }
 
 // Values
+pub fn derived_term_structure_day_counter(&DerivedYieldTermStructure) -> @time.DayCounter
+
+pub fn max_date_checked(&DerivedYieldTermStructure) -> @time.Date raise @base.QlError
+
+pub fn relative_calendar_checked(&RelativeDerivedYieldTermStructure) -> @time.Calendar raise @base.QlError
+
+pub fn relative_term_structure_calendar(&RelativeDerivedYieldTermStructure) -> @time.Calendar
+
+pub fn relative_term_structure_reference_date(&RelativeDerivedYieldTermStructure) -> @time.Date raise @base.QlError
+
+pub fn relative_term_structure_settlement_days(&RelativeDerivedYieldTermStructure) -> Int32 raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct CompositeZeroYieldStructure {
+  // private fields
+}
+pub fn CompositeZeroYieldStructure::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn CompositeZeroYieldStructure::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn CompositeZeroYieldStructure::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn CompositeZeroYieldStructure::new(@observe.Handle[&YieldTermStructure], @observe.Handle[&YieldTermStructure], (Double, Double) -> Double raise, compounding? : @curvebase.Compounding, frequency? : @time.Frequency) -> Self raise @base.QlError
+pub fn CompositeZeroYieldStructure::update(Self) -> Unit
+pub fn CompositeZeroYieldStructure::zero_yield_impl(Self, Double) -> Double raise @base.QlError
+pub impl @curvebase.TermStructure for CompositeZeroYieldStructure
+pub impl @observe.Observable for CompositeZeroYieldStructure
+pub impl YieldTermStructure for CompositeZeroYieldStructure
+pub impl ZeroYieldStructure for CompositeZeroYieldStructure
+
+pub struct DerivedYieldTermStructureBase {
+  // private fields
+}
+pub fn DerivedYieldTermStructureBase::new(@observe.Handle[&YieldTermStructure], YieldTermStructureBase) -> Self raise @base.QlError
+pub fn DerivedYieldTermStructureBase::original_curve(Self) -> @observe.Handle[&YieldTermStructure]
+pub fn DerivedYieldTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+
 type FlatForward
 pub fn FlatForward::calculation_count(Self) -> UInt64
 pub fn FlatForward::compounding(Self) -> @curvebase.Compounding
@@ -98,6 +130,33 @@ pub fn InterpolatedForwardCurveBase::with_settlement_days(Int32, @time.Calendar,
 pub fn InterpolatedForwardCurveBase::zero_base(Self) -> ZeroYieldStructureBase
 pub fn InterpolatedForwardCurveBase::zero_yield_impl(Self, Double) -> Double raise @base.QlError
 
+pub struct InterpolatedSimpleZeroCurve {
+  // private fields
+}
+pub fn InterpolatedSimpleZeroCurve::data(Self) -> Array[Double]
+pub fn InterpolatedSimpleZeroCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedSimpleZeroCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSimpleZeroCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedSimpleZeroCurve::times(Self) -> Array[Double]
+pub fn InterpolatedSimpleZeroCurve::with_calendar_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @time.Calendar, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSimpleZeroCurve::with_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSimpleZeroCurve::zero_rates(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedSimpleZeroCurve
+pub impl @observe.Observable for InterpolatedSimpleZeroCurve
+pub impl YieldTermStructure for InterpolatedSimpleZeroCurve
+
+pub struct InterpolatedSimpleZeroCurveBase {
+  // private fields
+}
+pub fn InterpolatedSimpleZeroCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedSimpleZeroCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedSimpleZeroCurveBase::discount_impl(Self, Double) -> Double raise @base.QlError
+pub fn InterpolatedSimpleZeroCurveBase::new(day_counter? : @time.DayCounter, interpolator? : @interpolations.InterpolationFactory) -> Self
+pub fn InterpolatedSimpleZeroCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedSimpleZeroCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSimpleZeroCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSimpleZeroCurveBase::yield_base(Self) -> YieldTermStructureBase
+
 #alias(ZeroCurve)
 pub struct InterpolatedZeroCurve {
   // private fields
@@ -148,9 +207,23 @@ pub fn ZeroYieldStructureBase::yield_base(Self) -> YieldTermStructureBase
 // Type aliases
 
 // Traits
+pub(open) trait DerivedYieldTermStructure : YieldTermStructure {
+  fn derived_base(Self) -> DerivedYieldTermStructureBase
+  fn day_counter(Self) -> @time.DayCounter raise @base.QlError = _
+  fn max_date(Self) -> @time.Date = _
+  fn update(Self) -> Unit = _
+}
+
 pub(open) trait ForwardRateStructure : ZeroYieldStructure {
   fn forward_impl(Self, Double) -> Double raise @base.QlError
   fn integrated_zero_yield(Self, Double) -> Double raise @base.QlError = _
+}
+
+pub(open) trait RelativeDerivedYieldTermStructure : DerivedYieldTermStructure {
+  fn reference_date(Self) -> @time.Date raise @base.QlError = _
+  fn calendar(Self) -> @time.Calendar = _
+  fn settlement_days(Self) -> Int32 raise @base.QlError = _
+  fn update(Self) -> Unit = _
 }
 
 pub(open) trait YieldTermStructure : @curvebase.TermStructure {

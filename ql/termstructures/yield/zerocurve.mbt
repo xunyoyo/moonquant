@@ -270,6 +270,12 @@ pub impl @curvebase.TermStructure for InterpolatedZeroCurve with fn max_date(
 }
 
 ///|
+// 跳跃报价的通知时刻采样按拉取式处理，见 K0046。
+pub impl @curvebase.TermStructure for InterpolatedZeroCurve with fn update(self) {
+  YieldTermStructure::update(self)
+}
+
+///|
 pub impl YieldTermStructure for InterpolatedZeroCurve with fn yield_base(self) {
   self.base_.zero_base_.yield_base()
 }

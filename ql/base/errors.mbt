@@ -40,6 +40,15 @@ pub fn[T] ql_fail(message : String) -> T raise QlError {
 }
 
 ///|
+/// Narrows arbitrary callback errors at a QlError-typed boundary.
+pub fn[T] ql_wrap(f : () -> T raise) -> T raise QlError {
+  f() catch {
+    QlError::_ as ql_error => raise ql_error
+    error => raise Failure(error.to_string())
+  }
+}
+
+///|
 /// Raises a postcondition error when the condition is false.
 pub fn ql_ensure(condition : Bool, message : String) -> Unit raise QlError {
   if !condition {

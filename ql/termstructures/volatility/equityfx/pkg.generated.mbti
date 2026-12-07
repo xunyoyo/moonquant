@@ -157,6 +157,17 @@ pub impl @observe.Observable for LocalVolSurface
 pub impl @volatility.VolatilityTermStructure for LocalVolSurface
 pub impl LocalVolTermStructure for LocalVolSurface
 
+pub struct NoExceptLocalVolSurface {
+  // private fields
+}
+pub fn NoExceptLocalVolSurface::accept(Self, @observe.Visitor[LocalVolSurface]) -> Unit raise
+pub fn NoExceptLocalVolSurface::new(@observe.Handle[&BlackVolTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], Double, Double) -> Self raise @base.QlError
+pub fn NoExceptLocalVolSurface::with_underlying_quote(@observe.Handle[&BlackVolTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for NoExceptLocalVolSurface
+pub impl @observe.Observable for NoExceptLocalVolSurface
+pub impl @volatility.VolatilityTermStructure for NoExceptLocalVolSurface
+pub impl LocalVolTermStructure for NoExceptLocalVolSurface
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {
   FlatVolatility

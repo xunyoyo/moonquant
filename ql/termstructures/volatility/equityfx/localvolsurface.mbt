@@ -15,6 +15,7 @@ pub struct LocalVolSurface {
   priv max_date_ : @time.Date
   priv min_strike_ : Double
   priv max_strike_ : Double
+  priv illegal_local_vol_overwrite_ : Double?
 }
 
 ///|
@@ -67,6 +68,27 @@ fn LocalVolSurface::with_underlying(
     max_date_: @curvebase.TermStructure::max_date(black),
     min_strike_: @volatility.VolatilityTermStructure::min_strike(black),
     max_strike_: @volatility.VolatilityTermStructure::max_strike(black),
+    illegal_local_vol_overwrite_: None,
+  }
+}
+
+///|
+/// Creates the concrete parent surface passed to a NoExcept visitor.
+fn LocalVolSurface::with_illegal_local_vol_overwrite(
+  self : LocalVolSurface,
+  overwrite : Double,
+) -> LocalVolSurface {
+  {
+    base_: self.base_,
+    black_ts_: self.black_ts_,
+    risk_free_ts_: self.risk_free_ts_,
+    dividend_ts_: self.dividend_ts_,
+    underlying_: self.underlying_,
+    day_counter_: self.day_counter_,
+    max_date_: self.max_date_,
+    min_strike_: self.min_strike_,
+    max_strike_: self.max_strike_,
+    illegal_local_vol_overwrite_: Some(overwrite),
   }
 }
 
@@ -207,6 +229,21 @@ pub impl LocalVolTermStructure for LocalVolSurface with fn local_vol_impl(
   time,
   underlying_level,
 ) raise @base.QlError {
+  match self.illegal_local_vol_overwrite_ {
+    Some(overwrite) =>
+      self.calculate_local_vol_impl(time, underlying_level) catch {
+        _ => overwrite
+      }
+    None => self.calculate_local_vol_impl(time, underlying_level)
+  }
+}
+
+///|
+fn LocalVolSurface::calculate_local_vol_impl(
+  self : LocalVolSurface,
+  time : Double,
+  underlying_level : Double,
+) -> Double raise @base.QlError {
   let risk_free_discount = @yield.YieldTermStructure::discount_time(
     self.risk_free_ts_.get(),
     time,

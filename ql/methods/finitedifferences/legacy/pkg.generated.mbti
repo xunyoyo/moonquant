@@ -40,6 +40,11 @@ pub fn[T] NullCondition::apply_to(Self[T], T, Double) -> Unit
 pub fn[T] NullCondition::as_step_condition(Self[T]) -> StepCondition[T]
 pub fn[T] NullCondition::new() -> Self[T]
 
+pub struct OperatorTraits[O] {
+  marker : (O) -> O
+}
+pub fn[O] OperatorTraits::new() -> Self[O]
+
 pub(all) enum Side {
   None
   Upper
@@ -52,7 +57,19 @@ pub struct StepCondition[T] {
 pub fn[T] StepCondition::apply_to(Self[T], T, Double) -> Unit raise
 pub fn[T] StepCondition::new((T, Double) -> Unit raise) -> Self[T]
 
+pub struct ZeroCondition(Unit)
+pub fn ZeroCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit
+pub fn ZeroCondition::as_step_condition(Self) -> StepCondition[@linear_algebra.QlArray]
+pub fn ZeroCondition::new() -> Self
+
 // Type aliases
+pub using @linear_algebra {type QlArray as ArrayType}
+
+pub type BCSet = Array[&BoundaryCondition]
+
+pub type BCType = &BoundaryCondition
+
+pub type ConditionType = StepCondition[@linear_algebra.QlArray]
 
 // Traits
 pub(open) trait BoundaryCondition {

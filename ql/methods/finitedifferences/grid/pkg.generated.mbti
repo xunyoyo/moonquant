@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/grid"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/processes",
 }
 
@@ -36,6 +37,24 @@ pub fn Fdm1dMesherBase::set_dplus(Self, Int32, Double) -> Unit
 pub fn Fdm1dMesherBase::set_location(Self, Int32, Double) -> Unit
 pub fn Fdm1dMesherBase::size(Self) -> Int32
 pub impl Fdm1dMesher for Fdm1dMesherBase
+
+pub struct FdmDirichletBoundary {
+  // private fields
+}
+pub fn FdmDirichletBoundary::apply_after_applying(Self, @linear_algebra.QlArray) -> Unit
+pub fn FdmDirichletBoundary::apply_after_applying_value(Self, Double, Double) -> Double
+pub fn FdmDirichletBoundary::apply_after_solving(Self, @linear_algebra.QlArray) -> Unit
+pub fn FdmDirichletBoundary::apply_before_applying(Self, &FdmLinearOp) -> Unit
+pub fn FdmDirichletBoundary::apply_before_solving(Self, &FdmLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn FdmDirichletBoundary::new(&FdmMesher, Double, Int32, @legacy.Side) -> Self raise @base.QlError
+pub fn FdmDirichletBoundary::set_time(Self, Double) -> Unit
+pub impl FdmBoundaryCondition for FdmDirichletBoundary
+
+pub struct FdmIndicesOnBoundary {
+  // private fields
+}
+pub fn FdmIndicesOnBoundary::get_indices(Self) -> Array[Int32]
+pub fn FdmIndicesOnBoundary::new(FdmLinearOpLayout, Int32, @legacy.Side) -> Self raise @base.QlError
 
 pub struct FdmLinearOpIterator {
   // private fields
@@ -86,6 +105,12 @@ pub fn FdmMesherComposite::two(&Fdm1dMesher, &Fdm1dMesher) -> Self
 pub fn FdmMesherComposite::with_layout(FdmLinearOpLayout, Array[&Fdm1dMesher]) -> Self raise @base.QlError
 pub impl FdmMesher for FdmMesherComposite
 
+pub struct FdmMesherIntegral {
+  // private fields
+}
+pub fn FdmMesherIntegral::integrate(Self, @linear_algebra.QlArray) -> Double raise
+pub fn FdmMesherIntegral::new(FdmMesherComposite, (@linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise) -> Self
+
 pub struct FdmSimpleProcess1dMesher {
   base_ : Fdm1dMesherBase
 }
@@ -134,6 +159,18 @@ pub(all) enum Scheme {
   Forward
 }
 
+pub struct SecondOrderMixedDerivativeOp {
+  // private fields
+}
+pub fn SecondOrderMixedDerivativeOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn SecondOrderMixedDerivativeOp::assign(Self, Self) -> Unit
+pub fn SecondOrderMixedDerivativeOp::copy(Self) -> Self
+pub fn SecondOrderMixedDerivativeOp::mult(Self, @linear_algebra.QlArray) -> NinePointLinearOp raise @base.QlError
+pub fn SecondOrderMixedDerivativeOp::new(Int32, Int32, &FdmMesher) -> Self raise @base.QlError
+pub fn SecondOrderMixedDerivativeOp::swap(Self, Self) -> Unit
+pub fn SecondOrderMixedDerivativeOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for SecondOrderMixedDerivativeOp
+
 pub struct Uniform1dMesher {
   base_ : Fdm1dMesherBase
 }
@@ -152,6 +189,7 @@ pub fn UniformGridMesher::new(FdmLinearOpLayout, Array[(Double, Double)]) -> Sel
 pub impl FdmMesher for UniformGridMesher
 
 // Type aliases
+pub type FdmBoundaryConditionSet = Array[&FdmBoundaryCondition]
 
 // Traits
 pub(open) trait Fdm1dMesher {
@@ -161,6 +199,14 @@ pub(open) trait Fdm1dMesher {
   fn dminus(Self, Int32) -> Double = _
   fn location(Self, Int32) -> Double = _
   fn locations(Self) -> Array[Double] = _
+}
+
+pub(open) trait FdmBoundaryCondition {
+  fn apply_before_applying(Self, &FdmLinearOp) -> Unit raise @base.QlError
+  fn apply_after_applying(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn apply_before_solving(Self, &FdmLinearOp, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn set_time(Self, Double) -> Unit raise
 }
 
 pub(open) trait FdmLinearOp {

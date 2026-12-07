@@ -41,6 +41,32 @@ pub fn BinomialTreeBase::set_x0(Self, Double) -> Unit
 pub fn BinomialTreeBase::tree_base(Self) -> TreeBase
 pub fn BinomialTreeBase::x0(Self) -> Double
 
+pub struct BlackScholesLattice {
+  // private fields
+}
+pub fn BlackScholesLattice::descendant(Self, Int32, Int32, Int32) -> Int32
+pub fn BlackScholesLattice::discount(Self, Int32, Int32) -> Double
+pub fn BlackScholesLattice::down_probability(Self) -> Double
+pub fn BlackScholesLattice::dt(Self) -> Double
+pub fn BlackScholesLattice::new(&BinomialTree, Double, Double, Int32) -> Self raise @base.QlError
+pub fn BlackScholesLattice::probability(Self, Int32, Int32, Int32) -> Double
+pub fn BlackScholesLattice::riskFreeRate(Self) -> Double
+pub fn BlackScholesLattice::risk_free_rate(Self) -> Double
+pub fn BlackScholesLattice::set_discount(Self, Double) -> Unit
+pub fn BlackScholesLattice::set_down_probability(Self, Double) -> Unit
+pub fn BlackScholesLattice::set_dt(Self, Double) -> Unit
+pub fn BlackScholesLattice::set_risk_free_rate(Self, Double) -> Unit
+pub fn BlackScholesLattice::set_tree(Self, &BinomialTree) -> Unit
+pub fn BlackScholesLattice::set_up_probability(Self, Double) -> Unit
+pub fn BlackScholesLattice::size(Self, Int32) -> Int32
+pub fn BlackScholesLattice::stepback(Self, Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit
+pub fn BlackScholesLattice::tree(Self) -> &BinomialTree
+pub fn BlackScholesLattice::underlying(Self, Int32, Int32) -> Double
+pub fn BlackScholesLattice::up_probability(Self) -> Double
+pub impl @lattice.Lattice for BlackScholesLattice
+pub impl TreeLattice for BlackScholesLattice
+pub impl TreeLattice1D for BlackScholesLattice
+
 pub(all) enum Branches {
   Two
   Three
@@ -142,6 +168,16 @@ pub struct TreeBase {
 }
 pub fn TreeBase::new(Int32) -> Self
 
+pub struct TreeLattice2DBase {
+  // private fields
+}
+pub fn TreeLattice2DBase::new(&TreeLattice2DTree, &TreeLattice2DTree, Double) -> Self raise @base.QlError
+pub fn TreeLattice2DBase::set_tree1(Self, &TreeLattice2DTree) -> Unit
+pub fn TreeLattice2DBase::set_tree2(Self, &TreeLattice2DTree) -> Unit
+pub fn TreeLattice2DBase::tree1(Self) -> &TreeLattice2DTree
+pub fn TreeLattice2DBase::tree2(Self) -> &TreeLattice2DTree
+pub fn TreeLattice2DBase::tree_lattice_base(Self) -> TreeLatticeBase
+
 pub struct TreeLatticeBase {
   // private fields
 }
@@ -199,6 +235,7 @@ pub fn TrinomialTree::truncate_branchings(Self, Int32) -> Unit
 pub fn TrinomialTree::underlying(Self, Int32, Int32) -> Double
 pub fn TrinomialTree::x0(Self) -> Double
 pub impl Tree for TrinomialTree
+pub impl TreeLattice2DTree for TrinomialTree
 
 // Type aliases
 
@@ -251,4 +288,21 @@ pub(open) trait TreeLattice : @lattice.Lattice {
 pub(open) trait TreeLattice1D : TreeLattice {
   fn underlying(Self, Int32, Int32) -> Double raise @base.QlError
   fn grid(Self, Double) -> @linear_algebra.QlArray raise @base.QlError = _
+}
+
+pub(open) trait TreeLattice2D : TreeLattice {
+  fn tree_lattice_2d_base(Self) -> TreeLattice2DBase
+  fn size(Self, Int32) -> Int32 = _
+  fn descendant(Self, Int32, Int32, Int32) -> Int32 = _
+  fn probability(Self, Int32, Int32, Int32) -> Double = _
+  fn grid(Self, Double) -> @linear_algebra.QlArray raise @base.QlError = _
+}
+
+pub(open) trait TreeLattice2DTree : Tree {
+  fn branches(Self) -> Int32
+  fn time_grid(Self) -> @lattice.TimeGrid
+  fn size(Self, Int32) -> Int32
+  fn underlying(Self, Int32, Int32) -> Double
+  fn descendant(Self, Int32, Int32, Int32) -> Int32
+  fn probability(Self, Int32, Int32, Int32) -> Double
 }

@@ -2,19 +2,66 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic"
 
 import {
-  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
-pub fn analytic_european_engine(&@quotes.Quote, @yield.FlatForward, @yield.FlatForward, Double) -> @valuation.PricingEngine[@options.EuropeanOptionArguments, Double] raise @base.QlError
+pub fn analytic_european_engine(&@quotes.Quote, @yield.FlatForward, @yield.FlatForward, Double) -> @valuation.PricingEngine[@options.EuropeanOptionArguments, Double] raise @xunyoyo/moonquant/ql/base.QlError
 
 // Errors
 
 // Types and methods
+pub struct AnalyticCEVEngine {
+  // private fields
+}
+pub fn AnalyticCEVEngine::calculate(Self) -> Unit raise
+pub fn AnalyticCEVEngine::new(Double, Double, Double, &@yield.YieldTermStructure) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticCEVEngine
+pub impl @observe.Observable for AnalyticCEVEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticCEVEngine
+
+pub struct AnalyticDividendEuropeanEngine {
+  // private fields
+}
+pub fn AnalyticDividendEuropeanEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDividendEuropeanEngine::new(@equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticDividendEuropeanEngine
+pub impl @observe.Observable for AnalyticDividendEuropeanEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDividendEuropeanEngine
+
+pub struct AnalyticEuropeanEngine {
+  // private fields
+}
+pub fn AnalyticEuropeanEngine::calculate(Self) -> Unit raise
+pub fn AnalyticEuropeanEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticEuropeanEngine::with_discount_curve(@equity.GeneralizedBlackScholesProcess, &@yield.YieldTermStructure) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticEuropeanEngine
+pub impl @observe.Observable for AnalyticEuropeanEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticEuropeanEngine
+
+pub struct CEVCalculator {
+  // private fields
+}
+pub fn CEVCalculator::alpha(Self) -> Double
+pub fn CEVCalculator::beta(Self) -> Double
+pub fn CEVCalculator::f0(Self) -> Double
+pub fn CEVCalculator::new(Double, Double, Double) -> Self
+pub fn CEVCalculator::value(Self, @valuation.OptionType, Double, Double) -> Double raise
+
+pub struct IntegralEngine {
+  // private fields
+}
+pub fn IntegralEngine::calculate(Self) -> Unit raise
+pub fn IntegralEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for IntegralEngine
+pub impl @observe.Observable for IntegralEngine
+pub impl @valuation.AbstractPricingEngine for IntegralEngine
 
 // Type aliases
 

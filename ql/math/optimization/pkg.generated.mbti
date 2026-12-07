@@ -37,6 +37,14 @@ pub fn ArmijoLineSearch::new(eps? : Double, alpha? : Double, beta? : Double) -> 
 pub fn ArmijoLineSearch::search(Self, Problem, @ref.Ref[Type], EndCriteria, Double) -> Double raise
 pub impl LineSearch for ArmijoLineSearch
 
+pub struct BFGS {
+  // private fields
+}
+pub fn BFGS::new(line_search? : &LineSearch) -> Self raise
+pub impl LineSearchBasedMethod for BFGS
+pub impl LineSearchBasedMethodHooks for BFGS
+pub impl OptimizationMethod for BFGS
+
 pub struct BoundaryConstraint {
   // private fields
 }
@@ -100,6 +108,14 @@ pub fn Configuration::with_seed(Self, UInt64) -> Self
 pub fn Configuration::with_stepsize_weight(Self, Double) -> Self raise @base.QlError
 pub fn Configuration::with_strategy(Self, Strategy) -> Self
 pub fn Configuration::with_upper_bound(Self, @linear_algebra.QlArray) -> Self
+
+pub struct ConjugateGradient {
+  // private fields
+}
+pub fn ConjugateGradient::new(line_search? : &LineSearch) -> Self raise
+pub impl LineSearchBasedMethod for ConjugateGradient
+pub impl LineSearchBasedMethodHooks for ConjugateGradient
+pub impl OptimizationMethod for ConjugateGradient
 
 pub struct Constraint {
   // private fields
@@ -294,6 +310,14 @@ pub fn SphereCylinderOptimizer::find_by_projection(Self, @ref.Ref[Double], @ref.
 pub fn SphereCylinderOptimizer::find_closest(Self, Int32, Double, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Unit
 pub fn SphereCylinderOptimizer::is_intersection_non_empty(Self) -> Bool
 pub fn SphereCylinderOptimizer::new(Double, Double, Double, Double, Double, Double, zweight? : Double) -> Self raise @base.QlError
+
+pub struct SteepestDescent {
+  // private fields
+}
+pub fn SteepestDescent::new(line_search? : &LineSearch) -> Self raise
+pub impl LineSearchBasedMethod for SteepestDescent
+pub impl LineSearchBasedMethodHooks for SteepestDescent
+pub impl OptimizationMethod for SteepestDescent
 
 #derive(Eq)
 pub(all) enum Strategy {

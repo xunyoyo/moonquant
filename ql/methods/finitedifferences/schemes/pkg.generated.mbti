@@ -22,6 +22,74 @@ pub fn BoundaryConditionSchemeHelper::apply_before_solving(Self, &@grid.FdmLinea
 pub fn BoundaryConditionSchemeHelper::new(Array[&@grid.FdmBoundaryCondition]) -> Self
 pub fn BoundaryConditionSchemeHelper::set_time(Self, Double) -> Unit raise
 
+pub struct CraigSneydScheme {
+  // private fields
+}
+pub fn CraigSneydScheme::new(Double, Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn CraigSneydScheme::set_step(Self, Double) -> Unit
+pub fn CraigSneydScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct DouglasScheme {
+  // private fields
+}
+pub fn DouglasScheme::new(Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn DouglasScheme::set_step(Self, Double) -> Unit
+pub fn DouglasScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct ExplicitEulerScheme {
+  // private fields
+}
+pub fn ExplicitEulerScheme::new(&@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn ExplicitEulerScheme::set_step(Self, Double) -> Unit
+pub fn ExplicitEulerScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct HundsdorferScheme {
+  // private fields
+}
+pub fn HundsdorferScheme::new(Double, Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn HundsdorferScheme::set_step(Self, Double) -> Unit
+pub fn HundsdorferScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct ImplicitEulerScheme {
+  // private fields
+}
+pub fn ImplicitEulerScheme::new(&@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition], rel_tol? : Double, solver_type? : SolverType) -> Self
+pub fn ImplicitEulerScheme::number_of_iterations(Self) -> Int32
+pub fn ImplicitEulerScheme::set_step(Self, Double) -> Unit
+pub fn ImplicitEulerScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct MethodOfLinesScheme {
+  // private fields
+}
+pub fn MethodOfLinesScheme::new(Double, Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn MethodOfLinesScheme::set_step(Self, Double) -> Unit
+pub fn MethodOfLinesScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct ModifiedCraigSneydScheme {
+  // private fields
+}
+pub fn ModifiedCraigSneydScheme::new(Double, Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn ModifiedCraigSneydScheme::set_step(Self, Double) -> Unit
+pub fn ModifiedCraigSneydScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
+#derive(Eq)
+pub(all) enum SolverType {
+  BiCGstab
+  GMRES
+}
+
+pub struct TrBDF2Scheme[S] {
+  // private fields
+}
+pub fn[S : TrapezoidalScheme] TrBDF2Scheme::new(Double, &@grid.FdmLinearOpComposite, S, bc_set? : Array[&@grid.FdmBoundaryCondition], rel_tol? : Double, solver_type? : SolverType) -> Self[S]
+pub fn[S : TrapezoidalScheme] TrBDF2Scheme::number_of_iterations(Self[S]) -> Int32
+pub fn[S : TrapezoidalScheme] TrBDF2Scheme::set_step(Self[S], Double) -> Unit
+pub fn[S : TrapezoidalScheme] TrBDF2Scheme::step(Self[S], @linear_algebra.QlArray, Double) -> Unit raise
+
 // Type aliases
 
 // Traits
+pub(open) trait TrapezoidalScheme {
+  fn set_step(Self, Double) -> Unit
+  fn step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+}

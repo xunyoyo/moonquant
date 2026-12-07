@@ -14,6 +14,14 @@ import {
 // Errors
 
 // Types and methods
+pub struct DefaultDensityStructureBase {
+  // private fields
+}
+pub fn DefaultDensityStructureBase::default_base(Self) -> DefaultProbabilityTermStructureBase
+pub fn DefaultDensityStructureBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn DefaultDensityStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn DefaultDensityStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+
 pub struct DefaultProbabilityTermStructureBase {
   // private fields
 }
@@ -26,9 +34,31 @@ pub fn DefaultProbabilityTermStructureBase::update_jumps(Self, &DefaultProbabili
 pub fn DefaultProbabilityTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn DefaultProbabilityTermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
+pub struct HazardRateStructureBase {
+  // private fields
+}
+pub fn HazardRateStructureBase::default_base(Self) -> DefaultProbabilityTermStructureBase
+pub fn HazardRateStructureBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn HazardRateStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn HazardRateStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+
+pub struct SurvivalProbabilityStructureBase {
+  // private fields
+}
+pub fn SurvivalProbabilityStructureBase::default_base(Self) -> DefaultProbabilityTermStructureBase
+pub fn SurvivalProbabilityStructureBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn SurvivalProbabilityStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn SurvivalProbabilityStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+
 // Type aliases
 
 // Traits
+pub(open) trait DefaultDensityStructure : DefaultProbabilityTermStructure {
+  fn default_density_base(Self) -> DefaultDensityStructureBase
+  fn default_base(Self) -> DefaultProbabilityTermStructureBase = _
+  fn integrated_survival_probability_from_density(Self, Double) -> Double raise @base.QlError = _
+}
+
 pub(open) trait DefaultProbabilityTermStructure : @curvebase.TermStructure {
   fn default_base(Self) -> DefaultProbabilityTermStructureBase
   fn survival_probability_impl(Self, Double) -> Double raise @base.QlError
@@ -47,4 +77,17 @@ pub(open) trait DefaultProbabilityTermStructure : @curvebase.TermStructure {
   fn jump_dates(Self) -> Array[@time.Date] = _
   fn jump_times(Self) -> Array[Double] raise @base.QlError = _
   fn update(Self) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait HazardRateStructure : DefaultProbabilityTermStructure {
+  fn hazard_rate_base(Self) -> HazardRateStructureBase
+  fn default_base(Self) -> DefaultProbabilityTermStructureBase = _
+  fn integrated_survival_probability(Self, Double) -> Double raise @base.QlError = _
+  fn hazard_default_density(Self, Double) -> Double raise @base.QlError = _
+}
+
+pub(open) trait SurvivalProbabilityStructure : DefaultProbabilityTermStructure {
+  fn survival_probability_base(Self) -> SurvivalProbabilityStructureBase
+  fn default_base(Self) -> DefaultProbabilityTermStructureBase = _
+  fn numerical_default_density(Self, Double) -> Double raise @base.QlError = _
 }

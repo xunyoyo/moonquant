@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/math/statistics"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
 }
 
 // Values
@@ -79,6 +80,8 @@ pub impl ConvergenceStatisticsBase for GeneralStatistics
 pub impl GaussianSampleAccumulator for GeneralStatistics
 pub impl GaussianStatisticsBase for GeneralStatistics
 pub impl RiskStatisticsBase for GeneralStatistics
+pub impl SequenceRiskStatisticsBase for GeneralStatistics
+pub impl SequenceStatisticsBase for GeneralStatistics
 
 pub struct GenericGaussianStatistics[S] {
   statistics_ : S
@@ -141,6 +144,50 @@ pub fn[S : RiskStatisticsBase] GenericRiskStatistics::semiVariance(Self[S]) -> D
 pub fn[S : RiskStatisticsBase] GenericRiskStatistics::shortfall(Self[S], Double) -> Double raise
 pub fn[S : RiskStatisticsBase] GenericRiskStatistics::valueAtRisk(Self[S], Double) -> Double raise
 pub fn[S] GenericRiskStatistics::with_statistics(S) -> Self[S]
+pub impl ConvergenceStatisticsBase for GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+pub impl SequenceRiskStatisticsBase for GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+pub impl SequenceStatisticsBase for GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+
+pub struct GenericSequenceStatistics[S] {
+  mut dimension_ : Int32
+  mut stats_ : Array[S]
+  mut results_ : Array[Double]
+  mut quadratic_sum_ : @linear_algebra.Matrix
+}
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::add(Self[S], ArrayView[Double], weight? : Double) -> Unit raise @base.QlError
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::add_from_iter(Self[S], Iter[Double], weight? : Double) -> Unit raise @base.QlError
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::averageShortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::correlation(Self[S]) -> @linear_algebra.Matrix raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::covariance(Self[S]) -> @linear_algebra.Matrix raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::downsideDeviation(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::downsideVariance(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::errorEstimate(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::expectedShortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianAverageShortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianExpectedShortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianPercentile(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianPotentialUpside(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianShortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::gaussianValueAtRisk(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::kurtosis(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::max(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::mean(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::min(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::new(dimension? : Int32) -> Self[S] raise @base.QlError
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::percentile(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::potentialUpside(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::regret(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::reset(Self[S], dimension? : Int32) -> Unit raise @base.QlError
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::samples(Self[S]) -> Int32
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::semiDeviation(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::semiVariance(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::shortfall(Self[S], Double) -> Array[Double] raise
+pub fn[S] GenericSequenceStatistics::size(Self[S]) -> Int32
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::skewness(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::standardDeviation(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceRiskStatisticsBase] GenericSequenceStatistics::valueAtRisk(Self[S], Double) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::variance(Self[S]) -> Array[Double] raise
+pub fn[S : SequenceStatisticsBase] GenericSequenceStatistics::weightSum(Self[S]) -> Double
 
 pub struct Histogram {
   // private fields
@@ -168,6 +215,7 @@ pub struct IncrementalStatistics {
   mut downside_samples_ : Int32
   mut downside_weight_sum_ : Double
   mut downside_weighted_sum_2_ : Double
+  // private fields
 }
 pub fn IncrementalStatistics::add(Self, Double, weight? : Double) -> Unit raise @base.QlError
 pub fn IncrementalStatistics::add_sequence(Self, ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise @base.QlError
@@ -190,6 +238,7 @@ pub fn IncrementalStatistics::weight_sum(Self) -> Double
 pub impl ConvergenceStatisticsBase for IncrementalStatistics
 pub impl GaussianSampleAccumulator for IncrementalStatistics
 pub impl GaussianStatisticsBase for IncrementalStatistics
+pub impl SequenceStatisticsBase for IncrementalStatistics
 
 pub struct StatsHolder {
   // private fields
@@ -204,6 +253,10 @@ pub impl GaussianStatisticsBase for StatsHolder
 pub type GaussianStatistics = GenericGaussianStatistics[GeneralStatistics]
 
 pub type RiskStatistics = GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+
+pub type SequenceStatistics = GenericSequenceStatistics[GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]]
+
+pub type SequenceStatisticsInc = GenericSequenceStatistics[IncrementalStatistics]
 
 pub type Statistics = GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
 
@@ -243,4 +296,29 @@ pub(open) trait RiskStatisticsBase {
   fn percentile(Self, Double) -> Double raise @base.QlError
   fn samples(Self) -> Int32
   fn expectation_value(Self, (Double) -> Double raise, (Double) -> Bool raise) -> (Double, Int32) raise
+}
+
+pub(open) trait SequenceRiskStatisticsBase : SequenceStatisticsBase {
+  fn average_shortfall(Self, Double) -> Double raise
+  fn expected_shortfall(Self, Double) -> Double raise
+  fn percentile(Self, Double) -> Double raise @base.QlError
+  fn potential_upside(Self, Double) -> Double raise
+  fn regret(Self, Double) -> Double raise
+  fn semi_deviation(Self) -> Double raise
+  fn semi_variance(Self) -> Double raise
+  fn shortfall(Self, Double) -> Double raise
+  fn value_at_risk(Self, Double) -> Double raise
+}
+
+pub(open) trait SequenceStatisticsBase : ConvergenceStatisticsBase {
+  fn create() -> Self
+  fn add(Self, Double, Double) -> Unit raise @base.QlError
+  fn downside_deviation(Self) -> Double raise
+  fn downside_variance(Self) -> Double raise
+  fn gaussian_average_shortfall(Self, Double) -> Double raise
+  fn gaussian_expected_shortfall(Self, Double) -> Double raise
+  fn gaussian_percentile(Self, Double) -> Double raise
+  fn gaussian_potential_upside(Self, Double) -> Double raise
+  fn gaussian_shortfall(Self, Double) -> Double raise
+  fn gaussian_value_at_risk(Self, Double) -> Double raise
 }

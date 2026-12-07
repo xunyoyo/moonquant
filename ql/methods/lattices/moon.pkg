@@ -1,6 +1,13 @@
 import {
+  "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/processes",
 }
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+} for "test"

@@ -5,13 +5,138 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/processes",
 }
 
 // Values
+pub const BINOMIAL_BRANCHES : Int32 = 2
+
+pub const TRINOMIAL_BRANCHES : Int32 = 3
+
+pub fn joshi_compute_up_prob(Double, Double) -> Double
 
 // Errors
 
 // Types and methods
+pub struct AdditiveEQPBinomialTree {
+  // private fields
+}
+pub fn AdditiveEQPBinomialTree::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn AdditiveEQPBinomialTree::set_up(Self, Double) -> Unit
+pub fn AdditiveEQPBinomialTree::up(Self) -> Double
+pub impl BinomialTree for AdditiveEQPBinomialTree
+pub impl EqualProbabilitiesBinomialTree for AdditiveEQPBinomialTree
+pub impl Tree for AdditiveEQPBinomialTree
+
+pub struct BinomialTreeBase {
+  // private fields
+}
+pub fn BinomialTreeBase::drift_per_step(Self) -> Double
+pub fn BinomialTreeBase::dt(Self) -> Double
+pub fn BinomialTreeBase::from_values(Double, Double, Double, Int32) -> Self
+pub fn BinomialTreeBase::new(&@processes.StochasticProcess1D, Double, Int32) -> Self raise @base.QlError
+pub fn BinomialTreeBase::set_drift_per_step(Self, Double) -> Unit
+pub fn BinomialTreeBase::set_dt(Self, Double) -> Unit
+pub fn BinomialTreeBase::set_x0(Self, Double) -> Unit
+pub fn BinomialTreeBase::tree_base(Self) -> TreeBase
+pub fn BinomialTreeBase::x0(Self) -> Double
+
+pub(all) enum Branches {
+  Two
+  Three
+}
+
+pub struct CoxRossRubinstein {
+  // private fields
+}
+pub fn CoxRossRubinstein::down_probability(Self) -> Double
+pub fn CoxRossRubinstein::dx(Self) -> Double
+pub fn CoxRossRubinstein::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn CoxRossRubinstein::set_down_probability(Self, Double) -> Unit
+pub fn CoxRossRubinstein::set_dx(Self, Double) -> Unit
+pub fn CoxRossRubinstein::set_up_probability(Self, Double) -> Unit
+pub fn CoxRossRubinstein::up_probability(Self) -> Double
+pub impl BinomialTree for CoxRossRubinstein
+pub impl EqualJumpsBinomialTree for CoxRossRubinstein
+pub impl Tree for CoxRossRubinstein
+
+pub struct EqualJumpsBinomialTreeBase {
+  // private fields
+}
+pub fn EqualJumpsBinomialTreeBase::binomial_tree_base(Self) -> BinomialTreeBase
+pub fn EqualJumpsBinomialTreeBase::down_probability(Self) -> Double
+pub fn EqualJumpsBinomialTreeBase::dx(Self) -> Double
+pub fn EqualJumpsBinomialTreeBase::new(BinomialTreeBase, Double, Double, Double) -> Self
+pub fn EqualJumpsBinomialTreeBase::set_down_probability(Self, Double) -> Unit
+pub fn EqualJumpsBinomialTreeBase::set_dx(Self, Double) -> Unit
+pub fn EqualJumpsBinomialTreeBase::set_up_probability(Self, Double) -> Unit
+pub fn EqualJumpsBinomialTreeBase::underlying(Self, Int32, Int32) -> Double
+pub fn EqualJumpsBinomialTreeBase::up_probability(Self) -> Double
+
+pub struct EqualProbabilitiesBinomialTreeBase {
+  // private fields
+}
+pub fn EqualProbabilitiesBinomialTreeBase::binomial_tree_base(Self) -> BinomialTreeBase
+pub fn EqualProbabilitiesBinomialTreeBase::new(BinomialTreeBase, Double) -> Self
+pub fn EqualProbabilitiesBinomialTreeBase::set_up(Self, Double) -> Unit
+pub fn EqualProbabilitiesBinomialTreeBase::underlying(Self, Int32, Int32) -> Double
+pub fn EqualProbabilitiesBinomialTreeBase::up(Self) -> Double
+
+pub struct JarrowRudd {
+  // private fields
+}
+pub fn JarrowRudd::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn JarrowRudd::set_up(Self, Double) -> Unit
+pub fn JarrowRudd::up(Self) -> Double
+pub impl BinomialTree for JarrowRudd
+pub impl EqualProbabilitiesBinomialTree for JarrowRudd
+pub impl Tree for JarrowRudd
+
+pub struct Joshi4 {
+  // private fields
+}
+pub fn Joshi4::down(Self) -> Double
+pub fn Joshi4::down_probability(Self) -> Double
+pub fn Joshi4::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn Joshi4::set_down(Self, Double) -> Unit
+pub fn Joshi4::set_down_probability(Self, Double) -> Unit
+pub fn Joshi4::set_up(Self, Double) -> Unit
+pub fn Joshi4::set_up_probability(Self, Double) -> Unit
+pub fn Joshi4::up(Self) -> Double
+pub fn Joshi4::up_probability(Self) -> Double
+pub impl BinomialTree for Joshi4
+pub impl Tree for Joshi4
+
+pub struct LeisenReimer {
+  // private fields
+}
+pub fn LeisenReimer::down(Self) -> Double
+pub fn LeisenReimer::down_probability(Self) -> Double
+pub fn LeisenReimer::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn LeisenReimer::set_down(Self, Double) -> Unit
+pub fn LeisenReimer::set_down_probability(Self, Double) -> Unit
+pub fn LeisenReimer::set_up(Self, Double) -> Unit
+pub fn LeisenReimer::set_up_probability(Self, Double) -> Unit
+pub fn LeisenReimer::up(Self) -> Double
+pub fn LeisenReimer::up_probability(Self) -> Double
+pub impl BinomialTree for LeisenReimer
+pub impl Tree for LeisenReimer
+
+pub struct Tian {
+  // private fields
+}
+pub fn Tian::down(Self) -> Double
+pub fn Tian::down_probability(Self) -> Double
+pub fn Tian::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn Tian::set_down(Self, Double) -> Unit
+pub fn Tian::set_down_probability(Self, Double) -> Unit
+pub fn Tian::set_up(Self, Double) -> Unit
+pub fn Tian::set_up_probability(Self, Double) -> Unit
+pub fn Tian::up(Self) -> Double
+pub fn Tian::up_probability(Self) -> Double
+pub impl BinomialTree for Tian
+pub impl Tree for Tian
+
 pub struct TreeBase {
   // private fields
 }
@@ -25,9 +150,82 @@ pub fn TreeLatticeBase::new(@lattice.TimeGrid, Int32) -> Self raise @base.QlErro
 pub fn TreeLatticeBase::state_prices(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
 pub fn TreeLatticeBase::state_prices_mut(Self) -> Array[@linear_algebra.QlArray]
 
+pub struct Trigeorgis {
+  // private fields
+}
+pub fn Trigeorgis::down_probability(Self) -> Double
+pub fn Trigeorgis::dx(Self) -> Double
+pub fn Trigeorgis::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub fn Trigeorgis::set_down_probability(Self, Double) -> Unit
+pub fn Trigeorgis::set_dx(Self, Double) -> Unit
+pub fn Trigeorgis::set_up_probability(Self, Double) -> Unit
+pub fn Trigeorgis::up_probability(Self) -> Double
+pub impl BinomialTree for Trigeorgis
+pub impl EqualJumpsBinomialTree for Trigeorgis
+pub impl Tree for Trigeorgis
+
+pub struct TrinomialBranching {
+  // private fields
+}
+pub fn TrinomialBranching::add_node(Self, Int32, Double, Double, Double) -> Unit
+pub fn TrinomialBranching::branching_size(Self) -> Int32
+pub fn TrinomialBranching::copy(Self) -> Self
+pub fn TrinomialBranching::descendant_at(Self, Int32, Int32) -> Int32
+pub fn TrinomialBranching::j_max(Self) -> Int32
+pub fn TrinomialBranching::j_min(Self) -> Int32
+pub fn TrinomialBranching::new() -> Self
+pub fn TrinomialBranching::probability_at(Self, Int32, Int32) -> Double
+pub fn TrinomialBranching::set_node(Self, Int32, Int32, Double, Double, Double) -> Unit
+
+pub struct TrinomialTree {
+  // private fields
+}
+pub fn TrinomialTree::add_branching(Self, TrinomialBranching) -> Unit
+pub fn TrinomialTree::add_dx(Self, Double) -> Unit
+pub fn TrinomialTree::branching(Self, Int32) -> TrinomialBranching
+pub fn TrinomialTree::branching_count(Self) -> Int32
+pub fn TrinomialTree::descendant(Self, Int32, Int32, Int32) -> Int32
+pub fn TrinomialTree::dx(Self, Int32) -> Double
+pub fn TrinomialTree::dx_values(Self) -> Array[Double]
+pub fn TrinomialTree::new(&@processes.StochasticProcess1D, @lattice.TimeGrid, is_positive? : Bool) -> Self raise @base.QlError
+pub fn TrinomialTree::probability(Self, Int32, Int32, Int32) -> Double
+pub fn TrinomialTree::set_branching(Self, Int32, TrinomialBranching) -> Unit
+pub fn TrinomialTree::set_dx(Self, Int32, Double) -> Unit
+pub fn TrinomialTree::set_time_grid(Self, @lattice.TimeGrid) -> Unit
+pub fn TrinomialTree::set_x0(Self, Double) -> Unit
+pub fn TrinomialTree::size(Self, Int32) -> Int32
+pub fn TrinomialTree::time_grid(Self) -> @lattice.TimeGrid
+pub fn TrinomialTree::truncate_branchings(Self, Int32) -> Unit
+pub fn TrinomialTree::underlying(Self, Int32, Int32) -> Double
+pub fn TrinomialTree::x0(Self) -> Double
+pub impl Tree for TrinomialTree
+
 // Type aliases
 
 // Traits
+pub(open) trait BinomialTree : Tree {
+  fn binomial_tree_base(Self) -> BinomialTreeBase
+  fn base(Self) -> TreeBase = _
+  fn size(Self, Int32) -> Int32 = _
+  fn underlying(Self, Int32, Int32) -> Double
+  fn descendant(Self, Int32, Int32, Int32) -> Int32 = _
+  fn probability(Self, Int32, Int32, Int32) -> Double
+}
+
+pub(open) trait EqualJumpsBinomialTree : BinomialTree {
+  fn dx(Self) -> Double
+  fn up_probability(Self) -> Double
+  fn down_probability(Self) -> Double
+  fn underlying(Self, Int32, Int32) -> Double = _
+  fn probability(Self, Int32, Int32, Int32) -> Double = _
+}
+
+pub(open) trait EqualProbabilitiesBinomialTree : BinomialTree {
+  fn up(Self) -> Double
+  fn underlying(Self, Int32, Int32) -> Double = _
+  fn probability(Self, Int32, Int32, Int32) -> Double = _
+}
+
 pub(open) trait Tree {
   fn base(Self) -> TreeBase
   fn columns(Self) -> Int32 = _
@@ -48,4 +246,9 @@ pub(open) trait TreeLattice : @lattice.Lattice {
   fn present_value(Self, &@lattice.DiscretizedAsset) -> Double raise = _
   fn state_prices(Self, Int32) -> @linear_algebra.QlArray raise = _
   fn stepback(Self, Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise = _
+}
+
+pub(open) trait TreeLattice1D : TreeLattice {
+  fn underlying(Self, Int32, Int32) -> Double raise @base.QlError
+  fn grid(Self, Double) -> @linear_algebra.QlArray raise @base.QlError = _
 }

@@ -10,11 +10,19 @@ pub(open) trait Payoff {
   fn name(Self) -> String
   fn description(Self) -> String
   fn evaluate(Self, Double) -> Double raise
+  /// Cross-package downcast hook. A downstream package that owns a child
+  /// trait overrides this and publishes self to its typed slot (K0056).
+  fn publish_self(Self) -> Unit = _
   // Models the dynamic cast to FloatingTypePayoff in partial lookback options.
   fn floating_option_type(Self) -> OptionType? = _
   // The typed visitor replaces the C++ dynamic cross-cast. Incompatible
   // visitors are rejected at compile time.
   fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
+}
+
+///|
+impl Payoff with fn publish_self(_) {
+  ()
 }
 
 ///|

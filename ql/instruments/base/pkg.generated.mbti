@@ -9,6 +9,9 @@ import {
 }
 
 // Values
+pub fn as_striked_type_payoff(&@valuation.Payoff) -> &StrikedTypePayoff?
+
+pub fn publish_striked_type_payoff(&StrikedTypePayoff) -> Unit
 
 // Errors
 

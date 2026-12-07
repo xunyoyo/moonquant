@@ -9,6 +9,8 @@ import {
 }
 
 // Values
+pub fn getCovariance(@linear_algebra.QlArray, @linear_algebra.Matrix, tolerance? : Double) -> @linear_algebra.Matrix raise @base.QlError
+
 pub fn line_search_based_method(&LineSearchBasedMethodHooks) -> &LineSearchBasedMethod
 
 pub fn[T : LineSearchBasedMethodHooks] line_search_based_minimize(T, Problem, EndCriteria) -> Type raise
@@ -137,6 +139,14 @@ pub struct CostFunctionView {
 pub fn CostFunctionView::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub fn CostFunctionView::values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub impl CostFunction for CostFunctionView
+
+pub struct CovarianceDecomposition {
+  // private fields
+}
+pub fn CovarianceDecomposition::correlationMatrix(Self) -> @linear_algebra.Matrix
+pub fn CovarianceDecomposition::new(@linear_algebra.Matrix, tolerance? : Double) -> Self raise @base.QlError
+pub fn CovarianceDecomposition::standardDeviations(Self) -> @linear_algebra.QlArray
+pub fn CovarianceDecomposition::variances(Self) -> @linear_algebra.QlArray
 
 #derive(Eq)
 pub(all) enum CrossoverType {

@@ -2,19 +2,205 @@
 package "xunyoyo/moonquant/ql/instruments/options"
 
 import {
-  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn barrier_triggered(&BarrierOptionEngine, Double) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
 
 // Errors
 
 // Types and methods
+pub struct AverageBasketPayoff {
+  payoff : &@valuation.Payoff
+  // private fields
+}
+pub fn AverageBasketPayoff::equal_weighted(&@valuation.Payoff, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AverageBasketPayoff::new(&@valuation.Payoff, @linear_algebra.QlArray) -> Self
+pub fn AverageBasketPayoff::weights(Self) -> @linear_algebra.QlArray
+pub impl BasketPayoff for AverageBasketPayoff
+pub impl @valuation.Payoff for AverageBasketPayoff
+
+pub struct BarrierOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff
+  barrier_type : @xunyoyo/moonquant/ql/instruments/base.Barrier
+  barrier : Double
+  rebate : Double
+}
+pub fn BarrierOption::new(@xunyoyo/moonquant/ql/instruments/base.Barrier, Double, Double, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BarrierOption::set_pricing_engine(Self, &BarrierOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BarrierOption::setup_arguments(Self, BarrierOptionArguments) -> Unit
+pub impl @observe.Observable for BarrierOption
+pub impl @valuation.Instrument for BarrierOption
+pub impl @valuation.OptionInstrument for BarrierOption
+
+pub struct BarrierOptionArguments {
+  mut payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff?
+  mut exercise : &@valuation.Exercise?
+  mut barrier_type : @xunyoyo/moonquant/ql/instruments/base.Barrier?
+  mut barrier : Double?
+  mut rebate : Double?
+}
+pub fn BarrierOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for BarrierOptionArguments
+
+pub struct BasketOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
+  basket_payoff : &BasketPayoff
+}
+pub fn BasketOption::new(&BasketPayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BasketOption::set_pricing_engine(Self, &BasketOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BasketOption::setup_arguments(Self, BasketOptionArguments) -> Unit
+pub impl @observe.Observable for BasketOption
+pub impl @valuation.Instrument for BasketOption
+pub impl @valuation.OptionInstrument for BasketOption
+
+pub struct BasketOptionArguments {
+  mut payoff : &BasketPayoff?
+  mut exercise : &@valuation.Exercise?
+}
+pub fn BasketOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for BasketOptionArguments
+
+pub struct CliquetOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  strike_payoff : @xunyoyo/moonquant/ql/instruments/base.PercentageStrikePayoff
+  reset_dates : Array[@time.Date]
+}
+pub fn CliquetOption::new(@xunyoyo/moonquant/ql/instruments/base.PercentageStrikePayoff, @valuation.EuropeanExercise, Array[@time.Date]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CliquetOption::set_pricing_engine(Self, &CliquetOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CliquetOption::setup_arguments(Self, CliquetOptionArguments) -> Unit
+pub impl @observe.Observable for CliquetOption
+pub impl @valuation.Instrument for CliquetOption
+pub impl @valuation.OptionInstrument for CliquetOption
+
+pub struct CliquetOptionArguments {
+  mut payoff : @xunyoyo/moonquant/ql/instruments/base.PercentageStrikePayoff?
+  mut exercise : &@valuation.Exercise?
+  mut accrued_coupon : Double?
+  mut last_fixing : Double?
+  mut local_cap : Double?
+  mut local_floor : Double?
+  mut global_cap : Double?
+  mut global_floor : Double?
+  mut reset_dates : Array[@time.Date]
+}
+pub fn CliquetOptionArguments::new() -> Self
+pub fn CliquetOptionArguments::set_accrued_coupon(Self, Double?) -> Unit
+pub fn CliquetOptionArguments::set_global_cap(Self, Double?) -> Unit
+pub fn CliquetOptionArguments::set_global_floor(Self, Double?) -> Unit
+pub fn CliquetOptionArguments::set_last_fixing(Self, Double?) -> Unit
+pub fn CliquetOptionArguments::set_local_cap(Self, Double?) -> Unit
+pub fn CliquetOptionArguments::set_local_floor(Self, Double?) -> Unit
+pub impl @valuation.PricingEngineArguments for CliquetOptionArguments
+
+pub struct ComplexChooserOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  choosing_date : @time.Date
+  strike_call : Double
+  strike_put : Double
+  exercise_call : &@valuation.Exercise
+  exercise_put : &@valuation.Exercise
+}
+pub fn ComplexChooserOption::new(@time.Date, Double, Double, &@valuation.Exercise, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ComplexChooserOption::set_pricing_engine(Self, &ComplexChooserOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ComplexChooserOption::setup_arguments(Self, ComplexChooserOptionArguments) -> Unit
+pub impl @observe.Observable for ComplexChooserOption
+pub impl @valuation.Instrument for ComplexChooserOption
+pub impl @valuation.OptionInstrument for ComplexChooserOption
+
+pub struct ComplexChooserOptionArguments {
+  mut payoff : &@valuation.Payoff?
+  mut exercise : &@valuation.Exercise?
+  mut choosing_date : @time.Date?
+  mut strike_call : Double?
+  mut strike_put : Double?
+  mut exercise_call : &@valuation.Exercise?
+  mut exercise_put : &@valuation.Exercise?
+}
+pub fn ComplexChooserOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for ComplexChooserOptionArguments
+
+pub struct CompoundOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  mother_payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff
+  daughter_payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff
+  daughter_exercise : &@valuation.Exercise
+}
+pub fn CompoundOption::new(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CompoundOption::set_pricing_engine(Self, &CompoundOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CompoundOption::setup_arguments(Self, CompoundOptionArguments) -> Unit
+pub impl @observe.Observable for CompoundOption
+pub impl @valuation.Instrument for CompoundOption
+pub impl @valuation.OptionInstrument for CompoundOption
+
+pub struct CompoundOptionArguments {
+  mut payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff?
+  mut exercise : &@valuation.Exercise?
+  mut daughter_payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff?
+  mut daughter_exercise : &@valuation.Exercise?
+}
+pub fn CompoundOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for CompoundOptionArguments
+
+pub struct ContinuousAveragingAsianOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff
+  average_type : @xunyoyo/moonquant/ql/instruments/base.Average
+  start_date : @time.Date
+}
+pub fn ContinuousAveragingAsianOption::new(@xunyoyo/moonquant/ql/instruments/base.Average, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ContinuousAveragingAsianOption::new_with_start_date(@xunyoyo/moonquant/ql/instruments/base.Average, @time.Date, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ContinuousAveragingAsianOption::set_pricing_engine(Self, &ContinuousAveragingAsianOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ContinuousAveragingAsianOption::setup_arguments(Self, ContinuousAveragingAsianOptionArguments) -> Unit
+pub impl @observe.Observable for ContinuousAveragingAsianOption
+pub impl @valuation.Instrument for ContinuousAveragingAsianOption
+pub impl @valuation.OptionInstrument for ContinuousAveragingAsianOption
+
+pub struct ContinuousAveragingAsianOptionArguments {
+  mut payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff?
+  mut exercise : &@valuation.Exercise?
+  mut average_type : @xunyoyo/moonquant/ql/instruments/base.Average?
+  mut start_date : @time.Date?
+}
+pub fn ContinuousAveragingAsianOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for ContinuousAveragingAsianOptionArguments
+
+pub struct DiscreteAveragingAsianOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff
+  average_type : @xunyoyo/moonquant/ql/instruments/base.Average
+  running_accumulator : Double
+  past_fixings : Int32
+  fixing_dates : Array[@time.Date]
+  all_past_fixings_provided : Bool
+  all_past_fixings : Array[Double]
+}
+pub fn DiscreteAveragingAsianOption::new(@xunyoyo/moonquant/ql/instruments/base.Average, Double, Int32, Array[@time.Date], &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscreteAveragingAsianOption::new_with_past_fixings(@xunyoyo/moonquant/ql/instruments/base.Average, Array[@time.Date], &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise, all_past_fixings? : Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscreteAveragingAsianOption::set_pricing_engine(Self, &DiscreteAveragingAsianOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscreteAveragingAsianOption::setup_arguments(Self, DiscreteAveragingAsianOptionArguments) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for DiscreteAveragingAsianOption
+pub impl @valuation.Instrument for DiscreteAveragingAsianOption
+pub impl @valuation.OptionInstrument for DiscreteAveragingAsianOption
+
+pub struct DiscreteAveragingAsianOptionArguments {
+  mut payoff : &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff?
+  mut exercise : &@valuation.Exercise?
+  mut average_type : @xunyoyo/moonquant/ql/instruments/base.Average?
+  mut running_accumulator : Double?
+  mut past_fixings : Int32?
+  mut fixing_dates : Array[@time.Date]
+}
+pub fn DiscreteAveragingAsianOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for DiscreteAveragingAsianOptionArguments
+
 type EuropeanOption
-pub fn EuropeanOption::new(EuropeanOptionArguments, @valuation.PricingEngine[EuropeanOptionArguments, Double]) -> Self raise @base.QlError
+pub fn EuropeanOption::new(EuropeanOptionArguments, @valuation.PricingEngine[EuropeanOptionArguments, Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn EuropeanOption::npv(Self) -> Double raise
 pub impl @observe.Observable for EuropeanOption
 
@@ -24,11 +210,101 @@ pub(all) struct EuropeanOptionArguments {
   expiry : @time.Date
 }
 
+pub struct ForwardOptionArguments[A] {
+  base_arguments : A
+  mut moneyness : Double?
+  mut reset_date : @time.Date?
+  // private fields
+}
+pub fn ForwardOptionArguments::for_vanilla() -> Self[@valuation.OptionArguments]
+pub fn[A] ForwardOptionArguments::new(A, (A) -> &@valuation.Exercise?, moneyness? : Double, reset_date? : @time.Date) -> Self[A]
+pub impl[A : @valuation.PricingEngineArguments] @valuation.PricingEngineArguments for ForwardOptionArguments[A]
+
+pub struct ForwardVanillaOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+  moneyness : Double
+  reset_date : @time.Date
+}
+pub fn ForwardVanillaOption::fetch_results(Self, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults) -> Unit
+pub fn ForwardVanillaOption::new(Double, @time.Date, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ForwardVanillaOption::set_pricing_engine(Self, &ForwardVanillaOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ForwardVanillaOption::setup_arguments(Self, ForwardOptionArguments[@valuation.OptionArguments]) -> Unit
+pub impl @observe.Observable for ForwardVanillaOption
+pub impl @valuation.Instrument for ForwardVanillaOption
+pub impl @valuation.OptionInstrument for ForwardVanillaOption
+
+pub struct MaxBasketPayoff {
+  payoff : &@valuation.Payoff
+}
+pub fn MaxBasketPayoff::new(&@valuation.Payoff) -> Self
+pub impl BasketPayoff for MaxBasketPayoff
+pub impl @valuation.Payoff for MaxBasketPayoff
+
+pub struct MinBasketPayoff {
+  payoff : &@valuation.Payoff
+}
+pub fn MinBasketPayoff::new(&@valuation.Payoff) -> Self
+pub impl BasketPayoff for MinBasketPayoff
+pub impl @valuation.Payoff for MinBasketPayoff
+
 pub(all) enum OptionType {
   Call
   Put
 }
 
+pub struct SpreadBasketPayoff {
+  payoff : &@valuation.Payoff
+}
+pub fn SpreadBasketPayoff::new(&@valuation.Payoff) -> Self
+pub impl BasketPayoff for SpreadBasketPayoff
+pub impl @valuation.Payoff for SpreadBasketPayoff
+
+pub struct VanillaOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.OneAssetOption
+}
+pub fn VanillaOption::new(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VanillaOption::set_pricing_engine(Self, &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for VanillaOption
+pub impl @valuation.Instrument for VanillaOption
+pub impl @valuation.OptionInstrument for VanillaOption
+
 // Type aliases
 
 // Traits
+pub(open) trait BarrierOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[BarrierOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait BasketOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[BasketOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+}
+
+pub(open) trait BasketPayoff : @valuation.Payoff {
+  fn base_payoff(Self) -> &@valuation.Payoff
+  fn accumulate(Self, @linear_algebra.QlArray) -> Double raise
+  fn evaluate_basket(Self, @linear_algebra.QlArray) -> Double raise = _
+}
+
+pub(open) trait CliquetOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CliquetOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait ComplexChooserOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[ComplexChooserOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait CompoundOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CompoundOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait ContinuousAveragingAsianOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[ContinuousAveragingAsianOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait DiscreteAveragingAsianOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[DiscreteAveragingAsianOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}
+
+pub(open) trait ForwardVanillaOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+}

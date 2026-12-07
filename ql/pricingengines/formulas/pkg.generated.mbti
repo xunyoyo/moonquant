@@ -112,6 +112,51 @@ pub fn AmericanPayoffAtHit::new(Double, Double, Double, Double, &@xunyoyo/moonqu
 pub fn AmericanPayoffAtHit::rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
 pub fn AmericanPayoffAtHit::value(Self) -> Double
 
+pub struct BachelierCalculator {
+  base : BachelierCalculatorBase
+}
+pub fn BachelierCalculator::alpha(Self) -> Double
+pub fn BachelierCalculator::base(Self) -> BachelierCalculatorBase
+pub fn BachelierCalculator::beta(Self) -> Double
+pub fn BachelierCalculator::delta(Self, Double) -> Double
+pub fn BachelierCalculator::delta_forward(Self) -> Double
+pub fn BachelierCalculator::dividend_rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BachelierCalculator::elasticity(Self, Double) -> Double
+pub fn BachelierCalculator::elasticity_forward(Self) -> Double
+pub fn BachelierCalculator::from_payoff(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double, Double, discount? : Double) -> Self raise
+pub fn BachelierCalculator::gamma(Self, Double) -> Double
+pub fn BachelierCalculator::gamma_forward(Self) -> Double
+pub fn BachelierCalculator::itm_asset_probability(Self) -> Double
+pub fn BachelierCalculator::itm_cash_probability(Self) -> Double
+pub fn BachelierCalculator::new(@valuation.OptionType, Double, Double, Double, discount? : Double) -> Self raise
+pub fn BachelierCalculator::rho(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BachelierCalculator::strike_gamma(Self) -> Double
+pub fn BachelierCalculator::strike_sensitivity(Self) -> Double
+pub fn BachelierCalculator::theta(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BachelierCalculator::theta_per_day(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BachelierCalculator::value(Self) -> Double
+pub fn BachelierCalculator::vanna(Self, Double) -> Double
+pub fn BachelierCalculator::vega(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BachelierCalculator::volga(Self, Double) -> Double
+
+pub struct BachelierCalculatorBase {
+  strike : Double
+  forward : Double
+  std_dev : Double
+  discount : Double
+  variance : Double
+  d : Double
+  alpha : Double
+  beta : Double
+  d_alpha_d_d : Double
+  d_beta_d_d : Double
+  n_d : Double
+  cum_d : Double
+  x : Double
+  dx_d_strike : Double
+  dx_d_spot : Double
+}
+
 // Type aliases
 
 // Traits

@@ -73,6 +73,10 @@ pub fn BlackVolTermStructureBase::volatility_base(
 /// Visitor callbacks are typed directly because MoonBit cannot dynamically cast an AcyclicVisitor, per K0001.
 pub(open) trait BlackVolTermStructure: @volatility.VolatilityTermStructure {
   fn black_vol_base(Self) -> BlackVolTermStructureBase
+  /// Maps the C++ dynamic_pointer_cast in blackscholesprocess.cpp.依据 D0183。
+  fn as_black_constant_vol(Self) -> BlackConstantVol? = _
+  /// Maps the C++ dynamic_pointer_cast in blackscholesprocess.cpp.依据 D0183。
+  fn as_black_variance_curve(Self) -> BlackVarianceCurve? = _
   fn volatility_base(Self) -> @volatility.VolatilityTermStructureBase = _
   fn black_variance_impl(Self, Double, Double) -> Double raise @base.QlError = _
   fn black_vol_impl(Self, Double, Double) -> Double raise @base.QlError = _
@@ -107,6 +111,16 @@ pub(open) trait BlackVolTermStructure: @volatility.VolatilityTermStructure {
   fn smile_section(Self, @time.Date, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
   fn smile_section_time(Self, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&BlackVolTermStructure]) -> Unit raise = _
+}
+
+///|
+impl BlackVolTermStructure with fn as_black_constant_vol(_) {
+  None
+}
+
+///|
+impl BlackVolTermStructure with fn as_black_variance_curve(_) {
+  None
 }
 
 ///|

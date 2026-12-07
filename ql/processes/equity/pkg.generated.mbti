@@ -1,0 +1,83 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/equity"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BlackProcess {
+  // private fields
+}
+pub fn BlackProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn BlackProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn BlackProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@processes.StochasticProcess1DDiscretization, force_discretization? : Bool) -> Self raise @base.QlError
+pub fn BlackProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for BlackProcess
+pub impl @processes.StochasticProcess1D for BlackProcess
+
+pub struct BlackScholesMertonProcess {
+  // private fields
+}
+pub fn BlackScholesMertonProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn BlackScholesMertonProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackScholesMertonProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn BlackScholesMertonProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@processes.StochasticProcess1DDiscretization, force_discretization? : Bool) -> Self raise @base.QlError
+pub fn BlackScholesMertonProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackScholesMertonProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for BlackScholesMertonProcess
+pub impl @processes.StochasticProcess1D for BlackScholesMertonProcess
+
+pub struct BlackScholesProcess {
+  // private fields
+}
+pub fn BlackScholesProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn BlackScholesProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackScholesProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn BlackScholesProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@processes.StochasticProcess1DDiscretization, force_discretization? : Bool) -> Self raise @base.QlError
+pub fn BlackScholesProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackScholesProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for BlackScholesProcess
+pub impl @processes.StochasticProcess1D for BlackScholesProcess
+
+pub struct GarmanKohlagenProcess {
+  // private fields
+}
+pub fn GarmanKohlagenProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn GarmanKohlagenProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GarmanKohlagenProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn GarmanKohlagenProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@processes.StochasticProcess1DDiscretization, force_discretization? : Bool) -> Self raise @base.QlError
+pub fn GarmanKohlagenProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GarmanKohlagenProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for GarmanKohlagenProcess
+pub impl @processes.StochasticProcess1D for GarmanKohlagenProcess
+
+pub struct GeneralizedBlackScholesProcess {
+  // private fields
+}
+pub fn GeneralizedBlackScholesProcess::base_1d(Self) -> @processes.StochasticProcess1DBase
+pub fn GeneralizedBlackScholesProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn GeneralizedBlackScholesProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GeneralizedBlackScholesProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn GeneralizedBlackScholesProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@processes.StochasticProcess1DDiscretization, force_discretization? : Bool) -> Self raise @base.QlError
+pub fn GeneralizedBlackScholesProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GeneralizedBlackScholesProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn GeneralizedBlackScholesProcess::with_local_volatility(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], @observe.Handle[&@equityfx.LocalVolTermStructure]) -> Self raise @base.QlError
+pub impl @observe.Observable for GeneralizedBlackScholesProcess
+pub impl @processes.StochasticProcess1D for GeneralizedBlackScholesProcess
+
+// Type aliases
+
+// Traits

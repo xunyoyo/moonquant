@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/implied_vol"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ImpliedVolatilityHelper {
+}
+pub fn ImpliedVolatilityHelper::calculate(@valuation.EngineBinding, @quotes.SimpleQuote, Double, Double, Int32, Double, Double) -> Double raise
+pub fn ImpliedVolatilityHelper::clone(@equity.GeneralizedBlackScholesProcess, @quotes.SimpleQuote) -> @equity.GeneralizedBlackScholesProcess raise @base.QlError
+
+// Type aliases
+
+// Traits

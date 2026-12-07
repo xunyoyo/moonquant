@@ -4,8 +4,10 @@ package "xunyoyo/moonquant/ql/termstructures/credit"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -34,6 +36,16 @@ pub fn DefaultProbabilityTermStructureBase::update_jumps(Self, &DefaultProbabili
 pub fn DefaultProbabilityTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn DefaultProbabilityTermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
+pub struct FlatHazardRate {
+  // private fields
+}
+pub fn FlatHazardRate::with_reference_date(@time.Date, @quotes.QuoteHandleInput, @time.DayCounter) -> Self raise @base.QlError
+pub fn FlatHazardRate::with_settlement_days(Int32, @time.Calendar, @quotes.QuoteHandleInput, @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for FlatHazardRate
+pub impl @observe.Observable for FlatHazardRate
+pub impl DefaultProbabilityTermStructure for FlatHazardRate
+pub impl HazardRateStructure for FlatHazardRate
+
 pub struct HazardRateStructureBase {
   // private fields
 }
@@ -41,6 +53,81 @@ pub fn HazardRateStructureBase::default_base(Self) -> DefaultProbabilityTermStru
 pub fn HazardRateStructureBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn HazardRateStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn HazardRateStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+
+pub struct InterpolatedDefaultDensityCurve {
+  // private fields
+}
+pub fn InterpolatedDefaultDensityCurve::data(Self) -> Array[Double]
+pub fn InterpolatedDefaultDensityCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedDefaultDensityCurve::default_densities(Self) -> Array[Double]
+pub fn InterpolatedDefaultDensityCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDefaultDensityCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedDefaultDensityCurve::times(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedDefaultDensityCurve
+pub impl @observe.Observable for InterpolatedDefaultDensityCurve
+pub impl DefaultDensityStructure for InterpolatedDefaultDensityCurve
+pub impl DefaultProbabilityTermStructure for InterpolatedDefaultDensityCurve
+
+pub struct InterpolatedDefaultDensityCurveBase {
+  // private fields
+}
+pub fn InterpolatedDefaultDensityCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedDefaultDensityCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedDefaultDensityCurveBase::density_base(Self) -> DefaultDensityStructureBase
+pub fn InterpolatedDefaultDensityCurveBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDefaultDensityCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedDefaultDensityCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedDefaultDensityCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+
+pub struct InterpolatedHazardRateCurve {
+  // private fields
+}
+pub fn InterpolatedHazardRateCurve::data(Self) -> Array[Double]
+pub fn InterpolatedHazardRateCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedHazardRateCurve::hazard_rates(Self) -> Array[Double]
+pub fn InterpolatedHazardRateCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedHazardRateCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedHazardRateCurve::times(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedHazardRateCurve
+pub impl @observe.Observable for InterpolatedHazardRateCurve
+pub impl DefaultProbabilityTermStructure for InterpolatedHazardRateCurve
+pub impl HazardRateStructure for InterpolatedHazardRateCurve
+
+pub struct InterpolatedHazardRateCurveBase {
+  // private fields
+}
+pub fn InterpolatedHazardRateCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedHazardRateCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedHazardRateCurveBase::hazard_base(Self) -> HazardRateStructureBase
+pub fn InterpolatedHazardRateCurveBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedHazardRateCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedHazardRateCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedHazardRateCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+
+pub struct InterpolatedSurvivalProbabilityCurve {
+  // private fields
+}
+pub fn InterpolatedSurvivalProbabilityCurve::data(Self) -> Array[Double]
+pub fn InterpolatedSurvivalProbabilityCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedSurvivalProbabilityCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSurvivalProbabilityCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedSurvivalProbabilityCurve::survival_probabilities(Self) -> Array[Double]
+pub fn InterpolatedSurvivalProbabilityCurve::times(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedSurvivalProbabilityCurve
+pub impl @observe.Observable for InterpolatedSurvivalProbabilityCurve
+pub impl DefaultProbabilityTermStructure for InterpolatedSurvivalProbabilityCurve
+pub impl SurvivalProbabilityStructure for InterpolatedSurvivalProbabilityCurve
+
+pub struct InterpolatedSurvivalProbabilityCurveBase {
+  // private fields
+}
+pub fn InterpolatedSurvivalProbabilityCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedSurvivalProbabilityCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedSurvivalProbabilityCurveBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSurvivalProbabilityCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedSurvivalProbabilityCurveBase::survival_base(Self) -> SurvivalProbabilityStructureBase
+pub fn InterpolatedSurvivalProbabilityCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedSurvivalProbabilityCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 
 pub struct SurvivalProbabilityStructureBase {
   // private fields

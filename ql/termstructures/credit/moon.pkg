@@ -3,8 +3,10 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/time",
 }
 

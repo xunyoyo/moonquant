@@ -1,5 +1,12 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+} for "test"

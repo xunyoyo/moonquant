@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/finitedifferences/solvers"
+
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+type CraigSneydTrapezoidal
+
+pub struct FdmBackwardSolver {
+  base_ : FdmBackwardSolverBase
+}
+pub fn FdmBackwardSolver::base(Self) -> FdmBackwardSolverBase
+pub fn FdmBackwardSolver::new(&@grid.FdmLinearOpComposite, Array[&@grid.FdmBoundaryCondition], condition? : @models.FdmStepConditionComposite, FdmSchemeDesc) -> Self
+pub fn FdmBackwardSolver::rollback(Self, @ref.Ref[@linear_algebra.QlArray], Double, Double, Int32, Int32) -> Unit raise
+
+pub struct FdmBackwardSolverBase {
+  map : &@grid.FdmLinearOpComposite
+  bc_set : Array[&@grid.FdmBoundaryCondition]
+  condition : @models.FdmStepConditionComposite
+  scheme_desc : FdmSchemeDesc
+}
+
+pub struct FdmSchemeDesc {
+  type_ : FdmSchemeType
+  theta : Double
+  mu : Double
+}
+pub fn FdmSchemeDesc::craig_sneyd() -> Self
+pub fn FdmSchemeDesc::crank_nicolson() -> Self
+pub fn FdmSchemeDesc::douglas() -> Self
+pub fn FdmSchemeDesc::explicit_euler() -> Self
+pub fn FdmSchemeDesc::hundsdorfer() -> Self
+pub fn FdmSchemeDesc::implicit_euler() -> Self
+pub fn FdmSchemeDesc::method_of_lines(eps? : Double, rel_init_step_size? : Double) -> Self
+pub fn FdmSchemeDesc::modified_craig_sneyd() -> Self
+pub fn FdmSchemeDesc::modified_hundsdorfer() -> Self
+pub fn FdmSchemeDesc::mu(Self) -> Double
+pub fn FdmSchemeDesc::new(FdmSchemeType, Double, Double) -> Self
+pub fn FdmSchemeDesc::theta(Self) -> Double
+pub fn FdmSchemeDesc::tr_bdf2() -> Self
+pub fn FdmSchemeDesc::type_(Self) -> FdmSchemeType
+
+#derive(Eq)
+pub(all) enum FdmSchemeType {
+  HundsdorferType
+  DouglasType
+  CraigSneydType
+  ModifiedCraigSneydType
+  ImplicitEulerType
+  ExplicitEulerType
+  MethodOfLinesType
+  TrBDF2Type
+  CrankNicolsonType
+}
+
+// Type aliases
+
+// Traits

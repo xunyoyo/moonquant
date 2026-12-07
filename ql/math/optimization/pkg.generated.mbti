@@ -17,6 +17,10 @@ pub fn lmm_triangular_angles_parametrization(@linear_algebra.QlArray, Int32, Int
 
 pub fn lmm_triangular_angles_parametrization_unconstrained(@linear_algebra.QlArray, Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
 
+pub fn pseudoSqrt(@linear_algebra.Matrix, salvaging_algorithm? : SalvagingAlgorithmType) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn rankReducedSqrt(@linear_algebra.Matrix, Int32, Double, salvaging_algorithm? : SalvagingAlgorithmType) -> @linear_algebra.Matrix raise @base.QlError
+
 pub fn sphere_cylinder_optimizer_closest(Double, Double, Double, Double, Double, Double, UInt32, Double, final_weight? : Double) -> Array[Double] raise @base.QlError
 
 pub fn triangular_angles_parametrization(@linear_algebra.QlArray, Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
@@ -182,6 +186,9 @@ pub fn GoldsteinLineSearch::new(eps? : Double, alpha? : Double, beta? : Double, 
 pub fn GoldsteinLineSearch::search(Self, Problem, @ref.Ref[Type], EndCriteria, Double) -> Double raise
 pub impl LineSearch for GoldsteinLineSearch
 
+type HypersphereCostFunction
+pub impl CostFunction for HypersphereCostFunction
+
 pub struct LBFGSB {
   // private fields
 }
@@ -293,6 +300,15 @@ pub fn ProjectionBase::map_free_parameters(Self, @linear_algebra.QlArray) -> Uni
 pub fn ProjectionBase::new(@linear_algebra.QlArray, fix_parameters? : ArrayView[Bool]) -> Self raise @base.QlError
 pub fn ProjectionBase::number_of_free_parameters(Self) -> Int32
 pub impl Projection for ProjectionBase
+
+pub(all) enum SalvagingAlgorithmType {
+  NoSalvaging
+  Spectral
+  Hypersphere
+  LowerDiagonal
+  Higham
+  Principal
+}
 
 #derive(Eq)
 pub(all) enum Scheme {

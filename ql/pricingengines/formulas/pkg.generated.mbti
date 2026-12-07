@@ -2,6 +2,8 @@
 package "xunyoyo/moonquant/ql/pricingengines/formulas"
 
 import {
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -204,6 +206,36 @@ pub struct BlackCalculatorBase {
   dx_d_spot : Double
   dx_d_strike : Double
 }
+
+pub struct BlackDeltaCalculator {
+  // private fields
+}
+pub fn BlackDeltaCalculator::atm_strike(Self, @quotes.AtmType) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::cum_d1(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::cum_d2(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::delta_from_strike(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::n_d1(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::n_d2(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::new(@valuation.OptionType, @quotes.DeltaType, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaCalculator::set_delta_type(Self, @quotes.DeltaType) -> Unit
+pub fn BlackDeltaCalculator::set_option_type(Self, @valuation.OptionType) -> Unit
+pub fn BlackDeltaCalculator::strike_from_delta(Self, Double) -> Double raise
+
+pub struct BlackDeltaPremiumAdjustedMaxStrikeClass {
+  // private fields
+}
+pub fn BlackDeltaPremiumAdjustedMaxStrikeClass::call(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaPremiumAdjustedMaxStrikeClass::from_market_parameters(@valuation.OptionType, @quotes.DeltaType, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaPremiumAdjustedMaxStrikeClass::new(BlackDeltaCalculator) -> Self
+pub impl @solvers1d.SolverFunction for BlackDeltaPremiumAdjustedMaxStrikeClass
+
+pub struct BlackDeltaPremiumAdjustedSolverClass {
+  // private fields
+}
+pub fn BlackDeltaPremiumAdjustedSolverClass::call(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaPremiumAdjustedSolverClass::from_market_parameters(@valuation.OptionType, @quotes.DeltaType, Double, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BlackDeltaPremiumAdjustedSolverClass::new(BlackDeltaCalculator, Double) -> Self
+pub impl @solvers1d.SolverFunction for BlackDeltaPremiumAdjustedSolverClass
 
 // Type aliases
 

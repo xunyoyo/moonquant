@@ -5,6 +5,7 @@ import {
   "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/valuation",
 }
 

@@ -35,6 +35,13 @@ impl @instruments.OneAssetOptionEngine for VanillaExpiryTestEngine with fn core(
 }
 
 ///|
+impl @valuation.AbstractPricingEngine for VanillaExpiryTestEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}
+
+///|
 test "vanilla NPV clears cached Greeks after expiry" {
   @observe.with_saved_settings(fn() raise {
     let expiry = @time.Date::new(2026, 9, 15)

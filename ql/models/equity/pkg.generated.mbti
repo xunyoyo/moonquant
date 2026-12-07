@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/equity"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FellerConstraint(Unit)
+pub fn FellerConstraint::as_constraint(Self) -> @optimization.Constraint
+pub fn FellerConstraint::new() -> Self
+pub fn FellerConstraint::test_parameters(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError
+pub impl @optimization.ConstraintImpl for FellerConstraint
+
+pub struct HestonModel {
+  // private fields
+}
+pub fn HestonModel::kappa(Self) -> Double raise
+pub fn HestonModel::new(@heston_hybrid.HestonProcess) -> Self raise @base.QlError
+pub fn HestonModel::process(Self) -> @heston_hybrid.HestonProcess
+pub fn HestonModel::rho(Self) -> Double raise
+pub fn HestonModel::sigma(Self) -> Double raise
+pub fn HestonModel::theta(Self) -> Double raise
+pub fn HestonModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for HestonModel
+pub impl @observe.Observable for HestonModel
+
+pub struct HestonModelHelper {
+  // private fields
+}
+pub fn HestonModelHelper::add_times_to(Self, Array[Double]) -> Unit raise
+pub fn HestonModelHelper::black_price(Self, Double) -> Double raise
+pub fn HestonModelHelper::maturity(Self) -> Double raise
+pub fn HestonModelHelper::model_value(Self) -> Double raise
+pub fn HestonModelHelper::new(@time.Period, @time.Calendar, Double, Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType) -> Self raise @base.QlError
+pub fn HestonModelHelper::with_quote(@time.Period, @time.Calendar, @observe.Handle[&@quotes.Quote], Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType) -> Self raise @base.QlError
+pub impl @models.BlackCalibrationHelper for HestonModelHelper
+pub impl @models.CalibrationHelper for HestonModelHelper
+pub impl @observe.LazyObjectBehavior for HestonModelHelper
+pub impl @observe.Observable for HestonModelHelper
+
+pub struct PiecewiseTimeDependentHestonModel {
+  // private fields
+}
+pub fn PiecewiseTimeDependentHestonModel::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn PiecewiseTimeDependentHestonModel::kappa(Self, Double) -> Double raise
+pub fn PiecewiseTimeDependentHestonModel::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, @models.Parameter, @models.Parameter, @models.Parameter, @models.Parameter, @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn PiecewiseTimeDependentHestonModel::rho(Self, Double) -> Double raise
+pub fn PiecewiseTimeDependentHestonModel::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn PiecewiseTimeDependentHestonModel::s0(Self) -> Double raise @base.QlError
+pub fn PiecewiseTimeDependentHestonModel::sigma(Self, Double) -> Double raise
+pub fn PiecewiseTimeDependentHestonModel::theta(Self, Double) -> Double raise
+pub fn PiecewiseTimeDependentHestonModel::time_grid(Self) -> @lattice.TimeGrid
+pub fn PiecewiseTimeDependentHestonModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for PiecewiseTimeDependentHestonModel
+pub impl @observe.Observable for PiecewiseTimeDependentHestonModel
+
+pub struct RoughHestonModel {
+  // private fields
+}
+pub fn RoughHestonModel::hurst(Self) -> Double raise
+pub fn RoughHestonModel::kappa(Self) -> Double raise
+pub fn RoughHestonModel::new(@heston_hybrid.HestonProcess, Double) -> Self raise @base.QlError
+pub fn RoughHestonModel::process(Self) -> @heston_hybrid.HestonProcess
+pub fn RoughHestonModel::rho(Self) -> Double raise
+pub fn RoughHestonModel::sigma(Self) -> Double raise
+pub fn RoughHestonModel::theta(Self) -> Double raise
+pub fn RoughHestonModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for RoughHestonModel
+pub impl @observe.Observable for RoughHestonModel
+
+// Type aliases
+
+// Traits

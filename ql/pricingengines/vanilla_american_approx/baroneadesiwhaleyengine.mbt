@@ -328,3 +328,10 @@ pub impl @instruments.OneAssetOptionEngine for BaroneAdesiWhaleyApproximationEng
 ) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for BaroneAdesiWhaleyApproximationEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

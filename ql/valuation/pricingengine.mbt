@@ -12,6 +12,12 @@
 pub(open) trait AbstractPricingEngine: @observe.Observable {
   fn reset(Self) -> Unit
   fn calculate(Self) -> Unit raise
+  fn publish_self(Self) -> Unit = _
+}
+
+///|
+impl AbstractPricingEngine with fn publish_self(_self) {
+  ()
 }
 
 ///|

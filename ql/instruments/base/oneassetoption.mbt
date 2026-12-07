@@ -6,6 +6,27 @@
 // Copyright (C) 2007 StatPro Italia srl
 
 ///|
+let one_asset_engine_slot : Ref[&OneAssetOptionEngine?] = Ref(None)
+
+///|
+/// Publishes an engine for the approved cross-package C++ dynamic cast (K0056).
+pub fn publish_one_asset_option_engine(engine : &OneAssetOptionEngine) -> Unit {
+  one_asset_engine_slot.val = Some(engine)
+}
+
+///|
+/// Converts an erased pricing engine to the one-asset option engine family.
+pub fn as_one_asset_option_engine(
+  engine : &@valuation.AbstractPricingEngine,
+) -> &OneAssetOptionEngine? {
+  one_asset_engine_slot.val = None
+  @valuation.AbstractPricingEngine::publish_self(engine)
+  let result = one_asset_engine_slot.val
+  one_asset_engine_slot.val = None
+  result
+}
+
+///|
 /// Greeks returned by a single-asset option pricing engine.
 pub struct OneAssetOptionResults {
   instrument_results : @valuation.InstrumentResults

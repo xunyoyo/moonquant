@@ -199,8 +199,22 @@ pub impl @instruments.OneAssetOptionEngine for AnalyticDigitalAmericanEngine wit
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for AnalyticDigitalAmericanEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}
+
+///|
 pub impl @instruments.OneAssetOptionEngine for AnalyticDigitalAmericanKOEngine with fn core(
   self,
 ) {
   self.engine
+}
+
+///|
+pub impl @valuation.AbstractPricingEngine for AnalyticDigitalAmericanKOEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
 }

@@ -17,6 +17,8 @@ pub fn[T] with_saved_settings(() -> T raise?) -> T raise?
 // Types and methods
 #alias(RelinkableHandle)
 type Handle[T]
+pub fn[T] Handle::add_on_relink(Self[T], (Bool) -> Unit) -> Bool
+pub fn[T] Handle::clear_on_relink(Self[T]) -> Unit
 pub fn[T] Handle::empty(Self[T]) -> Bool
 pub fn[T] Handle::get(Self[T]) -> T raise @base.QlError
 pub fn[T] Handle::link_to(Self[T], T?, register_as_observer? : Bool) -> Unit raise @base.QlError

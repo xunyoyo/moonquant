@@ -50,3 +50,44 @@ test "postconditions and assertions" {
     is Err(@base.QlError::Assertion("invariant")),
   )
 }
+
+///|
+priv suberror WrappedCallbackError {
+  WrappedCallbackError(String)
+}
+
+///|
+test "ql_wrap preserves QlError values" {
+  let result : Result[Int32, @base.QlError] = Ok(
+    @base.ql_wrap(fn() -> Int32 raise {
+      @base.ql_require(false, "original")
+      7
+    }),
+  ) catch {
+    error => Err(error)
+  }
+  assert_true(result is Err(@base.QlError::Requirement("original")))
+}
+
+///|
+test "ql_wrap converts arbitrary errors and preserves their message" {
+  let original = WrappedCallbackError("callback failed")
+  let original_result : Result[Unit, Error] = Ok(
+    (fn() -> Unit raise { raise original })(),
+  ) catch {
+    error => Err(error)
+  }
+  let expected = match original_result {
+    Err(error) => error.to_string()
+    Ok(_) => fail("expected custom error")
+  }
+  let result : Result[Int32, @base.QlError] = Ok(
+    @base.ql_wrap(fn() -> Int32 raise { raise original }),
+  ) catch {
+    error => Err(error)
+  }
+  match result {
+    Err(@base.QlError::Failure(message)) => assert_eq(message, expected)
+    _ => fail("expected wrapped callback failure")
+  }
+}

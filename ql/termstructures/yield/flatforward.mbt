@@ -153,6 +153,7 @@ fn make_flat_forward(
     },
   )
   let rate_node = @observe.Observable::node(rate)
+  // 通知时刻采样按拉取式处理，见 K0046。
   if observe_forward {
     rate_node.register_with(@observe.Observable::node(forward))
   }
@@ -208,7 +209,7 @@ pub impl YieldTermStructure for FlatForward with fn yield_base(self) {
 
 ///|
 pub impl YieldTermStructure for FlatForward with fn discount_impl(self, time) raise @base.QlError {
-  let rate = self.rate.get() catch { error => @base.ql_fail(error.to_string()) }
+  let rate = @base.ql_wrap(() => self.rate.get())
   rate.discount_factor(time)
 }
 

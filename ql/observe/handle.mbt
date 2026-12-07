@@ -10,6 +10,7 @@ priv struct Link[T] {
   node_of : (T) -> Node
   mut link : T?
   mut register_as_observer : Bool
+  mut on_relink : Array[(Bool) -> Unit]?
 }
 
 ///|
@@ -32,6 +33,7 @@ pub fn[T] Handle::new(node_of : (T) -> Node) -> Handle[T] {
       node_of,
       link: None,
       register_as_observer: true,
+      on_relink: None,
     },
   }
 }
@@ -67,6 +69,26 @@ pub fn[T] Handle::get(self : Handle[T]) -> T raise @base.QlError {
 ///|
 pub fn[T] Handle::empty(self : Handle[T]) -> Bool {
   self.link.link is None
+}
+
+///|
+/// Adds a callback for a committed relink and returns the current observer
+/// flag. Each invocation receives the committed flag. Callbacks live with
+/// the shared handle and must avoid relinking that handle recursively.
+pub fn[T] Handle::add_on_relink(
+  self : Handle[T],
+  callback : (Bool) -> Unit,
+) -> Bool {
+  match self.link.on_relink {
+    Some(callbacks) => callbacks.push(callback)
+    None => self.link.on_relink = Some([callback])
+  }
+  self.link.register_as_observer
+}
+
+///|
+pub fn[T] Handle::clear_on_relink(self : Handle[T]) -> Unit {
+  self.link.on_relink = None
 }
 
 ///|
@@ -108,5 +130,10 @@ fn[T] Link::link_to(
   self.node.linked_dependency = dependency
   self.link = link
   self.register_as_observer = register_as_observer
+  if self.on_relink is Some(callbacks) {
+    for callback in callbacks.copy() {
+      callback(register_as_observer)
+    }
+  }
   self.node.touch()
 }

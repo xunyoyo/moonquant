@@ -81,7 +81,7 @@ pub(open) trait BlackVolTermStructure: @volatility.VolatilityTermStructure {
   fn black_variance_impl(Self, Double, Double) -> Double raise @base.QlError = _
   fn black_vol_impl(Self, Double, Double) -> Double raise @base.QlError = _
   fn smile_section_impl(Self, Double) -> &@volatility.SmileSection raise @base.QlError = _
-  fn atm_level(Self, Double) -> Double = _
+  fn atm_level(Self, Double) -> Double raise @base.QlError = _
   fn black_vol(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn black_vol_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn black_variance(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
@@ -381,7 +381,7 @@ impl @volatility.SmileSection for BlackVolSmileSectionAdapter with fn max_strike
 ///|
 impl @volatility.SmileSection for BlackVolSmileSectionAdapter with fn atm_level(
   self,
-) {
+) raise @base.QlError {
   self.volatility.atm_level(self.exercise_time)
 }
 

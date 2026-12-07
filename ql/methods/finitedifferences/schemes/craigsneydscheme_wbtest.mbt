@@ -127,6 +127,17 @@ test "TrBDF2 computes its second stage after the trapezoidal step" {
 }
 
 ///|
+test "Crank-Nicolson can provide the trapezoidal step for TrBDF2" {
+  let map = SchemeIdentityMap::{ }
+  let trapezoidal = CrankNicolsonScheme::new(0.5, map)
+  let values = @linear_algebra.QlArray::from_iter([2.0].iter())
+  let scheme = TrBDF2Scheme::new(0.5, map, trapezoidal)
+  scheme.set_step(0.2)
+  scheme.step(values, 1.0)
+  assert_true((values[0] - 2.1333333333333333).abs() < 1.0e-12)
+}
+
+///|
 test "method of lines integrates the negative operator backwards in time" {
   let map = SchemeIdentityMap::{ }
   let values = @linear_algebra.QlArray::from_iter([2.0].iter())

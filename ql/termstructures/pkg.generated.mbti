@@ -5,6 +5,8 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
@@ -65,6 +67,21 @@ pub fn InterpolatedCurveBase::times(Self) -> Array[Double]
 pub fn InterpolatedCurveBase::with_size(Int32, @interpolations.InterpolationFactory) -> Self
 pub fn InterpolatedCurveBase::with_times(Array[Double], @interpolations.InterpolationFactory) -> Self
 
+pub struct LocalBootstrap {
+  // private fields
+}
+pub fn LocalBootstrap::calculate(Self) -> Unit raise
+pub fn LocalBootstrap::new(localisation? : Int32, force_positive? : Bool, accuracy? : Double) -> Self
+pub fn LocalBootstrap::setup(Self, &LocalBootstrapCurve) -> Unit raise @base.QlError
+
+pub struct PenaltyFunction {
+  // private fields
+}
+pub fn PenaltyFunction::new(&LocalBootstrapCurve, Int32, Array[&BootstrapHelper], Int32, Int32) -> Self raise @base.QlError
+pub fn PenaltyFunction::value(Self, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn PenaltyFunction::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub impl @optimization.CostFunction for PenaltyFunction
+
 pub struct Pillar(Unit)
 
 pub struct RelativeDateBootstrapHelperBase {
@@ -92,6 +109,37 @@ pub(open) trait BootstrapHelper : @observe.Observable {
   fn pillar_date(Self) -> @time.Date raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&BootstrapHelper]) -> Unit raise = _
   fn update(Self) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait LocalBootstrapCurve : @curvebase.TermStructure {
+  fn instruments(Self) -> Array[&BootstrapHelper]
+  fn set_instruments(Self, Array[&BootstrapHelper]) -> Unit
+  fn dates(Self) -> Array[@time.Date]
+  fn set_dates(Self, Array[@time.Date]) -> Unit
+  fn times(Self) -> Array[Double]
+  fn set_times(Self, Array[Double]) -> Unit
+  fn data(Self) -> Array[Double]
+  fn data_buffer(Self) -> Array[Double]
+  fn set_data(Self, Array[Double]) -> Unit
+  fn accuracy(Self) -> Double
+  fn interpolation(Self) -> @interpolations.Interpolation
+  fn set_interpolation(Self, @interpolations.Interpolation) -> Unit
+  fn interpolator(Self) -> &LocalBootstrapInterpolator
+  fn traits(Self) -> &LocalBootstrapTraits
+}
+
+pub(open) trait LocalBootstrapInterpolator {
+  fn required_points(Self) -> Int32
+  fn data_size_adjustment(Self) -> Int32
+  fn local_interpolate(Self, Array[Double], Array[Double], Int32, @interpolations.Interpolation, Int32) -> @interpolations.Interpolation raise @base.QlError
+}
+pub impl LocalBootstrapInterpolator for @interpolations.ConvexMonotone
+
+pub(open) trait LocalBootstrapTraits {
+  fn initial_date(Self, &LocalBootstrapCurve) -> @time.Date raise @base.QlError
+  fn initial_value(Self, &LocalBootstrapCurve) -> Double
+  fn guess(Self, Int32, &LocalBootstrapCurve, Bool, Int32) -> Double raise @base.QlError
+  fn update_guess(Self, Array[Double], Double, Int32) -> Unit
 }
 
 pub(open) trait RelativeDateBootstrapHelper : BootstrapHelper {

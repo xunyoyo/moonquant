@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FdmQuantoHelper {
+  r_ts_ : &@yield.YieldTermStructure
+  f_ts_ : &@yield.YieldTermStructure
+  fx_vol_ts_ : &@equityfx.BlackVolTermStructure
+  equity_fx_correlation_ : Double
+  exch_rate_atm_level_ : Double
+  // private fields
+}
+pub fn FdmQuantoHelper::equity_fx_correlation(Self) -> Double
+pub fn FdmQuantoHelper::exch_rate_atm_level(Self) -> Double
+pub fn FdmQuantoHelper::f_ts(Self) -> &@yield.YieldTermStructure
+pub fn FdmQuantoHelper::fx_vol_ts(Self) -> &@equityfx.BlackVolTermStructure
+pub fn FdmQuantoHelper::new(&@yield.YieldTermStructure, &@yield.YieldTermStructure, &@equityfx.BlackVolTermStructure, Double, Double) -> Self
+pub fn FdmQuantoHelper::quanto_adjustment(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn FdmQuantoHelper::quanto_adjustment_array(Self, @linear_algebra.QlArray, Double, Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn FdmQuantoHelper::r_ts(Self) -> &@yield.YieldTermStructure
+pub impl @observe.Observable for FdmQuantoHelper
+
+// Type aliases
+
+// Traits

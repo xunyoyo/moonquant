@@ -4,7 +4,10 @@ package "xunyoyo/moonquant/ql/processes/rates"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -26,6 +29,49 @@ pub struct ForwardMeasureProcessBase {
 pub fn ForwardMeasureProcessBase::new(forward_measure_time? : Double, discretization? : &@processes.StochasticProcessDiscretization?) -> Self
 pub fn ForwardMeasureProcessBase::process_base(Self) -> @processes.StochasticProcessBase
 
+pub struct G2ForwardProcess {
+  // private fields
+}
+pub fn G2ForwardProcess::new(Double, Double, Double, Double, Double, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn G2ForwardProcess::phi(Self, Double) -> Double raise @base.QlError
+pub fn G2ForwardProcess::shortRate(Self, Double, Double, Double) -> Double
+pub fn G2ForwardProcess::termStructure(Self) -> YieldTermStructureHandleView
+pub impl @observe.Observable for G2ForwardProcess
+pub impl @processes.StochasticProcess for G2ForwardProcess
+pub impl ForwardMeasureProcess for G2ForwardProcess
+
+pub struct G2Process {
+  // private fields
+}
+pub fn G2Process::a(Self) -> Double
+pub fn G2Process::b(Self) -> Double
+pub fn G2Process::eta(Self) -> Double
+pub fn G2Process::new(Double, Double, Double, Double, Double, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn G2Process::phi(Self, Double) -> Double raise @base.QlError
+pub fn G2Process::rho(Self) -> Double
+pub fn G2Process::shortRate(Self, Double, Double, Double) -> Double
+pub fn G2Process::sigma(Self) -> Double
+pub fn G2Process::termStructure(Self) -> YieldTermStructureHandleView
+pub fn G2Process::x0(Self) -> Double raise @base.QlError
+pub fn G2Process::y0(Self) -> Double
+pub impl @observe.Observable for G2Process
+pub impl @processes.StochasticProcess for G2Process
+
+pub struct GsrProcess {
+  // private fields
+}
+pub fn GsrProcess::flushCache(Self) -> Unit
+#alias(G)
+pub fn GsrProcess::g(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn GsrProcess::new(@linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray, forward_measure_time? : Double, reference_date? : @time.Date?, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn GsrProcess::reversion(Self, Double) -> Double
+pub fn GsrProcess::sigma(Self, Double) -> Double
+pub fn GsrProcess::time(Self, @time.Date) -> Double raise @base.QlError
+pub fn GsrProcess::y(Self, Double) -> Double raise @base.QlError
+pub impl @observe.Observable for GsrProcess
+pub impl @processes.StochasticProcess1D for GsrProcess
+pub impl ForwardMeasureProcess1D for GsrProcess
+
 pub struct GsrProcessCore {
   // private fields
 }
@@ -39,6 +85,37 @@ pub fn GsrProcessCore::reversion(Self, Double) -> Double
 pub fn GsrProcessCore::sigma(Self, Double) -> Double
 pub fn GsrProcessCore::variance(Self, Double, Double) -> Double
 pub fn GsrProcessCore::y(Self, Double) -> Double
+
+pub struct HullWhiteForwardProcess {
+  // private fields
+}
+pub fn HullWhiteForwardProcess::a(Self) -> Double
+pub fn HullWhiteForwardProcess::alpha(Self, Double) -> Double raise @base.QlError
+#alias(B)
+pub fn HullWhiteForwardProcess::b(Self, Double, Double) -> Double
+#alias(M_T)
+pub fn HullWhiteForwardProcess::m_t(Self, Double, Double, Double) -> Double
+pub fn HullWhiteForwardProcess::new(@observe.Handle[&@yield.YieldTermStructure], Double, Double) -> Self raise @base.QlError
+pub fn HullWhiteForwardProcess::sigma(Self) -> Double
+pub impl @observe.Observable for HullWhiteForwardProcess
+pub impl @processes.StochasticProcess1D for HullWhiteForwardProcess
+pub impl ForwardMeasureProcess1D for HullWhiteForwardProcess
+
+pub struct HullWhiteProcess {
+  // private fields
+}
+pub fn HullWhiteProcess::a(Self) -> Double
+pub fn HullWhiteProcess::alpha(Self, Double) -> Double raise @base.QlError
+pub fn HullWhiteProcess::new(@observe.Handle[&@yield.YieldTermStructure], Double, Double) -> Self raise @base.QlError
+pub fn HullWhiteProcess::sigma(Self) -> Double
+pub impl @observe.Observable for HullWhiteProcess
+pub impl @processes.StochasticProcess1D for HullWhiteProcess
+
+pub struct YieldTermStructureHandleView {
+  // private fields
+}
+pub fn YieldTermStructureHandleView::empty(Self) -> Bool
+pub fn YieldTermStructureHandleView::get(Self) -> &@yield.YieldTermStructure raise @base.QlError
 
 // Type aliases
 

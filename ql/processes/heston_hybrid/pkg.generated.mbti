@@ -1,0 +1,64 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/heston_hybrid"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) enum Discretization {
+  PartialTruncation
+  FullTruncation
+  Reflection
+  NonCentralChiSquareVariance
+  QuadraticExponential
+  QuadraticExponentialMartingale
+  BroadieKayaExactSchemeLobatto
+  BroadieKayaExactSchemeLaguerre
+  BroadieKayaExactSchemeTrapezoidal
+}
+
+type HestonCdfEquation
+
+pub struct HestonProcess {
+  base : @processes.StochasticProcessBase
+  risk_free_rate : @observe.Handle[&@yield.YieldTermStructure]
+  dividend_yield : @observe.Handle[&@yield.YieldTermStructure]
+  s0 : @observe.Handle[&@quotes.Quote]
+  initial_variance : Double
+  mean_reversion : Double
+  long_run_variance : Double
+  volatility_of_variance : Double
+  correlation : Double
+  discretization : Discretization
+}
+pub fn HestonProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn HestonProcess::factors(Self) -> Int32
+pub fn HestonProcess::initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub fn HestonProcess::kappa(Self) -> Double
+pub fn HestonProcess::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, Double, Double, Double, Double, discretization? : Discretization) -> Self raise @base.QlError
+pub fn HestonProcess::pdf(Self, Double, Double, Double, eps? : Double) -> Double raise @base.QlError
+pub fn HestonProcess::rho(Self) -> Double
+pub fn HestonProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn HestonProcess::s0(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn HestonProcess::sigma(Self) -> Double
+pub fn HestonProcess::size(Self) -> Int32
+pub fn HestonProcess::theta(Self) -> Double
+pub fn HestonProcess::v0(Self) -> Double
+pub impl @observe.Observable for HestonProcess
+pub impl @processes.StochasticProcess for HestonProcess
+
+// Type aliases
+
+// Traits

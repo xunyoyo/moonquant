@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/volatility"
+
+import {
+  "xunyoyo/moonquant/ql/fixings",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+}
+
+// Values
+pub fn calculate(@fixings.TimeSeries[Double], Double, Double, Double) -> @fixings.TimeSeries[Double] raise
+
+pub fn costFunction(ArrayView[Double], Double, Double, Double) -> Double
+
+pub fn to_r2(ArrayView[Double]) -> (Array[Double], Double)
+
+// Errors
+
+// Types and methods
+type AcfConstraint
+
+type AcfFit
+pub impl @optimization.LeastSquareProblem for AcfFit
+
+pub struct Garch11 {
+  // private fields
+}
+pub fn Garch11::alpha(Self) -> Double
+pub fn Garch11::beta(Self) -> Double
+pub fn Garch11::calculate(Self, @fixings.TimeSeries[Double]) -> @fixings.TimeSeries[Double] raise
+pub fn Garch11::calibrate(Self, @fixings.TimeSeries[Double]) -> Unit raise
+pub fn Garch11::calibrate_r2(Mode, Array[Double], Double) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_r2_with_constraint(Array[Double], Double, &@optimization.OptimizationMethod, @optimization.Constraint, @optimization.EndCriteria, @linear_algebra.QlArray) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_r2_with_constraint_centered(Array[Double], &@optimization.OptimizationMethod, @optimization.Constraint, @optimization.EndCriteria, @linear_algebra.QlArray) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_r2_with_guess(Array[Double], Double, &@optimization.OptimizationMethod, @optimization.EndCriteria, @linear_algebra.QlArray) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_r2_with_guess_centered(Array[Double], &@optimization.OptimizationMethod, @optimization.EndCriteria, @linear_algebra.QlArray) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_r2_with_method(Mode, Array[Double], Double, &@optimization.OptimizationMethod, @optimization.EndCriteria) -> Garch11CalibrationResult raise
+pub fn Garch11::calibrate_values_with_guess(Self, ArrayView[Double], &@optimization.OptimizationMethod, @optimization.EndCriteria, @linear_algebra.QlArray) -> Unit raise
+pub fn Garch11::calibrate_with_guess(Self, @fixings.TimeSeries[Double], &@optimization.OptimizationMethod, @optimization.EndCriteria, @linear_algebra.QlArray) -> Unit raise
+pub fn Garch11::calibrate_with_method(Self, @fixings.TimeSeries[Double], &@optimization.OptimizationMethod, @optimization.EndCriteria) -> Unit raise
+pub fn Garch11::forecast(Self, Double, Double) -> Double
+pub fn Garch11::from_series(@fixings.TimeSeries[Double], mode? : Mode) -> Self raise
+pub fn Garch11::logLikelihood(Self) -> Double
+pub fn Garch11::ltVol(Self) -> Double
+pub fn Garch11::mode(Self) -> Mode
+pub fn Garch11::new(Double, Double, Double) -> Self
+pub fn Garch11::omega(Self) -> Double
+pub impl @fixings.VolatilityCompositor for Garch11
+
+pub(all) struct Garch11CalibrationResult {
+  problem : @optimization.Problem?
+  alpha : Double
+  beta : Double
+  omega : Double
+}
+
+type GarchConstraint
+
+type GarchCost
+pub impl @optimization.CostFunction for GarchCost
+
+#derive(Eq)
+pub(all) enum Mode {
+  MomentMatchingGuess
+  GammaGuess
+  BestOfTwo
+  DoubleOptimization
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,16 @@
+{
+  "import": [
+    "moonbitlang/core/math",
+    "xunyoyo/moonquant/ql/base",
+    "xunyoyo/moonquant/ql/fixings",
+    "xunyoyo/moonquant/ql/math/linear_algebra",
+    "xunyoyo/moonquant/ql/math/optimization",
+    "xunyoyo/moonquant/ql/time"
+  ],
+  "test-import": [
+    "xunyoyo/moonquant/internal/testkit",
+    "xunyoyo/moonquant/ql/math/distributions",
+    "xunyoyo/moonquant/ql/math/randomnumbers",
+    "xunyoyo/moonquant/ql/math/optimization"
+  ]
+}

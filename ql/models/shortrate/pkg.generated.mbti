@@ -36,6 +36,24 @@ pub impl @lattice.Lattice for ShortRateTree
 pub impl @lattices.TreeLattice for ShortRateTree
 pub impl @lattices.TreeLattice1D for ShortRateTree
 
+pub struct TwoFactorShortRateDynamicsBase {
+  // private fields
+}
+pub fn TwoFactorShortRateDynamicsBase::correlation(Self) -> Double
+pub fn TwoFactorShortRateDynamicsBase::new(&@processes.StochasticProcess1D, &@processes.StochasticProcess1D, Double) -> Self
+pub fn TwoFactorShortRateDynamicsBase::x_process(Self) -> &@processes.StochasticProcess1D
+pub fn TwoFactorShortRateDynamicsBase::y_process(Self) -> &@processes.StochasticProcess1D
+
+pub struct TwoFactorShortRateTree {
+  // private fields
+}
+pub fn TwoFactorShortRateTree::discount(Self, Int32, Int32) -> Double raise
+pub fn TwoFactorShortRateTree::new(@lattices.TrinomialTree, @lattices.TrinomialTree, &TwoFactorShortRateDynamics) -> Self raise @base.QlError
+pub fn TwoFactorShortRateTree::size(Self, Int32) -> Int32
+pub impl @lattice.Lattice for TwoFactorShortRateTree
+pub impl @lattices.TreeLattice for TwoFactorShortRateTree
+pub impl @lattices.TreeLattice2D for TwoFactorShortRateTree
+
 // Type aliases
 
 // Traits
@@ -57,4 +75,18 @@ pub(open) trait ShortRateDynamics {
   fn variable(Self, Double, Double) -> Double raise
   fn short_rate(Self, Double, Double) -> Double raise
   fn process(Self) -> &@processes.StochasticProcess1D = _
+}
+
+pub(open) trait TwoFactorModel : @models.ShortRateModel {
+  fn dynamics(Self) -> &TwoFactorShortRateDynamics raise
+  fn two_factor_tree(Self, @lattice.TimeGrid) -> TwoFactorShortRateTree raise = _
+}
+
+pub(open) trait TwoFactorShortRateDynamics {
+  fn base(Self) -> TwoFactorShortRateDynamicsBase
+  fn short_rate(Self, Double, Double, Double) -> Double raise
+  fn x_process(Self) -> &@processes.StochasticProcess1D = _
+  fn y_process(Self) -> &@processes.StochasticProcess1D = _
+  fn correlation(Self) -> Double = _
+  fn process(Self) -> &@processes.StochasticProcess raise = _
 }

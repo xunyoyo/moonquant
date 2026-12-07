@@ -26,6 +26,13 @@ pub fn triangular_angles_parametrization_unconstrained(@linear_algebra.QlArray, 
 // Errors
 
 // Types and methods
+pub struct ArmijoLineSearch {
+  // private fields
+}
+pub fn ArmijoLineSearch::new(eps? : Double, alpha? : Double, beta? : Double) -> Self raise
+pub fn ArmijoLineSearch::search(Self, Problem, @ref.Ref[Type], EndCriteria, Double) -> Double raise
+pub impl LineSearch for ArmijoLineSearch
+
 pub struct BoundaryConstraint {
   // private fields
 }
@@ -148,6 +155,13 @@ pub fn FrobeniusCostFunction::value(Self, @linear_algebra.QlArray) -> Double rai
 pub fn FrobeniusCostFunction::values(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 pub impl CostFunction for FrobeniusCostFunction
 
+pub struct GoldsteinLineSearch {
+  // private fields
+}
+pub fn GoldsteinLineSearch::new(eps? : Double, alpha? : Double, beta? : Double, extrapolation? : Double) -> Self raise
+pub fn GoldsteinLineSearch::search(Self, Problem, @ref.Ref[Type], EndCriteria, Double) -> Double raise
+pub impl LineSearch for GoldsteinLineSearch
+
 pub struct LBFGSB {
   // private fields
 }
@@ -234,6 +248,12 @@ pub fn ProjectionBase::new(@linear_algebra.QlArray, fix_parameters? : ArrayView[
 pub fn ProjectionBase::number_of_free_parameters(Self) -> Int32
 pub impl Projection for ProjectionBase
 
+#derive(Eq)
+pub(all) enum Scheme {
+  ConstantFactor
+  ConstantBudget
+}
+
 pub struct SimpleCostFunction {
   // private fields
 }
@@ -247,6 +267,14 @@ pub fn Simplex::lambda(Self) -> Double
 pub fn Simplex::minimize(Self, Problem, EndCriteria) -> Type raise
 pub fn Simplex::new(Double) -> Self
 pub impl OptimizationMethod for Simplex
+
+pub struct SimulatedAnnealing {
+  // private fields
+}
+pub fn SimulatedAnnealing::minimize(Self, Problem, EndCriteria) -> Type raise
+pub fn SimulatedAnnealing::new(Double, Double, Double, Int32, rng? : &@randomnumbers.UniformRng) -> Self
+pub fn SimulatedAnnealing::with_budget(Double, Double, Int32, Double, rng? : &@randomnumbers.UniformRng) -> Self
+pub impl OptimizationMethod for SimulatedAnnealing
 
 pub struct SphereCylinderOptimizer {
   // private fields

@@ -205,6 +205,8 @@ pub type GaussianStatistics = GenericGaussianStatistics[GeneralStatistics]
 
 pub type RiskStatistics = GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
 
+pub type Statistics = GenericRiskStatistics[GenericGaussianStatistics[GeneralStatistics]]
+
 // Traits
 pub(open) trait ConvergenceSamplingRule {
   fn initial_samples(Self) -> Int32

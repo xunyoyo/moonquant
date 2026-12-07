@@ -1,8 +1,14 @@
 import {
+  "moonbitlang/core/math",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
 }

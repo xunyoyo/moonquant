@@ -1,7 +1,9 @@
 import {
+  "moonbitlang/core/cmp",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",

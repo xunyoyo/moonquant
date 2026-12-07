@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
@@ -11,6 +12,7 @@ import {
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -33,6 +35,14 @@ pub fn FdmArithmeticAverageCondition::apply_to(Self, @linear_algebra.QlArray, Do
 pub fn FdmArithmeticAverageCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
 pub fn FdmArithmeticAverageCondition::new(ArrayView[Double], Double, UInt32, &@grid.FdmMesher, Int32) -> Self raise @base.QlError
 
+pub struct FdmCellAveragingInnerValue {
+  // private fields
+}
+pub fn FdmCellAveragingInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &FdmInnerValueCalculator) -> Double raise
+pub fn FdmCellAveragingInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmCellAveragingInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, Int32, grid_mapping? : (Double) -> Double raise) -> Self
+pub impl FdmInnerValueCalculator for FdmCellAveragingInnerValue
+
 pub struct FdmDividendHandler {
   // private fields
 }
@@ -42,6 +52,22 @@ pub fn FdmDividendHandler::dividend_dates(Self) -> Array[@time.Date]
 pub fn FdmDividendHandler::dividend_times(Self) -> Array[Double]
 pub fn FdmDividendHandler::dividends(Self) -> Array[Double]
 pub fn FdmDividendHandler::new(ArrayView[&@core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @base.QlError
+
+pub struct FdmLogBasketInnerValue {
+  // private fields
+}
+pub fn FdmLogBasketInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &FdmInnerValueCalculator) -> Double raise
+pub fn FdmLogBasketInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmLogBasketInnerValue::new(&@options.BasketPayoff, &@grid.FdmMesher) -> Self
+pub impl FdmInnerValueCalculator for FdmLogBasketInnerValue
+
+pub struct FdmLogInnerValue {
+  // private fields
+}
+pub fn FdmLogInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &FdmInnerValueCalculator) -> Double raise
+pub fn FdmLogInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmLogInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
+pub impl FdmInnerValueCalculator for FdmLogInnerValue
 
 pub struct FdmQuantoHelper {
   r_ts_ : &@yield.YieldTermStructure
@@ -70,6 +96,17 @@ pub fn FdmSnapshotCondition::get_time(Self) -> Double
 pub fn FdmSnapshotCondition::get_values(Self) -> @linear_algebra.QlArray
 pub fn FdmSnapshotCondition::new(Double) -> Self
 
+pub struct FdmZeroInnerValue {
+}
+pub fn FdmZeroInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double
+pub fn FdmZeroInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double
+pub fn FdmZeroInnerValue::new() -> Self
+pub impl FdmInnerValueCalculator for FdmZeroInnerValue
+
 // Type aliases
 
 // Traits
+pub(open) trait FdmInnerValueCalculator {
+  fn innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+  fn avgInnerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+}

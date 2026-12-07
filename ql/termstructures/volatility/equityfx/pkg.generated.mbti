@@ -186,6 +186,23 @@ pub impl @observe.Observable for NoExceptLocalVolSurface
 pub impl @volatility.VolatilityTermStructure for NoExceptLocalVolSurface
 pub impl LocalVolTermStructure for NoExceptLocalVolSurface
 
+pub struct PiecewiseBlackVarianceSurface {
+  // private fields
+}
+pub fn PiecewiseBlackVarianceSurface::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn PiecewiseBlackVarianceSurface::day_counter(Self) -> @time.DayCounter
+pub fn PiecewiseBlackVarianceSurface::make_from_grid(@time.Date, Array[@time.Date], Array[Double], @linear_algebra.Matrix, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn PiecewiseBlackVarianceSurface::max_date(Self) -> @time.Date
+pub fn PiecewiseBlackVarianceSurface::max_strike(Self) -> Double
+pub fn PiecewiseBlackVarianceSurface::min_strike(Self) -> Double
+pub fn PiecewiseBlackVarianceSurface::new(@time.Date, Array[@time.Date], Array[&@volatility.SmileSection], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn PiecewiseBlackVarianceSurface::with_single_section(@time.Date, @time.Date, &@volatility.SmileSection, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for PiecewiseBlackVarianceSurface
+pub impl @observe.Observable for PiecewiseBlackVarianceSurface
+pub impl @volatility.VolatilityTermStructure for PiecewiseBlackVarianceSurface
+pub impl BlackVarianceTermStructure for PiecewiseBlackVarianceSurface
+pub impl BlackVolTermStructure for PiecewiseBlackVarianceSurface
+
 #derive(Eq)
 pub(all) enum SmileInterpolationMethod {
   Linear

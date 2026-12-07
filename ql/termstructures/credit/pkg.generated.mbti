@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/credit"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DefaultProbabilityTermStructureBase {
+  // private fields
+}
+pub fn DefaultProbabilityTermStructureBase::jump_dates(Self) -> Array[@time.Date]
+pub fn DefaultProbabilityTermStructureBase::jump_effect(Self, Double) -> Double raise @base.QlError
+pub fn DefaultProbabilityTermStructureBase::jump_times(Self) -> Array[Double]
+pub fn DefaultProbabilityTermStructureBase::new(day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn DefaultProbabilityTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn DefaultProbabilityTermStructureBase::update_jumps(Self, &DefaultProbabilityTermStructure) -> Unit raise @base.QlError
+pub fn DefaultProbabilityTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn DefaultProbabilityTermStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait DefaultProbabilityTermStructure : @curvebase.TermStructure {
+  fn default_base(Self) -> DefaultProbabilityTermStructureBase
+  fn survival_probability_impl(Self, Double) -> Double raise @base.QlError
+  fn default_density_impl(Self, Double) -> Double raise @base.QlError
+  fn hazard_rate_impl(Self, Double) -> Double raise @base.QlError = _
+  fn survival_probability(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn survival_probability_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_probability(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_probability_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_probability_between_dates(Self, @time.Date, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_probability_between_times(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_density(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn default_density_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn hazard_rate(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn hazard_rate_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn jump_dates(Self) -> Array[@time.Date] = _
+  fn jump_times(Self) -> Array[Double] raise @base.QlError = _
+  fn update(Self) -> Unit raise @base.QlError = _
+}

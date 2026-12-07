@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/methods/finitedifferences/legacy"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/tridiagonal",
@@ -25,6 +26,15 @@ pub struct DirichletBC {
 }
 pub fn DirichletBC::new(Double, Side) -> Self
 pub impl BoundaryCondition for DirichletBC
+
+pub struct FiniteDifferenceModel[E, State, EvolverView] {
+  // private fields
+}
+pub fn[E, State, EvolverView] FiniteDifferenceModel::evolver(Self[E, State, EvolverView]) -> EvolverView
+pub fn[E, Operator, Boundaries, State, EvolverView] FiniteDifferenceModel::from_operator(Operator, Boundaries, (Operator, Boundaries) -> E raise, (E) -> EvolverView, (E, Double) -> E raise, (E, @ref.Ref[State], Double) -> E raise, stopping_times? : Array[Double]) -> Self[E, State, EvolverView] raise
+pub fn[E, State, EvolverView] FiniteDifferenceModel::new(E, (E) -> EvolverView, (E, Double) -> E raise, (E, @ref.Ref[State], Double) -> E raise, stopping_times? : Array[Double]) -> Self[E, State, EvolverView]
+pub fn[E, State, EvolverView] FiniteDifferenceModel::rollback(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
+pub fn[E, State, EvolverView, BoundarySet] FiniteDifferenceModel::rollback_with_boundaries(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, BoundarySet, (BoundarySet, @ref.Ref[State], Double) -> Unit raise, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
 
 pub struct NeumannBC {
   value : Double

@@ -5,4 +5,10 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/processes",
 }
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+} for "test"

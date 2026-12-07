@@ -61,6 +61,10 @@ pub fn StochasticProcessBase::node(
 pub(open) trait StochasticProcess: @observe.Observable {
   fn base(Self) -> StochasticProcessBase
   fn node(Self) -> @observe.Node = _
+  // Maps PathGenerator's dynamic_pointer_cast<StochasticProcess1D> in
+  // QuantLib ql/methods/montecarlo/pathgenerator.hpp:80-89, 96-103.
+  // See K0053 and approved decision D0185.
+  fn as_stochastic_process_1d(Self) -> &StochasticProcess1D? = _
   fn size(Self) -> Int32
   fn initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError
   fn drift(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
@@ -84,6 +88,11 @@ pub(open) trait StochasticProcess: @observe.Observable {
 ///|
 impl StochasticProcess with fn node(self) {
   @observe.Observable::node(self)
+}
+
+///|
+impl StochasticProcess with fn as_stochastic_process_1d(_self) {
+  None
 }
 
 ///|
@@ -265,6 +274,13 @@ impl StochasticProcess1D with fn apply(_self, x0, dx) {
 ///|
 pub impl StochasticProcess for StochasticProcess1DView with fn factors(self) {
   self.process.factors()
+}
+
+///|
+pub impl StochasticProcess for StochasticProcess1DView with fn as_stochastic_process_1d(
+  self,
+) {
+  Some(self.process)
 }
 
 ///|

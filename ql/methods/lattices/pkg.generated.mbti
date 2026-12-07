@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/lattices"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TreeBase {
+  // private fields
+}
+pub fn TreeBase::new(Int32) -> Self
+
+pub struct TreeLatticeBase {
+  // private fields
+}
+pub fn TreeLatticeBase::compute_state_prices(Self, Int32, (Int32) -> Int32, (Int32, Int32) -> Double raise, (Int32, Int32, Int32) -> Int32, (Int32, Int32, Int32) -> Double) -> Unit raise
+pub fn TreeLatticeBase::new(@lattice.TimeGrid, Int32) -> Self raise @base.QlError
+pub fn TreeLatticeBase::state_prices(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TreeLatticeBase::state_prices_mut(Self) -> Array[@linear_algebra.QlArray]
+
+// Type aliases
+
+// Traits
+pub(open) trait Tree {
+  fn base(Self) -> TreeBase
+  fn columns(Self) -> Int32 = _
+}
+
+pub(open) trait TreeLattice : @lattice.Lattice {
+  fn tree_lattice_base(Self) -> TreeLatticeBase
+  fn base(Self) -> @lattice.LatticeBase = _
+  fn identity(Self) -> @lattice.LatticeIdentity = _
+  fn size(Self, Int32) -> Int32
+  fn discount(Self, Int32, Int32) -> Double raise
+  fn descendant(Self, Int32, Int32, Int32) -> Int32
+  fn probability(Self, Int32, Int32, Int32) -> Double
+  fn grid(Self, Double) -> @linear_algebra.QlArray raise @base.QlError
+  fn initialize(Self, &@lattice.DiscretizedAsset, Double) -> Unit raise = _
+  fn rollback(Self, &@lattice.DiscretizedAsset, Double) -> Unit raise = _
+  fn partial_rollback(Self, &@lattice.DiscretizedAsset, Double) -> Unit raise = _
+  fn present_value(Self, &@lattice.DiscretizedAsset) -> Double raise = _
+  fn state_prices(Self, Int32) -> @linear_algebra.QlArray raise = _
+  fn stepback(Self, Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise = _
+}

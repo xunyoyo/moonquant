@@ -1,0 +1,60 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/shortrate"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/lattices",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/processes",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ShortRateDynamicsBase {
+  // private fields
+}
+pub fn ShortRateDynamicsBase::new(&@processes.StochasticProcess1D) -> Self
+pub fn ShortRateDynamicsBase::process(Self) -> &@processes.StochasticProcess1D
+
+pub struct ShortRateTree {
+  // private fields
+}
+pub fn ShortRateTree::descendant(Self, Int32, Int32, Int32) -> Int32
+pub fn ShortRateTree::discount(Self, Int32, Int32) -> Double raise
+pub fn ShortRateTree::new(@lattices.TrinomialTree, &ShortRateDynamics, @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn ShortRateTree::new_fitted(@lattices.TrinomialTree, &ShortRateDynamics, @models.NumericalImpl, @lattice.TimeGrid) -> Self raise
+pub fn ShortRateTree::probability(Self, Int32, Int32, Int32) -> Double
+pub fn ShortRateTree::set_spread(Self, Double) -> Unit
+pub fn ShortRateTree::size(Self, Int32) -> Int32
+pub fn ShortRateTree::underlying(Self, Int32, Int32) -> Double
+pub impl @lattice.Lattice for ShortRateTree
+pub impl @lattices.TreeLattice for ShortRateTree
+pub impl @lattices.TreeLattice1D for ShortRateTree
+
+// Type aliases
+
+// Traits
+pub(open) trait OneFactorAffineModel : OneFactorModel + @models.AffineModel {
+  fn a(Self, Double, Double) -> Double raise
+  fn b(Self, Double, Double) -> Double raise
+  fn affine_discount_bond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise = _
+  fn affine_discount_bond_rate(Self, Double, Double, Double) -> Double raise = _
+  fn affine_discount(Self, Double) -> Double raise = _
+}
+
+pub(open) trait OneFactorModel : @models.ShortRateModel {
+  fn dynamics(Self) -> &ShortRateDynamics raise
+  fn one_factor_tree(Self, @lattice.TimeGrid) -> ShortRateTree raise = _
+}
+
+pub(open) trait ShortRateDynamics {
+  fn base(Self) -> ShortRateDynamicsBase
+  fn variable(Self, Double, Double) -> Double raise
+  fn short_rate(Self, Double, Double) -> Double raise
+  fn process(Self) -> &@processes.StochasticProcess1D = _
+}

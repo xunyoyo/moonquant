@@ -10,6 +10,19 @@ import {
 // Errors
 
 // Types and methods
+pub struct AlphaFormInverseLinear {
+  times : Array[Double]
+  mut alpha : Double
+}
+pub fn AlphaFormInverseLinear::new(Array[Double], alpha? : Double) -> Self
+pub impl AlphaForm for AlphaFormInverseLinear
+
+pub struct AlphaFormLinearHyperbolic {
+  times : Array[Double]
+  mut alpha : Double
+}
+pub fn AlphaFormLinearHyperbolic::new(Array[Double], alpha? : Double) -> Self
+pub impl AlphaForm for AlphaFormLinearHyperbolic
 
 // Type aliases
 
@@ -27,4 +40,15 @@ pub(open) trait PiecewiseConstantVariance {
   fn volatility(Self, Int32) -> Double raise @base.QlError = _
   fn total_variance(Self, Int32) -> Double raise @base.QlError = _
   fn total_volatility(Self, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait VolatilityInterpolationSpecifier {
+  fn set_scaling_factors(Self, Array[Double]) -> Unit
+  fn set_last_caplet_vol(Self, Double) -> Unit
+  fn interpolated_variances(Self) -> Array[&PiecewiseConstantVariance]
+  fn original_variances(Self) -> Array[&PiecewiseConstantVariance]
+  fn get_period(Self) -> Int32
+  fn get_offset(Self) -> Int32
+  fn get_no_big_rates(Self) -> Int32
+  fn get_no_small_rates(Self) -> Int32
 }

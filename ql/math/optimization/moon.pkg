@@ -7,3 +7,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/randomnumbers",
 }
+
+import {
+  "xunyoyo/moonquant/ql/math/statistics",
+} for "test"

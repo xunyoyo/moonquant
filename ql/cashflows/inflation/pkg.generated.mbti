@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/cashflows/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ZeroInflationCashFlow {
+  // private fields
+}
+pub fn ZeroInflationCashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ZeroInflationCashFlow::accept_indexed_cash_flow(Self, @observe.Visitor[@core.IndexedCashFlow]) -> Unit raise
+pub fn ZeroInflationCashFlow::base_date(Self) -> @time.Date
+pub fn ZeroInflationCashFlow::base_fixing(Self) -> Double raise @base.QlError
+pub fn ZeroInflationCashFlow::date(Self) -> @time.Date
+pub fn ZeroInflationCashFlow::fixing_date(Self) -> @time.Date
+pub fn ZeroInflationCashFlow::growth_only(Self) -> Bool
+pub fn ZeroInflationCashFlow::index(Self) -> &@curvebase.Index
+pub fn ZeroInflationCashFlow::index_fixing(Self) -> Double raise @base.QlError
+pub fn ZeroInflationCashFlow::indexed_cash_flow(Self) -> @core.IndexedCashFlow
+pub fn ZeroInflationCashFlow::new(Double, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @time.Date, @time.Date, @time.Period, @time.Date, growth_only? : Bool) -> Self raise @base.QlError
+pub fn ZeroInflationCashFlow::notional(Self) -> Double
+pub fn ZeroInflationCashFlow::observation_interpolation(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+pub fn ZeroInflationCashFlow::zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub impl @core.CashFlow for ZeroInflationCashFlow
+pub impl @observe.Event for ZeroInflationCashFlow
+pub impl @observe.LazyObjectBehavior for ZeroInflationCashFlow
+pub impl @observe.Observable for ZeroInflationCashFlow
+
+// Type aliases
+
+// Traits

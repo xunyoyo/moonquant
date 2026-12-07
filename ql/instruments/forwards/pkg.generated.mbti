@@ -3,9 +3,12 @@ package "xunyoyo/moonquant/ql/instruments/forwards"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -37,6 +40,21 @@ pub fn ForwardBase::maturity_date(Self) -> @time.Date
 pub fn ForwardBase::new(@time.DayCounter, @time.Calendar, @time.BusinessDayConvention, Int32, &@valuation.Payoff, @time.Date, @time.Date, discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
 pub fn ForwardBase::set_income_discount_curve(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Unit raise @base.QlError
 pub fn ForwardBase::value_date(Self) -> @time.Date
+
+pub struct ForwardRateAgreement {
+  // private fields
+}
+pub fn ForwardRateAgreement::amount(Self) -> Double raise
+pub fn ForwardRateAgreement::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn ForwardRateAgreement::calendar(Self) -> @time.Calendar
+pub fn ForwardRateAgreement::day_counter(Self) -> @time.DayCounter
+pub fn ForwardRateAgreement::discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ForwardRateAgreement::fixing_date(Self) -> @time.Date raise @base.QlError
+pub fn ForwardRateAgreement::forward_rate(Self) -> @curvebase.InterestRate raise
+pub fn ForwardRateAgreement::new(@indexes.IborIndex, @time.Date, @valuation.Position, Double, Double, discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn ForwardRateAgreement::with_maturity_date(@indexes.IborIndex, @time.Date, @time.Date, @valuation.Position, Double, Double, discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @observe.Observable for ForwardRateAgreement
+pub impl @valuation.Instrument for ForwardRateAgreement
 
 pub struct ForwardTypePayoff {
   forward_type : @valuation.Position
@@ -103,6 +121,17 @@ pub struct FxForwardResults {
 pub fn FxForwardResults::new() -> Self
 pub impl @valuation.InstrumentEngineResults for FxForwardResults
 pub impl @valuation.PricingEngineResults for FxForwardResults
+
+pub struct OvernightIndexFuture {
+  // private fields
+}
+pub fn OvernightIndexFuture::convexity_adjustment(Self) -> Double raise @base.QlError
+pub fn OvernightIndexFuture::maturity_date(Self) -> @time.Date
+pub fn OvernightIndexFuture::new(@indexes.OvernightIndex, @time.Date, @time.Date, convexity_adjustment? : @observe.Handle[&@quotes.Quote], averaging_method? : @core.RateAveraging) -> Self raise @base.QlError
+pub fn OvernightIndexFuture::overnight_index(Self) -> @indexes.OvernightIndex
+pub fn OvernightIndexFuture::value_date(Self) -> @time.Date
+pub impl @observe.Observable for OvernightIndexFuture
+pub impl @valuation.Instrument for OvernightIndexFuture
 
 // Type aliases
 

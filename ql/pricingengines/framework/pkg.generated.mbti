@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/pricingengines/framework"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
@@ -46,6 +47,21 @@ pub fn[Arguments, Results] LatticeShortRateModelEngineBase::update(Self[Argument
 pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_handle_and_steps(Arguments, Results, @observe.Handle[&@models.ShortRateModel], Int32) -> Self[Arguments, Results] raise @base.QlError
 pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_model_and_steps(Arguments, Results, &@models.ShortRateModel, Int32) -> Self[Arguments, Results] raise @base.QlError
 pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_model_and_time_grid(Arguments, Results, &@models.ShortRateModel, @lattice.TimeGrid) -> Self[Arguments, Results] raise
+
+#alias(McSimulation)
+pub struct McSimulationBase[PathType, ResultType, Statistics] {
+  // private fields
+}
+pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase::calculate(Self[PathType, ResultType, Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[PathType, ResultType, Statistics] McSimulationBase::control_pricing_engine(Self[PathType, ResultType, Statistics]) -> &@valuation.AbstractPricingEngine?
+pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase::errorEstimate(Self[PathType, ResultType, Statistics]) -> ResultType raise
+pub fn[PathType, ResultType, Statistics] McSimulationBase::new(Bool, Bool, path_source~ : () -> @montecarlo.McPathSource[PathType] raise, path_pricer~ : () -> (PathType) -> ResultType raise, time_grid~ : () -> @lattice.TimeGrid, new_statistics~ : () -> Statistics, samples~ : (Statistics) -> Int32, mean~ : (Statistics) -> ResultType raise, error_estimate~ : (Statistics) -> ResultType raise, max_error~ : (ResultType) -> Double, accumulate~ : (Statistics, ResultType, Double) -> Unit raise, control_path_pricer? : () -> (PathType) -> ResultType raise, control_path_source? : () -> @montecarlo.McPathSource[PathType] raise, control_pricing_engine? : &@valuation.AbstractPricingEngine, control_value? : ResultType) -> Self[PathType, ResultType, Statistics]
+pub fn[PathType, ResultType, Statistics] McSimulationBase::path_generator(Self[PathType, ResultType, Statistics]) -> @montecarlo.McPathSource[PathType] raise
+pub fn[PathType, ResultType, Statistics] McSimulationBase::path_pricer(Self[PathType, ResultType, Statistics]) -> (PathType) -> ResultType raise
+pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase::sampleAccumulator(Self[PathType, ResultType, Statistics]) -> Statistics raise
+pub fn[PathType, ResultType, Statistics] McSimulationBase::time_grid(Self[PathType, ResultType, Statistics]) -> @lattice.TimeGrid
+pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase::value(Self[PathType, ResultType, Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> ResultType raise
+pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase::valueWithSamples(Self[PathType, ResultType, Statistics], Int32) -> ResultType raise
 
 // Type aliases
 

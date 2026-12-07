@@ -20,6 +20,7 @@ import {
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/quanto",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",

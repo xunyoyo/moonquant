@@ -184,6 +184,15 @@ pub fn FdmEscrowedLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIte
 pub fn FdmEscrowedLogInnerValueCalculator::new(EscrowedDividendAdjustment, &@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
 pub impl FdmInnerValueCalculator for FdmEscrowedLogInnerValueCalculator
 
+pub struct FdmHestonEquityPart {
+  // private fields
+}
+pub fn FdmHestonEquityPart::get_l(Self) -> @linear_algebra.QlArray
+pub fn FdmHestonEquityPart::get_leverage_fct_slice(Self, Double, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonEquityPart::get_map(Self) -> @grid.TripleBandLinearOp
+pub fn FdmHestonEquityPart::new(&@grid.FdmMesher, &@yield.YieldTermStructure, &@yield.YieldTermStructure, FdmQuantoHelper?, leverage_fct? : &@equityfx.LocalVolTermStructure?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonEquityPart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct FdmHestonLocalVolatilityVarianceMesher {
   // private fields
 }
@@ -191,12 +200,34 @@ pub fn FdmHestonLocalVolatilityVarianceMesher::new(Int32, @heston_hybrid.HestonP
 pub fn FdmHestonLocalVolatilityVarianceMesher::vola_estimate(Self) -> Double
 pub impl @grid.Fdm1dMesher for FdmHestonLocalVolatilityVarianceMesher
 
+pub struct FdmHestonOp {
+  // private fields
+}
+pub fn FdmHestonOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::new(&@grid.FdmMesher, @heston_hybrid.HestonProcess, quanto_helper? : FdmQuantoHelper?, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::size(Self) -> Int32
+pub fn FdmHestonOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmHestonOp
+pub impl @grid.FdmLinearOpComposite for FdmHestonOp
+
 pub struct FdmHestonVarianceMesher {
   // private fields
 }
 pub fn FdmHestonVarianceMesher::new(Int32, @heston_hybrid.HestonProcess, Double, t_avg_steps? : Int32, epsilon? : Double, mixing_factor? : Double) -> Self raise
 pub fn FdmHestonVarianceMesher::vola_estimate(Self) -> Double
 pub impl @grid.Fdm1dMesher for FdmHestonVarianceMesher
+
+pub struct FdmHestonVariancePart {
+  // private fields
+}
+pub fn FdmHestonVariancePart::get_map(Self) -> @grid.TripleBandLinearOp
+pub fn FdmHestonVariancePart::new(&@grid.FdmMesher, &@yield.YieldTermStructure, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonVariancePart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 
 pub struct FdmLocalVolFwdOp {
   mesher_ : &@grid.FdmMesher

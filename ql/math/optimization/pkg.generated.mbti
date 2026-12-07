@@ -37,6 +37,28 @@ pub struct Candidate {
 }
 pub fn Candidate::new(size? : Int32) -> Self raise
 
+pub struct Cmaes {
+  // private fields
+}
+pub fn Cmaes::configuration(Self) -> CmaesConfiguration
+pub fn Cmaes::new(configuration? : CmaesConfiguration) -> Self raise
+pub impl OptimizationMethod for Cmaes
+
+pub struct CmaesConfiguration {
+  mut population_size : Int32
+  mut sigma : Double
+  mut seed : UInt64
+  mut lower_bound : @linear_algebra.QlArray
+  mut upper_bound : @linear_algebra.QlArray
+  mut initial_mean : @linear_algebra.QlArray
+}
+pub fn CmaesConfiguration::new() -> Self raise
+pub fn CmaesConfiguration::with_bounds(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Self
+pub fn CmaesConfiguration::with_initial_mean(Self, @linear_algebra.QlArray) -> Self
+pub fn CmaesConfiguration::with_population_size(Self, Int32) -> Self
+pub fn CmaesConfiguration::with_seed(Self, UInt64) -> Self
+pub fn CmaesConfiguration::with_sigma(Self, Double) -> Self raise @base.QlError
+
 pub struct CompositeConstraint {
   // private fields
 }

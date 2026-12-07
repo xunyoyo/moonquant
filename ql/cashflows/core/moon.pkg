@@ -5,6 +5,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {

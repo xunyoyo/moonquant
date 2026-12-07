@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -16,6 +17,14 @@ pub fn[T : Coupon] coupon_cast(T) -> &Coupon
 pub fn dividend_vector(ArrayView[@time.Date], ArrayView[Double]) -> Array[&Dividend] raise @base.QlError
 
 pub fn earlier_than_cash_flow(&CashFlow, &CashFlow) -> Bool
+
+pub fn effective_fixed_rate(ArrayView[Double], ArrayView[Double], ArrayView[Double], Int32) -> Double
+
+pub fn floating_digital_leg(@schedules.Schedule, ArrayView[Double], () -> Int32 raise, @time.DayCounter, @time.BusinessDayConvention, ArrayView[Int32], ArrayView[Double], ArrayView[Double], Bool, ArrayView[Double], @valuation.Position, Bool, ArrayView[Double], ArrayView[Double], @valuation.Position, Bool, ArrayView[Double], DigitalReplication, (FloatingCouponSpec) -> &Coupon raise, (DigitalCouponSpec) -> &Coupon raise, naked_option? : Bool) -> Array[&CashFlow] raise
+
+pub fn floating_leg(@schedules.Schedule, ArrayView[Double], () -> Int32 raise, @time.DayCounter, @time.BusinessDayConvention, ArrayView[Int32], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], Bool, Bool, (FloatingCouponSpec) -> &Coupon raise, (FloatingCouponSpec) -> &Coupon raise, payment_lag? : Int32, payment_calendar? : @time.Calendar, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_adjustment? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, fixing_convention? : @time.BusinessDayConvention) -> Array[&CashFlow] raise
+
+pub fn no_option(ArrayView[Double], ArrayView[Double], Int32) -> Bool
 
 // Errors
 
@@ -52,6 +61,20 @@ pub struct CouponBase {
   mut accrual_period : Double?
 }
 pub fn CouponBase::new(@time.Date, Double, @time.Date, @time.Date, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self
+
+pub struct DigitalCouponSpec {
+  underlying : &Coupon
+  call_strike : Double
+  call_position : @valuation.Position
+  is_call_atm_included : Bool
+  call_digital_payoff : Double
+  put_strike : Double
+  put_position : @valuation.Position
+  is_put_atm_included : Bool
+  put_digital_payoff : Double
+  replication : DigitalReplication
+  naked_option : Bool
+}
 
 pub struct DigitalReplication {
   gap : Double
@@ -135,6 +158,24 @@ pub fn FixedRateLeg::with_notionals(Self, Array[Double]) -> Self
 pub fn FixedRateLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
 pub fn FixedRateLeg::with_payment_calendar(Self, @time.Calendar) -> Self
 pub fn FixedRateLeg::with_payment_lag(Self, Int32) -> Self
+
+pub struct FloatingCouponSpec {
+  payment_date : @time.Date
+  nominal : Double
+  accrual_start_date : @time.Date
+  accrual_end_date : @time.Date
+  fixing_days : Int32
+  gearing : Double
+  spread : Double
+  cap : Double
+  floor : Double
+  reference_period_start : @time.Date
+  reference_period_end : @time.Date
+  payment_day_counter : @time.DayCounter
+  is_in_arrears : Bool
+  ex_coupon_date : @time.Date
+  fixing_convention : @time.BusinessDayConvention
+}
 
 pub struct FractionalDividend {
   cashflow : CashFlowBase
@@ -249,6 +290,12 @@ pub impl Add for TimeBasket
 pub impl Sub for TimeBasket
 
 // Type aliases
+pub type CappedFlooredCouponFactory = (FloatingCouponSpec) -> &Coupon raise
+
+pub type CouponFactory = (FloatingCouponSpec) -> &Coupon raise
+
+pub type DigitalCouponFactory = (DigitalCouponSpec) -> &Coupon raise
+
 pub type Leg = Array[&CashFlow]
 
 // Traits

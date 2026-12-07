@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/framework"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GenericModelEngine[Model, Arguments, Results] {
+  // private fields
+}
+pub fn[Model, Arguments, Results] GenericModelEngine::engine(Self[Model, Arguments, Results]) -> @valuation.GenericEngine[Arguments, Results]
+pub fn[Model : @observe.Observable, Arguments, Results] GenericModelEngine::from_model(Arguments, Results, Model) -> Self[Model, Arguments, Results] raise @base.QlError
+pub fn[Model, Arguments, Results] GenericModelEngine::get_arguments(Self[Model, Arguments, Results]) -> Arguments
+pub fn[Model, Arguments, Results] GenericModelEngine::get_results(Self[Model, Arguments, Results]) -> Results
+pub fn[Model, Arguments, Results] GenericModelEngine::model(Self[Model, Arguments, Results]) -> @observe.Handle[Model]
+pub fn[Model : @observe.Observable, Arguments, Results] GenericModelEngine::new(Arguments, Results, model? : @observe.Handle[Model]) -> Self[Model, Arguments, Results] raise @base.QlError
+pub fn[Model, Arguments, Results : @valuation.PricingEngineResults] GenericModelEngine::reset(Self[Model, Arguments, Results]) -> Unit
+pub fn[Model, Arguments, Results] GenericModelEngine::update(Self[Model, Arguments, Results]) -> Unit
+pub impl[Model, Arguments, Results] @observe.Observable for GenericModelEngine[Model, Arguments, Results]
+
+// Type aliases
+
+// Traits

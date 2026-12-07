@@ -3,6 +3,9 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/swaption"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -12,6 +15,70 @@ import {
 // Errors
 
 // Types and methods
+pub struct ConstantSwaptionVolatility {
+  // private fields
+}
+pub fn ConstantSwaptionVolatility::max_date(Self) -> @time.Date
+pub fn ConstantSwaptionVolatility::max_strike(Self) -> Double
+pub fn ConstantSwaptionVolatility::max_swap_tenor(Self) -> @time.Period
+pub fn ConstantSwaptionVolatility::min_strike(Self) -> Double
+pub fn ConstantSwaptionVolatility::shift_impl(Self, Double, Double) -> Double raise @base.QlError
+pub fn ConstantSwaptionVolatility::volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn ConstantSwaptionVolatility::volatility_type(Self) -> @volatility.VolatilityType
+pub fn ConstantSwaptionVolatility::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, Double, @time.DayCounter, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn ConstantSwaptionVolatility::with_reference_date_quote(@time.Date, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], @time.DayCounter, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn ConstantSwaptionVolatility::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, Double, @time.DayCounter, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn ConstantSwaptionVolatility::with_settlement_days_quote(Int32, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], @time.DayCounter, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ConstantSwaptionVolatility
+pub impl @observe.Observable for ConstantSwaptionVolatility
+pub impl @volatility.VolatilityTermStructure for ConstantSwaptionVolatility
+pub impl SwaptionVolatilityStructure for ConstantSwaptionVolatility
+
+pub struct SpreadedSwaptionVolatility {
+  // private fields
+}
+pub fn SpreadedSwaptionVolatility::business_day_convention_checked(Self) -> @time.BusinessDayConvention raise @base.QlError
+pub fn SpreadedSwaptionVolatility::calendar(Self) -> @time.Calendar
+pub fn SpreadedSwaptionVolatility::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn SpreadedSwaptionVolatility::day_counter(Self) -> @time.DayCounter
+pub fn SpreadedSwaptionVolatility::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn SpreadedSwaptionVolatility::max_date(Self) -> @time.Date
+pub fn SpreadedSwaptionVolatility::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn SpreadedSwaptionVolatility::max_strike(Self) -> Double
+pub fn SpreadedSwaptionVolatility::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedSwaptionVolatility::max_swap_tenor(Self) -> @time.Period
+pub fn SpreadedSwaptionVolatility::max_swap_tenor_checked(Self) -> @time.Period raise @base.QlError
+pub fn SpreadedSwaptionVolatility::max_time(Self) -> Double raise @base.QlError
+pub fn SpreadedSwaptionVolatility::min_strike(Self) -> Double
+pub fn SpreadedSwaptionVolatility::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedSwaptionVolatility::new(@observe.Handle[&SwaptionVolatilityStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn SpreadedSwaptionVolatility::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn SpreadedSwaptionVolatility::settlement_days(Self) -> Int32 raise @base.QlError
+pub fn SpreadedSwaptionVolatility::volatility_type(Self) -> @volatility.VolatilityType
+pub fn SpreadedSwaptionVolatility::volatility_type_checked(Self) -> @volatility.VolatilityType raise @base.QlError
+pub impl @curvebase.TermStructure for SpreadedSwaptionVolatility
+pub impl @observe.Observable for SpreadedSwaptionVolatility
+pub impl @volatility.VolatilityTermStructure for SpreadedSwaptionVolatility
+pub impl SwaptionVolatilityStructure for SpreadedSwaptionVolatility
+
+pub struct SwaptionVolatilityDiscreteBase {
+  // private fields
+}
+pub fn SwaptionVolatilityDiscreteBase::option_date_from_time(Self, Double) -> @time.Date raise @base.QlError
+pub fn SwaptionVolatilityDiscreteBase::option_dates(Self) -> Array[@time.Date]
+pub fn SwaptionVolatilityDiscreteBase::option_tenors(Self) -> Array[@time.Period]
+pub fn SwaptionVolatilityDiscreteBase::option_times(Self) -> Array[Double]
+pub fn SwaptionVolatilityDiscreteBase::refresh_grid(Self) -> Unit raise @base.QlError
+pub fn SwaptionVolatilityDiscreteBase::swap_lengths(Self) -> Array[Double]
+pub fn SwaptionVolatilityDiscreteBase::swap_tenors(Self) -> Array[@time.Period]
+pub fn SwaptionVolatilityDiscreteBase::swaption_base(Self) -> SwaptionVolatilityStructureBase
+pub fn SwaptionVolatilityDiscreteBase::update(Self) -> Unit
+pub fn SwaptionVolatilityDiscreteBase::with_option_dates(Array[@time.Date], Array[@time.Period], @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter) -> Self raise @base.QlError
+pub fn SwaptionVolatilityDiscreteBase::with_reference_date(Array[@time.Period], Array[@time.Period], @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter) -> Self raise @base.QlError
+pub fn SwaptionVolatilityDiscreteBase::with_settlement_days(Array[@time.Period], Array[@time.Period], Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for SwaptionVolatilityDiscreteBase
+pub impl @observe.Observable for SwaptionVolatilityDiscreteBase
+
 pub struct SwaptionVolatilityStructureBase {
   volatility_base_ : @volatility.VolatilityTermStructureBase
 }
@@ -23,6 +90,17 @@ pub fn SwaptionVolatilityStructureBase::with_settlement_days(Int32, @time.Calend
 // Type aliases
 
 // Traits
+pub(open) trait SwaptionVolatilityDiscrete : SwaptionVolatilityStructure + @observe.LazyObjectBehavior {
+  fn discrete_base(Self) -> SwaptionVolatilityDiscreteBase
+  fn refresh_grid(Self) -> Unit raise @base.QlError
+  fn option_tenors(Self) -> Array[@time.Period]
+  fn option_dates(Self) -> Array[@time.Date]
+  fn option_times(Self) -> Array[Double]
+  fn swap_tenors(Self) -> Array[@time.Period]
+  fn swap_lengths(Self) -> Array[Double]
+  fn option_date_from_time(Self, Double) -> @time.Date raise @base.QlError
+}
+
 pub(open) trait SwaptionVolatilityStructure : @volatility.VolatilityTermStructure {
   fn swaption_base(Self) -> SwaptionVolatilityStructureBase
   fn max_swap_tenor_parts(Self) -> (Int32, @time.TimeUnit)

@@ -7,5 +7,6 @@ import {
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/termstructures/volatility",
 }

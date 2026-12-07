@@ -13,6 +13,13 @@ import {
 // Errors
 
 // Types and methods
+pub struct Concentrating1dMesher {
+  base_ : Fdm1dMesherBase
+}
+pub fn Concentrating1dMesher::new(Double, Double, Int32, c_point? : Double, density? : Double, require_c_point? : Bool) -> Self raise
+pub fn Concentrating1dMesher::with_points(Double, Double, Int32, Array[(Double, Double, Bool)], tol? : Double) -> Self raise
+pub impl Fdm1dMesher for Concentrating1dMesher
+
 pub struct ExponentialJump1dMesher {
   base_ : Fdm1dMesherBase
   beta_ : Double

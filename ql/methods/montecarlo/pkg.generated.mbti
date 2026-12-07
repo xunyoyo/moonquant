@@ -4,10 +4,13 @@ package "xunyoyo/moonquant/ql/methods/montecarlo"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
 }
 
 // Values
@@ -61,11 +64,33 @@ pub fn[State] ExerciseStrategy::next_step(Self[State], State) -> Unit
 pub fn[State] ExerciseStrategy::relevant_times(Self[State]) -> Array[Double]
 pub fn[State] ExerciseStrategy::reset(Self[State]) -> Unit
 
+pub struct LongstaffSchwartzPathPricer[PathType, StateType] {
+  base : LongstaffSchwartzPathPricerBase[PathType, StateType]
+}
+pub fn[PathType, StateType : EarlyExerciseState] LongstaffSchwartzPathPricer::calibrate(Self[PathType, StateType]) -> Unit raise
+pub fn[PathType : LongstaffSchwartzPathType, StateType : EarlyExerciseState] LongstaffSchwartzPathPricer::call(Self[PathType, StateType], PathType) -> Double raise
+pub fn[PathType, StateType] LongstaffSchwartzPathPricer::exercise_probability(Self[PathType, StateType]) -> Double raise
+pub fn[PathType : LongstaffSchwartzPathType, StateType : EarlyExerciseState] LongstaffSchwartzPathPricer::new(@lattice.TimeGrid, EarlyExercisePathPricer[PathType, StateType, Int32, Double], &@yield.YieldTermStructure, post_processing? : (Int32, Array[StateType], Array[Double], Array[Double]) -> Unit raise) -> Self[PathType, StateType] raise
+
+pub struct LongstaffSchwartzPathPricerBase[PathType, StateType] {
+  mut calibration_phase : Bool
+  path_pricer : EarlyExercisePathPricer[PathType, StateType, Int32, Double]
+  exercise_probability : @statistics.IncrementalStatistics
+  coefficients : Array[Array[Double]]
+  discount_factors : Array[Double]
+  mut paths : Array[PathType]
+  basis_functions : Array[(StateType) -> Double raise]
+  len : Int32
+  post_processing : (Int32, Array[StateType], Array[Double], Array[Double]) -> Unit raise
+}
+pub fn[PathType, StateType : EarlyExerciseState] LongstaffSchwartzPathPricerBase::new(@lattice.TimeGrid, EarlyExercisePathPricer[PathType, StateType, Int32, Double], &@yield.YieldTermStructure, post_processing? : (Int32, Array[StateType], Array[Double], Array[Double]) -> Unit raise) -> Self[PathType, StateType] raise
+
 pub struct LsmBasisSystem(Unit)
 pub fn LsmBasisSystem::multi_path_basis_system(Int32, Int32, PolynomialType) -> Array[(@linear_algebra.QlArray) -> Double raise] raise @base.QlError
 pub fn LsmBasisSystem::new() -> Self
 pub fn LsmBasisSystem::path_basis_system(Int32, PolynomialType) -> Array[(Double) -> Double raise] raise @base.QlError
 
+#alias(MultiVariatePathType)
 pub struct MultiPath {
   // private fields
 }
@@ -80,13 +105,25 @@ pub fn MultiPath::path_size(Self) -> Int32
 #alias("_[_]=_")
 pub fn MultiPath::set(Self, Int32, Path) -> Unit
 pub impl Default for MultiPath
+pub impl LongstaffSchwartzPathType for MultiPath
 
+#alias(MultiVariatePathGeneratorType)
 pub struct MultiPathGenerator[Generator] {
   // private fields
 }
 pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::antithetic(Self[Generator]) -> @randomnumbers.Sample[MultiPath] raise @base.QlError
 pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::new(&@processes.StochasticProcess, @lattice.TimeGrid, Generator, brownian_bridge? : Bool) -> Self[Generator] raise @base.QlError
 pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::next(Self[Generator]) -> @randomnumbers.Sample[MultiPath] raise @base.QlError
+
+pub struct MultiVariate[RngTraits, SequenceGenerator] {
+  // private fields
+}
+pub fn[RngTraits : MonteCarloRngPolicy, SequenceGenerator] MultiVariate::allows_error_estimate(Self[RngTraits, SequenceGenerator]) -> Bool
+pub fn[S : @randomnumbers.UniformRsg, I : @randomnumbers.InverseCumulative] MultiVariate::from_low_discrepancy(@randomnumbers.GenericLowDiscrepancy[S, I]) -> Self[@randomnumbers.GenericLowDiscrepancy[S, I], @randomnumbers.InverseCumulativeRsg[S, &@randomnumbers.InverseCumulative]]
+pub fn[R : @randomnumbers.UniformRng, I : @randomnumbers.InverseCumulative] MultiVariate::from_pseudo_random(@randomnumbers.GenericPseudoRandom[R, I]) -> Self[@randomnumbers.GenericPseudoRandom[R, I], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[R], &@randomnumbers.InverseCumulative]]
+pub fn[RngTraits, SequenceGenerator] MultiVariate::make_sequence_generator(Self[RngTraits, SequenceGenerator], Int32, UInt64) -> SequenceGenerator raise
+pub fn MultiVariate::pseudo_random() -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+pub fn[RngTraits, SequenceGenerator] MultiVariate::rng_traits(Self[RngTraits, SequenceGenerator]) -> RngTraits
 
 pub struct NodeData {
   mut exercise_value : Double
@@ -104,6 +141,7 @@ pub fn NodeData::set_values(Self, Array[Double]) -> Unit
 
 type ParametricValueEstimate
 
+#alias(SingleVariatePathType)
 pub struct Path {
   // private fields
 }
@@ -128,7 +166,9 @@ pub fn Path::set_value(Self, Int32, Double) -> Unit
 pub fn Path::time(Self, Int32) -> Double
 pub fn Path::time_grid(Self) -> @lattice.TimeGrid
 pub fn Path::value(Self, Int32) -> Double
+pub impl LongstaffSchwartzPathType for Path
 
+#alias(SingleVariatePathGeneratorType)
 pub struct PathGenerator[Generator] {
   // private fields
 }
@@ -161,7 +201,34 @@ pub(all) enum PolynomialType {
   Chebyshev2nd
 }
 
+pub struct SingleVariate[RngTraits, SequenceGenerator] {
+  // private fields
+}
+pub fn[RngTraits : MonteCarloRngPolicy, SequenceGenerator] SingleVariate::allows_error_estimate(Self[RngTraits, SequenceGenerator]) -> Bool
+pub fn[S : @randomnumbers.UniformRsg, I : @randomnumbers.InverseCumulative] SingleVariate::from_low_discrepancy(@randomnumbers.GenericLowDiscrepancy[S, I]) -> Self[@randomnumbers.GenericLowDiscrepancy[S, I], @randomnumbers.InverseCumulativeRsg[S, &@randomnumbers.InverseCumulative]]
+pub fn[R : @randomnumbers.UniformRng, I : @randomnumbers.InverseCumulative] SingleVariate::from_pseudo_random(@randomnumbers.GenericPseudoRandom[R, I]) -> Self[@randomnumbers.GenericPseudoRandom[R, I], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[R], &@randomnumbers.InverseCumulative]]
+pub fn[RngTraits, SequenceGenerator] SingleVariate::make_sequence_generator(Self[RngTraits, SequenceGenerator], Int32, UInt64) -> SequenceGenerator raise
+pub fn SingleVariate::pseudo_random() -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+pub fn[RngTraits, SequenceGenerator] SingleVariate::rng_traits(Self[RngTraits, SequenceGenerator]) -> RngTraits
+
 // Type aliases
+pub type GenericLowDiscrepancyRsgType[SequenceGenerator] = @randomnumbers.InverseCumulativeRsg[SequenceGenerator, &@randomnumbers.InverseCumulative]
+
+pub type GenericPseudoRandomRsgType[R] = @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[R], &@randomnumbers.InverseCumulative]
+
+pub type LowDiscrepancyMultiVariate = MultiVariate[@randomnumbers.GenericLowDiscrepancy[@randomnumbers.SobolRsg, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.SobolRsg, &@randomnumbers.InverseCumulative]]
+
+pub type LowDiscrepancySingleVariate = SingleVariate[@randomnumbers.GenericLowDiscrepancy[@randomnumbers.SobolRsg, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.SobolRsg, &@randomnumbers.InverseCumulative]]
+
+pub type MultiVariatePathPricerType = PathPricer[MultiPath]
+
+pub type PseudoRandomMultiVariate = MultiVariate[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+
+pub type PseudoRandomRsgType = @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]
+
+pub type PseudoRandomSingleVariate = SingleVariate[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+
+pub type SingleVariatePathPricerType = PathPricer[Path]
 
 // Traits
 pub(open) trait EarlyExerciseState {
@@ -169,6 +236,16 @@ pub(open) trait EarlyExerciseState {
 }
 pub impl EarlyExerciseState for Double
 pub impl EarlyExerciseState for @linear_algebra.QlArray
+
+pub(open) trait LongstaffSchwartzPathType {
+  fn copy_path(Self) -> Self raise @base.QlError
+}
+
+pub(open) trait MonteCarloRngPolicy {
+  fn allows_error_estimate(Self) -> Bool
+}
+pub impl[S, I] MonteCarloRngPolicy for @randomnumbers.GenericLowDiscrepancy[S, I]
+pub impl[R, I] MonteCarloRngPolicy for @randomnumbers.GenericPseudoRandom[R, I]
 
 pub(open) trait MonteCarloSequenceGenerator {
   fn dimension(Self) -> Int32

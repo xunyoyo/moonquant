@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/processes",
 }
 

@@ -76,6 +76,18 @@ pub(open) trait BootstrapCurve: @curvebase.TermStructure {
   fn interpolator_type(Self) -> &BootstrapInterpolator
   /// C++ `Curve::traits_type` (line 77).
   fn traits(Self) -> &BootstrapTraits
+  /// C++ `moving_` state used by the global bootstrap setup path.
+  fn moving(Self) -> Bool
+  /// Registers an extra helper as an observable dependency.
+  fn register_helper(Self, &@termstructures.BootstrapHelper) -> Unit raise @base.QlError
+  /// Marks the curve calculated before a joint bootstrap.
+  fn set_calculated(Self, Bool) -> Unit
+  /// C++ `Traits::transformDirect` when available.
+  fn transform_direct(Self, Double, Int32) -> Double
+  /// C++ `Traits::transformInverse` when available.
+  fn transform_inverse(Self, Double, Int32) -> Double
+  /// C++ `Traits::globalGuess` when available.
+  fn global_guess(Self, Bool) -> (Array[Double], Bool)?
 }
 
 ///|

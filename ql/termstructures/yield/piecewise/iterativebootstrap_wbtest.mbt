@@ -17,6 +17,7 @@ impl BootstrapInterpolator for BootstrapTestInterpolator with fn required_points
 priv struct BootstrapTestTraits {
   update_first_node : Bool
   mut initial_value_calls : Int32
+  mut guess_fn : ((Int32, &BootstrapCurve, Bool) -> Double)?
 }
 
 ///|
@@ -54,13 +55,15 @@ impl BootstrapTraits for BootstrapTestTraits with fn max_value_after(
 
 ///|
 impl BootstrapTraits for BootstrapTestTraits with fn guess(
-  _,
+  self,
   i,
   curve,
   valid,
   _,
 ) {
-  if valid {
+  if self.guess_fn is Some(f) {
+    f(i, curve, valid)
+  } else if valid {
     curve.data()[i]
   } else {
     0.5
@@ -112,10 +115,10 @@ impl @termstructures.BootstrapHelper for BootstrapTestHelper with fn implied_quo
 fn bootstrap_test_helper(
   date : @time.Date,
   latest_relevant_date : @time.Date,
-  target : Double,
+  quote : @quotes.QuoteHandleInput,
   curve : BootstrapTestCurve,
 ) -> &@termstructures.BootstrapHelper raise @base.QlError {
-  let base = @termstructures.BootstrapHelperBase::new(@quotes.Value(target))
+  let base = @termstructures.BootstrapHelperBase::new(quote)
   base.set_earliest_date(date)
   base.set_latest_date(date)
   base.set_maturity_date(date)
@@ -137,6 +140,9 @@ priv struct BootstrapTestCurve {
   interpolator_type_ : BootstrapTestInterpolator
   traits_ : BootstrapTestTraits
   accuracy_ : Double
+  lazy_base : @observe.LazyObjectBase
+  mut inverse_calls : Int32
+  mut global_guess_fn : ((Bool) -> (Array[Double], Bool))?
 }
 
 ///|
@@ -152,6 +158,7 @@ fn bootstrap_test_curve(
   helpers : Array[(@time.Date, @time.Date, Double)],
   moving~ : Bool = false,
   update_first_node~ : Bool = false,
+  interpolator~ : @interpolations.InterpolationFactory = bootstrap_test_factory(),
 ) -> BootstrapTestCurve raise @base.QlError {
   let day_counter = @daycounters.Actual365Fixed::new().to_day_counter()
   let term_base = if moving {
@@ -175,15 +182,28 @@ fn bootstrap_test_curve(
     data_: [],
     max_date_: reference_date,
     interpolation_: @interpolations.Interpolation::new(),
-    interpolator_: bootstrap_test_factory(),
+    interpolator_: interpolator,
     interpolator_type_: BootstrapTestInterpolator::{ },
-    traits_: BootstrapTestTraits::{ update_first_node, initial_value_calls: 0, },
+    traits_: BootstrapTestTraits::{
+      update_first_node,
+      initial_value_calls: 0,
+      guess_fn: None,
+    },
     accuracy_: 1.0e-12,
+    lazy_base: @observe.LazyObjectBase::new(),
+    inverse_calls: 0,
+    global_guess_fn: None,
   }
+  curve.lazy_base.node().register_with(curve.term_base.node)
   for helper in helpers {
     let (pillar, latest_relevant_date, quote) = helper
     curve.instruments_.push(
-      bootstrap_test_helper(pillar, latest_relevant_date, quote, curve),
+      bootstrap_test_helper(
+        pillar,
+        latest_relevant_date,
+        @quotes.Value(quote),
+        curve,
+      ),
     )
   }
   curve
@@ -289,6 +309,46 @@ impl BootstrapCurve for BootstrapTestCurve with fn interpolator_type(self) {
 ///|
 impl BootstrapCurve for BootstrapTestCurve with fn traits(self) {
   self.traits_
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn moving(self) {
+  self.term_base.moving
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn register_helper(self, helper) raise @base.QlError {
+  @observe.Observable::node(self).register_with_observables(
+    @observe.Observable::node(helper),
+  )
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn set_calculated(
+  self,
+  calculated,
+) {
+  self.lazy_base.set_calculated(calculated)
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn transform_direct(_, value, _) {
+  value
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn transform_inverse(
+  self,
+  value,
+  _,
+) {
+  self.inverse_calls += 1
+  value
+}
+
+///|
+impl BootstrapCurve for BootstrapTestCurve with fn global_guess(self, valid) {
+  self.global_guess_fn.map(f => f(valid))
 }
 
 ///|

@@ -5,6 +5,8 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/time",
 }
@@ -14,6 +16,16 @@ import {
 // Errors
 
 // Types and methods
+pub struct GlobalBootstrap {
+  // private fields
+}
+pub fn GlobalBootstrap::calculate(Self) -> Unit raise
+pub fn GlobalBootstrap::new(accuracy? : Double, optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria, instrument_weights? : Array[Double], initial_guess_fn? : (Array[Double], Array[Double]) -> Array[Double] raise) -> Self
+pub fn GlobalBootstrap::setup(Self, &BootstrapCurve) -> Unit raise @base.QlError
+pub fn GlobalBootstrap::with_additional(Array[&@termstructures.BootstrapHelper], () -> Array[@time.Date] raise, (Array[Double], Array[Double]) -> Array[Double] raise, accuracy? : Double, optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria, additional_variables? : &AdditionalBootstrapVariables, instrument_weights? : Array[Double], initial_guess_fn? : (Array[Double], Array[Double]) -> Array[Double] raise) -> Self
+pub fn GlobalBootstrap::with_additional_fixed_penalties(Array[&@termstructures.BootstrapHelper], () -> Array[@time.Date] raise, () -> Array[Double] raise, accuracy? : Double, optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria, additional_variables? : &AdditionalBootstrapVariables, instrument_weights? : Array[Double], initial_guess_fn? : (Array[Double], Array[Double]) -> Array[Double] raise) -> Self
+pub impl MultiCurveBootstrapContributor for GlobalBootstrap
+
 pub struct IterativeBootstrap {
   // private fields
 }
@@ -21,9 +33,23 @@ pub fn IterativeBootstrap::calculate(Self) -> Unit raise
 pub fn IterativeBootstrap::new(accuracy? : Double, min_value? : Double, max_value? : Double, max_attempts? : Int32, max_factor? : Double, min_factor? : Double, dont_throw? : Bool, dont_throw_steps? : Int32, max_evaluations? : Int32) -> Self raise @base.QlError
 pub fn IterativeBootstrap::setup(Self, &BootstrapCurve) -> Unit raise @base.QlError
 
+pub struct MultiCurveBootstrap {
+  // private fields
+}
+pub fn MultiCurveBootstrap::add(Self, &MultiCurveBootstrapContributor) -> Unit
+pub fn MultiCurveBootstrap::add_observer(Self, @observe.Node) -> Unit
+pub fn MultiCurveBootstrap::new(optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria) -> Self raise @base.QlError
+pub fn MultiCurveBootstrap::run_multi_curve_bootstrap(Self) -> Unit raise
+pub fn MultiCurveBootstrap::with_accuracy(Double) -> Self raise @base.QlError
+
 // Type aliases
 
 // Traits
+pub(open) trait AdditionalBootstrapVariables {
+  fn initialize(Self, Bool) -> Array[Double] raise
+  fn update(Self, Array[Double]) -> Unit raise
+}
+
 pub(open) trait BootstrapCurve : @curvebase.TermStructure {
   fn instruments(Self) -> Array[&@termstructures.BootstrapHelper]
   fn set_instruments(Self, Array[&@termstructures.BootstrapHelper]) -> Unit
@@ -40,6 +66,12 @@ pub(open) trait BootstrapCurve : @curvebase.TermStructure {
   fn interpolator(Self) -> @interpolations.InterpolationFactory
   fn interpolator_type(Self) -> &BootstrapInterpolator
   fn traits(Self) -> &BootstrapTraits
+  fn moving(Self) -> Bool
+  fn register_helper(Self, &@termstructures.BootstrapHelper) -> Unit raise @base.QlError
+  fn set_calculated(Self, Bool) -> Unit
+  fn transform_direct(Self, Double, Int32) -> Double
+  fn transform_inverse(Self, Double, Int32) -> Double
+  fn global_guess(Self, Bool) -> (Array[Double], Bool)?
 }
 
 pub(open) trait BootstrapInterpolator {
@@ -55,4 +87,12 @@ pub(open) trait BootstrapTraits {
   fn guess(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
   fn update_guess(Self, Array[Double], Double, Int32) -> Unit
   fn max_iterations(Self) -> Int32
+}
+
+pub(open) trait MultiCurveBootstrapContributor {
+  fn set_parent_bootstrapper(Self, MultiCurveBootstrap) -> Unit
+  fn setup_cost_function(Self) -> Array[Double] raise
+  fn set_cost_function_argument(Self, Array[Double]) -> Unit raise
+  fn evaluate_cost_function(Self) -> Array[Double] raise
+  fn set_to_valid(Self) -> Unit
 }

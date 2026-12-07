@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/quanto"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct QuantoTermStructure {
+  // private fields
+}
+pub fn QuantoTermStructure::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn QuantoTermStructure::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn QuantoTermStructure::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn QuantoTermStructure::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], Double, @observe.Handle[&@equityfx.BlackVolTermStructure], Double, Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for QuantoTermStructure
+pub impl @observe.Observable for QuantoTermStructure
+pub impl @yield.YieldTermStructure for QuantoTermStructure
+pub impl @yield.ZeroYieldStructure for QuantoTermStructure
+
+// Type aliases
+
+// Traits

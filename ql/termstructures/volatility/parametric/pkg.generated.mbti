@@ -7,7 +7,10 @@ import {
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -79,6 +82,30 @@ pub impl XABRModel for SABRSpecs
 
 type SABRWrapper
 pub impl XABRModelInstance for SABRWrapper
+
+pub struct SabrInterpolatedSmileSection {
+  // private fields
+}
+pub fn SabrInterpolatedSmileSection::alpha(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::atm_level(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::base(Self) -> @volatility.SmileSectionBase
+pub fn SabrInterpolatedSmileSection::beta(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::end_criteria(Self) -> @optimization.Type raise
+pub fn SabrInterpolatedSmileSection::max_error(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::max_strike(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::min_strike(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::new(@time.Date, Double, Array[Double], Bool, Double, Array[Double], Double, Double, Double, Double, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter, shift? : Double) -> Self raise @base.QlError
+pub fn SabrInterpolatedSmileSection::nu(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::perform_calculations(Self) -> Unit raise
+pub fn SabrInterpolatedSmileSection::rho(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::rms_error(Self) -> Double raise
+pub fn SabrInterpolatedSmileSection::update(Self) -> Unit raise @base.QlError
+pub fn SabrInterpolatedSmileSection::variance_impl(Self, Double) -> Double raise
+pub fn SabrInterpolatedSmileSection::volatility_impl(Self, Double) -> Double raise
+pub fn SabrInterpolatedSmileSection::with_handles(@time.Date, @observe.Handle[&@quotes.Quote], Array[Double], Bool, @observe.Handle[&@quotes.Quote], Array[@observe.Handle[&@quotes.Quote]], Double, Double, Double, Double, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter, shift? : Double) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for SabrInterpolatedSmileSection
+pub impl @observe.Observable for SabrInterpolatedSmileSection
+pub impl @volatility.SmileSection for SabrInterpolatedSmileSection
 
 pub(all) struct XABRCoeffHolder {
   model : &XABRModel

@@ -1,0 +1,99 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/finitedifferences/grid"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Fdm1dMesherBase {
+  // private fields
+}
+pub fn Fdm1dMesherBase::dminus(Self, Int32) -> Double
+pub fn Fdm1dMesherBase::dplus(Self, Int32) -> Double
+pub fn Fdm1dMesherBase::location(Self, Int32) -> Double
+pub fn Fdm1dMesherBase::locations(Self) -> Array[Double]
+pub fn Fdm1dMesherBase::new(Int32) -> Self
+pub fn Fdm1dMesherBase::set_dminus(Self, Int32, Double) -> Unit
+pub fn Fdm1dMesherBase::set_dplus(Self, Int32, Double) -> Unit
+pub fn Fdm1dMesherBase::set_location(Self, Int32, Double) -> Unit
+pub fn Fdm1dMesherBase::size(Self) -> Int32
+pub impl Fdm1dMesher for Fdm1dMesherBase
+
+pub struct FdmLinearOpIterator {
+  // private fields
+}
+pub fn FdmLinearOpIterator::coordinates(Self) -> Array[Int32]
+pub fn FdmLinearOpIterator::index(Self) -> Int32
+pub fn FdmLinearOpIterator::new(index? : Int32) -> Self
+pub fn FdmLinearOpIterator::next(Self) -> Unit
+pub fn FdmLinearOpIterator::swap(Self, Self) -> Unit
+pub fn FdmLinearOpIterator::with_dimensions(Array[Int32]) -> Self
+pub fn FdmLinearOpIterator::with_state(Array[Int32], Array[Int32], Int32) -> Self
+pub impl Eq for FdmLinearOpIterator
+
+pub struct FdmLinearOpLayout {
+  // private fields
+}
+pub fn FdmLinearOpLayout::begin(Self) -> FdmLinearOpIterator
+pub fn FdmLinearOpLayout::dim(Self) -> Array[Int32]
+pub fn FdmLinearOpLayout::end(Self) -> FdmLinearOpIterator
+pub fn FdmLinearOpLayout::index(Self, Array[Int32]) -> Int32
+pub fn FdmLinearOpLayout::iter_neighbourhood(Self, FdmLinearOpIterator, Int32, Int32) -> FdmLinearOpIterator
+pub fn FdmLinearOpLayout::neighbourhood(Self, FdmLinearOpIterator, Int32, Int32) -> Int32
+pub fn FdmLinearOpLayout::neighbourhood_2d(Self, FdmLinearOpIterator, Int32, Int32, Int32, Int32) -> Int32
+pub fn FdmLinearOpLayout::new(Array[Int32]) -> Self
+pub fn FdmLinearOpLayout::size(Self) -> Int32
+pub fn FdmLinearOpLayout::spacing(Self) -> Array[Int32]
+
+pub struct FdmMesherBase {
+  // private fields
+}
+pub fn FdmMesherBase::layout(Self) -> FdmLinearOpLayout
+pub fn FdmMesherBase::new(FdmLinearOpLayout) -> Self
+
+pub struct NumericalDifferentiation {
+  // private fields
+}
+pub fn NumericalDifferentiation::evaluate(Self, Double) -> Double raise
+pub fn NumericalDifferentiation::new((Double) -> Double raise, Int32, @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn NumericalDifferentiation::offsets(Self) -> @linear_algebra.QlArray
+pub fn NumericalDifferentiation::weights(Self) -> @linear_algebra.QlArray
+pub fn NumericalDifferentiation::with_scheme((Double) -> Double raise, Int32, Double, Int32, Scheme) -> Self raise @base.QlError
+
+pub(all) enum Scheme {
+  Central
+  Backward
+  Forward
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Fdm1dMesher {
+  fn base(Self) -> Fdm1dMesherBase
+  fn size(Self) -> Int32 = _
+  fn dplus(Self, Int32) -> Double = _
+  fn dminus(Self, Int32) -> Double = _
+  fn location(Self, Int32) -> Double = _
+  fn locations(Self) -> Array[Double] = _
+}
+
+pub(open) trait FdmLinearOp {
+  fn apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+}
+
+pub(open) trait FdmMesher {
+  fn base(Self) -> FdmMesherBase
+  fn dplus(Self, FdmLinearOpIterator, Int32) -> Double
+  fn dminus(Self, FdmLinearOpIterator, Int32) -> Double
+  fn location(Self, FdmLinearOpIterator, Int32) -> Double
+  fn locations(Self, Int32) -> @linear_algebra.QlArray
+  fn layout(Self) -> FdmLinearOpLayout = _
+}

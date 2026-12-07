@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -23,14 +24,14 @@ jobs:
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
       - name: Check formatting and types
         run: |
-          nice -n 19 moon fmt --check
-          nice -n 19 moon check -j 1
+          moon fmt --check
+          moon check -j 4
       - name: Test both backends
         run: |
-          nice -n 19 moon test -j 1 --target wasm-gc
-          nice -n 19 moon test -j 1 --target native
+          moon test -j 4 --target wasm-gc
+          moon test -j 4 --target native
       - name: Check public interfaces
         run: |
-          nice -n 19 moon info
+          moon info
           git diff --exit-code -- '*.mbti'
           test -z "$(git ls-files --others --exclude-standard -- '*.mbti')"

@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/models"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
@@ -36,6 +37,18 @@ pub fn BlackCalibrationHelperBase::set_pricing_engine(Self, &@valuation.Abstract
 pub fn BlackCalibrationHelperBase::shift(Self) -> Double
 pub fn BlackCalibrationHelperBase::volatility_handle(Self) -> @observe.Handle[&@quotes.Quote]
 pub fn BlackCalibrationHelperBase::volatility_kind(Self) -> @volatility.VolatilityType
+
+pub struct CalibratedModelBase {
+  // private fields
+}
+pub fn CalibratedModelBase::arguments(Self) -> Array[Parameter]
+pub fn CalibratedModelBase::constraint(Self) -> @optimization.Constraint
+pub fn CalibratedModelBase::new(Int32) -> Self
+pub fn CalibratedModelBase::node(Self) -> @observe.Node
+pub fn CalibratedModelBase::set_arguments(Self, Array[Parameter]) -> Unit
+pub fn CalibratedModelBase::set_end_criteria(Self, @optimization.Type) -> Unit
+pub fn CalibratedModelBase::set_function_evaluation(Self, Int32) -> Unit
+pub fn CalibratedModelBase::set_problem_values(Self, @linear_algebra.QlArray) -> Unit
 
 pub(all) enum CalibrationErrorType {
   RelativePriceError
@@ -87,6 +100,13 @@ pub struct PiecewiseConstantParameter {
 pub fn PiecewiseConstantParameter::new(ArrayView[Double], constraint? : @optimization.Constraint) -> Self raise
 pub impl ParameterLike for PiecewiseConstantParameter
 
+pub struct TermStructureConsistentModelBase {
+  // private fields
+}
+pub fn TermStructureConsistentModelBase::new(@observe.Handle[&@yield.YieldTermStructure]) -> Self
+pub fn TermStructureConsistentModelBase::node(Self) -> @observe.Node
+pub fn TermStructureConsistentModelBase::term_structure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+
 pub struct TermStructureFittingParameter {
   parameter_ : Parameter
 }
@@ -97,6 +117,13 @@ pub impl ParameterLike for TermStructureFittingParameter
 // Type aliases
 
 // Traits
+pub(open) trait AffineModel : @observe.Observable {
+  fn discount(Self, Double) -> Double raise
+  fn discount_bond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise
+  fn discount_bond_option(Self, @valuation.OptionType, Double, Double, Double) -> Double raise
+  fn discount_bond_option_with_start(Self, @valuation.OptionType, Double, Double, Double, Double) -> Double raise = _
+}
+
 pub(open) trait BlackCalibrationHelper : CalibrationHelper + @observe.LazyObjectBehavior {
   fn calibration_error(Self) -> Double raise = _
   fn black_helper_base(Self) -> BlackCalibrationHelperBase
@@ -111,6 +138,21 @@ pub(open) trait BlackCalibrationHelper : CalibrationHelper + @observe.LazyObject
   fn model_value(Self) -> Double raise
   fn add_times_to(Self, Array[Double]) -> Unit raise
   fn black_price(Self, Double) -> Double raise
+}
+
+pub(open) trait CalibratedModel : @observe.Observable {
+  fn calibrated_model_base(Self) -> CalibratedModelBase
+  fn node(Self) -> @observe.Node = _
+  fn generate_arguments(Self) -> Unit = _
+  fn update(Self) -> Unit = _
+  fn calibrate(Self, ArrayView[&CalibrationHelper], &@optimization.OptimizationMethod, @optimization.EndCriteria, additional_constraint? : @optimization.Constraint, weights? : Array[Double], fix_parameters? : ArrayView[Bool]) -> Unit raise = _
+  fn value(Self, @linear_algebra.QlArray, ArrayView[&CalibrationHelper]) -> Double raise = _
+  fn constraint(Self) -> @optimization.Constraint = _
+  fn end_criteria(Self) -> @optimization.Type = _
+  fn problem_values(Self) -> @linear_algebra.QlArray = _
+  fn params(Self) -> @linear_algebra.QlArray = _
+  fn set_params(Self, @linear_algebra.QlArray) -> Unit raise = _
+  fn function_evaluation(Self) -> Int32 = _
 }
 
 pub(open) trait CalibrationHelper {
@@ -134,4 +176,14 @@ pub(open) trait ParameterLike {
   fn call(Self, Double) -> Double raise = _
   fn implementation(Self) -> &ParameterImpl? = _
   fn constraint(Self) -> @optimization.Constraint = _
+}
+
+pub(open) trait ShortRateModel : CalibratedModel {
+  fn tree(Self, @lattice.TimeGrid) -> &@lattice.Lattice raise
+}
+
+pub(open) trait TermStructureConsistentModel : @observe.Observable {
+  fn term_structure_base(Self) -> TermStructureConsistentModelBase
+  fn node(Self) -> @observe.Node = _
+  fn term_structure(Self) -> @observe.Handle[&@yield.YieldTermStructure] = _
 }

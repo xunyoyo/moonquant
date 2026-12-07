@@ -3,6 +3,7 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/math/solvers1d",

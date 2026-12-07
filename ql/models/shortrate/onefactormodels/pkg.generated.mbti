@@ -1,0 +1,70 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/shortrate/onefactormodels"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BlackKarasinski {
+  // private fields
+}
+pub fn BlackKarasinski::new(@observe.Handle[&@yield.YieldTermStructure], a? : Double, sigma? : Double) -> Self raise
+pub impl @models.CalibratedModel for BlackKarasinski
+pub impl @models.ShortRateModel for BlackKarasinski
+pub impl @models.TermStructureConsistentModel for BlackKarasinski
+pub impl @shortrate.OneFactorModel for BlackKarasinski
+pub impl @observe.Observable for BlackKarasinski
+
+pub struct CoxIngersollRoss {
+  // private fields
+}
+pub fn CoxIngersollRoss::k(Self) -> Double raise
+pub fn CoxIngersollRoss::new(r0? : Double, theta? : Double, k? : Double, sigma? : Double, with_feller_constraint? : Bool) -> Self raise
+pub fn CoxIngersollRoss::sigma(Self) -> Double raise
+pub fn CoxIngersollRoss::theta(Self) -> Double raise
+pub fn CoxIngersollRoss::x0(Self) -> Double raise
+pub impl @models.AffineModel for CoxIngersollRoss
+pub impl @models.CalibratedModel for CoxIngersollRoss
+pub impl @models.ShortRateModel for CoxIngersollRoss
+pub impl @shortrate.OneFactorAffineModel for CoxIngersollRoss
+pub impl @shortrate.OneFactorModel for CoxIngersollRoss
+pub impl @observe.Observable for CoxIngersollRoss
+
+pub struct CoxIngersollRossDynamics {
+  // private fields
+}
+pub fn CoxIngersollRossDynamics::new(Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl @shortrate.ShortRateDynamics for CoxIngersollRossDynamics
+
+pub struct Vasicek {
+  // private fields
+}
+pub fn Vasicek::a(Self) -> Double raise
+pub fn Vasicek::b(Self) -> Double raise
+pub fn Vasicek::lambda(Self) -> Double raise
+pub fn Vasicek::new(r0? : Double, a? : Double, b? : Double, sigma? : Double, lambda? : Double) -> Self raise
+pub fn Vasicek::r0(Self) -> Double
+pub fn Vasicek::set_r0(Self, Double) -> Unit
+pub fn Vasicek::sigma(Self) -> Double raise
+pub impl @models.AffineModel for Vasicek
+pub impl @models.CalibratedModel for Vasicek
+pub impl @models.ShortRateModel for Vasicek
+pub impl @shortrate.OneFactorAffineModel for Vasicek
+pub impl @shortrate.OneFactorModel for Vasicek
+pub impl @observe.Observable for Vasicek
+
+// Type aliases
+
+// Traits

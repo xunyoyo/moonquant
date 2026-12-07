@@ -2,9 +2,11 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice"
 
 import {
-  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/lattices",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -13,11 +15,20 @@ import {
 // Errors
 
 // Types and methods
+pub struct BinomialVanillaEngine {
+  // private fields
+}
+pub fn BinomialVanillaEngine::calculate(Self) -> Unit raise
+pub fn BinomialVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, (&@processes.StochasticProcess1D, Double, Int32, Double) -> &@lattices.BinomialTree raise @xunyoyo/moonquant/ql/base.QlError) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BinomialVanillaEngine
+pub impl @observe.Observable for BinomialVanillaEngine
+pub impl @valuation.AbstractPricingEngine for BinomialVanillaEngine
+
 pub struct DiscretizedVanillaOption {
   // private fields
 }
 pub fn DiscretizedVanillaOption::mandatory_times(Self) -> Array[Double]
-pub fn DiscretizedVanillaOption::new(@valuation.OptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn DiscretizedVanillaOption::new(@valuation.OptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn DiscretizedVanillaOption::reset(Self, Int32) -> Unit raise
 pub impl @lattice.DiscretizedAsset for DiscretizedVanillaOption
 

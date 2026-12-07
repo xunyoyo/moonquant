@@ -10,6 +10,14 @@ import {
 // Errors
 
 // Types and methods
+pub(all) enum Algorithm {
+  None
+  Sturges
+  FD
+  Scott
+  Unspecified
+}
+
 pub struct ConvergenceStatistics[T, U] {
   statistics_ : T
   mut table_ : Array[(Int32, Double)]
@@ -68,6 +76,63 @@ pub fn GeneralStatistics::top_percentile(Self, Double) -> Double raise @base.QlE
 pub fn GeneralStatistics::variance(Self) -> Double raise
 pub fn GeneralStatistics::weight_sum(Self) -> Double
 pub impl ConvergenceStatisticsBase for GeneralStatistics
+pub impl GaussianSampleAccumulator for GeneralStatistics
+pub impl GaussianStatisticsBase for GeneralStatistics
+
+pub struct GenericGaussianStatistics[S] {
+  statistics_ : S
+}
+pub fn[S : GaussianSampleAccumulator] GenericGaussianStatistics::add(Self[S], Double, weight? : Double) -> Unit raise @base.QlError
+pub fn[S : GaussianSampleAccumulator] GenericGaussianStatistics::add_sequence(Self[S], ArrayView[Double], weights? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn[S] GenericGaussianStatistics::base_statistics(Self[S]) -> S
+pub fn GenericGaussianStatistics::data(Self[GeneralStatistics]) -> Array[(Double, Double)]
+pub fn GenericGaussianStatistics::downside_deviation(Self[IncrementalStatistics]) -> Double raise @base.QlError
+pub fn GenericGaussianStatistics::downside_samples(Self[IncrementalStatistics]) -> Int32
+pub fn GenericGaussianStatistics::downside_variance(Self[IncrementalStatistics]) -> Double raise @base.QlError
+pub fn GenericGaussianStatistics::downside_weight_sum(Self[IncrementalStatistics]) -> Double
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::error_estimate(Self[S]) -> Double raise
+pub fn GenericGaussianStatistics::expectation_value(Self[GeneralStatistics], (Double) -> Double raise, in_range? : (Double) -> Bool raise) -> (Double, Int32) raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianAverageShortfall(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianDownsideDeviation(Self[S]) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianDownsideVariance(Self[S]) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianExpectedShortfall(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianPercentile(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianPotentialUpside(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianRegret(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianShortfall(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianTopPercentile(Self[S], Double) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::gaussianValueAtRisk(Self[S], Double) -> Double raise
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::kurtosis(Self[S]) -> Double raise
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::max(Self[S]) -> Double raise @base.QlError
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::mean(Self[S]) -> Double raise
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::min(Self[S]) -> Double raise @base.QlError
+pub fn GenericGaussianStatistics::new() -> Self[GeneralStatistics]
+pub fn GenericGaussianStatistics::percentile(Self[GeneralStatistics], Double) -> Double raise @base.QlError
+pub fn GenericGaussianStatistics::reserve(Self[GeneralStatistics], Int32) -> Unit
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::reset(Self[S]) -> Unit
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::samples(Self[S]) -> Int32
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::skewness(Self[S]) -> Double raise
+pub fn GenericGaussianStatistics::sort(Self[GeneralStatistics]) -> Unit
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::standardDeviation(Self[S]) -> Double raise
+pub fn[S : GaussianStatisticsBase] GenericGaussianStatistics::standard_deviation(Self[S]) -> Double raise
+pub fn GenericGaussianStatistics::top_percentile(Self[GeneralStatistics], Double) -> Double raise @base.QlError
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::variance(Self[S]) -> Double raise
+pub fn[S : ConvergenceStatisticsBase] GenericGaussianStatistics::weight_sum(Self[S]) -> Double
+pub fn[S] GenericGaussianStatistics::with_statistics(S) -> Self[S]
+
+pub struct Histogram {
+  // private fields
+}
+pub fn Histogram::algorithm(Self) -> Algorithm
+pub fn Histogram::bins(Self) -> Int32
+pub fn Histogram::breaks(Self) -> Array[Double]
+pub fn Histogram::counts(Self, Int32) -> Int32
+pub fn Histogram::empty(Self) -> Bool
+pub fn Histogram::frequency(Self, Int32) -> Double
+pub fn Histogram::new() -> Self
+pub fn Histogram::with_algorithm(ArrayView[Double], Algorithm) -> Self raise @base.QlError
+pub fn Histogram::with_bins(ArrayView[Double], Int32) -> Self raise @base.QlError
+pub fn Histogram::with_breaks(ArrayView[Double], ArrayView[Double]) -> Self raise @base.QlError
 
 pub struct IncrementalStatistics {
   mut samples_ : Int32
@@ -101,8 +166,20 @@ pub fn IncrementalStatistics::standard_deviation(Self) -> Double raise @base.QlE
 pub fn IncrementalStatistics::variance(Self) -> Double raise @base.QlError
 pub fn IncrementalStatistics::weight_sum(Self) -> Double
 pub impl ConvergenceStatisticsBase for IncrementalStatistics
+pub impl GaussianSampleAccumulator for IncrementalStatistics
+pub impl GaussianStatisticsBase for IncrementalStatistics
+
+pub struct StatsHolder {
+  // private fields
+}
+pub fn StatsHolder::mean(Self) -> Double
+pub fn StatsHolder::new(Double, Double) -> Self
+pub fn StatsHolder::standardDeviation(Self) -> Double
+pub fn StatsHolder::standard_deviation(Self) -> Double
+pub impl GaussianStatisticsBase for StatsHolder
 
 // Type aliases
+pub type GaussianStatistics = GenericGaussianStatistics[GeneralStatistics]
 
 // Traits
 pub(open) trait ConvergenceSamplingRule {
@@ -123,4 +200,14 @@ pub(open) trait ConvergenceStatisticsBase {
   fn min(Self) -> Double raise @base.QlError
   fn max(Self) -> Double raise @base.QlError
   fn reset(Self) -> Unit
+}
+
+pub(open) trait GaussianSampleAccumulator {
+  fn add(Self, Double, Double) -> Unit raise @base.QlError
+  fn add_sequence(Self, ArrayView[Double], ArrayView[Double]?) -> Unit raise @base.QlError
+}
+
+pub(open) trait GaussianStatisticsBase {
+  fn mean(Self) -> Double raise
+  fn standard_deviation(Self) -> Double raise
 }

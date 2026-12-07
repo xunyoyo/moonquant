@@ -4,5 +4,6 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/valuation",
 }

@@ -41,6 +41,7 @@ pub fn StochasticProcessBase::set_discretization(Self, &StochasticProcessDiscret
 pub(open) trait StochasticProcess : @observe.Observable {
   fn base(Self) -> StochasticProcessBase
   fn node(Self) -> @observe.Node = _
+  fn as_stochastic_process_1d(Self) -> &StochasticProcess1D? = _
   fn size(Self) -> Int32
   fn initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError
   fn drift(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError

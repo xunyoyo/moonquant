@@ -6,6 +6,8 @@ import {
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/processes",
 }
 
 // Values
@@ -31,6 +33,22 @@ pub fn BrownianBridge::times(Self) -> Array[Double]
 pub fn BrownianBridge::transform(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
 pub fn BrownianBridge::with_time_grid(@lattice.TimeGrid) -> Self
 pub fn BrownianBridge::with_times(Array[Double]) -> Self
+
+pub struct EarlyExercisePathPricer[PathType, StateType, TimeType, ValueType] {
+  // private fields
+}
+pub fn[PathType, StateType : EarlyExerciseState, TimeType, ValueType] EarlyExercisePathPricer::basis_system(Self[PathType, StateType, TimeType, ValueType]) -> Array[(StateType) -> ValueType raise] raise
+pub fn[PathType, StateType, TimeType, ValueType] EarlyExercisePathPricer::call(Self[PathType, StateType, TimeType, ValueType], PathType, TimeType) -> ValueType raise
+pub fn[PathType, StateType, TimeType, ValueType] EarlyExercisePathPricer::new(call~ : (PathType, TimeType) -> ValueType raise, state~ : (PathType, TimeType) -> StateType raise, basis_system~ : () -> Array[(StateType) -> ValueType raise] raise) -> Self[PathType, StateType, TimeType, ValueType]
+pub fn[PathType, StateType : EarlyExerciseState, TimeType, ValueType] EarlyExercisePathPricer::state(Self[PathType, StateType, TimeType, ValueType], PathType, TimeType) -> StateType raise
+
+pub struct EarlyExerciseTraits[PathType, StateType] {
+  path_length : (PathType) -> Int32
+  copy_state : (StateType) -> StateType
+}
+pub fn EarlyExerciseTraits::for_multi_path() -> Self[MultiPath, @linear_algebra.QlArray]
+pub fn EarlyExerciseTraits::for_path() -> Self[Path, Double]
+pub fn[PathType, StateType] EarlyExerciseTraits::path_length(Self[PathType, StateType], PathType) -> Int32
 
 pub struct ExerciseStrategy[State] {
   // private fields
@@ -62,6 +80,13 @@ pub fn MultiPath::path_size(Self) -> Int32
 #alias("_[_]=_")
 pub fn MultiPath::set(Self, Int32, Path) -> Unit
 pub impl Default for MultiPath
+
+pub struct MultiPathGenerator[Generator] {
+  // private fields
+}
+pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::antithetic(Self[Generator]) -> @randomnumbers.Sample[MultiPath] raise @base.QlError
+pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::new(&@processes.StochasticProcess, @lattice.TimeGrid, Generator, brownian_bridge? : Bool) -> Self[Generator] raise @base.QlError
+pub fn[Generator : MonteCarloSequenceGenerator] MultiPathGenerator::next(Self[Generator]) -> @randomnumbers.Sample[MultiPath] raise @base.QlError
 
 pub struct NodeData {
   mut exercise_value : Double
@@ -104,6 +129,16 @@ pub fn Path::time(Self, Int32) -> Double
 pub fn Path::time_grid(Self) -> @lattice.TimeGrid
 pub fn Path::value(Self, Int32) -> Double
 
+pub struct PathGenerator[Generator] {
+  // private fields
+}
+pub fn[Generator : MonteCarloSequenceGenerator] PathGenerator::antithetic(Self[Generator]) -> @randomnumbers.Sample[Path] raise @base.QlError
+pub fn[Generator : MonteCarloSequenceGenerator] PathGenerator::new(&@processes.StochasticProcess, Double, Int32, Generator, Bool) -> Self[Generator] raise @base.QlError
+pub fn[Generator : MonteCarloSequenceGenerator] PathGenerator::next(Self[Generator]) -> @randomnumbers.Sample[Path] raise @base.QlError
+pub fn[Generator] PathGenerator::size(Self[Generator]) -> Int32
+pub fn[Generator] PathGenerator::time_grid(Self[Generator]) -> @lattice.TimeGrid
+pub fn[Generator : MonteCarloSequenceGenerator] PathGenerator::with_time_grid(&@processes.StochasticProcess, @lattice.TimeGrid, Generator, Bool) -> Self[Generator] raise @base.QlError
+
 pub struct PathPricer[PathType] {
   price : (PathType) -> Double raise
 }
@@ -129,6 +164,26 @@ pub(all) enum PolynomialType {
 // Type aliases
 
 // Traits
+pub(open) trait EarlyExerciseState {
+  fn copy_state(Self) -> Self
+}
+pub impl EarlyExerciseState for Double
+pub impl EarlyExerciseState for @linear_algebra.QlArray
+
+pub(open) trait MonteCarloSequenceGenerator {
+  fn dimension(Self) -> Int32
+  fn next_sequence(Self) -> @randomnumbers.Sample[Array[Double]] raise @base.QlError
+  fn last_sequence(Self) -> @randomnumbers.Sample[Array[Double]]
+}
+pub impl MonteCarloSequenceGenerator for @randomnumbers.Burley2020SobolRsg
+pub impl MonteCarloSequenceGenerator for @randomnumbers.FaureRsg
+pub impl MonteCarloSequenceGenerator for @randomnumbers.HaltonRsg
+pub impl[Sequence : @randomnumbers.UniformRsg, Inverse : @randomnumbers.InverseCumulative] MonteCarloSequenceGenerator for @randomnumbers.InverseCumulativeRsg[Sequence, Inverse]
+pub impl MonteCarloSequenceGenerator for @randomnumbers.LatticeRsg
+pub impl[R : @randomnumbers.UniformRng] MonteCarloSequenceGenerator for @randomnumbers.RandomSequenceGenerator[R]
+pub impl[L : @randomnumbers.UniformRsg, P : @randomnumbers.UniformRsg] MonteCarloSequenceGenerator for @randomnumbers.RandomizedLDS[L, P]
+pub impl MonteCarloSequenceGenerator for @randomnumbers.SobolRsg
+
 pub(open) trait ParametricExercise {
   fn number_of_variables(Self) -> Array[Int32]
   fn number_of_parameters(Self) -> Array[Int32]

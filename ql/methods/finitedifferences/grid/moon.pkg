@@ -4,6 +4,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/processes",
 }
 

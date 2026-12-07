@@ -8,5 +8,6 @@
 /// Abstract linear operator used to model multidimensional PDE systems.
 pub(open) trait FdmLinearOp {
   fn apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
-  fn to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+  fn to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError = _
+  fn to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @base.QlError = _
 }

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/grid"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/processes",
 }
 
 // Values
@@ -11,6 +12,17 @@ import {
 // Errors
 
 // Types and methods
+pub struct ExponentialJump1dMesher {
+  base_ : Fdm1dMesherBase
+  beta_ : Double
+  jump_intensity_ : Double
+  eta_ : Double
+}
+pub fn ExponentialJump1dMesher::jump_size_density(Self, Double, t? : Double) -> Double raise @base.QlError
+pub fn ExponentialJump1dMesher::jump_size_distribution(Self, Double, t? : Double) -> Double raise
+pub fn ExponentialJump1dMesher::new(Int32, Double, Double, Double, epsilon? : Double) -> Self raise @base.QlError
+pub impl Fdm1dMesher for ExponentialJump1dMesher
+
 pub struct Fdm1dMesherBase {
   // private fields
 }
@@ -57,6 +69,50 @@ pub struct FdmMesherBase {
 pub fn FdmMesherBase::layout(Self) -> FdmLinearOpLayout
 pub fn FdmMesherBase::new(FdmLinearOpLayout) -> Self
 
+pub struct FdmMesherComposite {
+  // private fields
+}
+pub fn FdmMesherComposite::dminus(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn FdmMesherComposite::dplus(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn FdmMesherComposite::four(&Fdm1dMesher, &Fdm1dMesher, &Fdm1dMesher, &Fdm1dMesher) -> Self
+pub fn FdmMesherComposite::get_fdm1d_meshers(Self) -> Array[&Fdm1dMesher]
+pub fn FdmMesherComposite::layout(Self) -> FdmLinearOpLayout
+pub fn FdmMesherComposite::location(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn FdmMesherComposite::locations(Self, Int32) -> @linear_algebra.QlArray
+pub fn FdmMesherComposite::new(Array[&Fdm1dMesher]) -> Self
+pub fn FdmMesherComposite::one(&Fdm1dMesher) -> Self
+pub fn FdmMesherComposite::three(&Fdm1dMesher, &Fdm1dMesher, &Fdm1dMesher) -> Self
+pub fn FdmMesherComposite::two(&Fdm1dMesher, &Fdm1dMesher) -> Self
+pub fn FdmMesherComposite::with_layout(FdmLinearOpLayout, Array[&Fdm1dMesher]) -> Self raise @base.QlError
+pub impl FdmMesher for FdmMesherComposite
+
+pub struct FdmSimpleProcess1dMesher {
+  base_ : Fdm1dMesherBase
+}
+pub fn FdmSimpleProcess1dMesher::new(Int32, &@processes.StochasticProcess1D, Double, t_avg_steps? : Int32, epsilon? : Double, mandatory_point? : Double) -> Self raise @base.QlError
+pub impl Fdm1dMesher for FdmSimpleProcess1dMesher
+
+pub struct NinePointLinearOp {
+  // private fields
+}
+pub fn NinePointLinearOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn NinePointLinearOp::assign(Self, Self) -> Unit
+pub fn NinePointLinearOp::copy(Self) -> Self
+pub fn NinePointLinearOp::mult(Self, @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn NinePointLinearOp::new(Int32, Int32, &FdmMesher) -> Self raise @base.QlError
+pub fn NinePointLinearOp::set_coefficient(Self, Int32, Int32, Double) -> Unit raise @base.QlError
+pub fn NinePointLinearOp::swap(Self, Self) -> Unit
+pub fn NinePointLinearOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for NinePointLinearOp
+
+pub struct NthOrderDerivativeOp {
+  // private fields
+}
+pub fn NthOrderDerivativeOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn NthOrderDerivativeOp::new(Int32, Int32, Int32, &FdmMesher) -> Self raise @base.QlError
+pub fn NthOrderDerivativeOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for NthOrderDerivativeOp
+
 pub struct NumericalDifferentiation {
   // private fields
 }
@@ -66,11 +122,34 @@ pub fn NumericalDifferentiation::offsets(Self) -> @linear_algebra.QlArray
 pub fn NumericalDifferentiation::weights(Self) -> @linear_algebra.QlArray
 pub fn NumericalDifferentiation::with_scheme((Double) -> Double raise, Int32, Double, Int32, Scheme) -> Self raise @base.QlError
 
+pub struct Predefined1dMesher {
+  base_ : Fdm1dMesherBase
+}
+pub fn Predefined1dMesher::new(Array[Double]) -> Self raise @base.QlError
+pub impl Fdm1dMesher for Predefined1dMesher
+
 pub(all) enum Scheme {
   Central
   Backward
   Forward
 }
+
+pub struct Uniform1dMesher {
+  base_ : Fdm1dMesherBase
+}
+pub fn Uniform1dMesher::new(Double, Double, Int32) -> Self raise @base.QlError
+pub impl Fdm1dMesher for Uniform1dMesher
+
+pub struct UniformGridMesher {
+  // private fields
+}
+pub fn UniformGridMesher::dminus(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn UniformGridMesher::dplus(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn UniformGridMesher::layout(Self) -> FdmLinearOpLayout
+pub fn UniformGridMesher::location(Self, FdmLinearOpIterator, Int32) -> Double
+pub fn UniformGridMesher::locations(Self, Int32) -> @linear_algebra.QlArray
+pub fn UniformGridMesher::new(FdmLinearOpLayout, Array[(Double, Double)]) -> Self raise @base.QlError
+pub impl FdmMesher for UniformGridMesher
 
 // Type aliases
 
@@ -86,7 +165,17 @@ pub(open) trait Fdm1dMesher {
 
 pub(open) trait FdmLinearOp {
   fn apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
-  fn to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+  fn to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError = _
+  fn to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @base.QlError = _
+}
+
+pub(open) trait FdmLinearOpComposite : FdmLinearOp {
+  fn size(Self) -> Int32
+  fn set_time(Self, Double, Double) -> Unit raise @base.QlError
+  fn apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+  fn preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
 }
 
 pub(open) trait FdmMesher {

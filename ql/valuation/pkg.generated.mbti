@@ -257,6 +257,7 @@ pub(open) trait Payoff {
   fn name(Self) -> String
   fn description(Self) -> String
   fn evaluate(Self, Double) -> Double raise
+  fn floating_option_type(Self) -> OptionType? = _
   fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
 }
 

@@ -10,9 +10,16 @@ pub(open) trait Payoff {
   fn name(Self) -> String
   fn description(Self) -> String
   fn evaluate(Self, Double) -> Double raise
+  // Models the dynamic cast to FloatingTypePayoff in partial lookback options.
+  fn floating_option_type(Self) -> OptionType? = _
   // The typed visitor replaces the C++ dynamic cross-cast. Incompatible
   // visitors are rejected at compile time.
   fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
+}
+
+///|
+impl Payoff with fn floating_option_type(_) {
+  None
 }
 
 ///|

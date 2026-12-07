@@ -4,6 +4,8 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -13,6 +15,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct CapletVarianceCurve {
+  // private fields
+}
+pub fn CapletVarianceCurve::day_counter(Self) -> @time.DayCounter
+pub fn CapletVarianceCurve::new(@time.Date, Array[@time.Date], Array[Double], @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for CapletVarianceCurve
+pub impl @observe.Observable for CapletVarianceCurve
+pub impl @volatility.VolatilityTermStructure for CapletVarianceCurve
+pub impl OptionletVolatilityStructure for CapletVarianceCurve
+
+pub struct ConstantOptionletVolatility {
+  // private fields
+}
+pub fn ConstantOptionletVolatility::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, Double, @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self
+pub fn ConstantOptionletVolatility::with_reference_date_quote(@time.Date, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub fn ConstantOptionletVolatility::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, Double, @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub fn ConstantOptionletVolatility::with_settlement_days_quote(Int32, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ConstantOptionletVolatility
+pub impl @observe.Observable for ConstantOptionletVolatility
+pub impl @volatility.VolatilityTermStructure for ConstantOptionletVolatility
+pub impl OptionletVolatilityStructure for ConstantOptionletVolatility
+
 pub struct OptionletVolatilityStructureBase {
   volatility_base_ : @volatility.VolatilityTermStructureBase
 }
@@ -20,6 +44,23 @@ pub fn OptionletVolatilityStructureBase::new(business_day_convention? : @time.Bu
 pub fn OptionletVolatilityStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
 pub fn OptionletVolatilityStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn OptionletVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+pub struct SpreadedOptionletVolatility {
+  // private fields
+}
+pub fn SpreadedOptionletVolatility::business_day_convention_checked(Self) -> @time.BusinessDayConvention raise @base.QlError
+pub fn SpreadedOptionletVolatility::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn SpreadedOptionletVolatility::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn SpreadedOptionletVolatility::displacement_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedOptionletVolatility::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn SpreadedOptionletVolatility::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedOptionletVolatility::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedOptionletVolatility::new(@observe.Handle[&OptionletVolatilityStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn SpreadedOptionletVolatility::volatility_type_checked(Self) -> @volatility.VolatilityType raise @base.QlError
+pub impl @curvebase.TermStructure for SpreadedOptionletVolatility
+pub impl @observe.Observable for SpreadedOptionletVolatility
+pub impl @volatility.VolatilityTermStructure for SpreadedOptionletVolatility
+pub impl OptionletVolatilityStructure for SpreadedOptionletVolatility
 
 // Type aliases
 

@@ -14,6 +14,8 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/models" @affine_models,
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/core" @process_core,
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",

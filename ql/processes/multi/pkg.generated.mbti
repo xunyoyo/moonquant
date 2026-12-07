@@ -1,0 +1,78 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/multi"
+
+import {
+  "moonbitlang/core/sorted_map",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct JointStochasticProcessBase {
+  process : @processes.StochasticProcessBase
+  constituents_ : Array[&@processes.StochasticProcess]
+  size_ : Int32
+  factors_ : Int32
+  model_factors_ : Int32
+  vsize_ : Array[Int32]
+  vfactors_ : Array[Int32]
+  mut correlation_cache : @sorted_map.SortedMap[(Double, Double), @linear_algebra.Matrix]
+}
+pub fn JointStochasticProcessBase::constituents(Self) -> Array[&@processes.StochasticProcess]
+pub fn JointStochasticProcessBase::new(ArrayView[&@processes.StochasticProcess], factors? : Int32) -> Self raise @base.QlError
+pub fn JointStochasticProcessBase::process_base(Self) -> @processes.StochasticProcessBase
+pub fn JointStochasticProcessBase::slice(Self, @linear_algebra.QlArray, Int32) -> @linear_algebra.QlArray raise @base.QlError
+
+pub struct StochasticProcessArray {
+  processes_ : Array[&@processes.StochasticProcess1D]
+  sqrt_correlation_ : @linear_algebra.Matrix
+  base : @processes.StochasticProcessBase
+}
+pub fn StochasticProcessArray::apply(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn StochasticProcessArray::correlation(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn StochasticProcessArray::covariance(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError
+pub fn StochasticProcessArray::diffusion(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError
+pub fn StochasticProcessArray::drift(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn StochasticProcessArray::evolve(Self, Double, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn StochasticProcessArray::expectation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn StochasticProcessArray::initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub fn StochasticProcessArray::new(ArrayView[&@processes.StochasticProcess1D], @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn StochasticProcessArray::process(Self, Int32) -> &@processes.StochasticProcess1D
+pub fn StochasticProcessArray::size(Self) -> Int32
+pub fn StochasticProcessArray::std_deviation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError
+pub fn StochasticProcessArray::time(Self, @time.Date) -> Double raise @base.QlError
+pub impl @processes.StochasticProcess for StochasticProcessArray
+
+// Type aliases
+
+// Traits
+pub(open) trait JointStochasticProcess : @processes.StochasticProcess {
+  fn joint_base(Self) -> JointStochasticProcessBase
+  fn base(Self) -> @processes.StochasticProcessBase = _
+  fn node(Self) -> @observe.Node = _
+  fn constituents(Self) -> Array[&@processes.StochasticProcess] = _
+  fn size(Self) -> Int32 = _
+  fn factors(Self) -> Int32 = _
+  fn initial_values(Self) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn drift(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn diffusion(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn expectation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn std_deviation(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn covariance(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn evolve(Self, Double, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn apply(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError = _
+  fn time(Self, @time.Date) -> Double raise @base.QlError = _
+  fn update(Self) -> Unit = _
+  fn pre_evolve(Self, Double, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn post_evolve(Self, Double, @linear_algebra.QlArray, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn numeraire(Self, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+  fn correlation_is_state_dependent(Self) -> Bool
+  fn cross_model_correlation(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError
+}

@@ -1,0 +1,106 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/money"
+
+import {
+  "moonbitlang/core/debug",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn close(Money, Money, n? : Int32) -> Bool raise @base.QlError
+
+pub fn close_enough(Money, Money, n? : Int32) -> Bool raise @base.QlError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum ConversionType {
+  NoConversion
+  BaseCurrencyConversion
+  AutomatedConversion
+}
+
+pub(all) struct Entry {
+  rate : ExchangeRate
+  start_date : @time.Date
+  end_date : @time.Date
+}
+pub fn Entry::new(ExchangeRate, @time.Date, @time.Date) -> Self
+pub impl Default for Entry
+
+pub struct ExchangeRate {
+  // private fields
+}
+pub fn ExchangeRate::chain(Self, Self) -> Self raise @base.QlError
+pub fn ExchangeRate::empty() -> Self
+pub fn ExchangeRate::exchange(Self, Money) -> Money raise @base.QlError
+pub fn ExchangeRate::new(@currency.Currency, @currency.Currency, Double) -> Self
+pub fn ExchangeRate::rate(Self) -> Double
+pub fn ExchangeRate::source(Self) -> @currency.Currency
+pub fn ExchangeRate::target(Self) -> @currency.Currency
+pub fn ExchangeRate::type_(Self) -> Type
+pub impl Default for ExchangeRate
+
+pub struct ExchangeRateManager {
+  // private fields
+}
+pub fn ExchangeRateManager::add(Self, ExchangeRate, start_date? : @time.Date, end_date? : @time.Date) -> Unit
+pub fn ExchangeRateManager::clear(Self) -> Unit
+pub fn ExchangeRateManager::instance() -> Self
+pub fn ExchangeRateManager::lookup(Self, @currency.Currency, @currency.Currency, date? : @time.Date, type_? : Type) -> ExchangeRate raise @base.QlError
+
+pub struct Money {
+  // private fields
+}
+pub fn Money::add(Self, Self) -> Self raise @base.QlError
+pub fn Money::add_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Money::add_checked(Self, Self) -> Self raise @base.QlError
+pub fn Money::close(Self, Self, n? : Int32) -> Bool raise @base.QlError
+pub fn Money::close_enough(Self, Self, n? : Int32) -> Bool raise @base.QlError
+pub fn Money::currency(Self) -> @currency.Currency
+pub fn Money::div_checked(Self, Self) -> Double raise @base.QlError
+pub fn Money::div_scalar(Self, Double) -> Self
+pub fn Money::div_scalar_assign(Self, Double) -> Unit
+pub fn Money::divide(Self, Double) -> Self
+pub fn Money::equal(Self, Self) -> Bool raise @base.QlError
+pub fn Money::from_value(Double, @currency.Currency) -> Self
+pub fn Money::greater_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Money::greater_than(Self, Self) -> Bool raise @base.QlError
+pub fn Money::less_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Money::less_than(Self, Self) -> Bool raise @base.QlError
+pub fn Money::mul_scalar(Self, Double) -> Self
+pub fn Money::mul_scalar_assign(Self, Double) -> Unit
+pub fn Money::multiply(Self, Double) -> Self
+pub fn Money::new(@currency.Currency, Double) -> Self
+pub fn Money::ratio(Self, Self) -> Double raise @base.QlError
+pub fn Money::rounded(Self) -> Self raise @base.QlError
+pub fn Money::sub_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Money::sub_checked(Self, Self) -> Self raise @base.QlError
+pub fn Money::subtract(Self, Self) -> Self raise @base.QlError
+pub fn Money::value(Self) -> Double
+pub impl Add for Money
+pub impl Default for Money
+pub impl Neg for Money
+pub impl Sub for Money
+
+pub struct Settings {
+  // private fields
+}
+pub fn Settings::base_currency(Self) -> @currency.Currency
+pub fn Settings::conversion_type(Self) -> ConversionType
+pub fn Settings::instance() -> Self
+pub fn Settings::set_base_currency(Self, @currency.Currency) -> Unit
+pub fn Settings::set_conversion_type(Self, ConversionType) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Type {
+  Direct
+  Derived
+}
+
+// Type aliases
+
+// Traits

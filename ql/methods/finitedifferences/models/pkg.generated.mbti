@@ -2,7 +2,6 @@
 package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 
 import {
-  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
@@ -10,6 +9,7 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -26,7 +26,7 @@ pub struct EscrowedDividendAdjustment {
 }
 pub fn EscrowedDividendAdjustment::dividend_adjustment(Self, Double) -> Double raise
 pub fn EscrowedDividendAdjustment::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
-pub fn EscrowedDividendAdjustment::new(ArrayView[&@core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
+pub fn EscrowedDividendAdjustment::new(ArrayView[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
 pub fn EscrowedDividendAdjustment::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 
 pub struct FdmAffineModelTermStructure {
@@ -62,6 +62,32 @@ pub fn FdmBermudanStepCondition::as_step_condition(Self) -> @legacy.StepConditio
 pub fn FdmBermudanStepCondition::exerciseTimes(Self) -> Array[Double]
 pub fn FdmBermudanStepCondition::new(ArrayView[@time.Date], @time.Date, @time.DayCounter, &@grid.FdmMesher, &FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct FdmBlackScholesFwdOp {
+  mesher_ : &@grid.FdmMesher
+  r_ts_ : &@yield.YieldTermStructure
+  q_ts_ : &@yield.YieldTermStructure
+  vol_ts_ : &@equityfx.BlackVolTermStructure
+  local_vol_ : &@equityfx.LocalVolTermStructure?
+  x_ : @linear_algebra.QlArray
+  dx_map_ : @grid.FirstDerivativeOp
+  dxx_map_ : @grid.SecondDerivativeOp
+  map_t_ : @grid.TripleBandLinearOp
+  strike_ : Double
+  illegal_local_vol_overwrite_ : Double
+  direction_ : Int32
+}
+pub fn FdmBlackScholesFwdOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::new(&@grid.FdmMesher, @equity.GeneralizedBlackScholesProcess, Double, local_vol? : Bool, illegal_local_vol_overwrite? : Double, direction? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::size(Self) -> Int32
+pub fn FdmBlackScholesFwdOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesFwdOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmBlackScholesFwdOp
+pub impl @grid.FdmLinearOpComposite for FdmBlackScholesFwdOp
+
 pub struct FdmBlackScholesMultiStrikeMesher {
   // private fields
 }
@@ -72,6 +98,51 @@ pub fn FdmBlackScholesMultiStrikeMesher::locations(Self) -> Array[Double]
 pub fn[P : FdmBlackScholesProcess] FdmBlackScholesMultiStrikeMesher::new(Int32, P, Double, Array[Double], eps? : Double, scale_factor? : Double, c_point? : (Double, Double)) -> Self raise
 pub fn FdmBlackScholesMultiStrikeMesher::size(Self) -> Int32
 pub impl @grid.Fdm1dMesher for FdmBlackScholesMultiStrikeMesher
+
+pub struct FdmBlackScholesOp {
+  mesher_ : &@grid.FdmMesher
+  r_ts_ : &@yield.YieldTermStructure
+  q_ts_ : &@yield.YieldTermStructure
+  vol_ts_ : &@equityfx.BlackVolTermStructure
+  local_vol_ : &@equityfx.LocalVolTermStructure?
+  x_ : @linear_algebra.QlArray
+  dx_map_ : @grid.FirstDerivativeOp
+  dxx_map_ : @grid.SecondDerivativeOp
+  map_t_ : @grid.TripleBandLinearOp
+  strike_ : Double
+  illegal_local_vol_overwrite_ : Double
+  direction_ : Int32
+  quanto_helper_ : FdmQuantoHelper?
+}
+pub fn FdmBlackScholesOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::new(&@grid.FdmMesher, @equity.GeneralizedBlackScholesProcess, Double, local_vol? : Bool, illegal_local_vol_overwrite? : Double, direction? : Int32, quanto_helper? : FdmQuantoHelper?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::size(Self) -> Int32
+pub fn FdmBlackScholesOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBlackScholesOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmBlackScholesOp
+pub impl @grid.FdmLinearOpComposite for FdmBlackScholesOp
+
+pub struct FdmCEVOp {
+  r_ts_ : &@yield.YieldTermStructure
+  direction_ : Int32
+  dxx_map_ : @grid.TripleBandLinearOp
+  map_t_ : @grid.TripleBandLinearOp
+}
+pub fn FdmCEVOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::new(&@grid.FdmMesher, &@yield.YieldTermStructure, Double, Double, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::size(Self) -> Int32
+pub fn FdmCEVOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCEVOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmCEVOp
+pub impl @grid.FdmLinearOpComposite for FdmCEVOp
 
 pub struct FdmCellAveragingInnerValue {
   // private fields
@@ -89,7 +160,7 @@ pub fn FdmDividendHandler::as_step_condition(Self) -> @legacy.StepCondition[@lin
 pub fn FdmDividendHandler::dividend_dates(Self) -> Array[@time.Date]
 pub fn FdmDividendHandler::dividend_times(Self) -> Array[Double]
 pub fn FdmDividendHandler::dividends(Self) -> Array[Double]
-pub fn FdmDividendHandler::new(ArrayView[&@core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDividendHandler::new(ArrayView[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 
 pub struct FdmEscrowedLogInnerValueCalculator {
   // private fields
@@ -98,6 +169,29 @@ pub fn FdmEscrowedLogInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOp
 pub fn FdmEscrowedLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
 pub fn FdmEscrowedLogInnerValueCalculator::new(EscrowedDividendAdjustment, &@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
 pub impl FdmInnerValueCalculator for FdmEscrowedLogInnerValueCalculator
+
+pub struct FdmLocalVolFwdOp {
+  mesher_ : &@grid.FdmMesher
+  r_ts_ : &@yield.YieldTermStructure
+  q_ts_ : &@yield.YieldTermStructure
+  local_vol_ : &@equityfx.LocalVolTermStructure
+  x_ : @linear_algebra.QlArray
+  dx_map_ : @grid.FirstDerivativeOp
+  dxx_map_ : @grid.SecondDerivativeOp
+  map_t_ : @grid.TripleBandLinearOp
+  direction_ : Int32
+}
+pub fn FdmLocalVolFwdOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::new(&@grid.FdmMesher, &@quotes.Quote, &@yield.YieldTermStructure, &@yield.YieldTermStructure, &@equityfx.LocalVolTermStructure, direction? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::size(Self) -> Int32
+pub fn FdmLocalVolFwdOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmLocalVolFwdOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmLocalVolFwdOp
+pub impl @grid.FdmLinearOpComposite for FdmLocalVolFwdOp
 
 pub struct FdmLogBasketInnerValue {
   // private fields
@@ -114,6 +208,25 @@ pub fn FdmLogInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, 
 pub fn FdmLogInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
 pub fn FdmLogInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
 pub impl FdmInnerValueCalculator for FdmLogInnerValue
+
+pub struct FdmOrnsteinUhlenbeckOp {
+  process_ : @xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess
+  r_ts_ : &@yield.YieldTermStructure
+  direction_ : Int32
+  m_ : @grid.TripleBandLinearOp
+  map_x_ : @grid.TripleBandLinearOp
+}
+pub fn FdmOrnsteinUhlenbeckOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::new(&@grid.FdmMesher, @xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess, &@yield.YieldTermStructure, direction? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::size(Self) -> Int32
+pub fn FdmOrnsteinUhlenbeckOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmOrnsteinUhlenbeckOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmOrnsteinUhlenbeckOp
+pub impl @grid.FdmLinearOpComposite for FdmOrnsteinUhlenbeckOp
 
 pub struct FdmQuantoHelper {
   r_ts_ : &@yield.YieldTermStructure
@@ -132,6 +245,27 @@ pub fn FdmQuantoHelper::quanto_adjustment(Self, Double, Double, Double) -> Doubl
 pub fn FdmQuantoHelper::quanto_adjustment_array(Self, @linear_algebra.QlArray, Double, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmQuantoHelper::r_ts(Self) -> &@yield.YieldTermStructure
 pub impl @observe.Observable for FdmQuantoHelper
+
+pub struct FdmSabrOp {
+  r_ts_ : &@yield.YieldTermStructure
+  dff_map_ : @grid.TripleBandLinearOp
+  dx_map_ : @grid.TripleBandLinearOp
+  dxx_map_ : @grid.TripleBandLinearOp
+  correlation_map_ : @grid.NinePointLinearOp
+  map_f_ : @grid.TripleBandLinearOp
+  map_a_ : @grid.TripleBandLinearOp
+}
+pub fn FdmSabrOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::new(&@grid.FdmMesher, &@yield.YieldTermStructure, Double, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::size(Self) -> Int32
+pub fn FdmSabrOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSabrOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmSabrOp
+pub impl @grid.FdmLinearOpComposite for FdmSabrOp
 
 pub struct FdmShoutLogInnerValueCalculator {
   // private fields
@@ -184,7 +318,24 @@ pub fn FdmStepConditionComposite::conditions(Self) -> Array[@legacy.StepConditio
 pub fn FdmStepConditionComposite::joinConditions(FdmSnapshotCondition, Self) -> Self
 pub fn FdmStepConditionComposite::new(ArrayView[Array[Double]], Array[@legacy.StepCondition[@linear_algebra.QlArray]]) -> Self
 pub fn FdmStepConditionComposite::stoppingTimes(Self) -> Array[Double]
-pub fn FdmStepConditionComposite::vanillaComposite(ArrayView[&@core.Dividend], &@valuation.Exercise, &@grid.FdmMesher, &FdmInnerValueCalculator, @time.Date, @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmStepConditionComposite::vanillaComposite(ArrayView[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], &@valuation.Exercise, &@grid.FdmMesher, &FdmInnerValueCalculator, @time.Date, @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmWienerOp {
+  r_ts_ : &@yield.YieldTermStructure?
+  ops_ : Array[@grid.TripleBandLinearOp]
+  mut r_ : Double
+}
+pub fn FdmWienerOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::new(&@grid.FdmMesher, &@yield.YieldTermStructure?, @linear_algebra.QlArray) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::size(Self) -> Int32
+pub fn FdmWienerOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmWienerOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmWienerOp
+pub impl @grid.FdmLinearOpComposite for FdmWienerOp
 
 pub struct FdmZeroInnerValue {
 }

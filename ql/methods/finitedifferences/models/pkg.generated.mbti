@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -182,6 +183,20 @@ pub fn FdmEscrowedLogInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOp
 pub fn FdmEscrowedLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
 pub fn FdmEscrowedLogInnerValueCalculator::new(EscrowedDividendAdjustment, &@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
 pub impl FdmInnerValueCalculator for FdmEscrowedLogInnerValueCalculator
+
+pub struct FdmHestonLocalVolatilityVarianceMesher {
+  // private fields
+}
+pub fn FdmHestonLocalVolatilityVarianceMesher::new(Int32, @heston_hybrid.HestonProcess, &@equityfx.LocalVolTermStructure?, Double, t_avg_steps? : Int32, epsilon? : Double, mixing_factor? : Double) -> Self raise
+pub fn FdmHestonLocalVolatilityVarianceMesher::vola_estimate(Self) -> Double
+pub impl @grid.Fdm1dMesher for FdmHestonLocalVolatilityVarianceMesher
+
+pub struct FdmHestonVarianceMesher {
+  // private fields
+}
+pub fn FdmHestonVarianceMesher::new(Int32, @heston_hybrid.HestonProcess, Double, t_avg_steps? : Int32, epsilon? : Double, mixing_factor? : Double) -> Self raise
+pub fn FdmHestonVarianceMesher::vola_estimate(Self) -> Double
+pub impl @grid.Fdm1dMesher for FdmHestonVarianceMesher
 
 pub struct FdmLocalVolFwdOp {
   mesher_ : &@grid.FdmMesher

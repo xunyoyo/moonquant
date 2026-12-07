@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math",
@@ -9,4 +10,5 @@ import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
 }

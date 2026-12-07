@@ -190,6 +190,13 @@ pub fn LBFGSB::new(memory? : Int32, pg_tol? : Double, f_tol? : Double) -> Self r
 pub fn LBFGSB::with_bounds(@linear_algebra.QlArray, @linear_algebra.QlArray, memory? : Int32, pg_tol? : Double, f_tol? : Double) -> Self raise @base.QlError
 pub impl OptimizationMethod for LBFGSB
 
+pub struct LeastSquareFunction {
+  // private fields
+}
+pub fn LeastSquareFunction::new(&LeastSquareProblem) -> Self
+pub fn LeastSquareFunction::problem(Self) -> &LeastSquareProblem
+pub impl CostFunction for LeastSquareFunction
+
 pub struct LevenbergMarquardt {
   epsfcn : Double
   xtol : Double
@@ -221,6 +228,18 @@ pub fn LineSearchBasedMethodBase::set_line_search(Self, &LineSearch) -> Unit
 
 pub struct NoConstraint(Unit)
 pub fn NoConstraint::new() -> Constraint
+
+pub struct NonLinearLeastSquare {
+  // private fields
+}
+pub fn NonLinearLeastSquare::exit_flag(Self) -> Int32
+pub fn NonLinearLeastSquare::iterations_number(Self) -> Int32
+pub fn NonLinearLeastSquare::last_value(Self) -> Double
+pub fn NonLinearLeastSquare::new(Constraint, accuracy? : Double, maxiter? : Int32, optimization_method? : &OptimizationMethod) -> Self raise @base.QlError
+pub fn NonLinearLeastSquare::perform(Self, &LeastSquareProblem) -> @linear_algebra.QlArray raise
+pub fn NonLinearLeastSquare::residual_norm(Self) -> Double
+pub fn NonLinearLeastSquare::results(Self) -> @linear_algebra.QlArray
+pub fn NonLinearLeastSquare::set_initial_value(Self, @linear_algebra.QlArray) -> Unit
 
 pub struct NonhomogeneousBoundaryConstraint {
   // private fields
@@ -359,6 +378,12 @@ pub(open) trait CostFunction {
   fn jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> Unit raise = _
   fn values_and_jacobian(Self, @linear_algebra.Matrix, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise = _
   fn finite_difference_epsilon(Self) -> Double = _
+}
+
+pub(open) trait LeastSquareProblem {
+  fn size(Self) -> Int32
+  fn target_and_value(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise
+  fn target_value_and_gradient(Self, @linear_algebra.QlArray, @linear_algebra.Matrix, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise
 }
 
 pub(open) trait LineSearch {

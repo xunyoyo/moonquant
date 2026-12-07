@@ -9,6 +9,10 @@ import {
 }
 
 // Values
+pub fn line_search_based_method(&LineSearchBasedMethodHooks) -> &LineSearchBasedMethod
+
+pub fn[T : LineSearchBasedMethodHooks] line_search_based_minimize(T, Problem, EndCriteria) -> Type raise
+
 pub fn lmm_triangular_angles_parametrization(@linear_algebra.QlArray, Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
 
 pub fn lmm_triangular_angles_parametrization_unconstrained(@linear_algebra.QlArray, Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
@@ -192,6 +196,13 @@ pub fn LineSearchBase::set_search_direction(Self, @linear_algebra.QlArray) -> Un
 pub fn LineSearchBase::set_succeed(Self, Bool) -> Unit
 pub fn LineSearchBase::update(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, Constraint) -> Double raise
 
+pub struct LineSearchBasedMethodBase {
+  // private fields
+}
+pub fn LineSearchBasedMethodBase::line_search(Self) -> &LineSearch
+pub fn LineSearchBasedMethodBase::new(line_search? : &LineSearch) -> Self raise
+pub fn LineSearchBasedMethodBase::set_line_search(Self, &LineSearch) -> Unit
+
 pub struct NoConstraint(Unit)
 pub fn NoConstraint::new() -> Constraint
 
@@ -337,6 +348,14 @@ pub(open) trait LineSearch {
   fn search_direction_copy(Self) -> @linear_algebra.QlArray = _
   fn update(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, Constraint) -> Double raise = _
   fn succeed(Self) -> Bool = _
+}
+
+pub(open) trait LineSearchBasedMethod : OptimizationMethod + LineSearchBasedMethodHooks {
+}
+
+pub(open) trait LineSearchBasedMethodHooks {
+  fn base(Self) -> LineSearchBasedMethodBase
+  fn get_updated_direction(Self, Problem, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise
 }
 
 pub(open) trait OptimizationMethod {

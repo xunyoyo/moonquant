@@ -128,6 +128,13 @@ pub impl @valuation.Payoff for FloatingTypePayoff with fn name(_) {
 }
 
 ///|
+pub impl @valuation.Payoff for FloatingTypePayoff with fn floating_option_type(
+  self,
+) {
+  Some(TypePayoff::option_type(self))
+}
+
+///|
 pub impl @valuation.Payoff for FloatingTypePayoff with fn description(self) {
   @valuation.Payoff::name(self) +
   " " +

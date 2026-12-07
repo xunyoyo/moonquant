@@ -28,6 +28,14 @@ pub(open) trait XABRModel {
     @linear_algebra.QlArray,
     @linear_algebra.QlArray,
   ) -> &XABRModelInstance raise @base.QlError
+  // Models that retain the forward can override this constructor.
+  fn instance_with_forward(
+    Self,
+    Double,
+    @ref.Ref[Double],
+    @linear_algebra.QlArray,
+    @linear_algebra.QlArray,
+  ) -> &XABRModelInstance raise @base.QlError = _
   fn weight(Self, Double, Double, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
   fn guess(
     Self,
@@ -52,6 +60,17 @@ pub(open) trait XABRModel {
     @linear_algebra.QlArray,
     Double,
   ) -> @linear_algebra.QlArray raise @base.QlError
+}
+
+///|
+impl XABRModel with fn instance_with_forward(
+  self,
+  expiry_time,
+  forward,
+  parameters,
+  add_parameters,
+) {
+  self.instance(expiry_time, forward.val, parameters, add_parameters)
 }
 
 ///|
@@ -126,11 +145,8 @@ pub fn XABRCoeffHolder::new(
     error: @base.null(),
     max_error: @base.null(),
     end_criteria: @optimization.Type::None,
-    model_instance: model.instance(
-      expiry_time,
-      forward.val,
-      parameters,
-      add_parameters,
+    model_instance: model.instance_with_forward(
+      expiry_time, forward, parameters, add_parameters,
     ),
     add_parameters,
   }
@@ -143,9 +159,9 @@ pub fn XABRCoeffHolder::new(
 pub fn XABRCoeffHolder::update_model_instance(
   self : XABRCoeffHolder,
 ) -> Unit raise @base.QlError {
-  self.model_instance = self.model.instance(
+  self.model_instance = self.model.instance_with_forward(
     self.expiry_time,
-    self.forward.val,
+    self.forward,
     self.parameters,
     self.add_parameters,
   )

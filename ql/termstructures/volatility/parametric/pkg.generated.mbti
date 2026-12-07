@@ -11,6 +11,8 @@ import {
 }
 
 // Values
+pub const SABR_GLOBAL : Bool = true
+
 pub fn sabr_floch_kennedy_volatility(Double, Double, Double, Double, Double, Double, Double) -> Double
 
 pub fn sabr_guess(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, @volatility.VolatilityType) -> FixedArray[Double]
@@ -32,6 +34,52 @@ pub fn validate_sabr_parameters(Double, Double, Double, Double) -> Unit raise @b
 // Errors
 
 // Types and methods
+pub struct SABR {
+  // private fields
+}
+pub fn SABR::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
+pub fn SABR::new(Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32, shift? : Double) -> Self
+
+pub struct SABRInterpolation {
+  // private fields
+}
+pub fn SABRInterpolation::allows_extrapolation(Self) -> Bool
+pub fn SABRInterpolation::alpha(Self) -> Double
+pub fn SABRInterpolation::as_interpolation(Self) -> @interpolations.Interpolation
+pub fn SABRInterpolation::beta(Self) -> Double
+pub fn SABRInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SABRInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SABRInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn SABRInterpolation::empty(Self) -> Bool
+pub fn SABRInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn SABRInterpolation::end_criteria(Self) -> @optimization.Type
+pub fn SABRInterpolation::expiry(Self) -> Double
+pub fn SABRInterpolation::forward(Self) -> Double
+pub fn SABRInterpolation::interpolation_weights(Self) -> @linear_algebra.QlArray
+pub fn SABRInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn SABRInterpolation::max_error(Self) -> Double
+pub fn SABRInterpolation::new(Array[Double], Array[Double], Double, @ref.Ref[Double], Double, Double, Double, Double, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32, shift? : Double, volatility_type? : @volatility.VolatilityType) -> Self raise @base.QlError
+pub fn SABRInterpolation::nu(Self) -> Double
+pub fn SABRInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SABRInterpolation::rho(Self) -> Double
+pub fn SABRInterpolation::rms_error(Self) -> Double
+pub fn SABRInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SABRInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn SABRInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn SABRInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn SABRInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn SABRInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
+
+pub struct SABRSpecs(Unit)
+pub fn SABRSpecs::dilation_factor(Self) -> Double
+pub fn SABRSpecs::eps1(Self) -> Double
+pub fn SABRSpecs::eps2(Self) -> Double
+pub fn SABRSpecs::new() -> Self
+pub impl XABRModel for SABRSpecs
+
+type SABRWrapper
+pub impl XABRModelInstance for SABRWrapper
+
 pub(all) struct XABRCoeffHolder {
   model : &XABRModel
   mut expiry_time : Double
@@ -85,6 +133,7 @@ pub(open) trait XABRModel {
   fn dimension(Self) -> Int32
   fn default_values(Self, @linear_algebra.QlArray, Array[Bool], Double, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError
   fn instance(Self, Double, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> &XABRModelInstance raise @base.QlError
+  fn instance_with_forward(Self, Double, @ref.Ref[Double], @linear_algebra.QlArray, @linear_algebra.QlArray) -> &XABRModelInstance raise @base.QlError = _
   fn weight(Self, Double, Double, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
   fn guess(Self, @linear_algebra.QlArray, Array[Bool], Double, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
   fn inverse(Self, @linear_algebra.QlArray, Array[Bool], @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @base.QlError

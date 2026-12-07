@@ -1,0 +1,22 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+import {
+  "xunyoyo/moonquant/ql/processes/equity" @processes,
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx" @american,
+} for "test"

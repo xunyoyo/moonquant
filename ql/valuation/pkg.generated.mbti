@@ -204,6 +204,7 @@ pub impl Exercise for RebatedExercise
 pub(open) trait AbstractPricingEngine : @observe.Observable {
   fn reset(Self) -> Unit
   fn calculate(Self) -> Unit raise
+  fn publish_self(Self) -> Unit = _
 }
 
 pub(open) trait EarlyExercise : Exercise {

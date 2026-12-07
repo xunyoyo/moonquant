@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/finitedifferences/schemes"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BoundaryConditionSchemeHelper {
+  // private fields
+}
+pub fn BoundaryConditionSchemeHelper::apply_after_applying(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn BoundaryConditionSchemeHelper::apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn BoundaryConditionSchemeHelper::apply_before_applying(Self, &@grid.FdmLinearOp) -> Unit raise @base.QlError
+pub fn BoundaryConditionSchemeHelper::apply_before_solving(Self, &@grid.FdmLinearOp, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn BoundaryConditionSchemeHelper::new(Array[&@grid.FdmBoundaryCondition]) -> Self
+pub fn BoundaryConditionSchemeHelper::set_time(Self, Double) -> Unit raise
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,127 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/forwards"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ForwardBase {
+  instrument : @valuation.InstrumentBase
+  mut underlying_income : Double
+  mut underlying_spot_value : Double
+  day_counter : @time.DayCounter
+  calendar : @time.Calendar
+  business_day_convention : @time.BusinessDayConvention
+  settlement_days : Int32
+  payoff : &@valuation.Payoff
+  value_date : @time.Date
+  maturity_date : @time.Date
+  discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+  mut income_discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+}
+pub fn ForwardBase::calculate(Self, Double, Double) -> Unit raise
+pub fn ForwardBase::instrument(Self) -> @valuation.InstrumentBase
+pub fn ForwardBase::is_expired(Self) -> Bool raise @base.QlError
+pub fn ForwardBase::maturity_date(Self) -> @time.Date
+pub fn ForwardBase::new(@time.DayCounter, @time.Calendar, @time.BusinessDayConvention, Int32, &@valuation.Payoff, @time.Date, @time.Date, discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn ForwardBase::set_income_discount_curve(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Unit raise @base.QlError
+pub fn ForwardBase::value_date(Self) -> @time.Date
+
+pub struct ForwardTypePayoff {
+  forward_type : @valuation.Position
+  strike : Double
+}
+pub fn ForwardTypePayoff::forward_type(Self) -> @valuation.Position
+pub fn ForwardTypePayoff::new(@valuation.Position, Double) -> Self raise @base.QlError
+pub fn ForwardTypePayoff::strike(Self) -> Double
+pub impl @valuation.Payoff for ForwardTypePayoff
+
+pub struct FxForward {
+  instrument : @valuation.InstrumentBase
+  source_nominal : Double
+  source_currency : @currency.Currency
+  target_nominal : Double
+  target_currency : @currency.Currency
+  maturity_date : @time.Date
+  pay_source_currency : Bool
+  settlement_days : Int32
+  payment_calendar : @time.Calendar
+  mut fair_forward_rate : Double?
+  mut npv_source_currency : Double?
+  mut npv_target_currency : Double?
+}
+pub fn FxForward::fair_forward_rate(Self) -> Double raise
+pub fn FxForward::fetch_results(Self, FxForwardResults) -> Unit
+pub fn FxForward::forward_rate(Self) -> Double
+pub fn FxForward::maturity_date(Self) -> @time.Date
+pub fn FxForward::new(Double, @currency.Currency, Double, @currency.Currency, @time.Date, Bool, settlement_days? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub fn FxForward::npv_source_currency(Self) -> Double raise
+pub fn FxForward::npv_target_currency(Self) -> Double raise
+pub fn FxForward::pay_source_currency(Self) -> Bool
+pub fn FxForward::set_pricing_engine(Self, &FxForwardEngine) -> Unit raise @base.QlError
+pub fn FxForward::settlement_calendar(Self) -> @time.Calendar
+pub fn FxForward::settlement_date(Self) -> @time.Date raise @base.QlError
+pub fn FxForward::settlement_days(Self) -> Int32
+pub fn FxForward::setup_arguments(Self, FxForwardArguments) -> Unit raise @base.QlError
+pub fn FxForward::source_currency(Self) -> @currency.Currency
+pub fn FxForward::source_nominal(Self) -> Double
+pub fn FxForward::target_currency(Self) -> @currency.Currency
+pub fn FxForward::target_nominal(Self) -> Double
+pub fn FxForward::with_forward_rate(Double, @currency.Currency, @currency.Currency, Double, @time.Date, Bool, settlement_days? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub impl @observe.Observable for FxForward
+pub impl @valuation.Instrument for FxForward
+
+pub struct FxForwardArguments {
+  mut source_nominal : Double?
+  mut source_currency : @currency.Currency
+  mut target_nominal : Double?
+  mut target_currency : @currency.Currency
+  mut maturity_date : @time.Date
+  mut pay_source_currency : Bool
+  mut settlement_date : @time.Date
+}
+pub fn FxForwardArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for FxForwardArguments
+
+pub struct FxForwardResults {
+  instrument_results : @valuation.InstrumentResults
+  mut fair_forward_rate : Double?
+  mut npv_source_currency : Double?
+  mut npv_target_currency : Double?
+}
+pub fn FxForwardResults::new() -> Self
+pub impl @valuation.InstrumentEngineResults for FxForwardResults
+pub impl @valuation.PricingEngineResults for FxForwardResults
+
+// Type aliases
+
+// Traits
+pub(open) trait Forward : @valuation.Instrument {
+  fn forward_base(Self) -> ForwardBase
+  fn spot_value(Self) -> Double raise
+  fn spot_income(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+  fn forward_is_expired(Self) -> Bool raise = _
+  fn settlement_date(Self) -> @time.Date raise = _
+  fn calendar(Self) -> @time.Calendar = _
+  fn business_day_convention(Self) -> @time.BusinessDayConvention = _
+  fn day_counter(Self) -> @time.DayCounter = _
+  fn discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure] = _
+  fn income_discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure] = _
+  fn forward_value(Self) -> Double raise = _
+  fn implied_yield(Self, Double, Double, @time.Date, @curvebase.Compounding, @time.DayCounter) -> @curvebase.InterestRate raise = _
+}
+
+pub(open) trait FxForwardEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[FxForwardArguments, FxForwardResults]
+}

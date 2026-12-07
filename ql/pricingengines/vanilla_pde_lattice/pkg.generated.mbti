@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscretizedVanillaOption {
+  // private fields
+}
+pub fn DiscretizedVanillaOption::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedVanillaOption::new(@valuation.OptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn DiscretizedVanillaOption::reset(Self, Int32) -> Unit raise
+pub impl @lattice.DiscretizedAsset for DiscretizedVanillaOption
+
+// Type aliases
+
+// Traits

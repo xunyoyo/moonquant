@@ -48,6 +48,26 @@ pub struct CoxIngersollRossDynamics {
 pub fn CoxIngersollRossDynamics::new(Double, Double, Double, Double) -> Self raise @base.QlError
 pub impl @shortrate.ShortRateDynamics for CoxIngersollRossDynamics
 
+pub struct HullWhite {
+  // private fields
+}
+pub fn HullWhite::a(Self) -> Double raise
+pub fn HullWhite::b(Self) -> Double
+pub fn HullWhite::convexity_bias(Double, Double, Double, Double, Double) -> Double raise @base.QlError
+pub fn HullWhite::discount_bond_option_with_start(Self, @valuation.OptionType, Double, Double, Double, Double) -> Double raise
+pub fn HullWhite::fixed_reversion() -> Array[Bool]
+pub fn HullWhite::lambda(Self) -> Double
+pub fn HullWhite::new(@observe.Handle[&@yield.YieldTermStructure], a? : Double, sigma? : Double) -> Self raise
+pub fn HullWhite::r0(Self) -> Double raise @base.QlError
+pub fn HullWhite::sigma(Self) -> Double raise
+pub impl @models.AffineModel for HullWhite
+pub impl @models.CalibratedModel for HullWhite
+pub impl @models.ShortRateModel for HullWhite
+pub impl @models.TermStructureConsistentModel for HullWhite
+pub impl @shortrate.OneFactorAffineModel for HullWhite
+pub impl @shortrate.OneFactorModel for HullWhite
+pub impl @observe.Observable for HullWhite
+
 pub struct Vasicek {
   // private fields
 }

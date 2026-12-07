@@ -3,9 +3,12 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/solvers"
 
 import {
   "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
+  "xunyoyo/moonquant/ql/observe",
 }
 
 // Values
@@ -14,6 +17,41 @@ import {
 
 // Types and methods
 type CraigSneydTrapezoidal
+
+pub struct Fdm1DimSolver {
+  // private fields
+}
+pub fn Fdm1DimSolver::derivativeX(Self, Double) -> Double raise
+pub fn Fdm1DimSolver::derivativeXX(Self, Double) -> Double raise
+pub fn Fdm1DimSolver::interpolateAt(Self, Double) -> Double raise
+pub fn Fdm1DimSolver::new(@models.FdmSolverDesc, FdmSchemeDesc, &@grid.FdmLinearOpComposite) -> Self raise
+pub fn Fdm1DimSolver::thetaAt(Self, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for Fdm1DimSolver
+pub impl @observe.Observable for Fdm1DimSolver
+
+pub struct Fdm2DimSolver {
+  // private fields
+}
+pub fn Fdm2DimSolver::derivativeX(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::derivativeXX(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::derivativeXY(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::derivativeY(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::derivativeYY(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::interpolateAt(Self, Double, Double) -> Double raise
+pub fn Fdm2DimSolver::new(@models.FdmSolverDesc, FdmSchemeDesc, &@grid.FdmLinearOpComposite) -> Self raise
+pub fn Fdm2DimSolver::thetaAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for Fdm2DimSolver
+pub impl @observe.Observable for Fdm2DimSolver
+
+pub struct Fdm3DimSolver {
+  // private fields
+}
+pub fn Fdm3DimSolver::interpolateAt(Self, Double, Double, Double) -> Double raise
+pub fn Fdm3DimSolver::new(@models.FdmSolverDesc, FdmSchemeDesc, &@grid.FdmLinearOpComposite) -> Self raise
+pub fn Fdm3DimSolver::performCalculations(Self) -> Unit raise
+pub fn Fdm3DimSolver::thetaAt(Self, Double, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for Fdm3DimSolver
+pub impl @observe.Observable for Fdm3DimSolver
 
 pub struct FdmBackwardSolver {
   base_ : FdmBackwardSolverBase
@@ -28,6 +66,17 @@ pub struct FdmBackwardSolverBase {
   condition : @models.FdmStepConditionComposite
   scheme_desc : FdmSchemeDesc
 }
+
+pub struct FdmNdimSolver {
+  // private fields
+}
+pub fn FdmNdimSolver::interpolateAt(Self, Array[Double]) -> Double raise
+pub fn FdmNdimSolver::new(@models.FdmSolverDesc, FdmSchemeDesc, &@grid.FdmLinearOpComposite) -> Self raise
+pub fn FdmNdimSolver::performCalculations(Self) -> Unit raise
+pub fn FdmNdimSolver::setValue(@interpolations.DataTable, Array[Int32], Double) -> Unit raise @base.QlError
+pub fn FdmNdimSolver::thetaAt(Self, Array[Double]) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmNdimSolver
+pub impl @observe.Observable for FdmNdimSolver
 
 pub struct FdmSchemeDesc {
   type_ : FdmSchemeType

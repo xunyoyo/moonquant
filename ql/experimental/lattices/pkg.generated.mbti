@@ -1,0 +1,152 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/lattices"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/processes",
+}
+
+// Values
+pub const Branches : Int32 = 2
+
+// Errors
+
+// Types and methods
+pub struct ExtendedAdditiveEQPBinomialTree {
+  equal_base : ExtendedEqualProbabilitiesBinomialTreeBase
+}
+pub fn ExtendedAdditiveEQPBinomialTree::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedAdditiveEQPBinomialTree
+pub impl ExtendedEqualProbabilitiesBinomialTree for ExtendedAdditiveEQPBinomialTree
+
+pub struct ExtendedBinomialTreeBase {
+  process : &@processes.StochasticProcess1D
+  x0 : Double
+  dt : Double
+}
+pub fn ExtendedBinomialTreeBase::drift_step(Self, Double) -> Double raise @base.QlError
+pub fn ExtendedBinomialTreeBase::initial_value(Self) -> Double
+pub fn ExtendedBinomialTreeBase::new(&@processes.StochasticProcess1D, Double, Int32) -> Self raise @base.QlError
+pub fn ExtendedBinomialTreeBase::process(Self) -> &@processes.StochasticProcess1D
+pub fn ExtendedBinomialTreeBase::time_step(Self) -> Double
+
+pub struct ExtendedCoxRossRubinstein {
+  equal_base : ExtendedEqualJumpsBinomialTreeBase
+}
+pub fn ExtendedCoxRossRubinstein::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedCoxRossRubinstein
+pub impl ExtendedEqualJumpsBinomialTree for ExtendedCoxRossRubinstein
+
+pub struct ExtendedEqualJumpsBinomialTreeBase {
+  tree : ExtendedBinomialTreeBase
+  mut dx : Double
+  mut pu : Double
+  mut pd : Double
+}
+pub fn ExtendedEqualJumpsBinomialTreeBase::new(&@processes.StochasticProcess1D, Double, Int32) -> Self raise @base.QlError
+pub fn ExtendedEqualJumpsBinomialTreeBase::parameters(Self) -> (Double, Double, Double)
+pub fn ExtendedEqualJumpsBinomialTreeBase::set_parameters(Self, Double, Double, Double) -> Unit
+pub fn ExtendedEqualJumpsBinomialTreeBase::tree_base(Self) -> ExtendedBinomialTreeBase
+
+pub struct ExtendedEqualProbabilitiesBinomialTreeBase {
+  tree : ExtendedBinomialTreeBase
+  mut up : Double
+}
+pub fn ExtendedEqualProbabilitiesBinomialTreeBase::new(&@processes.StochasticProcess1D, Double, Int32) -> Self raise @base.QlError
+pub fn ExtendedEqualProbabilitiesBinomialTreeBase::set_up(Self, Double) -> Unit
+pub fn ExtendedEqualProbabilitiesBinomialTreeBase::tree_base(Self) -> ExtendedBinomialTreeBase
+pub fn ExtendedEqualProbabilitiesBinomialTreeBase::up(Self) -> Double
+
+pub struct ExtendedJarrowRudd {
+  equal_base : ExtendedEqualProbabilitiesBinomialTreeBase
+}
+pub fn ExtendedJarrowRudd::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedJarrowRudd
+pub impl ExtendedEqualProbabilitiesBinomialTree for ExtendedJarrowRudd
+
+pub struct ExtendedJoshi4 {
+  tree_base : ExtendedJoshi4Base
+}
+pub fn ExtendedJoshi4::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedJoshi4
+
+pub struct ExtendedJoshi4Base {
+  tree : ExtendedBinomialTreeBase
+  end : Double
+  odd_steps : Int32
+  strike : Double
+  up : Double
+  down : Double
+  pu : Double
+  pd : Double
+}
+pub fn ExtendedJoshi4Base::calibration(Self) -> (Double, Int32, Double)
+pub fn ExtendedJoshi4Base::compute_up_prob(Self, Double, Double) -> Double
+pub fn ExtendedJoshi4Base::parameters(Self) -> (Double, Double, Double, Double)
+
+pub struct ExtendedLeisenReimer {
+  tree_base : ExtendedLeisenReimerBase
+}
+pub fn ExtendedLeisenReimer::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedLeisenReimer
+
+pub struct ExtendedLeisenReimerBase {
+  tree : ExtendedBinomialTreeBase
+  end : Double
+  odd_steps : Int32
+  strike : Double
+  up : Double
+  down : Double
+  pu : Double
+  pd : Double
+}
+pub fn ExtendedLeisenReimerBase::calibration(Self) -> (Double, Int32, Double)
+pub fn ExtendedLeisenReimerBase::parameters(Self) -> (Double, Double, Double, Double)
+
+pub struct ExtendedTian {
+  tree_base : ExtendedTianBase
+}
+pub fn ExtendedTian::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedTian
+
+pub struct ExtendedTianBase {
+  tree : ExtendedBinomialTreeBase
+  up : Double
+  down : Double
+  pu : Double
+  pd : Double
+}
+pub fn ExtendedTianBase::parameters(Self) -> (Double, Double, Double, Double)
+
+pub struct ExtendedTrigeorgis {
+  equal_base : ExtendedEqualJumpsBinomialTreeBase
+}
+pub fn ExtendedTrigeorgis::new(&@processes.StochasticProcess1D, Double, Int32, Double) -> Self raise @base.QlError
+pub impl ExtendedBinomialTree for ExtendedTrigeorgis
+pub impl ExtendedEqualJumpsBinomialTree for ExtendedTrigeorgis
+
+// Type aliases
+
+// Traits
+pub(open) trait ExtendedBinomialTree {
+  fn base(Self) -> ExtendedBinomialTreeBase
+  fn size(Self, Int32) -> Int32 = _
+  fn descendant(Self, Int32, Int32, Int32) -> Int32 = _
+  fn underlying(Self, Int32, Int32) -> Double raise @base.QlError
+  fn probability(Self, Int32, Int32, Int32) -> Double raise @base.QlError
+}
+
+pub(open) trait ExtendedEqualJumpsBinomialTree : ExtendedBinomialTree {
+  fn equal_jumps_base(Self) -> ExtendedEqualJumpsBinomialTreeBase
+  fn prob_up(Self, Double) -> Double raise @base.QlError
+  fn dx_step(Self, Double) -> Double raise @base.QlError
+  fn underlying(Self, Int32, Int32) -> Double raise @base.QlError = _
+  fn probability(Self, Int32, Int32, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait ExtendedEqualProbabilitiesBinomialTree : ExtendedBinomialTree {
+  fn equal_probabilities_base(Self) -> ExtendedEqualProbabilitiesBinomialTreeBase
+  fn up_step(Self, Double) -> Double raise @base.QlError
+  fn underlying(Self, Int32, Int32) -> Double raise @base.QlError = _
+  fn probability(Self, Int32, Int32, Int32) -> Double raise @base.QlError = _
+}

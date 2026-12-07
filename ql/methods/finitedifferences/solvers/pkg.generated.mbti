@@ -9,6 +9,7 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
 }
 
 // Values
@@ -67,6 +68,17 @@ pub struct FdmBackwardSolverBase {
   scheme_desc : FdmSchemeDesc
 }
 
+pub struct FdmBlackScholesSolver {
+  // private fields
+}
+pub fn FdmBlackScholesSolver::deltaAt(Self, Double) -> Double raise
+pub fn FdmBlackScholesSolver::gammaAt(Self, Double) -> Double raise
+pub fn FdmBlackScholesSolver::new(@observe.Handle[@equity.GeneralizedBlackScholesProcess], Double, @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, quanto_helper? : @observe.Handle[@models.FdmQuantoHelper]?) -> Self raise @base.QlError
+pub fn FdmBlackScholesSolver::thetaAt(Self, Double) -> Double raise
+pub fn FdmBlackScholesSolver::valueAt(Self, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmBlackScholesSolver
+pub impl @observe.Observable for FdmBlackScholesSolver
+
 pub struct FdmNdimSolver {
   // private fields
 }
@@ -110,6 +122,17 @@ pub(all) enum FdmSchemeType {
   TrBDF2Type
   CrankNicolsonType
 }
+
+pub struct FdmSimple2dBSSolver {
+  // private fields
+}
+pub fn FdmSimple2dBSSolver::deltaAt(Self, Double, Double, Double) -> Double raise
+pub fn FdmSimple2dBSSolver::gammaAt(Self, Double, Double, Double) -> Double raise
+pub fn FdmSimple2dBSSolver::new(@observe.Handle[@equity.GeneralizedBlackScholesProcess], Double, @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc) -> Self raise @base.QlError
+pub fn FdmSimple2dBSSolver::thetaAt(Self, Double, Double) -> Double raise
+pub fn FdmSimple2dBSSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmSimple2dBSSolver
+pub impl @observe.Observable for FdmSimple2dBSSolver
 
 // Type aliases
 

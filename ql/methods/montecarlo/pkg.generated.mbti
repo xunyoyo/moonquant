@@ -90,6 +90,24 @@ pub fn LsmBasisSystem::multi_path_basis_system(Int32, Int32, PolynomialType) -> 
 pub fn LsmBasisSystem::new() -> Self
 pub fn LsmBasisSystem::path_basis_system(Int32, PolynomialType) -> Array[(Double) -> Double raise] raise @base.QlError
 
+pub struct McPathSource[PathType] {
+  next : () -> @randomnumbers.Sample[PathType] raise
+  antithetic : () -> @randomnumbers.Sample[PathType] raise
+}
+pub fn[Generator : MonteCarloSequenceGenerator] McPathSource::from_multi_path_generator(MultiPathGenerator[Generator]) -> Self[MultiPath]
+pub fn[Generator : MonteCarloSequenceGenerator] McPathSource::from_path_generator(PathGenerator[Generator]) -> Self[Path]
+pub fn[PathType] McPathSource::new(next~ : () -> @randomnumbers.Sample[PathType] raise, antithetic~ : () -> @randomnumbers.Sample[PathType] raise) -> Self[PathType]
+
+pub struct MonteCarloModel[PathType, ResultType, Statistics] {
+  // private fields
+}
+pub fn[PathType, ResultType : McResult, Statistics] MonteCarloModel::addSamples(Self[PathType, ResultType, Statistics], Int32) -> Unit raise
+pub fn[PathType, ResultType : McResult, Statistics] MonteCarloModel::new(McPathSource[PathType], (PathType) -> ResultType raise, Statistics, (Statistics, ResultType, Double) -> Unit raise, Bool, control_pricer? : (PathType) -> ResultType raise, control_option_value? : ResultType, control_path_source? : McPathSource[PathType]) -> Self[PathType, ResultType, Statistics]
+pub fn[PathType, ResultType : McResult, Statistics] MonteCarloModel::sampleAccumulator(Self[PathType, ResultType, Statistics]) -> Statistics
+pub fn[PathType] MonteCarloModel::with_general_statistics(McPathSource[PathType], (PathType) -> Double raise, Bool, control_pricer? : (PathType) -> Double raise, control_option_value? : Double, control_path_source? : McPathSource[PathType]) -> Self[PathType, Double, @statistics.GeneralStatistics]
+pub fn[PathType] MonteCarloModel::with_sequence_statistics(McPathSource[PathType], (PathType) -> @linear_algebra.QlArray raise, Bool, control_pricer? : (PathType) -> @linear_algebra.QlArray raise, control_option_value? : @linear_algebra.QlArray, control_path_source? : McPathSource[PathType]) -> Self[PathType, @linear_algebra.QlArray, @statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]] raise @base.QlError
+pub fn[PathType] MonteCarloModel::with_statistics(McPathSource[PathType], (PathType) -> Double raise, Bool, control_pricer? : (PathType) -> Double raise, control_option_value? : Double, control_path_source? : McPathSource[PathType]) -> Self[PathType, Double, @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+
 #alias(MultiVariatePathType)
 pub struct MultiPath {
   // private fields
@@ -240,6 +258,15 @@ pub impl EarlyExerciseState for @linear_algebra.QlArray
 pub(open) trait LongstaffSchwartzPathType {
   fn copy_path(Self) -> Self raise @base.QlError
 }
+
+pub(open) trait McResult {
+  fn copy(Self) -> Self
+  fn add(Self, Self) -> Self
+  fn sub(Self, Self) -> Self
+  fn scale(Self, Double) -> Self
+}
+pub impl McResult for Double
+pub impl McResult for @linear_algebra.QlArray
 
 pub(open) trait MonteCarloRngPolicy {
   fn allows_error_estimate(Self) -> Bool

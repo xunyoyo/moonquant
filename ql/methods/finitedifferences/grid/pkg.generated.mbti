@@ -124,6 +124,55 @@ pub struct FdmSimpleProcess1dMesher {
 pub fn FdmSimpleProcess1dMesher::new(Int32, &@processes.StochasticProcess1D, Double, t_avg_steps? : Int32, epsilon? : Double, mandatory_point? : Double) -> Self raise @base.QlError
 pub impl Fdm1dMesher for FdmSimpleProcess1dMesher
 
+pub struct FdmTimeDepDirichletBoundary {
+  // private fields
+}
+pub fn FdmTimeDepDirichletBoundary::apply_after_applying(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FdmTimeDepDirichletBoundary::apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FdmTimeDepDirichletBoundary::apply_before_applying(Self, &FdmLinearOp) -> Unit
+pub fn FdmTimeDepDirichletBoundary::apply_before_solving(Self, &FdmLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn FdmTimeDepDirichletBoundary::new(&FdmMesher, (Double) -> Double raise, Int32, @legacy.Side) -> Self raise @base.QlError
+pub fn FdmTimeDepDirichletBoundary::set_time(Self, Double) -> Unit raise
+pub fn FdmTimeDepDirichletBoundary::with_values(&FdmMesher, (Double) -> @linear_algebra.QlArray raise, Int32, @legacy.Side) -> Self raise @base.QlError
+pub impl FdmBoundaryCondition for FdmTimeDepDirichletBoundary
+
+pub struct FirstDerivativeOp {
+  // private fields
+}
+pub fn FirstDerivativeOp::add(Self, TripleBandLinearOp) -> TripleBandLinearOp
+pub fn FirstDerivativeOp::add_diagonal(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn FirstDerivativeOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn FirstDerivativeOp::axpyb(Self, @linear_algebra.QlArray, TripleBandLinearOp, TripleBandLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn FirstDerivativeOp::mult(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn FirstDerivativeOp::multR(Self, @linear_algebra.QlArray) -> TripleBandLinearOp raise @base.QlError
+pub fn FirstDerivativeOp::new(Int32, &FdmMesher) -> Self raise @base.QlError
+pub fn FirstDerivativeOp::solve_splitting(Self, @linear_algebra.QlArray, Double, b? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn FirstDerivativeOp::swap(Self, Self) -> Unit
+pub fn FirstDerivativeOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for FirstDerivativeOp
+
+pub struct ModTripleBandLinearOp {
+  // private fields
+}
+pub fn ModTripleBandLinearOp::add(Self, TripleBandLinearOp) -> TripleBandLinearOp
+pub fn ModTripleBandLinearOp::add_diagonal(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn ModTripleBandLinearOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn ModTripleBandLinearOp::axpyb(Self, @linear_algebra.QlArray, TripleBandLinearOp, TripleBandLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn ModTripleBandLinearOp::diag(Self, Int32) -> Double
+pub fn ModTripleBandLinearOp::from_operator(TripleBandLinearOp) -> Self
+pub fn ModTripleBandLinearOp::lower(Self, Int32) -> Double
+pub fn ModTripleBandLinearOp::mult(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn ModTripleBandLinearOp::multR(Self, @linear_algebra.QlArray) -> TripleBandLinearOp raise @base.QlError
+pub fn ModTripleBandLinearOp::new(Int32, &FdmMesher) -> Self
+pub fn ModTripleBandLinearOp::set_diag(Self, Int32, Double) -> Unit
+pub fn ModTripleBandLinearOp::set_lower(Self, Int32, Double) -> Unit
+pub fn ModTripleBandLinearOp::set_upper(Self, Int32, Double) -> Unit
+pub fn ModTripleBandLinearOp::solve_splitting(Self, @linear_algebra.QlArray, Double, b? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn ModTripleBandLinearOp::swap(Self, Self) -> Unit
+pub fn ModTripleBandLinearOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub fn ModTripleBandLinearOp::upper(Self, Int32) -> Double
+pub impl FdmLinearOp for ModTripleBandLinearOp
+
 pub struct NinePointLinearOp {
   // private fields
 }
@@ -165,6 +214,21 @@ pub(all) enum Scheme {
   Backward
   Forward
 }
+
+pub struct SecondDerivativeOp {
+  // private fields
+}
+pub fn SecondDerivativeOp::add(Self, TripleBandLinearOp) -> TripleBandLinearOp
+pub fn SecondDerivativeOp::add_diagonal(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn SecondDerivativeOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn SecondDerivativeOp::axpyb(Self, @linear_algebra.QlArray, TripleBandLinearOp, TripleBandLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn SecondDerivativeOp::mult(Self, @linear_algebra.QlArray) -> TripleBandLinearOp
+pub fn SecondDerivativeOp::multR(Self, @linear_algebra.QlArray) -> TripleBandLinearOp raise @base.QlError
+pub fn SecondDerivativeOp::new(Int32, &FdmMesher) -> Self raise @base.QlError
+pub fn SecondDerivativeOp::solve_splitting(Self, @linear_algebra.QlArray, Double, b? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn SecondDerivativeOp::swap(Self, Self) -> Unit
+pub fn SecondDerivativeOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for SecondDerivativeOp
 
 pub struct SecondOrderMixedDerivativeOp {
   // private fields

@@ -29,6 +29,15 @@ pub fn CraigSneydScheme::new(Double, Double, &@grid.FdmLinearOpComposite, bc_set
 pub fn CraigSneydScheme::set_step(Self, Double) -> Unit
 pub fn CraigSneydScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
 
+pub struct CrankNicolsonScheme {
+  // private fields
+}
+pub fn CrankNicolsonScheme::new(Double, &@grid.FdmLinearOpComposite, bc_set? : Array[&@grid.FdmBoundaryCondition], rel_tol? : Double, solver_type? : SolverType) -> Self
+pub fn CrankNicolsonScheme::number_of_iterations(Self) -> Int32
+pub fn CrankNicolsonScheme::set_step(Self, Double) -> Unit
+pub fn CrankNicolsonScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub impl TrapezoidalScheme for CrankNicolsonScheme
+
 pub struct DouglasScheme {
   // private fields
 }

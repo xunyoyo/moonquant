@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct OptionletVolatilityStructureBase {
+  volatility_base_ : @volatility.VolatilityTermStructureBase
+}
+pub fn OptionletVolatilityStructureBase::new(business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn OptionletVolatilityStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+pub fn OptionletVolatilityStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn OptionletVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait OptionletVolatilityStructure : @volatility.VolatilityTermStructure {
+  fn optionlet_base(Self) -> OptionletVolatilityStructureBase
+  fn base(Self) -> @curvebase.TermStructureBase = _
+  fn volatility_base(Self) -> @volatility.VolatilityTermStructureBase = _
+  fn volatility_impl_time(Self, Double, Double) -> Double raise @base.QlError
+  fn smile_section_impl_time(Self, Double) -> &@volatility.SmileSection raise @base.QlError
+  fn volatility_impl_date(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn smile_section_impl_date(Self, @time.Date) -> &@volatility.SmileSection raise @base.QlError = _
+  fn volatility_type(Self) -> @volatility.VolatilityType = _
+  fn displacement(Self) -> Double = _
+  fn volatility_period(Self, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_date(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_period(Self, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_date(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn smile_section_period(Self, @time.Period, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_date(Self, @time.Date, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_time(Self, Double, extrapolate? : Bool) -> &@volatility.SmileSection raise @base.QlError = _
+}

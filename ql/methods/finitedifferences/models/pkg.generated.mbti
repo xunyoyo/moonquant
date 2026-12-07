@@ -140,6 +140,28 @@ pub fn FdmSnapshotCondition::get_time(Self) -> Double
 pub fn FdmSnapshotCondition::get_values(Self) -> @linear_algebra.QlArray
 pub fn FdmSnapshotCondition::new(Double) -> Self
 
+pub struct FdmSolverDesc {
+  mesher : &@grid.FdmMesher
+  bc_set : Array[&@grid.FdmBoundaryCondition]
+  condition : FdmStepConditionComposite
+  calculator : &FdmInnerValueCalculator
+  maturity : Double
+  time_steps : Int32
+  damping_steps : Int32
+}
+pub fn FdmSolverDesc::new(&@grid.FdmMesher, Array[&@grid.FdmBoundaryCondition], FdmStepConditionComposite, &FdmInnerValueCalculator, Double, Int32, Int32) -> Self
+
+pub struct FdmStepConditionComposite {
+  // private fields
+}
+pub fn FdmStepConditionComposite::applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn FdmStepConditionComposite::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmStepConditionComposite::conditions(Self) -> Array[@legacy.StepCondition[@linear_algebra.QlArray]]
+pub fn FdmStepConditionComposite::joinConditions(FdmSnapshotCondition, Self) -> Self
+pub fn FdmStepConditionComposite::new(ArrayView[Array[Double]], Array[@legacy.StepCondition[@linear_algebra.QlArray]]) -> Self
+pub fn FdmStepConditionComposite::stoppingTimes(Self) -> Array[Double]
+pub fn FdmStepConditionComposite::vanillaComposite(ArrayView[&@core.Dividend], &@valuation.Exercise, &@grid.FdmMesher, &FdmInnerValueCalculator, @time.Date, @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct FdmZeroInnerValue {
 }
 pub fn FdmZeroInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double
@@ -148,6 +170,7 @@ pub fn FdmZeroInnerValue::new() -> Self
 pub impl FdmInnerValueCalculator for FdmZeroInnerValue
 
 // Type aliases
+pub type Conditions = Array[@legacy.StepCondition[@linear_algebra.QlArray]]
 
 // Traits
 pub(open) trait FdmInnerValueCalculator {

@@ -2,7 +2,6 @@
 package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 
 import {
-  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
@@ -28,12 +27,27 @@ pub fn EscrowedDividendAdjustment::dividend_yield(Self) -> @observe.Handle[&@yie
 pub fn EscrowedDividendAdjustment::new(ArrayView[&@core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
 pub fn EscrowedDividendAdjustment::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 
+pub struct FdmAmericanStepCondition {
+  // private fields
+}
+pub fn FdmAmericanStepCondition::applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn FdmAmericanStepCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmAmericanStepCondition::new(&@grid.FdmMesher, &FdmInnerValueCalculator, exercise_start? : Double) -> Self
+
 pub struct FdmArithmeticAverageCondition {
   // private fields
 }
-pub fn FdmArithmeticAverageCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @base.QlError
+pub fn FdmArithmeticAverageCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmArithmeticAverageCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
-pub fn FdmArithmeticAverageCondition::new(ArrayView[Double], Double, UInt32, &@grid.FdmMesher, Int32) -> Self raise @base.QlError
+pub fn FdmArithmeticAverageCondition::new(ArrayView[Double], Double, UInt32, &@grid.FdmMesher, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmBermudanStepCondition {
+  // private fields
+}
+pub fn FdmBermudanStepCondition::applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn FdmBermudanStepCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmBermudanStepCondition::exerciseTimes(Self) -> Array[Double]
+pub fn FdmBermudanStepCondition::new(ArrayView[@time.Date], @time.Date, @time.DayCounter, &@grid.FdmMesher, &FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 
 pub struct FdmCellAveragingInnerValue {
   // private fields
@@ -46,12 +60,20 @@ pub impl FdmInnerValueCalculator for FdmCellAveragingInnerValue
 pub struct FdmDividendHandler {
   // private fields
 }
-pub fn FdmDividendHandler::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @base.QlError
+pub fn FdmDividendHandler::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmDividendHandler::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
 pub fn FdmDividendHandler::dividend_dates(Self) -> Array[@time.Date]
 pub fn FdmDividendHandler::dividend_times(Self) -> Array[Double]
 pub fn FdmDividendHandler::dividends(Self) -> Array[Double]
-pub fn FdmDividendHandler::new(ArrayView[&@core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @base.QlError
+pub fn FdmDividendHandler::new(ArrayView[&@core.Dividend], &@grid.FdmMesher, @time.Date, @time.DayCounter, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmEscrowedLogInnerValueCalculator {
+  // private fields
+}
+pub fn FdmEscrowedLogInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &FdmInnerValueCalculator) -> Double raise
+pub fn FdmEscrowedLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmEscrowedLogInnerValueCalculator::new(EscrowedDividendAdjustment, &@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
+pub impl FdmInnerValueCalculator for FdmEscrowedLogInnerValueCalculator
 
 pub struct FdmLogBasketInnerValue {
   // private fields
@@ -82,10 +104,32 @@ pub fn FdmQuantoHelper::exch_rate_atm_level(Self) -> Double
 pub fn FdmQuantoHelper::f_ts(Self) -> &@yield.YieldTermStructure
 pub fn FdmQuantoHelper::fx_vol_ts(Self) -> &@equityfx.BlackVolTermStructure
 pub fn FdmQuantoHelper::new(&@yield.YieldTermStructure, &@yield.YieldTermStructure, &@equityfx.BlackVolTermStructure, Double, Double) -> Self
-pub fn FdmQuantoHelper::quanto_adjustment(Self, Double, Double, Double) -> Double raise @base.QlError
-pub fn FdmQuantoHelper::quanto_adjustment_array(Self, @linear_algebra.QlArray, Double, Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn FdmQuantoHelper::quanto_adjustment(Self, Double, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmQuantoHelper::quanto_adjustment_array(Self, @linear_algebra.QlArray, Double, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmQuantoHelper::r_ts(Self) -> &@yield.YieldTermStructure
 pub impl @observe.Observable for FdmQuantoHelper
+
+pub struct FdmShoutLogInnerValueCalculator {
+  // private fields
+}
+pub fn FdmShoutLogInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &FdmInnerValueCalculator) -> Double raise
+pub fn FdmShoutLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmShoutLogInnerValueCalculator::new(@observe.Handle[&@equityfx.BlackVolTermStructure], EscrowedDividendAdjustment, Double, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, &@grid.FdmMesher, Int32) -> Self
+pub impl FdmInnerValueCalculator for FdmShoutLogInnerValueCalculator
+
+pub struct FdmSimpleStorageCondition {
+  // private fields
+}
+pub fn FdmSimpleStorageCondition::applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn FdmSimpleStorageCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmSimpleStorageCondition::new(Array[Double], &@grid.FdmMesher, &FdmInnerValueCalculator, Double) -> Self
+
+pub struct FdmSimpleSwingCondition {
+  // private fields
+}
+pub fn FdmSimpleSwingCondition::applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn FdmSimpleSwingCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
+pub fn FdmSimpleSwingCondition::new(Array[Double], &@grid.FdmMesher, &FdmInnerValueCalculator, Int32, min_exercises? : Int32) -> Self
 
 pub struct FdmSnapshotCondition {
   // private fields

@@ -3,11 +3,13 @@ package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 
 import {
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -26,6 +28,17 @@ pub fn EscrowedDividendAdjustment::dividend_adjustment(Self, Double) -> Double r
 pub fn EscrowedDividendAdjustment::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 pub fn EscrowedDividendAdjustment::new(ArrayView[&@core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
 pub fn EscrowedDividendAdjustment::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+
+pub struct FdmAffineModelTermStructure {
+  // private fields
+}
+pub fn FdmAffineModelTermStructure::discount_impl(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmAffineModelTermStructure::max_date(Self) -> @time.Date
+pub fn FdmAffineModelTermStructure::new(@linear_algebra.QlArray, @time.Calendar, @time.DayCounter, @time.Date, @time.Date, &@xunyoyo/moonquant/ql/models.AffineModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmAffineModelTermStructure::set_variable(Self, @linear_algebra.QlArray) -> Unit
+pub impl @curvebase.TermStructure for FdmAffineModelTermStructure
+pub impl @observe.Observable for FdmAffineModelTermStructure
+pub impl @yield.YieldTermStructure for FdmAffineModelTermStructure
 
 pub struct FdmAmericanStepCondition {
   // private fields
@@ -48,6 +61,17 @@ pub fn FdmBermudanStepCondition::applyTo(Self, @linear_algebra.QlArray, Double) 
 pub fn FdmBermudanStepCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
 pub fn FdmBermudanStepCondition::exerciseTimes(Self) -> Array[Double]
 pub fn FdmBermudanStepCondition::new(ArrayView[@time.Date], @time.Date, @time.DayCounter, &@grid.FdmMesher, &FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmBlackScholesMultiStrikeMesher {
+  // private fields
+}
+pub fn FdmBlackScholesMultiStrikeMesher::dminus(Self, Int32) -> Double
+pub fn FdmBlackScholesMultiStrikeMesher::dplus(Self, Int32) -> Double
+pub fn FdmBlackScholesMultiStrikeMesher::location(Self, Int32) -> Double
+pub fn FdmBlackScholesMultiStrikeMesher::locations(Self) -> Array[Double]
+pub fn[P : FdmBlackScholesProcess] FdmBlackScholesMultiStrikeMesher::new(Int32, P, Double, Array[Double], eps? : Double, scale_factor? : Double, c_point? : (Double, Double)) -> Self raise
+pub fn FdmBlackScholesMultiStrikeMesher::size(Self) -> Int32
+pub impl @grid.Fdm1dMesher for FdmBlackScholesMultiStrikeMesher
 
 pub struct FdmCellAveragingInnerValue {
   // private fields
@@ -173,6 +197,18 @@ pub impl FdmInnerValueCalculator for FdmZeroInnerValue
 pub type Conditions = Array[@legacy.StepCondition[@linear_algebra.QlArray]]
 
 // Traits
+pub(open) trait FdmBlackScholesProcess {
+  fn x0(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+  fn dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+  fn risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+  fn black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+}
+pub impl FdmBlackScholesProcess for @equity.BlackProcess
+pub impl FdmBlackScholesProcess for @equity.BlackScholesMertonProcess
+pub impl FdmBlackScholesProcess for @equity.BlackScholesProcess
+pub impl FdmBlackScholesProcess for @equity.GarmanKohlagenProcess
+pub impl FdmBlackScholesProcess for @equity.GeneralizedBlackScholesProcess
+
 pub(open) trait FdmInnerValueCalculator {
   fn innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
   fn avgInnerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise

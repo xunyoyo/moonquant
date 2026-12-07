@@ -80,6 +80,24 @@ pub fn BlackVolTermStructureBase::volatility_base(Self) -> @volatility.Volatilit
 pub fn BlackVolTermStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn BlackVolTermStructureBase::with_settlement_days(Int32, @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
 
+pub struct BlackVolatilitySurfaceDelta {
+  // private fields
+}
+pub fn BlackVolatilitySurfaceDelta::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BlackVolatilitySurfaceDelta::atm_level(Self, Double) -> Double raise @base.QlError
+pub fn BlackVolatilitySurfaceDelta::blackVolSmile(Self, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn BlackVolatilitySurfaceDelta::black_vol_smile_date(Self, @time.Date) -> &@volatility.SmileSection raise @base.QlError
+pub fn BlackVolatilitySurfaceDelta::dates(Self) -> Array[@time.Date]
+pub fn BlackVolatilitySurfaceDelta::max_date(Self) -> @time.Date
+pub fn BlackVolatilitySurfaceDelta::max_strike(Self) -> Double
+pub fn BlackVolatilitySurfaceDelta::min_strike(Self) -> Double
+pub fn BlackVolatilitySurfaceDelta::new(@time.Date, Array[@time.Date], Array[Double], Array[Double], Bool, @linear_algebra.Matrix, @time.DayCounter, @time.Calendar, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], delta_type? : @quotes.DeltaType, atm_type? : @quotes.AtmType, atm_delta_type? : @quotes.DeltaType, interpolation_method? : SmileInterpolationMethod, flat_strike_extrapolation? : Bool, time_extrapolation_type? : Type, switch_tenor? : @time.Period, long_term_delta_type? : @quotes.DeltaType, long_term_atm_type? : @quotes.AtmType, long_term_atm_delta_type? : @quotes.DeltaType) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for BlackVolatilitySurfaceDelta
+pub impl @observe.Observable for BlackVolatilitySurfaceDelta
+pub impl @volatility.VolatilityTermStructure for BlackVolatilitySurfaceDelta
+pub impl BlackVolTermStructure for BlackVolatilitySurfaceDelta
+pub impl BlackVolatilityTermStructure for BlackVolatilitySurfaceDelta
+
 pub struct FixedLocalVolSurface {
   // private fields
 }
@@ -168,6 +186,14 @@ pub impl @observe.Observable for NoExceptLocalVolSurface
 pub impl @volatility.VolatilityTermStructure for NoExceptLocalVolSurface
 pub impl LocalVolTermStructure for NoExceptLocalVolSurface
 
+#derive(Eq)
+pub(all) enum SmileInterpolationMethod {
+  Linear
+  NaturalCubic
+  FinancialCubic
+  CubicSpline
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {
   FlatVolatility
@@ -190,7 +216,7 @@ pub(open) trait BlackVolTermStructure : @volatility.VolatilityTermStructure {
   fn black_variance_impl(Self, Double, Double) -> Double raise @base.QlError = _
   fn black_vol_impl(Self, Double, Double) -> Double raise @base.QlError = _
   fn smile_section_impl(Self, Double) -> &@volatility.SmileSection raise @base.QlError = _
-  fn atm_level(Self, Double) -> Double = _
+  fn atm_level(Self, Double) -> Double raise @base.QlError = _
   fn black_vol(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn black_vol_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn black_variance(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _

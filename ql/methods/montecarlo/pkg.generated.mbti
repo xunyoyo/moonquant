@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/methods/montecarlo"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ExerciseStrategy[State] {
+  // private fields
+}
+pub fn[State] ExerciseStrategy::clone(Self[State]) -> Self[State]
+pub fn[State] ExerciseStrategy::exercise(Self[State], State) -> Bool raise
+pub fn[State] ExerciseStrategy::exercise_times(Self[State]) -> Array[Double]
+pub fn[State] ExerciseStrategy::new(exercise_times~ : () -> Array[Double], relevant_times~ : () -> Array[Double], reset~ : () -> Unit, exercise~ : (State) -> Bool raise, next_step~ : (State) -> Unit, clone~ : () -> Self[State]) -> Self[State]
+pub fn[State] ExerciseStrategy::next_step(Self[State], State) -> Unit
+pub fn[State] ExerciseStrategy::relevant_times(Self[State]) -> Array[Double]
+pub fn[State] ExerciseStrategy::reset(Self[State]) -> Unit
+
+pub struct LsmBasisSystem(Unit)
+pub fn LsmBasisSystem::multi_path_basis_system(Int32, Int32, PolynomialType) -> Array[(@linear_algebra.QlArray) -> Double raise] raise @base.QlError
+pub fn LsmBasisSystem::new() -> Self
+pub fn LsmBasisSystem::path_basis_system(Int32, PolynomialType) -> Array[(Double) -> Double raise] raise @base.QlError
+
+pub struct NodeData {
+  mut exercise_value : Double
+  mut cumulated_cash_flows : Double
+  mut values : Array[Double]
+  mut control_value : Double
+  mut is_valid : Bool
+}
+pub fn NodeData::new(Double, Double, Array[Double], Double, Bool) -> Self
+pub fn NodeData::set_control_value(Self, Double) -> Unit
+pub fn NodeData::set_cumulated_cash_flows(Self, Double) -> Unit
+pub fn NodeData::set_exercise_value(Self, Double) -> Unit
+pub fn NodeData::set_is_valid(Self, Bool) -> Unit
+pub fn NodeData::set_values(Self, Array[Double]) -> Unit
+
+pub struct Path {
+  // private fields
+}
+pub fn Path::at(Self, Int32) -> Double raise @base.QlError
+pub fn Path::back(Self) -> Double
+pub fn Path::begin(Self) -> Iter[Double]
+pub fn Path::empty(Self) -> Bool
+pub fn Path::end(Self) -> Iter[Double]
+pub fn Path::front(Self) -> Double
+#alias("_[_]")
+pub fn Path::get(Self, Int32) -> Double
+pub fn Path::length(Self) -> Int32
+pub fn Path::new(@lattice.TimeGrid, values? : @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn Path::rbegin(Self) -> Iter[Double]
+pub fn Path::rend(Self) -> Iter[Double]
+#alias("_[_]=_")
+pub fn Path::set(Self, Int32, Double) -> Unit
+pub fn Path::set_at(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn Path::set_back(Self, Double) -> Unit
+pub fn Path::set_front(Self, Double) -> Unit
+pub fn Path::set_value(Self, Int32, Double) -> Unit
+pub fn Path::time(Self, Int32) -> Double
+pub fn Path::time_grid(Self) -> @lattice.TimeGrid
+pub fn Path::value(Self, Int32) -> Double
+
+pub struct PathPricer[PathType] {
+  price : (PathType) -> Double raise
+}
+pub fn[PathType] PathPricer::call(Self[PathType], PathType) -> Double raise
+pub fn[PathType] PathPricer::new((PathType) -> Double raise) -> Self[PathType]
+
+pub struct PathPricerWithValue[PathType, ValueType] {
+  price : (PathType) -> ValueType raise
+}
+pub fn[PathType, ValueType] PathPricerWithValue::call(Self[PathType, ValueType], PathType) -> ValueType raise
+pub fn[PathType, ValueType] PathPricerWithValue::new((PathType) -> ValueType raise) -> Self[PathType, ValueType]
+
+pub(all) enum PolynomialType {
+  Monomial
+  Laguerre
+  Hermite
+  Hyperbolic
+  Legendre
+  Chebyshev
+  Chebyshev2nd
+}
+
+// Type aliases
+
+// Traits

@@ -100,6 +100,13 @@ pub impl BlackVolTermStructure for BlackConstantVol with fn black_vol_base(self)
 }
 
 ///|
+pub impl BlackVolTermStructure for BlackConstantVol with fn as_black_constant_vol(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl BlackVolatilityTermStructure for BlackConstantVol
 
 ///|

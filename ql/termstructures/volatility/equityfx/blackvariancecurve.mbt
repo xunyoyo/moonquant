@@ -98,6 +98,13 @@ pub impl BlackVolTermStructure for BlackVarianceCurve with fn black_vol_base(
 }
 
 ///|
+pub impl BlackVolTermStructure for BlackVarianceCurve with fn as_black_variance_curve(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @observe.Observable for BlackVarianceCurve with fn node(self) {
   self.base_.volatility_base().term_structure().node
 }

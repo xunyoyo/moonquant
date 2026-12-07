@@ -3,6 +3,8 @@ package "xunyoyo/moonquant/ql/pricingengines/framework"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -25,6 +27,33 @@ pub fn[Model, Arguments, Results : @valuation.PricingEngineResults] GenericModel
 pub fn[Model, Arguments, Results] GenericModelEngine::update(Self[Model, Arguments, Results]) -> Unit
 pub impl[Model, Arguments, Results] @observe.Observable for GenericModelEngine[Model, Arguments, Results]
 
+pub struct LatticeShortRateModelEngineBase[Arguments, Results] {
+  // private fields
+}
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::generic_engine(Self[Arguments, Results]) -> GenericModelEngine[&@models.ShortRateModel, Arguments, Results]
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::lattice(Self[Arguments, Results]) -> &@lattice.Lattice? raise
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::rebuild_lattice(Self[Arguments, Results]) -> Unit raise
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::set_lattice(Self[Arguments, Results], &@lattice.Lattice?) -> Unit
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::set_time_grid(Self[Arguments, Results], @lattice.TimeGrid) -> Unit
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::set_time_steps(Self[Arguments, Results], Int32) -> Unit
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::time_grid(Self[Arguments, Results]) -> @lattice.TimeGrid
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::time_steps(Self[Arguments, Results]) -> Int32
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::update(Self[Arguments, Results]) -> Unit raise
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_handle_and_steps(Arguments, Results, @observe.Handle[&@models.ShortRateModel], Int32) -> Self[Arguments, Results] raise @base.QlError
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_model_and_steps(Arguments, Results, &@models.ShortRateModel, Int32) -> Self[Arguments, Results] raise @base.QlError
+pub fn[Arguments, Results] LatticeShortRateModelEngineBase::with_model_and_time_grid(Arguments, Results, &@models.ShortRateModel, @lattice.TimeGrid) -> Self[Arguments, Results] raise
+
 // Type aliases
 
 // Traits
+pub(open) trait LatticeShortRateModelEngine : @valuation.AbstractPricingEngine {
+  fn time_grid(Self) -> @lattice.TimeGrid
+  fn set_time_grid(Self, @lattice.TimeGrid) -> Unit
+  fn time_steps(Self) -> Int32
+  fn set_time_steps(Self, Int32) -> Unit
+  fn lattice(Self) -> &@lattice.Lattice? raise
+  fn set_lattice(Self, &@lattice.Lattice?) -> Unit
+  fn model(Self) -> @observe.Handle[&@models.ShortRateModel]
+  fn rebuild_lattice(Self) -> Unit raise
+  fn update(Self) -> Unit raise = _
+}

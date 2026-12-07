@@ -6,10 +6,14 @@ import {
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn black_scholes_theta(@equity.GeneralizedBlackScholesProcess, Double, Double, Double) -> Double raise @base.QlError
+
+pub fn default_theta_per_day(Double) -> Double
 
 // Errors
 

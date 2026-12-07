@@ -139,6 +139,7 @@ pub impl InstrumentEngineResults for InstrumentResults with fn instrument_result
 pub struct EngineBinding {
   priv engine : &AbstractPricingEngine
   priv run : (InstrumentBase) -> Unit raise
+  priv prepare : () -> (() -> Double raise) raise
 }
 
 ///|
@@ -164,5 +165,29 @@ pub fn[
     instrument.set_results(InstrumentEngineResults::instrument_results(results))
     fetch(results)
   }
-  { engine, run, }
+  // The result-family bound guarantees InstrumentEngineResults at compile time,
+  // corresponding to the C++ dynamic_cast in impliedvolatility.cpp (K0035).
+  let prepare = fn() raise {
+    let arguments = core.get_arguments()
+    setup(arguments)
+    PricingEngineArguments::validate(arguments)
+    fn() raise {
+      engine.calculate()
+      let results = core.get_results()
+      let value = InstrumentEngineResults::instrument_results(results).value
+      match value {
+        Some(value) => value
+        None => @base.ql_fail("pricing engine does not supply needed results")
+      }
+    }
+  }
+  { engine, run, prepare, }
+}
+
+///|
+/// Prepare arguments once and return a closure that recalculates the engine price.
+pub fn EngineBinding::price_function(
+  self : EngineBinding,
+) -> (() -> Double raise) raise {
+  (self.prepare)()
 }

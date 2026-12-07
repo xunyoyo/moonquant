@@ -52,6 +52,7 @@ pub struct EngineBinding {
   // private fields
 }
 pub fn[A : PricingEngineArguments, R : PricingEngineResults + InstrumentEngineResults] EngineBinding::new(&AbstractPricingEngine, GenericEngine[A, R], (A) -> Unit raise, (R) -> Unit raise) -> Self
+pub fn EngineBinding::price_function(Self) -> (() -> Double raise) raise
 
 pub struct EuropeanExercise {
   // private fields

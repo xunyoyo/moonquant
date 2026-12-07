@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/core"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CoxIngersollRossProcess {
+  base : @processes.StochasticProcess1DBase
+  x0 : Double
+  speed : Double
+  level : Double
+  volatility : Double
+}
+pub fn CoxIngersollRossProcess::level(Self) -> Double
+pub fn CoxIngersollRossProcess::new(Double, Double, x0? : Double, level? : Double) -> Self raise @base.QlError
+pub fn CoxIngersollRossProcess::speed(Self) -> Double
+pub fn CoxIngersollRossProcess::volatility(Self) -> Double
+pub fn CoxIngersollRossProcess::x0(Self) -> Double
+pub impl @observe.Observable for CoxIngersollRossProcess
+pub impl @processes.StochasticProcess1D for CoxIngersollRossProcess
+
+pub struct EndEulerDiscretization(Unit)
+pub fn EndEulerDiscretization::new() -> Self
+pub impl @processes.StochasticProcess1DDiscretization for EndEulerDiscretization
+pub impl @processes.StochasticProcessDiscretization for EndEulerDiscretization
+
+pub struct EulerDiscretization(Unit)
+pub fn EulerDiscretization::new() -> Self
+pub impl @processes.StochasticProcess1DDiscretization for EulerDiscretization
+pub impl @processes.StochasticProcessDiscretization for EulerDiscretization
+
+pub struct OrnsteinUhlenbeckProcess {
+  base : @processes.StochasticProcess1DBase
+  x0 : Double
+  speed : Double
+  level : Double
+  volatility : Double
+}
+pub fn OrnsteinUhlenbeckProcess::level(Self) -> Double
+pub fn OrnsteinUhlenbeckProcess::new(Double, Double, x0? : Double, level? : Double) -> Self raise @base.QlError
+pub fn OrnsteinUhlenbeckProcess::speed(Self) -> Double
+pub fn OrnsteinUhlenbeckProcess::volatility(Self) -> Double
+pub fn OrnsteinUhlenbeckProcess::x0(Self) -> Double
+pub impl @observe.Observable for OrnsteinUhlenbeckProcess
+pub impl @processes.StochasticProcess1D for OrnsteinUhlenbeckProcess
+
+// Type aliases
+
+// Traits

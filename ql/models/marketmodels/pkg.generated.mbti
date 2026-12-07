@@ -1,0 +1,169 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn checkCompatibility(EvolutionDescription, ArrayView[Int32]) -> Unit raise @base.QlError
+
+pub fn checkIncreasingTimes(ArrayView[Double]) -> Unit raise @base.QlError
+
+pub fn checkIncreasingTimesAndCalculateTaus(ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+
+pub fn constantMaturityFromDiscountRatios(Int32, Int32, ArrayView[Double], ArrayView[Double], Array[Double], Array[Double]) -> Unit raise @base.QlError
+
+pub fn coterminalFromDiscountRatios(Int32, ArrayView[Double], ArrayView[Double], Array[Double], Array[Double]) -> Unit raise @base.QlError
+
+pub fn forwardsFromDiscountRatios(Int32, ArrayView[Double], ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+
+pub fn historicalRatesAnalysis(@statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]], Array[@time.Date], Array[String], @time.Date, @time.Date, @time.Period, ArrayView[&@indexes.InterestRateIndex]) -> Unit raise @base.QlError
+
+pub fn isInMoneyMarketMeasure(EvolutionDescription, ArrayView[Int32]) -> Bool raise @base.QlError
+
+pub fn isInMoneyMarketPlusMeasure(EvolutionDescription, ArrayView[Int32], offset? : Int32) -> Bool raise @base.QlError
+
+pub fn isInSubset(ArrayView[Double], ArrayView[Double]) -> Array[Bool] raise @base.QlError
+
+pub fn isInTerminalMeasure(EvolutionDescription, ArrayView[Int32]) -> Bool
+
+pub fn mergeTimes(ArrayView[Array[Double]], Array[Double], Array[Array[Bool]]) -> Unit
+
+pub fn moneyMarketMeasure(EvolutionDescription) -> Array[Int32] raise @base.QlError
+
+pub fn moneyMarketPlusMeasure(EvolutionDescription, offset? : Int32) -> Array[Int32] raise @base.QlError
+
+pub fn terminalMeasure(EvolutionDescription) -> Array[Int32]
+
+// Errors
+
+// Types and methods
+pub(all) struct CashFlow {
+  time_index : Int32
+  amount : Double
+}
+pub fn CashFlow::amount(Self) -> Double
+pub fn CashFlow::new(Int32, Double) -> Self
+pub fn CashFlow::time_index(Self) -> Int32
+
+pub struct CurveStateBase {
+  number_of_rates : Int32
+  rate_times : Array[Double]
+  rate_taus : Array[Double]
+}
+pub fn CurveStateBase::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn CurveStateBase::number_of_rates(Self) -> Int32
+pub fn CurveStateBase::rate_taus(Self) -> Array[Double]
+pub fn CurveStateBase::rate_times(Self) -> Array[Double]
+pub fn CurveStateBase::swap_rate(Self, &CurveState, Int32, Int32) -> Double raise @base.QlError
+
+pub struct EvolutionDescription {
+  number_of_rates : Int32
+  rate_times : Array[Double]
+  evolution_times : Array[Double]
+  relevance_rates : Array[(Int32, Int32)]
+  rate_taus : Array[Double]
+  first_alive_rate : Array[Int32]
+}
+pub fn EvolutionDescription::default() -> Self
+pub fn EvolutionDescription::evolution_times(Self) -> Array[Double]
+pub fn EvolutionDescription::first_alive_rate(Self) -> Array[Int32]
+pub fn EvolutionDescription::new(ArrayView[Double], evolution_times? : ArrayView[Double], relevance_rates? : ArrayView[(Int32, Int32)]) -> Self raise @base.QlError
+pub fn EvolutionDescription::number_of_rates(Self) -> Int32
+pub fn EvolutionDescription::number_of_steps(Self) -> Int32
+pub fn EvolutionDescription::rate_taus(Self) -> Array[Double]
+pub fn EvolutionDescription::rate_times(Self) -> Array[Double]
+pub fn EvolutionDescription::relevance_rates(Self) -> Array[(Int32, Int32)]
+
+pub struct HistoricalRatesAnalysis {
+  stats : @statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+  skipped_dates : Array[@time.Date]
+  skipped_dates_error_message : Array[String]
+}
+pub fn HistoricalRatesAnalysis::new(@statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]], @time.Date, @time.Date, @time.Period, ArrayView[&@indexes.InterestRateIndex]) -> Self raise @base.QlError
+pub fn HistoricalRatesAnalysis::skipped_dates(Self) -> Array[@time.Date]
+pub fn HistoricalRatesAnalysis::skipped_dates_error_message(Self) -> Array[String]
+pub fn HistoricalRatesAnalysis::stats(Self) -> @statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+
+pub(all) struct PathwiseCashFlow {
+  time_index : Int32
+  amount : Array[Double]
+}
+pub fn PathwiseCashFlow::new(Int32, Array[Double]) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait BrownianGenerator {
+  fn next_step(Self, Array[Double]) -> Double raise
+  fn next_path(Self) -> Double raise
+  fn number_of_factors(Self) -> Int32
+  fn number_of_steps(Self) -> Int32
+}
+
+pub(open) trait BrownianGeneratorFactory {
+  fn create(Self, Int32, Int32) -> &BrownianGenerator raise
+}
+
+pub(open) trait CurveState {
+  fn base(Self) -> CurveStateBase
+  fn discount_ratio(Self, Int32, Int32) -> Double raise @base.QlError
+  fn forward_rate(Self, Int32) -> Double raise @base.QlError
+  fn coterminal_swap_annuity(Self, Int32, Int32) -> Double raise @base.QlError
+  fn coterminal_swap_rate(Self, Int32) -> Double raise @base.QlError
+  fn cm_swap_annuity(Self, Int32, Int32, Int32) -> Double raise @base.QlError
+  fn cm_swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+  fn forward_rates(Self) -> Array[Double]
+  fn coterminal_swap_rates(Self) -> Array[Double]
+  fn cm_swap_rates(Self, Int32) -> Array[Double]
+  fn clone(Self) -> &CurveState
+  fn number_of_rates(Self) -> Int32 = _
+  fn rate_times(Self) -> Array[Double] = _
+  fn rate_taus(Self) -> Array[Double] = _
+  fn swap_rate(Self, Int32, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait MarketModelEvolver {
+  fn numeraires(Self) -> Array[Int32]
+  fn start_new_path(Self) -> Double raise
+  fn advance_step(Self) -> Double raise
+  fn current_step(Self) -> Int32
+  fn current_state(Self) -> &CurveState
+  fn set_initial_state(Self, &CurveState) -> Unit raise
+}
+
+pub(open) trait MarketModelMultiProduct {
+  fn suggested_numeraires(Self) -> Array[Int32]
+  fn evolution(Self) -> EvolutionDescription
+  fn possible_cash_flow_times(Self) -> Array[Double]
+  fn number_of_products(Self) -> Int32
+  fn max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+  fn reset(Self) -> Unit
+  fn next_time_step(Self, &CurveState, Array[Int32], Array[Array[CashFlow]]) -> Bool raise
+  fn clone(Self) -> &MarketModelMultiProduct
+}
+
+pub(open) trait MarketModelPathwiseMultiProduct {
+  fn suggested_numeraires(Self) -> Array[Int32]
+  fn evolution(Self) -> EvolutionDescription
+  fn possible_cash_flow_times(Self) -> Array[Double]
+  fn number_of_products(Self) -> Int32
+  fn max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+  fn already_deflated(Self) -> Bool
+  fn reset(Self) -> Unit
+  fn next_time_step(Self, &CurveState, Array[Int32], Array[Array[PathwiseCashFlow]]) -> Bool raise
+  fn clone(Self) -> &MarketModelPathwiseMultiProduct
+}
+
+pub(open) trait PiecewiseConstantCorrelation {
+  fn times(Self) -> Array[Double]
+  fn rate_times(Self) -> Array[Double]
+  fn correlations(Self) -> Array[@linear_algebra.Matrix]
+  fn number_of_rates(Self) -> Int32
+  fn correlation(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError = _
+}

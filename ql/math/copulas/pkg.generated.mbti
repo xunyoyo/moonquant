@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/copulas"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AliMikhailHaqCopula {
+  // private fields
+}
+pub fn AliMikhailHaqCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn AliMikhailHaqCopula::new(Double) -> Self raise @base.QlError
+
+pub struct ClaytonCopula {
+  // private fields
+}
+pub fn ClaytonCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn ClaytonCopula::new(Double) -> Self raise @base.QlError
+
+pub struct FarlieGumbelMorgensternCopula {
+  // private fields
+}
+pub fn FarlieGumbelMorgensternCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn FarlieGumbelMorgensternCopula::new(Double) -> Self raise @base.QlError
+
+pub struct FrankCopula {
+  // private fields
+}
+pub fn FrankCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn FrankCopula::new(Double) -> Self raise @base.QlError
+
+pub struct GalambosCopula {
+  // private fields
+}
+pub fn GalambosCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn GalambosCopula::new(Double) -> Self raise @base.QlError
+
+pub struct GaussianCopula {
+  // private fields
+}
+pub fn GaussianCopula::call(Self, Double, Double) -> Double raise
+pub fn GaussianCopula::new(Double) -> Self raise @base.QlError
+
+pub struct GumbelCopula {
+  // private fields
+}
+pub fn GumbelCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn GumbelCopula::new(Double) -> Self raise @base.QlError
+
+pub struct HuslerReissCopula {
+  // private fields
+}
+pub fn HuslerReissCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn HuslerReissCopula::new(Double) -> Self raise @base.QlError
+
+pub struct IndependentCopula(Unit)
+pub fn IndependentCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn IndependentCopula::new() -> Self
+
+pub struct MarshallOlkinCopula {
+  // private fields
+}
+pub fn MarshallOlkinCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn MarshallOlkinCopula::new(Double, Double) -> Self raise @base.QlError
+
+pub struct MaxCopula(Unit)
+pub fn MaxCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn MaxCopula::new() -> Self
+
+pub struct MinCopula(Unit)
+pub fn MinCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn MinCopula::new() -> Self
+
+pub struct PlackettCopula {
+  // private fields
+}
+pub fn PlackettCopula::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn PlackettCopula::new(Double) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits

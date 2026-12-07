@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
@@ -87,6 +88,18 @@ pub fn FdmBlackScholesFwdOp::solve_splitting(Self, Int32, @linear_algebra.QlArra
 pub fn FdmBlackScholesFwdOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @grid.FdmLinearOp for FdmBlackScholesFwdOp
 pub impl @grid.FdmLinearOpComposite for FdmBlackScholesFwdOp
+
+pub struct FdmBlackScholesMesher {
+  // private fields
+}
+pub fn FdmBlackScholesMesher::dminus(Self, Int32) -> Double
+pub fn FdmBlackScholesMesher::dplus(Self, Int32) -> Double
+pub fn FdmBlackScholesMesher::location(Self, Int32) -> Double
+pub fn FdmBlackScholesMesher::locations(Self) -> Array[Double]
+pub fn[P : FdmBlackScholesProcess + @processes.StochasticProcess1D] FdmBlackScholesMesher::new(Int32, P, Double, Double, x_min_constraint? : Double, x_max_constraint? : Double, eps? : Double, scale_factor? : Double, c_point? : (Double, Double), dividend_schedule? : ArrayView[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], fdm_quanto_helper? : FdmQuantoHelper?, spot_adjustment? : Double) -> Self raise
+pub fn FdmBlackScholesMesher::processHelper(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], Double) -> @equity.GeneralizedBlackScholesProcess raise
+pub fn FdmBlackScholesMesher::size(Self) -> Int32
+pub impl @grid.Fdm1dMesher for FdmBlackScholesMesher
 
 pub struct FdmBlackScholesMultiStrikeMesher {
   // private fields

@@ -1,0 +1,137 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BlackCalibrationHelperBase {
+  lazy_base : @observe.LazyObjectBase
+  volatility_ : @observe.Handle[&@quotes.Quote]
+  mut market_value_ : Double
+  mut engine_ : &@valuation.AbstractPricingEngine?
+  volatility_type_ : @volatility.VolatilityType
+  shift_ : Double
+  calibration_error_type_ : CalibrationErrorType
+}
+pub fn BlackCalibrationHelperBase::error_type(Self) -> CalibrationErrorType
+pub fn BlackCalibrationHelperBase::lazy_base(Self) -> @observe.LazyObjectBase
+pub fn BlackCalibrationHelperBase::market_value_mut(Self) -> Double
+pub fn BlackCalibrationHelperBase::new(@observe.Handle[&@quotes.Quote], calibration_error_type? : CalibrationErrorType, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub fn BlackCalibrationHelperBase::pricing_engine(Self) -> &@valuation.AbstractPricingEngine?
+pub fn BlackCalibrationHelperBase::set_market_value(Self, Double) -> Unit
+pub fn BlackCalibrationHelperBase::set_pricing_engine(Self, &@valuation.AbstractPricingEngine?) -> Unit
+pub fn BlackCalibrationHelperBase::shift(Self) -> Double
+pub fn BlackCalibrationHelperBase::volatility_handle(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn BlackCalibrationHelperBase::volatility_kind(Self) -> @volatility.VolatilityType
+
+pub(all) enum CalibrationErrorType {
+  RelativePriceError
+  PriceError
+  ImpliedVolError
+}
+
+pub struct ConstantParameter {
+  parameter_ : Parameter
+}
+pub fn ConstantParameter::new(@optimization.Constraint) -> Self raise
+pub fn ConstantParameter::with_value(Double, @optimization.Constraint) -> Self raise
+pub impl ParameterLike for ConstantParameter
+
+pub struct NullParameter {
+  parameter_ : Parameter
+}
+pub fn NullParameter::new() -> Self raise
+pub impl ParameterLike for NullParameter
+
+pub struct NumericalImpl {
+  // private fields
+}
+pub fn NumericalImpl::change(Self, Double) -> Unit raise @base.QlError
+pub fn NumericalImpl::new(@observe.Handle[&@yield.YieldTermStructure]) -> Self
+pub fn NumericalImpl::reset(Self) -> Unit
+pub fn NumericalImpl::set(Self, Double, Double) -> Unit
+pub fn NumericalImpl::term_structure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub impl ParameterImpl for NumericalImpl
+
+pub struct Parameter {
+  // private fields
+}
+pub fn Parameter::call(Self, Double) -> Double raise
+pub fn Parameter::constraint(Self) -> @optimization.Constraint
+pub fn Parameter::implementation(Self) -> &ParameterImpl?
+pub fn Parameter::new() -> Self
+pub fn Parameter::params(Self) -> @linear_algebra.QlArray
+pub fn Parameter::set_param(Self, Int32, Double) -> Unit
+pub fn Parameter::size(Self) -> Int32
+pub fn Parameter::test_params(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError
+pub fn Parameter::value(Self, Double) -> Double raise
+pub fn Parameter::with_implementation(Int32, &ParameterImpl?, @optimization.Constraint) -> Self raise
+pub impl ParameterLike for Parameter
+
+pub struct PiecewiseConstantParameter {
+  parameter_ : Parameter
+}
+pub fn PiecewiseConstantParameter::new(ArrayView[Double], constraint? : @optimization.Constraint) -> Self raise
+pub impl ParameterLike for PiecewiseConstantParameter
+
+pub struct TermStructureFittingParameter {
+  parameter_ : Parameter
+}
+pub fn TermStructureFittingParameter::new(@observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub fn TermStructureFittingParameter::with_implementation(&ParameterImpl) -> Self raise
+pub impl ParameterLike for TermStructureFittingParameter
+
+// Type aliases
+
+// Traits
+pub(open) trait BlackCalibrationHelper : CalibrationHelper + @observe.LazyObjectBehavior {
+  fn calibration_error(Self) -> Double raise = _
+  fn black_helper_base(Self) -> BlackCalibrationHelperBase
+  fn node(Self) -> @observe.Node = _
+  fn base(Self) -> @observe.LazyObjectBase = _
+  fn perform_calculations(Self) -> Unit raise = _
+  fn market_value(Self) -> Double raise = _
+  fn volatility(Self) -> @observe.Handle[&@quotes.Quote] = _
+  fn volatility_type(Self) -> @volatility.VolatilityType = _
+  fn set_pricing_engine(Self, &@valuation.AbstractPricingEngine?) -> Unit = _
+  fn implied_volatility(Self, Double, Double, Int32, Double, Double) -> Double raise = _
+  fn model_value(Self) -> Double raise
+  fn add_times_to(Self, Array[Double]) -> Unit raise
+  fn black_price(Self, Double) -> Double raise
+}
+
+pub(open) trait CalibrationHelper {
+  fn calibration_error(Self) -> Double raise
+}
+
+pub(open) trait ParameterImpl {
+  fn value(Self, @linear_algebra.QlArray, Double) -> Double raise
+  fn set(Self, Double, Double) -> Unit raise @base.QlError = _
+  fn change(Self, Double) -> Unit raise @base.QlError = _
+  fn reset(Self) -> Unit = _
+}
+
+pub(open) trait ParameterLike {
+  fn parameter(Self) -> Parameter
+  fn params(Self) -> @linear_algebra.QlArray = _
+  fn set_param(Self, Int32, Double) -> Unit = _
+  fn test_params(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError = _
+  fn size(Self) -> Int32 = _
+  fn value(Self, Double) -> Double raise = _
+  fn call(Self, Double) -> Double raise = _
+  fn implementation(Self) -> &ParameterImpl? = _
+  fn constraint(Self) -> @optimization.Constraint = _
+}

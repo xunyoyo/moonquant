@@ -13,6 +13,11 @@ pub struct IncrementalStatistics {
   mut central_moment_2_ : Double
   mut central_moment_3_ : Double
   mut central_moment_4_ : Double
+  priv mut weighted_sum_ : Double
+  priv mut weighted_sum_2_ : Double
+  priv mut weighted_sum_3_ : Double
+  priv mut weighted_sum_4_ : Double
+  priv mut weighted_variance_ : Double
   mut min_ : Double
   mut max_ : Double
   mut downside_samples_ : Int32
@@ -29,6 +34,11 @@ pub fn IncrementalStatistics::new() -> Self {
     central_moment_2_: 0.0,
     central_moment_3_: 0.0,
     central_moment_4_: 0.0,
+    weighted_sum_: 0.0,
+    weighted_sum_2_: 0.0,
+    weighted_sum_3_: 0.0,
+    weighted_sum_4_: 0.0,
+    weighted_variance_: 0.0,
     min_: 0.0,
     max_: 0.0,
     downside_samples_: 0,
@@ -81,37 +91,41 @@ pub fn IncrementalStatistics::add(
   if value > self.max_ {
     self.max_ = value
   }
-  let old_weight_sum = self.weight_sum_
+  let total = self.weight_sum_ + weight
   if weight > 0.0 {
-    if old_weight_sum == 0.0 {
-      self.mean_ = value
-    } else {
-      let new_weight_sum = old_weight_sum + weight
-      let delta = value - self.mean_
-      let delta_n = delta * weight / new_weight_sum
-      let delta_n_squared = delta_n * delta_n
-      let second_term = delta * delta_n * old_weight_sum
-      self.central_moment_4_ = self.central_moment_4_ +
-        second_term *
-        delta *
-        delta *
-        (
-          old_weight_sum * old_weight_sum -
-          old_weight_sum * weight +
-          weight * weight
-        ) /
-        (new_weight_sum * new_weight_sum) -
-        4.0 * delta_n * self.central_moment_3_ +
-        6.0 * delta_n_squared * self.central_moment_2_
-      self.central_moment_3_ = self.central_moment_3_ +
-        second_term * delta * (old_weight_sum - weight) / new_weight_sum -
-        3.0 * delta_n * self.central_moment_2_
-      self.central_moment_2_ = self.central_moment_2_ + second_term
-      self.mean_ = self.mean_ + delta_n
-    }
+    self.weighted_sum_ += weight * value
+    self.weighted_sum_2_ += weight * x2
+    self.weighted_sum_3_ += weight * (x2 * value)
+    self.weighted_sum_4_ += weight * (x2 * x2)
+    let mean = self.weighted_sum_ / total
+    let mean2 = mean * mean
+    let moment2 = self.weighted_sum_2_ / total
+    let moment3 = self.weighted_sum_3_ / total
+    let moment4 = self.weighted_sum_4_ / total
+    self.mean_ = mean
+    self.central_moment_3_ = (
+        moment3 - 3.0 * moment2 * mean + 2.0 * mean2 * mean
+      ) *
+      total
+    self.central_moment_4_ = (
+        moment4 -
+        4.0 * moment3 * mean +
+        6.0 * moment2 * mean2 -
+        3.0 * mean2 * mean2
+      ) *
+      total
+  }
+  if self.samples_ > 0 {
+    // Boost's immediate weighted variance starts at the second sample,
+    // including zero-weight samples. A zero preceding weight yields NaN.
+    let previous_weight = total - weight
+    let delta = value - self.weighted_sum_ / total
+    self.weighted_variance_ = self.weighted_variance_ * previous_weight / total +
+      delta * delta * weight / previous_weight
+    self.central_moment_2_ = self.weighted_variance_ * total
   }
   self.samples_ = self.samples_ + 1
-  self.weight_sum_ = old_weight_sum + weight
+  self.weight_sum_ = total
   if value < 0.0 {
     self.downside_samples_ = self.downside_samples_ + 1
     self.downside_weight_sum_ = self.downside_weight_sum_ + weight
@@ -149,6 +163,11 @@ pub fn IncrementalStatistics::reset(self : IncrementalStatistics) -> Unit {
   self.central_moment_2_ = 0.0
   self.central_moment_3_ = 0.0
   self.central_moment_4_ = 0.0
+  self.weighted_sum_ = 0.0
+  self.weighted_sum_2_ = 0.0
+  self.weighted_sum_3_ = 0.0
+  self.weighted_sum_4_ = 0.0
+  self.weighted_variance_ = 0.0
   self.min_ = 0.0
   self.max_ = 0.0
   self.downside_samples_ = 0
@@ -180,7 +199,8 @@ fn IncrementalStatistics::weighted_moment(
     self.downside_weighted_sum_2_ / total
   } else {
     match order {
-      2 => self.central_moment_2_ / total
+      // Boost computes skewness and kurtosis from weighted raw moments.
+      2 => self.weighted_sum_2_ / total - self.mean_ * self.mean_
       3 => self.central_moment_3_ / total
       4 => self.central_moment_4_ / total
       _ => 0.0
@@ -195,7 +215,7 @@ pub fn IncrementalStatistics::variance(
   let n = self.samples()
   @base.ql_require(self.weight_sum() > 0.0, "sampleWeight_= 0, unsufficient")
   @base.ql_require(n > 1, "sample number <= 1, unsufficient")
-  self.weighted_moment(2, false) * n.to_double() / (n.to_double() - 1.0)
+  n.to_double() / (n.to_double() - 1.0) * self.weighted_variance_
 }
 
 ///|

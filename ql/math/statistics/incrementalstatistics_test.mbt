@@ -31,3 +31,88 @@ test "incremental weighted moments agree with stored-sample statistics" {
   assert_eq(incremental.downside_weight_sum(), 3.0)
   assert_eq(incremental.downside_variance(), 12.0)
 }
+
+///|
+test "incremental variance retains NaN from an initial zero weight" {
+  for use_batch in [false, true] {
+    let stats = @statistics.IncrementalStatistics::new()
+    if use_batch {
+      stats.add_sequence([0.0, -1.0, -3.0], weights=[0.0, 1.0, 1.0])
+    } else {
+      stats.add(0.0, weight=0.0)
+      stats.add(-1.0)
+      stats.add(-3.0)
+    }
+    assert_eq(stats.samples(), 3)
+    assert_eq(stats.weight_sum(), 2.0)
+    assert_eq(stats.mean(), -2.0)
+    assert_true(stats.variance().is_nan())
+    assert_true(stats.standard_deviation().is_nan())
+    assert_true(stats.error_estimate().is_nan())
+
+    stats.reset()
+    stats.add_sequence([-1.0, 0.0, -3.0], weights=[1.0, 0.0, 1.0])
+    assert_eq(stats.samples(), 3)
+    assert_eq(stats.variance(), 1.5)
+  }
+}
+
+///|
+test "convergence statistics retain the initial-zero-weight variance" {
+  for use_batch in [false, true] {
+    let stats = @statistics.ConvergenceStatistics::with_doubling_steps(
+      @statistics.IncrementalStatistics::new(),
+    )
+    // The default first checkpoint queries the mean after storing the sample.
+    let first = Ok(stats.add(0.0, weight=0.0)) catch { error => Err(error) }
+    assert_true(first is Err(@base.Requirement(_)))
+    if use_batch {
+      stats.add_sequence([-1.0, -3.0], weights=[1.0, 1.0])
+    } else {
+      stats.add(-1.0)
+      stats.add(-3.0)
+    }
+    assert_eq(stats.samples(), 3)
+    assert_true(stats.variance().is_nan())
+    assert_true(stats.standard_deviation().is_nan())
+    assert_true(stats.error_estimate().is_nan())
+  }
+}
+
+///|
+test "Gaussian statistics pass an initial-zero-weight NaN to normal distributions" {
+  for use_batch in [false, true] {
+    let stats = @statistics.GenericGaussianStatistics::with_statistics(
+      @statistics.IncrementalStatistics::new(),
+    )
+    if use_batch {
+      stats.add_sequence([0.0, -1.0, -3.0], weights=[0.0, 1.0, 1.0])
+    } else {
+      stats.add(0.0, weight=0.0)
+      stats.add(-1.0)
+      stats.add(-3.0)
+    }
+    assert_true(stats.variance().is_nan())
+    assert_true(stats.standard_deviation().is_nan())
+    assert_true(stats.error_estimate().is_nan())
+    let metrics : Array[() -> Double raise] = [
+      () => stats.gaussianPercentile(0.95),
+      () => stats.gaussianTopPercentile(0.95),
+      () => stats.gaussianPotentialUpside(0.95),
+      () => stats.gaussianValueAtRisk(0.95),
+      () => stats.gaussianExpectedShortfall(0.95),
+      () => stats.gaussianShortfall(0.0),
+      () => stats.gaussianAverageShortfall(0.0),
+      () => stats.gaussianRegret(0.0),
+      () => stats.gaussianDownsideVariance(),
+      () => stats.gaussianDownsideDeviation(),
+    ]
+    for metric in metrics {
+      let result = Ok(metric()) catch { error => Err(error) }
+      assert_true(
+        result is Err(@base.Requirement(message)) &&
+        message.has_prefix("sigma must be greater than 0.0"),
+      )
+    }
+  }
+}

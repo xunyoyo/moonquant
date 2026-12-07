@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}

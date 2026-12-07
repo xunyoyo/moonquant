@@ -5,13 +5,33 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
 }
 
 // Values
+pub fn generic_early_exercise_optimization(Array[Array[NodeData]], &ParametricExercise, Array[Array[Double]], @optimization.EndCriteria, &@optimization.OptimizationMethod) -> Double raise
+
+pub fn generic_longstaff_schwartz_regression(Array[Array[NodeData]], Array[Array[Double]]) -> Double raise
 
 // Errors
 
 // Types and methods
+pub struct BrownianBridge {
+  // private fields
+}
+pub fn BrownianBridge::bridge_index(Self) -> Array[Int32]
+pub fn BrownianBridge::left_index(Self) -> Array[Int32]
+pub fn BrownianBridge::left_weight(Self) -> Array[Double]
+pub fn BrownianBridge::new(Int32) -> Self
+pub fn BrownianBridge::right_index(Self) -> Array[Int32]
+pub fn BrownianBridge::right_weight(Self) -> Array[Double]
+pub fn BrownianBridge::size(Self) -> Int32
+pub fn BrownianBridge::std_deviation(Self) -> Array[Double]
+pub fn BrownianBridge::times(Self) -> Array[Double]
+pub fn BrownianBridge::transform(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn BrownianBridge::with_time_grid(@lattice.TimeGrid) -> Self
+pub fn BrownianBridge::with_times(Array[Double]) -> Self
+
 pub struct ExerciseStrategy[State] {
   // private fields
 }
@@ -28,6 +48,21 @@ pub fn LsmBasisSystem::multi_path_basis_system(Int32, Int32, PolynomialType) -> 
 pub fn LsmBasisSystem::new() -> Self
 pub fn LsmBasisSystem::path_basis_system(Int32, PolynomialType) -> Array[(Double) -> Double raise] raise @base.QlError
 
+pub struct MultiPath {
+  // private fields
+}
+pub fn MultiPath::asset_number(Self) -> Int32
+pub fn MultiPath::at(Self, Int32) -> Path raise @base.QlError
+pub fn MultiPath::empty() -> Self
+pub fn MultiPath::from_paths(Array[Path]) -> Self
+#alias("_[_]")
+pub fn MultiPath::get(Self, Int32) -> Path
+pub fn MultiPath::new(Int32, @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn MultiPath::path_size(Self) -> Int32
+#alias("_[_]=_")
+pub fn MultiPath::set(Self, Int32, Path) -> Unit
+pub impl Default for MultiPath
+
 pub struct NodeData {
   mut exercise_value : Double
   mut cumulated_cash_flows : Double
@@ -41,6 +76,8 @@ pub fn NodeData::set_cumulated_cash_flows(Self, Double) -> Unit
 pub fn NodeData::set_exercise_value(Self, Double) -> Unit
 pub fn NodeData::set_is_valid(Self, Bool) -> Unit
 pub fn NodeData::set_values(Self, Array[Double]) -> Unit
+
+type ParametricValueEstimate
 
 pub struct Path {
   // private fields
@@ -92,3 +129,9 @@ pub(all) enum PolynomialType {
 // Type aliases
 
 // Traits
+pub(open) trait ParametricExercise {
+  fn number_of_variables(Self) -> Array[Int32]
+  fn number_of_parameters(Self) -> Array[Int32]
+  fn exercise(Self, Int32, Array[Double], Array[Double]) -> Bool raise @base.QlError
+  fn guess(Self, Int32, Array[Double]) -> Unit raise @base.QlError
+}

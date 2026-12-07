@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -140,6 +141,21 @@ pub impl @curvebase.TermStructure for LocalVolCurve
 pub impl @observe.Observable for LocalVolCurve
 pub impl @volatility.VolatilityTermStructure for LocalVolCurve
 pub impl LocalVolTermStructure for LocalVolCurve
+
+pub struct LocalVolSurface {
+  // private fields
+}
+pub fn LocalVolSurface::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn LocalVolSurface::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn LocalVolSurface::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn LocalVolSurface::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn LocalVolSurface::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn LocalVolSurface::new(@observe.Handle[&BlackVolTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], Double) -> Self raise @base.QlError
+pub fn LocalVolSurface::with_underlying_quote(@observe.Handle[&BlackVolTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for LocalVolSurface
+pub impl @observe.Observable for LocalVolSurface
+pub impl @volatility.VolatilityTermStructure for LocalVolSurface
+pub impl LocalVolTermStructure for LocalVolSurface
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Type {

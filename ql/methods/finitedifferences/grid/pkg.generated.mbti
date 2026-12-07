@@ -178,6 +178,42 @@ pub fn SecondOrderMixedDerivativeOp::swap(Self, Self) -> Unit
 pub fn SecondOrderMixedDerivativeOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
 pub impl FdmLinearOp for SecondOrderMixedDerivativeOp
 
+pub struct TripleBandLinearOp {
+  // private fields
+}
+pub fn TripleBandLinearOp::add(Self, Self) -> Self
+pub fn TripleBandLinearOp::add_diagonal(Self, @linear_algebra.QlArray) -> Self
+pub fn TripleBandLinearOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TripleBandLinearOp::assign(Self, Self) -> Unit
+pub fn TripleBandLinearOp::axpyb(Self, @linear_algebra.QlArray, Self, Self, @linear_algebra.QlArray) -> Unit
+pub fn TripleBandLinearOp::base(Self) -> TripleBandLinearOpBase
+pub fn TripleBandLinearOp::copy(Self) -> Self
+pub fn TripleBandLinearOp::mult(Self, @linear_algebra.QlArray) -> Self
+pub fn TripleBandLinearOp::multR(Self, @linear_algebra.QlArray) -> Self raise @base.QlError
+pub fn TripleBandLinearOp::new(Int32, &FdmMesher) -> Self
+pub fn TripleBandLinearOp::solve_splitting(Self, @linear_algebra.QlArray, Double, b? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn TripleBandLinearOp::swap(Self, Self) -> Unit
+pub fn TripleBandLinearOp::to_matrix(Self) -> @linear_algebra.SparseMatrix raise @base.QlError
+pub impl FdmLinearOp for TripleBandLinearOp
+
+pub struct TripleBandLinearOpBase {
+  // private fields
+}
+pub fn TripleBandLinearOpBase::diag(Self) -> Array[Double]
+pub fn TripleBandLinearOpBase::direction(Self) -> Int32
+pub fn TripleBandLinearOpBase::i0(Self) -> Array[Int32]
+pub fn TripleBandLinearOpBase::i2(Self) -> Array[Int32]
+pub fn TripleBandLinearOpBase::lower(Self) -> Array[Double]
+pub fn TripleBandLinearOpBase::mesher(Self) -> &FdmMesher
+pub fn TripleBandLinearOpBase::new(Int32, &FdmMesher) -> Self
+pub fn TripleBandLinearOpBase::reverse_index(Self) -> Array[Int32]
+pub fn TripleBandLinearOpBase::set_diag(Self, Int32, Double) -> Unit
+pub fn TripleBandLinearOpBase::set_lower(Self, Int32, Double) -> Unit
+pub fn TripleBandLinearOpBase::set_temp(Self, Int32, Double) -> Unit
+pub fn TripleBandLinearOpBase::set_upper(Self, Int32, Double) -> Unit
+pub fn TripleBandLinearOpBase::temp(Self) -> Array[Double]
+pub fn TripleBandLinearOpBase::upper(Self) -> Array[Double]
+
 pub struct Uniform1dMesher {
   base_ : Fdm1dMesherBase
 }

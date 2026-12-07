@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx"
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticDigitalAmericanEngine {
+  // private fields
+}
+pub fn AnalyticDigitalAmericanEngine::knock_in(Self) -> Bool
+pub fn AnalyticDigitalAmericanEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticDigitalAmericanEngine
+pub impl @observe.Observable for AnalyticDigitalAmericanEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDigitalAmericanEngine
+
+pub struct AnalyticDigitalAmericanKOEngine {
+  // private fields
+}
+pub fn AnalyticDigitalAmericanKOEngine::knock_in(Self) -> Bool
+pub fn AnalyticDigitalAmericanKOEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticDigitalAmericanKOEngine
+pub impl @observe.Observable for AnalyticDigitalAmericanKOEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDigitalAmericanKOEngine
+
+pub struct BaroneAdesiWhaleyApproximationEngine {
+  // private fields
+}
+pub fn BaroneAdesiWhaleyApproximationEngine::critical_price(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double, Double, Double, tolerance? : Double) -> Double raise
+pub fn BaroneAdesiWhaleyApproximationEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BaroneAdesiWhaleyApproximationEngine
+pub impl @observe.Observable for BaroneAdesiWhaleyApproximationEngine
+pub impl @valuation.AbstractPricingEngine for BaroneAdesiWhaleyApproximationEngine
+
+// Type aliases
+
+// Traits

@@ -82,11 +82,17 @@ pub fn ExerciseBase::last_date(
 /// as `&Exercise` to shared valuation entry points.
 pub(open) trait Exercise {
   fn base(Self) -> ExerciseBase
+  fn as_american_exercise(Self) -> AmericanExercise? = _
   fn type_(Self) -> ExerciseType = _
   fn date(Self, Int32) -> @time.Date = _
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
   fn dates(Self) -> ArrayView[@time.Date] = _
   fn last_date(Self) -> @time.Date raise @base.QlError = _
+}
+
+///|
+impl Exercise with fn as_american_exercise(_) {
+  None
 }
 
 ///|
@@ -188,6 +194,11 @@ pub impl EarlyExercise for EarlyExerciseInstance with fn payoff_at_expiry(self) 
 /// American exercise over an inclusive earliest-to-latest interval.
 pub struct AmericanExercise {
   priv early_exercise : EarlyExerciseBase
+}
+
+///|
+pub impl Exercise for AmericanExercise with fn as_american_exercise(self) {
+  Some(self)
 }
 
 ///|

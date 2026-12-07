@@ -7,6 +7,29 @@
 // Copyright (C) 2006 Chiara Fornarola
 
 ///|
+let striked_slot : Ref[&StrikedTypePayoff?] = Ref(None)
+
+///|
+/// Publishes a striked payoff to the cross-package downcast slot.
+pub fn publish_striked_type_payoff(payoff : &StrikedTypePayoff) -> Unit {
+  striked_slot.val = Some(payoff)
+}
+
+///|
+/// Corresponds to C++ `dynamic_pointer_cast<StrikedTypePayoff>`. The slot is
+/// cleared before and after dispatch, which is safe for the approved
+/// single-threaded use (D0192, K0056).
+pub fn as_striked_type_payoff(
+  payoff : &@valuation.Payoff,
+) -> &StrikedTypePayoff? {
+  striked_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = striked_slot.val
+  striked_slot.val = None
+  result
+}
+
+///|
 pub using @valuation {type OptionType}
 
 ///|
@@ -220,6 +243,11 @@ pub impl @valuation.Payoff for PlainVanillaPayoff with fn name(_) {
 }
 
 ///|
+pub impl @valuation.Payoff for PlainVanillaPayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
+}
+
+///|
 pub impl @valuation.Payoff for PlainVanillaPayoff with fn description(self) {
   striked_description(
     @valuation.Payoff::name(self),
@@ -270,6 +298,11 @@ pub impl TypePayoff for PercentageStrikePayoff with fn type_payoff_base(self) {
 ///|
 pub impl @valuation.Payoff for PercentageStrikePayoff with fn name(_) {
   "PercentageStrike"
+}
+
+///|
+pub impl @valuation.Payoff for PercentageStrikePayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
 }
 
 ///|
@@ -326,6 +359,11 @@ pub impl TypePayoff for AssetOrNothingPayoff with fn type_payoff_base(self) {
 ///|
 pub impl @valuation.Payoff for AssetOrNothingPayoff with fn name(_) {
   "AssetOrNothing"
+}
+
+///|
+pub impl @valuation.Payoff for AssetOrNothingPayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
 }
 
 ///|
@@ -402,6 +440,11 @@ pub impl @valuation.Payoff for CashOrNothingPayoff with fn name(_) {
 }
 
 ///|
+pub impl @valuation.Payoff for CashOrNothingPayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
+}
+
+///|
 pub impl @valuation.Payoff for CashOrNothingPayoff with fn description(self) {
   striked_description(
     @valuation.Payoff::name(self),
@@ -475,6 +518,11 @@ pub fn GapPayoff::second_strike(self : GapPayoff) -> Double {
 ///|
 pub impl @valuation.Payoff for GapPayoff with fn name(_) {
   "Gap"
+}
+
+///|
+pub impl @valuation.Payoff for GapPayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
 }
 
 ///|
@@ -567,6 +615,11 @@ pub impl @valuation.Payoff for SuperFundPayoff with fn name(_) {
 }
 
 ///|
+pub impl @valuation.Payoff for SuperFundPayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
+}
+
+///|
 pub impl @valuation.Payoff for SuperFundPayoff with fn description(self) {
   striked_description(
     @valuation.Payoff::name(self),
@@ -643,6 +696,11 @@ pub fn SuperSharePayoff::cash_payoff(self : SuperSharePayoff) -> Double {
 ///|
 pub impl @valuation.Payoff for SuperSharePayoff with fn name(_) {
   "SuperShare"
+}
+
+///|
+pub impl @valuation.Payoff for SuperSharePayoff with fn publish_self(self) {
+  publish_striked_type_payoff(self)
 }
 
 ///|

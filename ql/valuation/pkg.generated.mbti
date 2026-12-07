@@ -212,6 +212,7 @@ pub(open) trait EarlyExercise : Exercise {
 
 pub(open) trait Exercise {
   fn base(Self) -> ExerciseBase
+  fn as_american_exercise(Self) -> AmericanExercise? = _
   fn type_(Self) -> ExerciseType = _
   fn date(Self, Int32) -> @time.Date = _
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
@@ -258,6 +259,7 @@ pub(open) trait Payoff {
   fn name(Self) -> String
   fn description(Self) -> String
   fn evaluate(Self, Double) -> Double raise
+  fn publish_self(Self) -> Unit = _
   fn floating_option_type(Self) -> OptionType? = _
   fn accept(Self, @observe.Visitor[&Payoff]) -> Unit raise = _
 }

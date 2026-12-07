@@ -38,6 +38,16 @@ pub fn EulerDiscretization::new() -> Self
 pub impl @processes.StochasticProcess1DDiscretization for EulerDiscretization
 pub impl @processes.StochasticProcessDiscretization for EulerDiscretization
 
+pub struct GeometricBrownianMotionProcess {
+  base : @processes.StochasticProcess1DBase
+  initial_value : Double
+  mue : Double
+  sigma : Double
+}
+pub fn GeometricBrownianMotionProcess::new(Double, Double, Double) -> Self
+pub impl @observe.Observable for GeometricBrownianMotionProcess
+pub impl @processes.StochasticProcess1D for GeometricBrownianMotionProcess
+
 pub struct OrnsteinUhlenbeckProcess {
   base : @processes.StochasticProcess1DBase
   x0 : Double
@@ -52,6 +62,20 @@ pub fn OrnsteinUhlenbeckProcess::volatility(Self) -> Double
 pub fn OrnsteinUhlenbeckProcess::x0(Self) -> Double
 pub impl @observe.Observable for OrnsteinUhlenbeckProcess
 pub impl @processes.StochasticProcess1D for OrnsteinUhlenbeckProcess
+
+pub struct SquareRootProcess {
+  base : @processes.StochasticProcess1DBase
+  x0 : Double
+  mean : Double
+  speed : Double
+  volatility : Double
+}
+pub fn SquareRootProcess::a(Self) -> Double
+pub fn SquareRootProcess::b(Self) -> Double
+pub fn SquareRootProcess::new(Double, Double, Double, x0? : Double, discretization? : &@processes.StochasticProcess1DDiscretization?) -> Self
+pub fn SquareRootProcess::sigma(Self) -> Double
+pub impl @observe.Observable for SquareRootProcess
+pub impl @processes.StochasticProcess1D for SquareRootProcess
 
 // Type aliases
 

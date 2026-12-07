@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/math/randomnumbers/distribution_generators"
+
+import {
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BoxMullerGaussianRng[R] {
+  uniform_generator : R
+  mut return_first : Bool
+  mut first_value : Double
+  mut second_value : Double
+  mut first_weight : Double
+  mut second_weight : Double
+  mut weight : Double
+}
+pub fn[R] BoxMullerGaussianRng::new(R) -> Self[R]
+pub fn[R : @randomnumbers.UniformRng] BoxMullerGaussianRng::next(Self[R]) -> @randomnumbers.Sample[Double]
+
+pub struct CLGaussianRng[R] {
+  uniform_generator : R
+}
+pub fn[R] CLGaussianRng::new(R) -> Self[R]
+pub fn[R : @randomnumbers.UniformRng] CLGaussianRng::next(Self[R]) -> @randomnumbers.Sample[Double]
+
+pub struct ZigguratGaussianRng[R] {
+  uint64_generator : R
+}
+pub fn[R] ZigguratGaussianRng::new(R) -> Self[R]
+pub fn[R : ZigguratUniformRng] ZigguratGaussianRng::next(Self[R]) -> @randomnumbers.Sample[Double]
+pub fn[R : ZigguratUniformRng] ZigguratGaussianRng::nextReal(Self[R]) -> Double
+
+// Type aliases
+
+// Traits
+pub(open) trait ZigguratUniformRng {
+  fn next_int64(Self) -> UInt64
+  fn next_real(Self) -> Double
+}
+pub impl ZigguratUniformRng for @randomnumbers.Xoshiro256StarStarUniformRng

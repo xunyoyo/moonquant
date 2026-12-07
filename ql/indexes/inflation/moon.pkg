@@ -1,0 +1,9 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/inflation" @term_inflation,
+  "xunyoyo/moonquant/ql/time",
+}

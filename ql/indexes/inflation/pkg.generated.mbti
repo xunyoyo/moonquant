@@ -1,0 +1,153 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/indexes/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AUCPI {
+  // private fields
+}
+pub fn AUCPI::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn AUCPI::new(@time.Frequency, Bool, term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for AUCPI
+pub impl @observe.Observable for AUCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for AUCPI
+
+pub struct EUHICP {
+  // private fields
+}
+pub fn EUHICP::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn EUHICP::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for EUHICP
+pub impl @observe.Observable for EUHICP
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for EUHICP
+
+pub struct EUHICPXT {
+  // private fields
+}
+pub fn EUHICPXT::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn EUHICPXT::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for EUHICPXT
+pub impl @observe.Observable for EUHICPXT
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for EUHICPXT
+
+pub struct FRHICP {
+  // private fields
+}
+pub fn FRHICP::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn FRHICP::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for FRHICP
+pub impl @observe.Observable for FRHICP
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for FRHICP
+
+pub struct UKHICP {
+  // private fields
+}
+pub fn UKHICP::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn UKHICP::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for UKHICP
+pub impl @observe.Observable for UKHICP
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for UKHICP
+
+pub struct UKRPI {
+  // private fields
+}
+pub fn UKRPI::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn UKRPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for UKRPI
+pub impl @observe.Observable for UKRPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for UKRPI
+
+pub struct USCPI {
+  // private fields
+}
+pub fn USCPI::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn USCPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for USCPI
+pub impl @observe.Observable for USCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for USCPI
+
+pub struct YYAUCPI {
+  // private fields
+}
+pub fn YYAUCPI::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYAUCPI::new(@time.Frequency, Bool, term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYAUCPI
+pub impl @observe.Observable for YYAUCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYAUCPI
+
+pub struct YYEUHICP {
+  // private fields
+}
+pub fn YYEUHICP::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYEUHICP::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYEUHICP
+pub impl @observe.Observable for YYEUHICP
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYEUHICP
+
+pub struct YYEUHICPXT {
+  // private fields
+}
+pub fn YYEUHICPXT::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYEUHICPXT::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYEUHICPXT
+pub impl @observe.Observable for YYEUHICPXT
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYEUHICPXT
+
+pub struct YYFRHICP {
+  // private fields
+}
+pub fn YYFRHICP::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYFRHICP::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYFRHICP
+pub impl @observe.Observable for YYFRHICP
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYFRHICP
+
+pub struct YYUKRPI {
+  // private fields
+}
+pub fn YYUKRPI::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYUKRPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYUKRPI
+pub impl @observe.Observable for YYUKRPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYUKRPI
+
+pub struct YYUSCPI {
+  // private fields
+}
+pub fn YYUSCPI::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYUSCPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYUSCPI
+pub impl @observe.Observable for YYUSCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYUSCPI
+
+pub struct YYZACPI {
+  // private fields
+}
+pub fn YYZACPI::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYZACPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYZACPI
+pub impl @observe.Observable for YYZACPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYZACPI
+
+pub struct ZACPI {
+  // private fields
+}
+pub fn ZACPI::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn ZACPI::new(term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for ZACPI
+pub impl @observe.Observable for ZACPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for ZACPI
+
+// Type aliases
+
+// Traits

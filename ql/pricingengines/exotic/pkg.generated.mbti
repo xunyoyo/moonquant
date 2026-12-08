@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/exotic"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticAmericanMargrabeEngine {
+  // private fields
+}
+pub fn AnalyticAmericanMargrabeEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.MargrabeOptionEngine for AnalyticAmericanMargrabeEngine
+pub impl @observe.Observable for AnalyticAmericanMargrabeEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticAmericanMargrabeEngine
+
+pub struct AnalyticComplexChooserEngine {
+  // private fields
+}
+pub fn AnalyticComplexChooserEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ComplexChooserOptionEngine for AnalyticComplexChooserEngine
+pub impl @observe.Observable for AnalyticComplexChooserEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticComplexChooserEngine
+
+pub struct AnalyticCompoundOptionEngine {
+  // private fields
+}
+pub fn AnalyticCompoundOptionEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.CompoundOptionEngine for AnalyticCompoundOptionEngine
+pub impl @observe.Observable for AnalyticCompoundOptionEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticCompoundOptionEngine
+
+pub struct AnalyticEuropeanMargrabeEngine {
+  // private fields
+}
+pub fn AnalyticEuropeanMargrabeEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.MargrabeOptionEngine for AnalyticEuropeanMargrabeEngine
+pub impl @observe.Observable for AnalyticEuropeanMargrabeEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticEuropeanMargrabeEngine
+
+pub struct AnalyticSimpleChooserEngine {
+  // private fields
+}
+pub fn AnalyticSimpleChooserEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.SimpleChooserOptionEngine for AnalyticSimpleChooserEngine
+pub impl @observe.Observable for AnalyticSimpleChooserEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticSimpleChooserEngine
+
+pub struct AnalyticTwoAssetCorrelationEngine {
+  // private fields
+}
+pub fn AnalyticTwoAssetCorrelationEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, @observe.Handle[&@quotes.Quote]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.TwoAssetCorrelationOptionEngine for AnalyticTwoAssetCorrelationEngine
+pub impl @observe.Observable for AnalyticTwoAssetCorrelationEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticTwoAssetCorrelationEngine
+
+pub struct AnalyticWriterExtensibleOptionEngine {
+  // private fields
+}
+pub fn AnalyticWriterExtensibleOptionEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.WriterExtensibleOptionEngine for AnalyticWriterExtensibleOptionEngine
+pub impl @observe.Observable for AnalyticWriterExtensibleOptionEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticWriterExtensibleOptionEngine
+
+type ImpliedSpotHelper
+pub impl @solvers1d.SolverFunction for ImpliedSpotHelper
+
+// Type aliases
+
+// Traits

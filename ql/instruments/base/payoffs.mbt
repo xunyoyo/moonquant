@@ -35,6 +35,14 @@ pub fn as_striked_type_payoff(
 let cash_or_nothing_payoff_slot : Ref[CashOrNothingPayoff?] = Ref(None)
 
 ///|
+/// D0245, K0056: records only a concrete PlainVanillaPayoff during dispatch.
+let plain_vanilla_payoff_slot : Ref[PlainVanillaPayoff?] = Ref(None)
+
+///|
+/// D0245, K0056: records only a concrete NullPayoff during dispatch.
+let null_payoff_slot : Ref[NullPayoff?] = Ref(None)
+
+///|
 pub fn publish_cash_or_nothing_payoff(payoff : CashOrNothingPayoff) -> Unit {
   cash_or_nothing_payoff_slot.val = Some(payoff)
 }
@@ -47,6 +55,28 @@ pub fn as_cash_or_nothing_payoff(
   @valuation.Payoff::publish_self(payoff)
   let result = cash_or_nothing_payoff_slot.val
   cash_or_nothing_payoff_slot.val = None
+  result
+}
+
+///|
+/// Corresponds to C++ `dynamic_pointer_cast<PlainVanillaPayoff>`.
+pub fn as_plain_vanilla_payoff(
+  payoff : &@valuation.Payoff,
+) -> PlainVanillaPayoff? {
+  plain_vanilla_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = plain_vanilla_payoff_slot.val
+  plain_vanilla_payoff_slot.val = None
+  result
+}
+
+///|
+/// Corresponds to C++ `dynamic_pointer_cast<NullPayoff>`.
+pub fn as_null_payoff(payoff : &@valuation.Payoff) -> NullPayoff? {
+  null_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = null_payoff_slot.val
+  null_payoff_slot.val = None
   result
 }
 
@@ -218,6 +248,11 @@ pub impl @valuation.Payoff for NullPayoff with fn name(_) {
 }
 
 ///|
+pub impl @valuation.Payoff for NullPayoff with fn publish_self(self) {
+  null_payoff_slot.val = Some(self)
+}
+
+///|
 pub impl @valuation.Payoff for NullPayoff with fn description(self) {
   @valuation.Payoff::name(self)
 }
@@ -266,6 +301,7 @@ pub impl @valuation.Payoff for PlainVanillaPayoff with fn name(_) {
 ///|
 pub impl @valuation.Payoff for PlainVanillaPayoff with fn publish_self(self) {
   publish_striked_type_payoff(self)
+  plain_vanilla_payoff_slot.val = Some(self)
 }
 
 ///|

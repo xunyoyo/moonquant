@@ -40,6 +40,15 @@ pub impl @options.ContinuousPartialFixedLookbackOptionEngine for AnalyticContinu
 pub impl @observe.Observable for AnalyticContinuousPartialFixedLookbackEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticContinuousPartialFixedLookbackEngine
 
+pub struct AnalyticContinuousPartialFloatingLookbackEngine {
+  // private fields
+}
+pub fn AnalyticContinuousPartialFloatingLookbackEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousPartialFloatingLookbackEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousPartialFloatingLookbackOptionEngine for AnalyticContinuousPartialFloatingLookbackEngine
+pub impl @observe.Observable for AnalyticContinuousPartialFloatingLookbackEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousPartialFloatingLookbackEngine
+
 // Type aliases
 
 // Traits

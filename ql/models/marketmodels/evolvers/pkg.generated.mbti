@@ -64,6 +64,21 @@ pub fn LogNormalFwdRateEuler::set_initial_state(Self, &@marketmodels.CurveState)
 pub fn LogNormalFwdRateEuler::start_new_path(Self) -> Double raise
 pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateEuler
 
+pub struct LogNormalFwdRateEulerConstrained {
+  // private fields
+}
+pub fn LogNormalFwdRateEulerConstrained::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRateEulerConstrained::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRateEulerConstrained::current_step(Self) -> Int32
+pub fn LogNormalFwdRateEulerConstrained::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRateEulerConstrained::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRateEulerConstrained::setConstraintType(Self, ArrayView[Int32], ArrayView[Int32]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateEulerConstrained::setThisConstraint(Self, ArrayView[Double], ArrayView[Bool]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateEulerConstrained::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRateEulerConstrained::start_new_path(Self) -> Double raise
+pub impl @marketmodels.ConstrainedEvolver for LogNormalFwdRateEulerConstrained
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateEulerConstrained
+
 pub struct LogNormalFwdRateIpc {
   // private fields
 }
@@ -77,6 +92,18 @@ pub fn LogNormalFwdRateIpc::set_initial_state(Self, &@marketmodels.CurveState) -
 pub fn LogNormalFwdRateIpc::start_new_path(Self) -> Double raise
 pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateIpc
 
+pub struct LogNormalFwdRatePc {
+  // private fields
+}
+pub fn LogNormalFwdRatePc::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRatePc::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRatePc::current_step(Self) -> Int32
+pub fn LogNormalFwdRatePc::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRatePc::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRatePc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRatePc
+
 pub struct LogNormalFwdRateiBalland {
   // private fields
 }
@@ -89,6 +116,31 @@ pub fn LogNormalFwdRateiBalland::set_forwards(Self, ArrayView[Double]) -> Unit r
 pub fn LogNormalFwdRateiBalland::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
 pub fn LogNormalFwdRateiBalland::start_new_path(Self) -> Double raise
 pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateiBalland
+
+pub struct NormalFwdRatePc {
+  // private fields
+}
+pub fn NormalFwdRatePc::advance_step(Self) -> Double raise
+pub fn NormalFwdRatePc::current_state(Self) -> &@marketmodels.CurveState
+pub fn NormalFwdRatePc::current_step(Self) -> Int32
+pub fn NormalFwdRatePc::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn NormalFwdRatePc::numeraires(Self) -> Array[Int32]
+pub fn NormalFwdRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn NormalFwdRatePc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for NormalFwdRatePc
+
+pub struct SquareRootAndersen {
+  // private fields
+}
+pub fn SquareRootAndersen::new(Double, Double, Double, Double, ArrayView[Double], Int32, Double, Double, cut_point? : Double) -> Self raise
+pub fn SquareRootAndersen::next_path(Self) -> Unit
+pub fn SquareRootAndersen::next_step(Self, ArrayView[Double]) -> Double raise
+pub fn SquareRootAndersen::number_state_variables(Self) -> Int32
+pub fn SquareRootAndersen::number_steps(Self) -> Int32
+pub fn SquareRootAndersen::state_variables(Self) -> Array[Double]
+pub fn SquareRootAndersen::step_sd(Self) -> Double raise @base.QlError
+pub fn SquareRootAndersen::variates_per_step(Self) -> Int32
+pub impl MarketModelVolProcess for SquareRootAndersen
 
 // Type aliases
 

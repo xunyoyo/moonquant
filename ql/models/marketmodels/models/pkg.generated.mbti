@@ -3,9 +3,20 @@ package "xunyoyo/moonquant/ql/models/marketmodels/models"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
 }
 
 // Values
+pub fn coterminalSwapPseudoRoots(&@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance]) -> Array[@linear_algebra.Matrix] raise @base.QlError
+
+pub fn flatVolCovariance(Double, Double, Double, Double, Double, Double) -> Double raise @base.QlError
+
+pub fn rateInstVolDifferences(&@marketmodels.MarketModel, &@marketmodels.MarketModel, Int32) -> Array[Double] raise @base.QlError
+
+pub fn rateVolDifferences(&@marketmodels.MarketModel, &@marketmodels.MarketModel) -> Array[Double] raise @base.QlError
 
 // Errors
 
@@ -23,6 +34,59 @@ pub struct AlphaFormLinearHyperbolic {
 }
 pub fn AlphaFormLinearHyperbolic::new(Array[Double], alpha? : Double) -> Self
 pub impl AlphaForm for AlphaFormLinearHyperbolic
+
+pub struct CotSwapToFwdAdapter {
+  // private fields
+}
+pub fn CotSwapToFwdAdapter::new(&@marketmodels.MarketModel) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for CotSwapToFwdAdapter
+
+pub struct CotSwapToFwdAdapterFactory {
+  node_ : @observe.Node
+  coterminal_factory : &@marketmodels.MarketModelFactory
+}
+pub fn CotSwapToFwdAdapterFactory::create(Self, @marketmodels.EvolutionDescription, Int32) -> &@marketmodels.MarketModel raise @base.QlError
+pub fn CotSwapToFwdAdapterFactory::new(&@marketmodels.MarketModelFactory) -> Self raise @base.QlError
+pub fn CotSwapToFwdAdapterFactory::update(Self) -> Unit
+pub impl @marketmodels.MarketModelFactory for CotSwapToFwdAdapterFactory
+pub impl @observe.Observable for CotSwapToFwdAdapterFactory
+
+pub struct FlatVol {
+  // private fields
+}
+pub fn FlatVol::new(Array[Double], &@marketmodels.PiecewiseConstantCorrelation, @marketmodels.EvolutionDescription, Int32, Array[Double], Array[Double]) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for FlatVol
+
+pub struct FlatVolFactory {
+  // private fields
+}
+pub fn FlatVolFactory::create(Self, @marketmodels.EvolutionDescription, Int32) -> &@marketmodels.MarketModel raise @base.QlError
+pub fn FlatVolFactory::new(Double, Double, Array[Double], Array[Double], @observe.Handle[&@yield.YieldTermStructure], Double) -> Self raise @base.QlError
+pub fn FlatVolFactory::update(Self) -> Unit
+pub impl @marketmodels.MarketModelFactory for FlatVolFactory
+pub impl @observe.Observable for FlatVolFactory
+
+pub struct FwdPeriodAdapter {
+  // private fields
+}
+pub fn FwdPeriodAdapter::new(&@marketmodels.MarketModel, Int32, Int32, Array[Double]) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for FwdPeriodAdapter
+
+pub struct FwdToCotSwapAdapter {
+  // private fields
+}
+pub fn FwdToCotSwapAdapter::new(&@marketmodels.MarketModel) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for FwdToCotSwapAdapter
+
+pub struct FwdToCotSwapAdapterFactory {
+  node_ : @observe.Node
+  forward_factory : &@marketmodels.MarketModelFactory
+}
+pub fn FwdToCotSwapAdapterFactory::create(Self, @marketmodels.EvolutionDescription, Int32) -> &@marketmodels.MarketModel raise @base.QlError
+pub fn FwdToCotSwapAdapterFactory::new(&@marketmodels.MarketModelFactory) -> Self raise @base.QlError
+pub fn FwdToCotSwapAdapterFactory::update(Self) -> Unit
+pub impl @marketmodels.MarketModelFactory for FwdToCotSwapAdapterFactory
+pub impl @observe.Observable for FwdToCotSwapAdapterFactory
 
 // Type aliases
 

@@ -4,17 +4,90 @@ package "xunyoyo/moonquant/ql/instruments/swapbase"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn set_fixed_vs_floating_swap_pricing_engine(&FixedVsFloatingSwap, &FixedVsFloatingSwapEngine) -> Unit raise @base.QlError
+
 pub fn set_swap_pricing_engine(&Swap, &SwapEngine) -> Unit raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct DiscountingSwapEngine {
+  core : @valuation.GenericEngine[SwapArguments, SwapResults]
+  discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+  include_settlement_date_flows : Bool?
+  settlement_date : @time.Date
+  npv_date : @time.Date
+}
+pub fn DiscountingSwapEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn DiscountingSwapEngine::discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingSwapEngine::new(discount_curve? : @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool, settlement_date? : @time.Date, npv_date? : @time.Date) -> Self raise @base.QlError
+pub impl SwapEngine for DiscountingSwapEngine
+pub impl @observe.Observable for DiscountingSwapEngine
+pub impl @valuation.AbstractPricingEngine for DiscountingSwapEngine
+
+pub(all) struct FixedVsFloatingSwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut swap_type : SwapType
+  mut nominal : Double
+  mut fixed_nominals : Array[Double]
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut floating_nominals : Array[Double]
+  mut floating_accrual_times : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut floating_spreads : Array[Double]
+  mut floating_coupons : Array[Double]
+}
+pub fn FixedVsFloatingSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for FixedVsFloatingSwapArguments
+
+pub(all) struct FixedVsFloatingSwapBase {
+  mut swap_base : SwapBase
+  swap_type : SwapType
+  fixed_nominals : Array[Double]
+  fixed_schedule : @schedules.Schedule
+  fixed_rate : Double
+  fixed_day_count : @time.DayCounter
+  floating_nominals : Array[Double]
+  floating_schedule : @schedules.Schedule
+  ibor_index : @indexes.IborIndex
+  spread : Double
+  floating_day_count : @time.DayCounter
+  payment_convention : @time.BusinessDayConvention
+  payment_lag : Int32
+  payment_calendar : @time.Calendar
+  mut fair_rate : Double
+  mut fair_spread : Double
+  constant_nominals : Bool
+  same_nominals : Bool
+}
+pub fn FixedVsFloatingSwapBase::fetch_results(Self, SwapResults) -> Unit raise
+pub fn FixedVsFloatingSwapBase::new(SwapType, Array[Double], @schedules.Schedule, Double, @time.DayCounter, Array[Double], @schedules.Schedule, @indexes.IborIndex, Double, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub fn FixedVsFloatingSwapBase::setup_expired(Self) -> Unit
+
+pub(all) struct FixedVsFloatingSwapResults {
+  mut swap_results : SwapResults
+  mut fair_rate : Double
+  mut fair_spread : Double
+}
+pub fn FixedVsFloatingSwapResults::new() -> Self
+pub fn FixedVsFloatingSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for FixedVsFloatingSwapResults
+pub impl @valuation.PricingEngineResults for FixedVsFloatingSwapResults
+
 pub(all) struct SwapArguments {
   mut legs : Array[Array[&@core.CashFlow]]
   mut payer : Array[Double]
@@ -33,6 +106,7 @@ pub(all) struct SwapBase {
   // private fields
 }
 pub fn SwapBase::deep_update(Self, &@valuation.Instrument) -> Unit
+pub fn SwapBase::fetch_base_results(Self, SwapResults) -> Unit raise
 pub fn SwapBase::instrument(Self) -> @valuation.InstrumentBase
 pub fn SwapBase::is_expired(Self) -> Bool raise @base.QlError
 pub fn SwapBase::new(Array[&@core.CashFlow], Array[&@core.CashFlow]) -> Self raise @base.QlError
@@ -68,6 +142,40 @@ pub impl Show for SwapType
 // Type aliases
 
 // Traits
+pub(open) trait FixedVsFloatingSwap : Swap {
+  fn fixed_vs_floating_base(Self) -> FixedVsFloatingSwapBase
+  fn setup_floating_arguments(Self, FixedVsFloatingSwapArguments) -> Unit raise
+  fn type_(Self) -> SwapType = _
+  fn nominal(Self) -> Double raise = _
+  fn nominals(Self) -> Array[Double] raise = _
+  fn fixed_nominals(Self) -> Array[Double] = _
+  fn fixed_schedule(Self) -> @schedules.Schedule = _
+  fn fixed_rate(Self) -> Double = _
+  fn fixed_day_count(Self) -> @time.DayCounter = _
+  fn floating_nominals(Self) -> Array[Double] = _
+  fn floating_schedule(Self) -> @schedules.Schedule = _
+  fn ibor_index(Self) -> @indexes.IborIndex = _
+  fn spread(Self) -> Double = _
+  fn floating_day_count(Self) -> @time.DayCounter = _
+  fn payment_convention(Self) -> @time.BusinessDayConvention = _
+  fn payment_lag(Self) -> Int32 = _
+  fn payment_calendar(Self) -> @time.Calendar = _
+  fn fixed_leg(Self) -> Array[&@core.CashFlow] = _
+  fn floating_leg(Self) -> Array[&@core.CashFlow] = _
+  fn fixed_leg_bps(Self) -> Double raise = _
+  fn fixed_leg_npv(Self) -> Double raise = _
+  fn floating_leg_bps(Self) -> Double raise = _
+  fn floating_leg_npv(Self) -> Double raise = _
+  fn fair_rate(Self) -> Double raise = _
+  fn fair_spread(Self) -> Double raise = _
+  fn setup_fixed_vs_floating_arguments(Self, FixedVsFloatingSwapArguments) -> Unit raise = _
+  fn fetch_fixed_vs_floating_results(Self, FixedVsFloatingSwapResults) -> Unit raise = _
+}
+
+pub(open) trait FixedVsFloatingSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[FixedVsFloatingSwapArguments, FixedVsFloatingSwapResults]
+}
+
 pub(open) trait Swap : @valuation.Instrument {
   fn swap_base(Self) -> SwapBase
   fn swap_is_expired(Self) -> Bool raise = _

@@ -449,24 +449,32 @@ impl Swap with fn setup_arguments(self, arguments) {
 
 ///|
 impl Swap with fn fetch_results(self, results) raise {
-  let base = self.swap_base()
+  self.swap_base().fetch_base_results(results)
+}
+
+///|
+/// Copies the base results for derived implementations of Swap::fetch_results.
+pub fn SwapBase::fetch_base_results(
+  self : SwapBase,
+  results : SwapResults,
+) -> Unit raise {
   @valuation.InstrumentBase::set_results(
-    base.instrument,
+    self.instrument,
     results.instrument_results,
   )
-  base.leg_npv = values_or_null(results.leg_npv, base.leg_npv.length(), "NPV")
-  base.leg_bps = values_or_null(results.leg_bps, base.leg_bps.length(), "BPS")
-  base.start_discounts = values_or_null(
+  self.leg_npv = values_or_null(results.leg_npv, self.leg_npv.length(), "NPV")
+  self.leg_bps = values_or_null(results.leg_bps, self.leg_bps.length(), "BPS")
+  self.start_discounts = values_or_null(
     results.start_discounts,
-    base.start_discounts.length(),
+    self.start_discounts.length(),
     "start discounts",
   )
-  base.end_discounts = values_or_null(
+  self.end_discounts = values_or_null(
     results.end_discounts,
-    base.end_discounts.length(),
+    self.end_discounts.length(),
     "end discounts",
   )
-  base.npv_date_discount = results.npv_date_discount
+  self.npv_date_discount = results.npv_date_discount
 }
 
 ///|

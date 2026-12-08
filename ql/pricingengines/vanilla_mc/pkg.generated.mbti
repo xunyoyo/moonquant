@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/vanilla_mc"
+
+import {
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MCVanillaEngineBase {
+  // private fields
+}
+pub fn MCVanillaEngineBase::antithetic_variate(Self) -> Bool
+pub fn MCVanillaEngineBase::brownian_bridge(Self) -> Bool
+pub fn MCVanillaEngineBase::control_variate(Self) -> Bool
+pub fn MCVanillaEngineBase::control_variate_value(@valuation.OptionArguments, &@valuation.AbstractPricingEngine?) -> Double raise
+pub fn MCVanillaEngineBase::max_samples(Self) -> Int32
+pub fn MCVanillaEngineBase::new(&@processes.StochasticProcess, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType] MCVanillaEngineBase::path_generator(Self, @lattice.TimeGrid, (Int32, UInt64, &@processes.StochasticProcess, @lattice.TimeGrid, Bool) -> @montecarlo.McPathSource[PathType] raise) -> @montecarlo.McPathSource[PathType] raise
+pub fn MCVanillaEngineBase::process(Self) -> &@processes.StochasticProcess
+pub fn MCVanillaEngineBase::required_samples(Self) -> Int32
+pub fn MCVanillaEngineBase::required_tolerance(Self) -> Double
+pub fn MCVanillaEngineBase::seed(Self) -> UInt64
+pub fn MCVanillaEngineBase::time_grid(Self, &@valuation.Exercise) -> @lattice.TimeGrid raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MCVanillaEngineBase::time_steps(Self) -> Int32
+pub fn MCVanillaEngineBase::time_steps_per_year(Self) -> Int32
+
+pub(all) struct MCVanillaEngineHooks[PathType, Arguments, Statistics] {
+  get_exercise : (Arguments) -> &@valuation.Exercise raise
+  time_grid : ((Arguments) -> @lattice.TimeGrid raise)?
+  make_path_source : (Int32, UInt64, &@processes.StochasticProcess, @lattice.TimeGrid, Bool) -> @montecarlo.McPathSource[PathType] raise
+  path_source : ((Arguments) -> @montecarlo.McPathSource[PathType] raise)?
+  path_pricer : (Arguments) -> ((PathType) -> Double raise) raise
+  new_statistics : () -> Statistics
+  samples : (Statistics) -> Int32
+  mean : (Statistics) -> Double raise
+  error_estimate : (Statistics) -> Double raise
+  accumulate : (Statistics, Double, Double) -> Unit raise
+  allows_error_estimate : Bool
+  control_pricing_engine : ((Arguments) -> &@valuation.AbstractPricingEngine?)?
+  control_value : ((Arguments) -> Double raise)?
+  control_path_pricer : ((Arguments) -> ((PathType) -> Double raise) raise)?
+  control_path_source : ((Arguments) -> @montecarlo.McPathSource[PathType] raise)?
+}
+
+pub struct MCVanillaEngineState[PathType, Arguments, Results, Statistics] {
+  configuration : MCVanillaEngineBase
+  core : @valuation.GenericEngine[Arguments, Results]
+  // private fields
+}
+pub fn[PathType, Arguments, Results : @valuation.InstrumentEngineResults, Statistics] MCVanillaEngineState::calculate(Self[PathType, Arguments, Results, Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[PathType, Arguments, Results : @valuation.InstrumentEngineResults, Statistics] MCVanillaEngineState::control_variate_value(Self[PathType, Arguments, Results, Statistics]) -> Double raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::error_estimate(Self[PathType, Arguments, Results, Statistics]) -> Double raise
+pub fn[PathType, Statistics] MCVanillaEngineState::for_vanilla_option(MCVanillaEngineBase, @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults], MCVanillaEngineHooks[PathType, @valuation.OptionArguments, Statistics]) -> Self[PathType, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::new(MCVanillaEngineBase, @valuation.GenericEngine[Arguments, Results], MCVanillaEngineHooks[PathType, Arguments, Statistics], control_core? : (Arguments, &@valuation.AbstractPricingEngine) -> @valuation.GenericEngine[Arguments, Results]?) -> Self[PathType, Arguments, Results, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::path_generator(Self[PathType, Arguments, Results, Statistics]) -> @montecarlo.McPathSource[PathType] raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::path_pricer(Self[PathType, Arguments, Results, Statistics]) -> ((PathType) -> Double raise) raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::sample_accumulator(Self[PathType, Arguments, Results, Statistics]) -> Statistics raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::time_grid(Self[PathType, Arguments, Results, Statistics]) -> @lattice.TimeGrid raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::value(Self[PathType, Arguments, Results, Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::value_with_samples(Self[PathType, Arguments, Results, Statistics], Int32) -> Double raise
+pub impl[PathType, Arguments, Results, Statistics] @observe.Observable for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
+pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] MCVanillaEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
+pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] @valuation.AbstractPricingEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
+
+// Type aliases
+
+// Traits
+pub(open) trait MCVanillaEngine : @valuation.AbstractPricingEngine {
+  fn mc_engine(Self) -> &@valuation.AbstractPricingEngine
+  fn calculate_mc(Self) -> Unit raise = _
+}

@@ -22,6 +22,7 @@ pub struct McSimulationBase[PathType, ResultType, Statistics] {
   priv control_path_source : (() -> @montecarlo.McPathSource[PathType] raise)?
   priv control_pricing_engine : &@valuation.AbstractPricingEngine?
   priv control_value : ResultType?
+  priv control_value_provider : (() -> ResultType raise)?
   priv new_statistics : () -> Statistics
   priv samples : (Statistics) -> Int32
   priv mean : (Statistics) -> ResultType raise
@@ -56,6 +57,7 @@ pub fn[PathType, ResultType, Statistics] McSimulationBase::new(
   control_path_source? : () -> @montecarlo.McPathSource[PathType] raise,
   control_pricing_engine? : &@valuation.AbstractPricingEngine,
   control_value? : ResultType,
+  control_value_provider? : () -> ResultType raise,
 ) -> McSimulationBase[PathType, ResultType, Statistics] {
   {
     mc_model: None,
@@ -68,6 +70,7 @@ pub fn[PathType, ResultType, Statistics] McSimulationBase::new(
     control_path_source,
     control_pricing_engine,
     control_value,
+    control_value_provider,
     new_statistics,
     samples,
     mean,
@@ -205,8 +208,12 @@ pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase
   let path_pricer = (self.path_pricer)()
   let statistics = (self.new_statistics)()
   let model = if self.control_variate {
+    let control_value = match self.control_value_provider {
+      Some(provider) => Some(provider())
+      None => self.control_value
+    }
     @base.ql_require(
-      self.control_value is Some(_),
+      control_value is Some(_),
       "engine does not provide control-variation price",
     )
     @base.ql_require(
@@ -223,7 +230,7 @@ pub fn[PathType, ResultType : @montecarlo.McResult, Statistics] McSimulationBase
       self.accumulate,
       self.antithetic_variate,
       control_pricer=self.control_path_pricer.unwrap()(),
-      control_option_value=self.control_value.unwrap(),
+      control_option_value=control_value.unwrap(),
       control_path_source?,
     )
   } else {

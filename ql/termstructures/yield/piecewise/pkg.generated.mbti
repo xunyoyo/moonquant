@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -32,6 +33,14 @@ pub struct IterativeBootstrap {
 pub fn IterativeBootstrap::calculate(Self) -> Unit raise
 pub fn IterativeBootstrap::new(accuracy? : Double, min_value? : Double, max_value? : Double, max_attempts? : Int32, max_factor? : Double, min_factor? : Double, dont_throw? : Bool, dont_throw_steps? : Int32, max_evaluations? : Int32) -> Self raise @base.QlError
 pub fn IterativeBootstrap::setup(Self, &BootstrapCurve) -> Unit raise @base.QlError
+
+pub struct MultiCurve {
+  bootstrapper : MultiCurveBootstrap
+  curves : Array[&@yield.YieldTermStructure]
+}
+pub fn MultiCurve::add_bootstrapped_curve(Self, @observe.Handle[&@yield.YieldTermStructure], &MultiCurveBootstrapProvider) -> @observe.Handle[&@yield.YieldTermStructure] raise @base.QlError
+pub fn MultiCurve::add_non_bootstrapped_curve(Self, @observe.Handle[&@yield.YieldTermStructure], &@yield.YieldTermStructure) -> @observe.Handle[&@yield.YieldTermStructure] raise @base.QlError
+pub fn MultiCurve::new(accuracy? : Double, optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria) -> Self raise @base.QlError
 
 pub struct MultiCurveBootstrap {
   // private fields
@@ -95,4 +104,8 @@ pub(open) trait MultiCurveBootstrapContributor {
   fn set_cost_function_argument(Self, Array[Double]) -> Unit raise
   fn evaluate_cost_function(Self) -> Array[Double] raise
   fn set_to_valid(Self) -> Unit
+}
+
+pub(open) trait MultiCurveBootstrapProvider : @yield.YieldTermStructure {
+  fn multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor
 }

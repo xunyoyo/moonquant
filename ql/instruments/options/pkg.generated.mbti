@@ -280,6 +280,7 @@ pub struct DiscreteAveragingAsianOptionArguments {
   mut past_fixings : Int32?
   mut fixing_dates : Array[@time.Date]
 }
+pub fn DiscreteAveragingAsianOptionArguments::assign_from(Self, Self) -> Unit
 pub fn DiscreteAveragingAsianOptionArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for DiscreteAveragingAsianOptionArguments
 

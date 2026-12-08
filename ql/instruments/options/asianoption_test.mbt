@@ -77,3 +77,44 @@ test "discrete Asian NPV requires all historical prices before calculating" {
     assert_true(engine.core.get_arguments().fixing_dates[0] == earlier)
   })
 }
+
+///|
+test "discrete Asian argument assignment copies fields and preserves fixing order" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 9, 15)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let fixing_dates = [today.add_days(7), today.add_days(2), today.add_days(4)]
+    let payoff = @instruments.PlainVanillaPayoff::new(@valuation.Put, 110.0)
+    let exercise = @valuation.EuropeanExercise::new(today.add_days(10))
+    let option = @options.DiscreteAveragingAsianOption::new_with_past_fixings(
+      @instruments.Geometric,
+      [today.sub_days(1), ..fixing_dates],
+      payoff,
+      exercise,
+      all_past_fixings=[98.0],
+    )
+    let source = @options.DiscreteAveragingAsianOptionArguments::new()
+    option.setup_arguments(source)
+    let destination = @options.DiscreteAveragingAsianOptionArguments::new()
+    destination.assign_from(source)
+    assert_true(destination.average_type == source.average_type)
+    assert_eq(destination.running_accumulator, source.running_accumulator)
+    assert_eq(destination.past_fixings, source.past_fixings)
+    assert_eq(destination.fixing_dates, fixing_dates)
+    assert_eq(destination.fixing_dates, source.fixing_dates)
+    let source_payoff = source.payoff.unwrap()
+    let copied_payoff = destination.payoff.unwrap()
+    assert_eq(copied_payoff.strike(), source_payoff.strike())
+    assert_true(
+      @instruments.TypePayoff::option_type(copied_payoff) ==
+      @instruments.TypePayoff::option_type(source_payoff),
+    )
+    let copied_exercise = destination.exercise.unwrap()
+    let source_exercise = source.exercise.unwrap()
+    assert_true(copied_exercise.type_() == source_exercise.type_())
+    assert_eq(copied_exercise.last_date(), source_exercise.last_date())
+    source.fixing_dates[0] = today.add_days(8)
+    source.fixing_dates.push(today.add_days(9))
+    assert_eq(destination.fixing_dates, fixing_dates)
+  })
+}

@@ -27,6 +27,7 @@ pub(open) trait CashFlow: @observe.Event + @observe.LazyObjectBehavior {
   fn perform_calculations(Self) -> Unit raise = _
   fn trading_ex_coupon(Self, ref_date? : @time.Date) -> Bool raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&CashFlow]) -> Unit raise = _
+  fn publish_self(Self) -> Unit = _
 }
 
 ///|
@@ -35,6 +36,12 @@ pub(open) trait CashFlow: @observe.Event + @observe.LazyObjectBehavior {
 /// both traits must forward Event::has_occurred to CashFlow::has_occurred.
 impl CashFlow with fn as_coupon(_self) {
   None
+}
+
+///|
+/// Default cross-package runtime dispatch hook for cash-flow subtypes (D0244, K0056).
+impl CashFlow with fn publish_self(_self) {
+  ()
 }
 
 ///|

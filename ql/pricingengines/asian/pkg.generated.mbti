@@ -1,0 +1,118 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/asian"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+pub suberror PastFixingsOnly {
+  PastFixingsOnly
+}
+
+// Types and methods
+pub struct AnalyticContinuousGeometricAveragePriceAsianEngine {
+  // private fields
+}
+pub fn AnalyticContinuousGeometricAveragePriceAsianEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousGeometricAveragePriceAsianEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousAveragingAsianOptionEngine for AnalyticContinuousGeometricAveragePriceAsianEngine
+pub impl @observe.Observable for AnalyticContinuousGeometricAveragePriceAsianEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousGeometricAveragePriceAsianEngine
+
+pub struct AnalyticDiscreteGeometricAveragePriceAsianEngine {
+  // private fields
+}
+pub fn AnalyticDiscreteGeometricAveragePriceAsianEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDiscreteGeometricAveragePriceAsianEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DiscreteAveragingAsianOptionEngine for AnalyticDiscreteGeometricAveragePriceAsianEngine
+pub impl @observe.Observable for AnalyticDiscreteGeometricAveragePriceAsianEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDiscreteGeometricAveragePriceAsianEngine
+
+pub struct AnalyticDiscreteGeometricAverageStrikeAsianEngine {
+  // private fields
+}
+pub fn AnalyticDiscreteGeometricAverageStrikeAsianEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDiscreteGeometricAverageStrikeAsianEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DiscreteAveragingAsianOptionEngine for AnalyticDiscreteGeometricAverageStrikeAsianEngine
+pub impl @observe.Observable for AnalyticDiscreteGeometricAverageStrikeAsianEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDiscreteGeometricAverageStrikeAsianEngine
+
+pub struct ContinuousArithmeticAsianLevyEngine {
+  // private fields
+}
+pub fn ContinuousArithmeticAsianLevyEngine::calculate(Self) -> Unit raise
+pub fn ContinuousArithmeticAsianLevyEngine::new(@equity.GeneralizedBlackScholesProcess, @observe.Handle[&@quotes.Quote]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousAveragingAsianOptionEngine for ContinuousArithmeticAsianLevyEngine
+pub impl @observe.Observable for ContinuousArithmeticAsianLevyEngine
+pub impl @valuation.AbstractPricingEngine for ContinuousArithmeticAsianLevyEngine
+
+pub struct FdBlackScholesAsianEngine {
+  // private fields
+}
+pub fn FdBlackScholesAsianEngine::calculate(Self) -> Unit raise
+pub fn FdBlackScholesAsianEngine::new(@equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, a_grid? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self
+pub impl @options.DiscreteAveragingAsianOptionEngine for FdBlackScholesAsianEngine
+pub impl @observe.Observable for FdBlackScholesAsianEngine
+pub impl @valuation.AbstractPricingEngine for FdBlackScholesAsianEngine
+
+pub struct MCDiscreteAsianSimulation[PathType, Statistics] {
+  // private fields
+}
+pub fn[PathType, Statistics : @statistics.ConvergenceStatisticsBase] MCDiscreteAsianSimulation::calculate(Self[PathType, Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[PathType, Statistics] MCDiscreteAsianSimulation::errorEstimate(Self[PathType, Statistics]) -> Double raise
+pub fn[PathType, Statistics] MCDiscreteAsianSimulation::sampleAccumulator(Self[PathType, Statistics]) -> Statistics raise
+pub fn[PathType, Statistics] MCDiscreteAsianSimulation::value(Self[PathType, Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[PathType, Statistics] MCDiscreteAsianSimulation::valueWithSamples(Self[PathType, Statistics], Int32) -> Double raise
+
+pub struct MCDiscreteAveragingAsianEngineBase[PathType, Statistics] {
+  process : &@processes.StochasticProcess
+  brownian_bridge : Bool
+  antithetic_variate : Bool
+  control_variate : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+  time_steps : Int32
+  time_steps_per_year : Int32
+  include_exercise_date : Bool
+  // private fields
+}
+pub fn[PathType, Statistics : @statistics.ConvergenceStatisticsBase] MCDiscreteAveragingAsianEngineBase::calculate(Self[PathType, Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::control_variate_value(Self[PathType, Statistics]) -> Double raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::error_estimate(Self[PathType, Statistics]) -> Double raise
+pub fn[PathType, Generator, Statistics] MCDiscreteAveragingAsianEngineBase::new(&@processes.StochasticProcess, brownian_bridge~ : Bool, antithetic_variate~ : Bool, control_variate~ : Bool, required_samples~ : Int32, required_tolerance~ : Double, max_samples~ : Int32, seed~ : UInt64, time_steps? : Int32, time_steps_per_year? : Int32, include_exercise_date? : Bool, allows_error_estimate~ : Bool, make_sequence_generator~ : (Int32, UInt64) -> Generator raise, make_path_source~ : (&@processes.StochasticProcess, @lattice.TimeGrid, Generator, Bool) -> @montecarlo.McPathSource[PathType] raise, path_pricer~ : (@options.DiscreteAveragingAsianOptionArguments, @lattice.TimeGrid) -> ((PathType) -> Double raise) raise, new_statistics~ : () -> Statistics, control_pricing_engine? : () -> &@options.DiscreteAveragingAsianOptionEngine? raise, control_path_pricer? : (@options.DiscreteAveragingAsianOptionArguments, () -> @lattice.TimeGrid raise) -> ((PathType) -> Double raise) raise, control_path_source? : () -> @montecarlo.McPathSource[PathType] raise, time_grid_override? : (@options.DiscreteAveragingAsianOptionArguments) -> @lattice.TimeGrid raise) -> Self[PathType, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::path_generator(Self[PathType, Statistics]) -> @montecarlo.McPathSource[PathType] raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::sample_accumulator(Self[PathType, Statistics]) -> Statistics raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::simulation(Self[PathType, Statistics]) -> MCDiscreteAsianSimulation[PathType, Statistics]
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::time_grid(Self[PathType, Statistics]) -> @lattice.TimeGrid raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::value(Self[PathType, Statistics], Double, max_samples? : Int32) -> Double raise
+pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::value_with_samples(Self[PathType, Statistics], Int32) -> Double raise
+pub impl[PathType, Statistics : @statistics.ConvergenceStatisticsBase] @options.DiscreteAveragingAsianOptionEngine for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
+pub impl[PathType, Statistics] @observe.Observable for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
+pub impl[PathType, Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
+
+pub struct TurnbullWakemanAsianEngine {
+  // private fields
+}
+pub fn TurnbullWakemanAsianEngine::calculate(Self) -> Unit raise
+pub fn TurnbullWakemanAsianEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DiscreteAveragingAsianOptionEngine for TurnbullWakemanAsianEngine
+pub impl @observe.Observable for TurnbullWakemanAsianEngine
+pub impl @valuation.AbstractPricingEngine for TurnbullWakemanAsianEngine
+
+// Type aliases
+
+// Traits

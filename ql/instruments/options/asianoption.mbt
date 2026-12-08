@@ -166,6 +166,20 @@ pub fn DiscreteAveragingAsianOptionArguments::new() -> DiscreteAveragingAsianOpt
 }
 
 ///|
+/// Copies the control variate arguments by value (D0229).
+pub fn DiscreteAveragingAsianOptionArguments::assign_from(
+  self : DiscreteAveragingAsianOptionArguments,
+  other : DiscreteAveragingAsianOptionArguments,
+) -> Unit {
+  self.payoff = other.payoff
+  self.exercise = other.exercise
+  self.average_type = other.average_type
+  self.running_accumulator = other.running_accumulator
+  self.past_fixings = other.past_fixings
+  self.fixing_dates = other.fixing_dates.copy()
+}
+
+///|
 pub impl @valuation.PricingEngineArguments for DiscreteAveragingAsianOptionArguments with fn validate(
   self,
 ) raise {

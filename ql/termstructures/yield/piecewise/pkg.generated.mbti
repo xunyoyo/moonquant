@@ -31,6 +31,7 @@ pub struct IterativeBootstrap {
   // private fields
 }
 pub fn IterativeBootstrap::calculate(Self) -> Unit raise
+pub fn IterativeBootstrap::copy_configuration(Self) -> Self raise @base.QlError
 pub fn IterativeBootstrap::new(accuracy? : Double, min_value? : Double, max_value? : Double, max_attempts? : Int32, max_factor? : Double, min_factor? : Double, dont_throw? : Bool, dont_throw_steps? : Int32, max_evaluations? : Int32) -> Self raise @base.QlError
 pub fn IterativeBootstrap::setup(Self, &BootstrapCurve) -> Unit raise @base.QlError
 
@@ -50,6 +51,14 @@ pub fn MultiCurveBootstrap::add_observer(Self, @observe.Node) -> Unit
 pub fn MultiCurveBootstrap::new(optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria) -> Self raise @base.QlError
 pub fn MultiCurveBootstrap::run_multi_curve_bootstrap(Self) -> Unit raise
 pub fn MultiCurveBootstrap::with_accuracy(Double) -> Self raise @base.QlError
+
+pub(all) enum StandardBootstrapInterpolator {
+  Linear
+  LogLinear
+  BackwardFlat
+  ForwardFlat
+}
+pub impl BootstrapInterpolator for StandardBootstrapInterpolator
 
 // Type aliases
 
@@ -86,7 +95,12 @@ pub(open) trait BootstrapCurve : @curvebase.TermStructure {
 pub(open) trait BootstrapInterpolator {
   fn global(Self) -> Bool
   fn required_points(Self) -> Int32
+  fn factory(Self) -> @interpolations.InterpolationFactory
 }
+pub impl BootstrapInterpolator for @interpolations.BackwardFlat
+pub impl BootstrapInterpolator for @interpolations.ForwardFlat
+pub impl BootstrapInterpolator for @interpolations.Linear
+pub impl BootstrapInterpolator for @interpolations.LogLinear
 
 pub(open) trait BootstrapTraits {
   fn initial_date(Self, &BootstrapCurve) -> @time.Date raise @base.QlError
@@ -94,6 +108,7 @@ pub(open) trait BootstrapTraits {
   fn min_value_after(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
   fn max_value_after(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
   fn guess(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
+  fn guess_checked(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double raise @base.QlError = _
   fn update_guess(Self, Array[Double], Double, Int32) -> Unit
   fn max_iterations(Self) -> Int32
 }

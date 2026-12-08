@@ -14,6 +14,8 @@ pub(open) trait BootstrapInterpolator {
   fn global(Self) -> Bool
   /// C++ `Interpolator::requiredPoints` (line 169).
   fn required_points(Self) -> Int32
+  /// D0239. Supplies the interpolation factory for piecewise curves.
+  fn factory(Self) -> @interpolations.InterpolationFactory
 }
 
 ///|
@@ -31,10 +33,23 @@ pub(open) trait BootstrapTraits {
   fn max_value_after(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
   /// C++ `Traits::guess` (line 287).
   fn guess(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double
+  /// D0239, K0059. A curve query used to extrapolate the guess can fail.
+  fn guess_checked(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double raise @base.QlError = _
   /// C++ `Traits::updateGuess` (line 314).
   fn update_guess(Self, Array[Double], Double, Int32) -> Unit
   /// C++ `Traits::maxIterations` (line 251).
   fn max_iterations(Self) -> Int32
+}
+
+///|
+impl BootstrapTraits with fn guess_checked(
+  self,
+  i,
+  curve,
+  valid_data,
+  first_alive_helper,
+) raise @base.QlError {
+  self.guess(i, curve, valid_data, first_alive_helper)
 }
 
 ///|
@@ -126,6 +141,7 @@ pub struct IterativeBootstrap {
   priv min_factor_ : Double
   priv dont_throw_ : Bool
   priv dont_throw_steps_ : Int32
+  priv max_evaluations_ : Int32
   priv mut ts_ : &BootstrapCurve?
   priv mut n_ : Int32
   priv first_solver_ : @solvers1d.Brent
@@ -176,6 +192,7 @@ pub fn IterativeBootstrap::new(
     min_factor_: min_factor,
     dont_throw_: dont_throw,
     dont_throw_steps_: dont_throw_steps,
+    max_evaluations_: max_evaluations,
     ts_: None,
     n_: 0,
     first_solver_: first_solver,
@@ -188,6 +205,24 @@ pub fn IterativeBootstrap::new(
     interpolation_times_: [],
     interpolation_data_: [],
   }
+}
+
+///|
+/// Creates an unbound bootstrapper with the same configuration and fresh solvers.
+pub fn IterativeBootstrap::copy_configuration(
+  self : IterativeBootstrap,
+) -> IterativeBootstrap raise @base.QlError {
+  IterativeBootstrap::new(
+    accuracy=self.accuracy_,
+    min_value=self.min_value_,
+    max_value=self.max_value_,
+    max_attempts=self.max_attempts_,
+    max_factor=self.max_factor_,
+    min_factor=self.min_factor_,
+    dont_throw=self.dont_throw_,
+    dont_throw_steps=self.dont_throw_steps_,
+    max_evaluations=self.max_evaluations_,
+  )
 }
 
 ///|
@@ -402,7 +437,7 @@ pub fn IterativeBootstrap::calculate(self : IterativeBootstrap) -> Unit raise {
       max_values[i] = max
       let mut guess = ts
         .traits()
-        .guess(i, ts, valid_data, self.first_alive_helper_)
+        .guess_checked(i, ts, valid_data, self.first_alive_helper_)
       if guess >= max {
         guess = max - (max - min) / 5.0
       } else if guess <= min {

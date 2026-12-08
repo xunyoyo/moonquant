@@ -160,6 +160,13 @@ pub impl @observe.Observable for InterpolatedHazardRateCurve with fn node(self) 
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedHazardRateCurve with fn publish_self(
+  self,
+) {
+  publish_default_probability_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedHazardRateCurve with fn base(
   self,
 ) {

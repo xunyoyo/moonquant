@@ -77,6 +77,7 @@ pub fn TermStructureBase::check_range_time(Self, &TermStructure, Double, Bool) -
 pub fn TermStructureBase::day_counter(Self) -> @time.DayCounter
 pub fn TermStructureBase::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn TermStructureBase::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn TermStructureBase::invalidate_reference_date(Self) -> Unit
 pub fn TermStructureBase::new(day_counter? : @time.DayCounter, calendar? : @time.Calendar) -> Self
 pub fn TermStructureBase::reference_date(Self, &TermStructure) -> @time.Date raise @base.QlError
 pub fn TermStructureBase::settlement_days(Self) -> Int32 raise @base.QlError
@@ -107,6 +108,7 @@ pub(open) trait Index : @observe.Observable {
 pub(open) trait TermStructure : @observe.Observable {
   fn base(Self) -> TermStructureBase
   fn max_date(Self) -> @time.Date
+  fn publish_self(Self) -> Unit = _
   fn day_counter(Self) -> @time.DayCounter = _
   fn calendar(Self) -> @time.Calendar = _
   fn settlement_days(Self) -> Int32 raise @base.QlError = _

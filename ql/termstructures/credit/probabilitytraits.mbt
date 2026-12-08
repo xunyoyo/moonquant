@@ -124,17 +124,19 @@ pub fn SurvivalProbability::guess(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double raise @base.QlError {
-  if valid_data {
-    return curve.data()[i]
-  }
-  if i == 1 {
-    return 1.0 / (1.0 + AVERAGE_HAZARD_RATE * 0.25)
-  }
-  let date = curve.dates()[i]
-  DefaultProbabilityTermStructure::survival_probability(
-    curve,
-    date,
-    extrapolate=true,
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    1.0 / (1.0 + AVERAGE_HAZARD_RATE * 0.25),
+    date => {
+      DefaultProbabilityTermStructure::survival_probability(
+        curve,
+        date,
+        extrapolate=true,
+      )
+    },
   )
 }
 
@@ -145,13 +147,21 @@ pub fn SurvivalProbability::min_value_after(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double {
+  survival_min_value_after(i, curve.data(), curve.times(), valid_data)
+}
+
+///|
+fn survival_min_value_after(
+  i : Int32,
+  data : Array[Double],
+  times : Array[Double],
+  valid_data : Bool,
+) -> Double {
   if valid_data {
-    let data = curve.data()
     return data[data.length() - 1] / 2.0
   }
-  let times = curve.times()
   let dt = times[i] - times[i - 1]
-  curve.data()[i - 1] * @core_math.exp(-MAX_HAZARD_RATE * dt)
+  data[i - 1] * @core_math.exp(-MAX_HAZARD_RATE * dt)
 }
 
 ///|
@@ -203,14 +213,20 @@ pub fn HazardRate::guess(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double raise @base.QlError {
-  if valid_data {
-    return curve.data()[i]
-  }
-  if i == 1 {
-    return AVERAGE_HAZARD_RATE
-  }
-  let date = curve.dates()[i]
-  DefaultProbabilityTermStructure::hazard_rate(curve, date, extrapolate=true)
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    AVERAGE_HAZARD_RATE,
+    date => {
+      DefaultProbabilityTermStructure::hazard_rate(
+        curve,
+        date,
+        extrapolate=true,
+      )
+    },
+  )
 }
 
 ///|
@@ -220,8 +236,12 @@ pub fn HazardRate::min_value_after(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double {
+  hazard_min_value_after(curve.data(), valid_data)
+}
+
+///|
+fn hazard_min_value_after(data : Array[Double], valid_data : Bool) -> Double {
   if valid_data {
-    let data = curve.data()
     let mut minimum = data[0]
     for i in 1..<data.length() {
       if data[i] < minimum {
@@ -240,8 +260,12 @@ pub fn HazardRate::max_value_after(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double {
+  hazard_max_value_after(curve.data(), valid_data)
+}
+
+///|
+fn hazard_max_value_after(data : Array[Double], valid_data : Bool) -> Double {
   if valid_data {
-    let data = curve.data()
     let mut maximum = data[0]
     for i in 1..<data.length() {
       if maximum < data[i] {
@@ -295,17 +319,19 @@ pub fn DefaultDensity::guess(
   valid_data : Bool,
   _first_alive_helper : Int32,
 ) -> Double raise @base.QlError {
-  if valid_data {
-    return curve.data()[i]
-  }
-  if i == 1 {
-    return AVERAGE_HAZARD_RATE
-  }
-  let date = curve.dates()[i]
-  DefaultProbabilityTermStructure::default_density(
-    curve,
-    date,
-    extrapolate=true,
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    AVERAGE_HAZARD_RATE,
+    date => {
+      DefaultProbabilityTermStructure::default_density(
+        curve,
+        date,
+        extrapolate=true,
+      )
+    },
   )
 }
 
@@ -341,4 +367,313 @@ pub fn DefaultDensity::update_guess(
 ///|
 pub fn DefaultDensity::max_iterations() -> Int32 {
   30
+}
+
+///|
+fn probability_bootstrap_guess(
+  i : Int32,
+  data : () -> Array[Double],
+  dates : () -> Array[@time.Date],
+  valid_data : Bool,
+  first_guess : Double,
+  extrapolate : (@time.Date) -> Double raise @base.QlError,
+) -> Double raise @base.QlError {
+  if valid_data {
+    return data()[i]
+  }
+  if i == 1 {
+    return first_guess
+  }
+  extrapolate(dates()[i])
+}
+
+///|
+fn require_default_probability_curve(
+  curve : &@piecewise.BootstrapCurve,
+) -> &DefaultProbabilityTermStructure raise @base.QlError {
+  match as_default_probability_term_structure(curve) {
+    Some(probability) => probability
+    None =>
+      @base.ql_fail(
+        "bootstrap curve is not a default-probability term structure",
+      )
+  }
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn initial_date(
+  _,
+  curve,
+) raise @base.QlError {
+  @curvebase.TermStructure::reference_date(curve)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn initial_value(
+  _,
+  _,
+) {
+  1.0
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn min_value_after(
+  _,
+  i,
+  curve,
+  valid_data,
+  _,
+) {
+  survival_min_value_after(i, curve.data(), curve.times(), valid_data)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn max_value_after(
+  _,
+  i,
+  curve,
+  _,
+  _,
+) {
+  curve.data()[i - 1]
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn guess(
+  self,
+  i,
+  curve,
+  valid_data,
+  first_alive_helper,
+) {
+  // K0059. IterativeBootstrap calls the checked slot before installing the next interpolation.
+  @piecewise.BootstrapTraits::guess_checked(
+    self, i, curve, valid_data, first_alive_helper,
+  ) catch {
+    error => abort(error.message())
+  }
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn guess_checked(
+  _,
+  i,
+  curve,
+  valid_data,
+  _,
+) raise @base.QlError {
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    1.0 / (1.0 + AVERAGE_HAZARD_RATE * 0.25),
+    date => {
+      DefaultProbabilityTermStructure::survival_probability(
+        require_default_probability_curve(curve),
+        date,
+        extrapolate=true,
+      )
+    },
+  )
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn update_guess(
+  _,
+  data,
+  value,
+  i,
+) {
+  SurvivalProbability::update_guess(data, value, i)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for SurvivalProbability with fn max_iterations(
+  _,
+) {
+  SurvivalProbability::max_iterations()
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn initial_date(
+  _,
+  curve,
+) raise @base.QlError {
+  @curvebase.TermStructure::reference_date(curve)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn initial_value(_, _) {
+  AVERAGE_HAZARD_RATE
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn min_value_after(
+  _,
+  _,
+  curve,
+  valid_data,
+  _,
+) {
+  hazard_min_value_after(curve.data(), valid_data)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn max_value_after(
+  _,
+  _,
+  curve,
+  valid_data,
+  _,
+) {
+  hazard_max_value_after(curve.data(), valid_data)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn guess(
+  self,
+  i,
+  curve,
+  valid_data,
+  first_alive_helper,
+) {
+  // K0059. IterativeBootstrap calls the checked slot before installing the next interpolation.
+  @piecewise.BootstrapTraits::guess_checked(
+    self, i, curve, valid_data, first_alive_helper,
+  ) catch {
+    error => abort(error.message())
+  }
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn guess_checked(
+  _,
+  i,
+  curve,
+  valid_data,
+  _,
+) raise @base.QlError {
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    AVERAGE_HAZARD_RATE,
+    date => {
+      DefaultProbabilityTermStructure::hazard_rate(
+        require_default_probability_curve(curve),
+        date,
+        extrapolate=true,
+      )
+    },
+  )
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn update_guess(
+  _,
+  data,
+  value,
+  i,
+) {
+  HazardRate::update_guess(data, value, i)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for HazardRate with fn max_iterations(_) {
+  HazardRate::max_iterations()
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn initial_date(
+  _,
+  curve,
+) raise @base.QlError {
+  @curvebase.TermStructure::reference_date(curve)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn initial_value(
+  _,
+  _,
+) {
+  AVERAGE_HAZARD_RATE
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn min_value_after(
+  _,
+  _,
+  curve,
+  valid_data,
+  _,
+) {
+  hazard_min_value_after(curve.data(), valid_data)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn max_value_after(
+  _,
+  _,
+  curve,
+  valid_data,
+  _,
+) {
+  hazard_max_value_after(curve.data(), valid_data)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn guess(
+  self,
+  i,
+  curve,
+  valid_data,
+  first_alive_helper,
+) {
+  // K0059. IterativeBootstrap calls the checked slot before installing the next interpolation.
+  @piecewise.BootstrapTraits::guess_checked(
+    self, i, curve, valid_data, first_alive_helper,
+  ) catch {
+    error => abort(error.message())
+  }
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn guess_checked(
+  _,
+  i,
+  curve,
+  valid_data,
+  _,
+) raise @base.QlError {
+  probability_bootstrap_guess(
+    i,
+    () => curve.data(),
+    () => curve.dates(),
+    valid_data,
+    AVERAGE_HAZARD_RATE,
+    date => {
+      DefaultProbabilityTermStructure::default_density(
+        require_default_probability_curve(curve),
+        date,
+        extrapolate=true,
+      )
+    },
+  )
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn update_guess(
+  _,
+  data,
+  value,
+  i,
+) {
+  DefaultDensity::update_guess(data, value, i)
+}
+
+///|
+pub impl @piecewise.BootstrapTraits for DefaultDensity with fn max_iterations(_) {
+  DefaultDensity::max_iterations()
 }

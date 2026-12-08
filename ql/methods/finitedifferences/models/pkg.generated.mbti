@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
@@ -30,6 +31,21 @@ pub fn EscrowedDividendAdjustment::dividend_adjustment(Self, Double) -> Double r
 pub fn EscrowedDividendAdjustment::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 pub fn EscrowedDividendAdjustment::new(ArrayView[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@time.Date) -> Double raise, Double) -> Self
 pub fn EscrowedDividendAdjustment::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+
+pub struct Fdm2dBlackScholesOp {
+  // private fields
+}
+pub fn Fdm2dBlackScholesOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::new(&@grid.FdmMesher, @equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double, Double, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::size(Self) -> Int32
+pub fn Fdm2dBlackScholesOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn Fdm2dBlackScholesOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for Fdm2dBlackScholesOp
+pub impl @grid.FdmLinearOpComposite for Fdm2dBlackScholesOp
 
 pub struct FdmAffineModelTermStructure {
   // private fields
@@ -228,6 +244,21 @@ pub struct FdmHestonVariancePart {
 pub fn FdmHestonVariancePart::get_map(Self) -> @grid.TripleBandLinearOp
 pub fn FdmHestonVariancePart::new(&@grid.FdmMesher, &@yield.YieldTermStructure, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmHestonVariancePart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmHullWhiteOp {
+  // private fields
+}
+pub fn FdmHullWhiteOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::new(&@grid.FdmMesher, @onefactormodels.HullWhite, Int32) -> Self raise
+pub fn FdmHullWhiteOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::size(Self) -> Int32
+pub fn FdmHullWhiteOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHullWhiteOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmHullWhiteOp
+pub impl @grid.FdmLinearOpComposite for FdmHullWhiteOp
 
 pub struct FdmLocalVolFwdOp {
   mesher_ : &@grid.FdmMesher

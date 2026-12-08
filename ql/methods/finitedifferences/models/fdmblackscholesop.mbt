@@ -142,7 +142,9 @@ pub fn FdmBlackScholesOp::set_time(
       }
       self.map_t_.axpyb(
         drift,
-        self.dx_map_.mult(@linear_algebra.QlArray::new(1, fill=1.0)),
+        self.dx_map_.mult(
+          @linear_algebra.QlArray::new(self.mesher_.layout().size(), fill=1.0),
+        ),
         self.dxx_map_.mult(
           @linear_algebra.QlArray::new(
             self.mesher_.layout().size(),

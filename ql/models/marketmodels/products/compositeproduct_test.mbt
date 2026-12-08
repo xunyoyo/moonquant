@@ -80,6 +80,236 @@ test "composite allocates independent cash-flow rows" {
 }
 
 ///|
+test "multiproduct composite clone has independent child state" {
+  let component : &@marketmodels.MarketModelMultiProduct = CompositeTestTwoStepProduct::{
+    evolution_description: @marketmodels.EvolutionDescription::new([
+      0.5, 1.0, 1.5,
+    ]),
+    step: 0,
+  }
+  let composite = MultiProductComposite::new()
+  MarketModelComposite::add(composite, component)
+  MarketModelComposite::finalize(composite)
+  let product : &@marketmodels.MarketModelMultiProduct = composite
+  assert_composite_clone_starts_from_first_step(product)
+}
+
+///|
+test "singleproduct composite clone has independent child state" {
+  let component : &@marketmodels.MarketModelMultiProduct = CompositeTestTwoStepProduct::{
+    evolution_description: @marketmodels.EvolutionDescription::new([
+      0.5, 1.0, 1.5,
+    ]),
+    step: 0,
+  }
+  let composite = SingleProductComposite::new()
+  MarketModelComposite::add(composite, component)
+  MarketModelComposite::finalize(composite)
+  let product : &@marketmodels.MarketModelMultiProduct = composite
+  assert_composite_clone_starts_from_first_step(product)
+}
+
+///|
+fn assert_composite_clone_starts_from_first_step(
+  original : &@marketmodels.MarketModelMultiProduct,
+) -> Unit raise {
+  original.reset()
+  let cloned = original.clone()
+  let state_base = @marketmodels.CurveStateBase::new([0.5, 1.0, 1.5])
+  let state : &@marketmodels.CurveState = CompositeTestCurveState::{
+    state_base,
+  }
+
+  let original_output = composite_test_next_cash_flow(original, state)
+  assert_eq(original_output, (false, 10.0))
+
+  let clone_output = composite_test_next_cash_flow(cloned, state)
+  assert_eq(clone_output, (false, 10.0))
+}
+
+///|
+fn composite_test_next_cash_flow(
+  product : &@marketmodels.MarketModelMultiProduct,
+  state : &@marketmodels.CurveState,
+) -> (Bool, Double) raise {
+  let product_count = product.number_of_products()
+  let counts = Array::make(product_count, 0)
+  let capacity = product.max_number_of_cash_flows_per_product_per_step()
+  let cash_flows = Array::make(
+    product_count,
+    Array::make(capacity, @marketmodels.CashFlow::new(0, 0.0)),
+  )
+  let done = product.next_time_step(state, counts, cash_flows)
+  (done, cash_flows[0][0].amount())
+}
+
+///|
+struct CompositeTestTwoStepProduct {
+  evolution_description : @marketmodels.EvolutionDescription
+  mut step : Int32
+}
+
+///|
+struct CompositeTestCurveState {
+  state_base : @marketmodels.CurveStateBase
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn base(self) {
+  self.state_base
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn discount_ratio(
+  _,
+  _,
+  _,
+) {
+  1.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn forward_rate(
+  _,
+  _,
+) {
+  0.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn coterminal_swap_annuity(
+  _,
+  _,
+  _,
+) {
+  0.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn coterminal_swap_rate(
+  _,
+  _,
+) {
+  0.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn cm_swap_annuity(
+  _,
+  _,
+  _,
+  _,
+) {
+  0.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn cm_swap_rate(
+  _,
+  _,
+  _,
+) {
+  0.0
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn forward_rates(
+  _,
+) {
+  []
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn coterminal_swap_rates(
+  _,
+) {
+  []
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn cm_swap_rates(
+  _,
+  _,
+) {
+  []
+}
+
+///|
+impl @marketmodels.CurveState for CompositeTestCurveState with fn clone(self) {
+  let clone : &@marketmodels.CurveState = CompositeTestCurveState::{
+    state_base: self.state_base,
+  }
+  clone
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn evolution(
+  self,
+) {
+  self.evolution_description
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn suggested_numeraires(
+  _,
+) {
+  [1, 2]
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn possible_cash_flow_times(
+  _,
+) {
+  [1.0, 1.5]
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn number_of_products(
+  _,
+) {
+  1
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn max_number_of_cash_flows_per_product_per_step(
+  _,
+) {
+  1
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn reset(
+  self,
+) {
+  self.step = 0
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn next_time_step(
+  self,
+  _,
+  counts,
+  cash_flows,
+) {
+  let amount = if self.step == 0 { 10.0 } else { 20.0 }
+  counts[0] = 1
+  cash_flows[0][0] = @marketmodels.CashFlow::new(self.step, amount)
+  self.step += 1
+  self.step == 2
+}
+
+///|
+impl @marketmodels.MarketModelMultiProduct for CompositeTestTwoStepProduct with fn clone(
+  self,
+) {
+  let cloned : &@marketmodels.MarketModelMultiProduct = CompositeTestTwoStepProduct::{
+    evolution_description: self.evolution_description,
+    step: self.step,
+  }
+  cloned
+}
+
+///|
 struct CompositeTestComposite {
   composite_base : MarketModelCompositeBase
 }

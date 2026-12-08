@@ -33,6 +33,13 @@ pub struct MarketModelCompositeBase {
 }
 pub fn MarketModelCompositeBase::new() -> Self
 
+pub struct MultiProductComposite {
+  composite_base : MarketModelCompositeBase
+}
+pub fn MultiProductComposite::new() -> Self
+pub impl @marketmodels.MarketModelMultiProduct for MultiProductComposite
+pub impl MarketModelComposite for MultiProductComposite
+
 pub struct MultiProductMultiStepBase {
   rate_times : Array[Double]
   mut evolution_description : @marketmodels.EvolutionDescription
@@ -46,6 +53,13 @@ pub struct MultiProductOneStepBase {
 }
 pub fn MultiProductOneStepBase::new(ArrayView[Double]) -> Self raise @base.QlError
 pub fn MultiProductOneStepBase::set_evolution_description(Self, @marketmodels.EvolutionDescription) -> Unit
+
+pub struct SingleProductComposite {
+  composite_base : MarketModelCompositeBase
+}
+pub fn SingleProductComposite::new() -> Self
+pub impl @marketmodels.MarketModelMultiProduct for SingleProductComposite
+pub impl MarketModelComposite for SingleProductComposite
 
 // Type aliases
 

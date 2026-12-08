@@ -240,6 +240,8 @@ pub(open) trait LazyObjectBehavior: Observable {
   fn forward_first_notification_only(self : Self) -> Unit = _
   fn always_forward_notifications(self : Self) -> Unit = _
   fn update(self : Self) -> Unit = _
+  // QuantLib Observer::deepUpdate is virtual and defaults to update().
+  fn deep_update(self : Self) -> Unit = _
 }
 
 ///|
@@ -285,6 +287,11 @@ impl LazyObjectBehavior with fn always_forward_notifications(self) {
 ///|
 impl LazyObjectBehavior with fn update(self) {
   self.base().update()
+}
+
+///|
+impl LazyObjectBehavior with fn deep_update(self) {
+  self.update()
 }
 
 ///|

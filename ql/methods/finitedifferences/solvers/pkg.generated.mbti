@@ -10,6 +10,8 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
 }
 
 // Values
@@ -78,6 +80,19 @@ pub fn FdmBlackScholesSolver::thetaAt(Self, Double) -> Double raise
 pub fn FdmBlackScholesSolver::valueAt(Self, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for FdmBlackScholesSolver
 pub impl @observe.Observable for FdmBlackScholesSolver
+
+pub struct FdmHestonSolver {
+  // private fields
+}
+pub fn FdmHestonSolver::deltaAt(Self, Double, Double) -> Double raise
+pub fn FdmHestonSolver::gammaAt(Self, Double, Double) -> Double raise
+pub fn FdmHestonSolver::meanVarianceDeltaAt(Self, Double, Double) -> Double raise
+pub fn FdmHestonSolver::meanVarianceGammaAt(Self, Double, Double) -> Double raise
+pub fn FdmHestonSolver::new(@observe.Handle[@heston_hybrid.HestonProcess], @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc, quanto_helper? : @observe.Handle[@models.FdmQuantoHelper]?, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @base.QlError
+pub fn FdmHestonSolver::thetaAt(Self, Double, Double) -> Double raise
+pub fn FdmHestonSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmHestonSolver
+pub impl @observe.Observable for FdmHestonSolver
 
 pub struct FdmNdimSolver {
   // private fields

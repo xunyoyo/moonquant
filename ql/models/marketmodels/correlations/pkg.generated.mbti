@@ -4,13 +4,25 @@ package "xunyoyo/moonquant/ql/models/marketmodels/correlations"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/marketmodels",
 }
 
 // Values
+pub fn exponentialCorrelations(ArrayView[Double], long_term_corr? : Double, beta? : Double, gamma? : Double, time? : Double) -> @linear_algebra.Matrix raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct ExponentialForwardCorrelation {
+  // private fields
+}
+pub fn ExponentialForwardCorrelation::correlations(Self) -> Array[@linear_algebra.Matrix]
+pub fn ExponentialForwardCorrelation::new(ArrayView[Double], long_term_corr? : Double, beta? : Double, gamma? : Double, times? : ArrayView[Double]) -> Self raise @base.QlError
+pub fn ExponentialForwardCorrelation::number_of_rates(Self) -> Int32
+pub fn ExponentialForwardCorrelation::rate_times(Self) -> Array[Double]
+pub fn ExponentialForwardCorrelation::times(Self) -> Array[Double]
+pub impl @marketmodels.PiecewiseConstantCorrelation for ExponentialForwardCorrelation
+
 pub struct TimeHomogeneousForwardCorrelation {
   // private fields
 }

@@ -1,0 +1,26 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/correlations"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TimeHomogeneousForwardCorrelation {
+  // private fields
+}
+pub fn TimeHomogeneousForwardCorrelation::correlations(Self) -> Array[@linear_algebra.Matrix]
+pub fn TimeHomogeneousForwardCorrelation::evolved_matrices(@linear_algebra.Matrix) -> Array[@linear_algebra.Matrix] raise @base.QlError
+pub fn TimeHomogeneousForwardCorrelation::new(@linear_algebra.Matrix, ArrayView[Double]) -> Self raise @base.QlError
+pub fn TimeHomogeneousForwardCorrelation::number_of_rates(Self) -> Int32
+pub fn TimeHomogeneousForwardCorrelation::rate_times(Self) -> Array[Double]
+pub fn TimeHomogeneousForwardCorrelation::times(Self) -> Array[Double]
+
+// Type aliases
+
+// Traits

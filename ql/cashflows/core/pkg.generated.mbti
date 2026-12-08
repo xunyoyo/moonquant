@@ -5,7 +5,9 @@ import {
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
@@ -49,6 +51,61 @@ pub struct CashFlowBase {
   ex_coupon_date : @time.Date
 }
 pub fn CashFlowBase::new() -> Self
+
+pub struct CashFlowCursor {
+  // private fields
+}
+pub fn CashFlowCursor::cashflow(Self) -> &CashFlow
+pub fn CashFlowCursor::index(Self) -> Int32
+pub fn CashFlowCursor::iter(Self) -> Iter[&CashFlow]
+
+pub struct CashFlows {
+}
+pub fn CashFlows::accrualDays(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn CashFlows::accrualEndDate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::accrualPeriod(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::accrualStartDate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::accruedAmount(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::accruedDays(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn CashFlows::accruedPeriod(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::atmRate(Array[&CashFlow], &@yield.YieldTermStructure, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date, target_npv? : Double) -> Double raise @base.QlError
+pub fn CashFlows::basisPointValue(Array[&CashFlow], @curvebase.InterestRate, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::basisPointValue_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::bps(Array[&CashFlow], &@yield.YieldTermStructure, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::bps_at_yield(Array[&CashFlow], @curvebase.InterestRate, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::bps_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::convexity(Array[&CashFlow], @curvebase.InterestRate, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::convexity_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::duration(Array[&CashFlow], @curvebase.InterestRate, DurationType, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::duration_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, DurationType, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::isExpired(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Bool raise @base.QlError
+pub fn CashFlows::maturityDate(Array[&CashFlow]) -> @time.Date raise @base.QlError
+pub fn CashFlows::nextCashFlow(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> CashFlowCursor? raise @base.QlError
+pub fn CashFlows::nextCashFlowAmount(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::nextCashFlowDate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::nextCouponRate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::nominal(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::npv(Array[&CashFlow], &@yield.YieldTermStructure, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::npv_at_yield(Array[&CashFlow], @curvebase.InterestRate, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::npv_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::npv_z_spread(Array[&CashFlow], &@yield.YieldTermStructure, Double, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+#deprecated
+pub fn CashFlows::npv_z_spread_with_day_counter(Array[&CashFlow], &@yield.YieldTermStructure, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::npvbps(Array[&CashFlow], &@yield.YieldTermStructure, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> (Double, Double) raise @base.QlError
+pub fn CashFlows::previousCashFlow(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> CashFlowCursor? raise @base.QlError
+pub fn CashFlows::previousCashFlowAmount(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::previousCashFlowDate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::previousCouponRate(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::referencePeriodEnd(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::referencePeriodStart(Array[&CashFlow], include_settlement_date_flows? : Bool?, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn CashFlows::startDate(Array[&CashFlow]) -> @time.Date raise @base.QlError
+pub fn CashFlows::yieldValueBasisPoint(Array[&CashFlow], @curvebase.InterestRate, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::yieldValueBasisPoint_with_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date) -> Double raise @base.QlError
+pub fn CashFlows::yield_rate(Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+pub fn CashFlows::yield_with_solver(&CashFlowYieldSolver, Array[&CashFlow], Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date, accuracy? : Double, guess? : Double) -> Double raise @base.QlError
+pub fn CashFlows::zSpread(Array[&CashFlow], Double, &@yield.YieldTermStructure, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+#deprecated
+pub fn CashFlows::zSpread_with_day_counter(Array[&CashFlow], Double, &@yield.YieldTermStructure, @time.DayCounter, @curvebase.Compounding, @time.Frequency, include_settlement_date_flows? : Bool?, settlement_date? : @time.Date, npv_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
 
 pub struct CouponBase {
   cashflow : CashFlowBase
@@ -309,6 +366,19 @@ pub(open) trait CashFlow : @observe.Event + @observe.LazyObjectBehavior {
   fn trading_ex_coupon(Self, ref_date? : @time.Date) -> Bool raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&CashFlow]) -> Unit raise = _
 }
+
+pub(open) trait CashFlowYieldSolver {
+  fn solve(Self, &@solvers1d.SolverFunction, Double, Double, Double) -> Double raise @base.QlError
+}
+pub impl CashFlowYieldSolver for @solvers1d.Bisection
+pub impl CashFlowYieldSolver for @solvers1d.Brent
+pub impl CashFlowYieldSolver for @solvers1d.FalsePosition
+pub impl CashFlowYieldSolver for @solvers1d.FiniteDifferenceNewtonSafe
+pub impl CashFlowYieldSolver for @solvers1d.Newton
+pub impl CashFlowYieldSolver for @solvers1d.NewtonSafe
+pub impl CashFlowYieldSolver for @solvers1d.Ridder
+pub impl CashFlowYieldSolver for @solvers1d.Secant
+pub impl CashFlowYieldSolver for @solvers1d.Solver1D
 
 pub(open) trait Coupon : CashFlow {
   fn coupon_base(Self) -> CouponBase

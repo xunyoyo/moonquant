@@ -1,0 +1,104 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/evolvers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LogNormalCmSwapRatePc {
+  // private fields
+}
+pub fn LogNormalCmSwapRatePc::advance_step(Self) -> Double raise
+pub fn LogNormalCmSwapRatePc::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalCmSwapRatePc::current_step(Self) -> Int32
+pub fn LogNormalCmSwapRatePc::new(Int32, &@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalCmSwapRatePc::numeraires(Self) -> Array[Int32]
+pub fn LogNormalCmSwapRatePc::set_cm_swap_rates(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalCmSwapRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalCmSwapRatePc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalCmSwapRatePc
+
+pub struct LogNormalCotSwapRatePc {
+  // private fields
+}
+pub fn LogNormalCotSwapRatePc::advance_step(Self) -> Double raise
+pub fn LogNormalCotSwapRatePc::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalCotSwapRatePc::current_step(Self) -> Int32
+pub fn LogNormalCotSwapRatePc::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalCotSwapRatePc::numeraires(Self) -> Array[Int32]
+pub fn LogNormalCotSwapRatePc::set_coterminal_swap_rates(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalCotSwapRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalCotSwapRatePc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalCotSwapRatePc
+
+pub struct LogNormalFwdRateBalland {
+  // private fields
+}
+pub fn LogNormalFwdRateBalland::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRateBalland::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRateBalland::current_step(Self) -> Int32
+pub fn LogNormalFwdRateBalland::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRateBalland::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRateBalland::set_forwards(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateBalland::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRateBalland::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateBalland
+
+pub struct LogNormalFwdRateEuler {
+  // private fields
+}
+pub fn LogNormalFwdRateEuler::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRateEuler::brownians_this_step(Self) -> Array[Double]
+pub fn LogNormalFwdRateEuler::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRateEuler::current_step(Self) -> Int32
+pub fn LogNormalFwdRateEuler::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRateEuler::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRateEuler::set_forwards(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateEuler::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRateEuler::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateEuler
+
+pub struct LogNormalFwdRateIpc {
+  // private fields
+}
+pub fn LogNormalFwdRateIpc::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRateIpc::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRateIpc::current_step(Self) -> Int32
+pub fn LogNormalFwdRateIpc::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRateIpc::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRateIpc::set_forwards(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateIpc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRateIpc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateIpc
+
+pub struct LogNormalFwdRateiBalland {
+  // private fields
+}
+pub fn LogNormalFwdRateiBalland::advance_step(Self) -> Double raise
+pub fn LogNormalFwdRateiBalland::current_state(Self) -> &@marketmodels.CurveState
+pub fn LogNormalFwdRateiBalland::current_step(Self) -> Int32
+pub fn LogNormalFwdRateiBalland::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn LogNormalFwdRateiBalland::numeraires(Self) -> Array[Int32]
+pub fn LogNormalFwdRateiBalland::set_forwards(Self, ArrayView[Double]) -> Unit raise @base.QlError
+pub fn LogNormalFwdRateiBalland::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn LogNormalFwdRateiBalland::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for LogNormalFwdRateiBalland
+
+// Type aliases
+
+// Traits
+pub(open) trait MarketModelVolProcess {
+  fn variates_per_step(Self) -> Int32
+  fn number_steps(Self) -> Int32
+  fn next_path(Self) -> Unit
+  fn next_step(Self, ArrayView[Double]) -> Double raise
+  fn step_sd(Self) -> Double raise @base.QlError
+  fn state_variables(Self) -> Array[Double]
+  fn number_state_variables(Self) -> Int32
+}

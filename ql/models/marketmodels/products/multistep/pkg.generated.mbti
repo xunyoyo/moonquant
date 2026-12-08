@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/products/multistep"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MarketModelCashRebate {
+  // private fields
+}
+pub fn MarketModelCashRebate::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MarketModelCashRebate::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelCashRebate::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelCashRebate::new(@marketmodels.EvolutionDescription, Array[Double], @linear_algebra.Matrix, Int32) -> Self raise @base.QlError
+pub fn MarketModelCashRebate::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
+pub fn MarketModelCashRebate::number_of_products(Self) -> Int32
+pub fn MarketModelCashRebate::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelCashRebate::reset(Self) -> Unit
+pub fn MarketModelCashRebate::suggested_numeraires_checked(Self) -> Array[Int32] raise @base.QlError
+pub impl @marketmodels.MarketModelMultiProduct for MarketModelCashRebate
+
+pub struct MultiProductPathwiseWrapper {
+  // private fields
+}
+pub fn MultiProductPathwiseWrapper::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiProductPathwiseWrapper::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MultiProductPathwiseWrapper::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiProductPathwiseWrapper::new(&@marketmodels.MarketModelPathwiseMultiProduct) -> Self
+pub fn MultiProductPathwiseWrapper::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
+pub fn MultiProductPathwiseWrapper::number_of_products(Self) -> Int32
+pub fn MultiProductPathwiseWrapper::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiProductPathwiseWrapper::reset(Self) -> Unit
+pub fn MultiProductPathwiseWrapper::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelMultiProduct for MultiProductPathwiseWrapper
+
+// Type aliases
+
+// Traits

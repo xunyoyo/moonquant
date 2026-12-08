@@ -1,0 +1,44 @@
+import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math" @special,
+  "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+} for "test"
+
+import {
+  "moonbitlang/core/math" @core_math,
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models" @fdm_models,
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers" @fdm_solvers,
+} for "test"

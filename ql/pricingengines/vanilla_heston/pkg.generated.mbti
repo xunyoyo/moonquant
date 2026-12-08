@@ -1,0 +1,87 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/vanilla_heston"
+
+import {
+  "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct APHelper {
+  term : Double
+  forward : Double
+  strike : Double
+  frequency : Double
+  formula : ComplexLogFormula
+  engine : AnalyticHestonEngine
+  alpha : Double
+  s_alpha : Double
+  average_variance : Double
+  tan_phi : Double
+  phi : @complex.Complex
+  psi : @complex.Complex
+}
+pub fn APHelper::control_variate_value(Self) -> Double raise
+pub fn APHelper::evaluate(Self, Double) -> Double raise
+pub fn APHelper::new(Double, Double, Double, ComplexLogFormula, AnalyticHestonEngine, alpha? : Double) -> Self raise
+
+pub struct AnalyticHestonEngine {
+  // private fields
+}
+pub fn AnalyticHestonEngine::calculate(Self) -> Unit raise
+pub fn AnalyticHestonEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticHestonEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticHestonEngine::new(@equity.HestonModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticHestonEngine::number_of_evaluations(Self) -> Int32
+pub fn AnalyticHestonEngine::operator(Self, Double) -> Double raise
+pub fn AnalyticHestonEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn AnalyticHestonEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn AnalyticHestonEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn AnalyticHestonEngine::with_integration(@equity.HestonModel, ComplexLogFormula, @integrals.FourierIntegration, andersen_piterbarg_epsilon? : Double, alpha? : Double, add_on? : &HestonAddOn) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticHestonEngine::with_tolerance(@equity.HestonModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticHestonEngine
+pub impl @observe.Observable for AnalyticHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticHestonEngine
+
+#derive(Eq)
+pub(all) enum ComplexLogFormula {
+  Gatheral
+  BranchCorrection
+  AndersenPiterbarg
+  AndersenPiterbargOptCV
+  AsymptoticChF
+  AngledContour
+  AngledContourNoCV
+  OptimalCV
+}
+
+pub struct OptimalAlpha {
+  // private fields
+}
+pub fn OptimalAlpha::alpha_greater_zero(Self, Double) -> (Double, Double) raise
+pub fn OptimalAlpha::alpha_max(Self, Double) -> Double raise
+pub fn OptimalAlpha::alpha_min(Self, Double) -> Double raise
+pub fn OptimalAlpha::alpha_smaller_minus_one(Self, Double) -> (Double, Double) raise
+pub fn OptimalAlpha::k(Self, Double, Int32) -> Double
+pub fn OptimalAlpha::m(Self, Double) -> Double
+pub fn OptimalAlpha::new(Double, AnalyticHestonEngine) -> Self raise
+pub fn OptimalAlpha::number_of_evaluations(Self) -> Int32
+pub fn OptimalAlpha::operator(Self, Double) -> Double
+pub impl @solvers1d.SolverFunction for OptimalAlpha
+
+// Type aliases
+pub using @integrals {type FourierIntegration as Integration}
+
+// Traits
+pub(open) trait HestonAddOn {
+  fn add_on_term(Self, Double, Double, Int32) -> @complex.Complex raise
+}

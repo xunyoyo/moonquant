@@ -1,0 +1,80 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/products"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CompositeSubProduct {
+  product : &@marketmodels.MarketModelMultiProduct
+  multiplier : Double
+  mut number_of_cashflows : Array[Int32]
+  mut cashflows : Array[Array[@marketmodels.CashFlow]]
+  mut time_indices : Array[Int32]
+  mut done : Bool
+}
+
+pub struct MarketModelCompositeBase {
+  mut components : Array[CompositeSubProduct]
+  mut rate_times : Array[Double]
+  mut evolution_times : Array[Double]
+  mut evolution_description : @marketmodels.EvolutionDescription
+  mut finalized : Bool
+  mut current_index : Int32
+  mut cashflow_times : Array[Double]
+  mut all_evolution_times : Array[Array[Double]]
+  mut is_in_subset : Array[Array[Bool]]
+}
+pub fn MarketModelCompositeBase::new() -> Self
+
+pub struct MultiProductMultiStepBase {
+  rate_times : Array[Double]
+  mut evolution_description : @marketmodels.EvolutionDescription
+}
+pub fn MultiProductMultiStepBase::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn MultiProductMultiStepBase::set_evolution_description(Self, @marketmodels.EvolutionDescription) -> Unit
+
+pub struct MultiProductOneStepBase {
+  rate_times : Array[Double]
+  mut evolution_description : @marketmodels.EvolutionDescription
+}
+pub fn MultiProductOneStepBase::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn MultiProductOneStepBase::set_evolution_description(Self, @marketmodels.EvolutionDescription) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait MarketModelComposite : @marketmodels.MarketModelMultiProduct {
+  fn base(Self) -> MarketModelCompositeBase
+  fn evolution_checked(Self) -> @marketmodels.EvolutionDescription raise @base.QlError = _
+  fn suggested_numeraires_checked(Self) -> Array[Int32] raise @base.QlError = _
+  fn possible_cash_flow_times_checked(Self) -> Array[Double] raise @base.QlError = _
+  fn composite_evolution(Self) -> @marketmodels.EvolutionDescription = _
+  fn composite_suggested_numeraires(Self) -> Array[Int32] = _
+  fn composite_possible_cash_flow_times(Self) -> Array[Double] = _
+  fn composite_reset(Self) -> Unit = _
+  fn add(Self, &@marketmodels.MarketModelMultiProduct, multiplier? : Double) -> Unit raise @base.QlError = _
+  fn subtract(Self, &@marketmodels.MarketModelMultiProduct, multiplier? : Double) -> Unit raise @base.QlError = _
+  fn finalize(Self) -> Unit raise @base.QlError = _
+  fn size(Self) -> Int32 = _
+  fn item(Self, Int32) -> &@marketmodels.MarketModelMultiProduct = _
+  fn multiplier(Self, Int32) -> Double = _
+}
+
+pub(open) trait MultiProductMultiStep : @marketmodels.MarketModelMultiProduct {
+  fn base(Self) -> MultiProductMultiStepBase
+  fn multi_step_evolution(Self) -> @marketmodels.EvolutionDescription = _
+  fn multi_step_suggested_numeraires(Self) -> Array[Int32] = _
+}
+
+pub(open) trait MultiProductOneStep : @marketmodels.MarketModelMultiProduct {
+  fn base(Self) -> MultiProductOneStepBase
+  fn one_step_evolution(Self) -> @marketmodels.EvolutionDescription = _
+  fn one_step_suggested_numeraires(Self) -> Array[Int32] = _
+}

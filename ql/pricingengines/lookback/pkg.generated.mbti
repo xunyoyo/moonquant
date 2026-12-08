@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/lookback"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticContinuousFixedLookbackEngine {
+  // private fields
+}
+pub fn AnalyticContinuousFixedLookbackEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousFixedLookbackEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousFixedLookbackOptionEngine for AnalyticContinuousFixedLookbackEngine
+pub impl @observe.Observable for AnalyticContinuousFixedLookbackEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousFixedLookbackEngine
+
+pub struct AnalyticContinuousFloatingLookbackEngine {
+  // private fields
+}
+pub fn AnalyticContinuousFloatingLookbackEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousFloatingLookbackEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousFloatingLookbackOptionEngine for AnalyticContinuousFloatingLookbackEngine
+pub impl @observe.Observable for AnalyticContinuousFloatingLookbackEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousFloatingLookbackEngine
+
+pub struct AnalyticContinuousPartialFixedLookbackEngine {
+  // private fields
+}
+pub fn AnalyticContinuousPartialFixedLookbackEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousPartialFixedLookbackEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousPartialFixedLookbackOptionEngine for AnalyticContinuousPartialFixedLookbackEngine
+pub impl @observe.Observable for AnalyticContinuousPartialFixedLookbackEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousPartialFixedLookbackEngine
+
+// Type aliases
+
+// Traits

@@ -711,3 +711,10 @@ pub impl @instruments.OneAssetOptionEngine for BjerksundStenslandApproximationEn
 ) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for BjerksundStenslandApproximationEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

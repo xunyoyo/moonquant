@@ -1,0 +1,104 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CPIVolatilitySurfaceBase {
+  volatility_base : @volatility.VolatilityTermStructureBase
+  mut base_level_ : Double
+  observation_lag_ : @time.Period
+  frequency_ : @time.Frequency
+  index_is_interpolated_ : Bool
+}
+pub fn CPIVolatilitySurfaceBase::base_level(Self) -> Double raise @base.QlError
+pub fn CPIVolatilitySurfaceBase::check_range_date(Self, &@volatility.VolatilityTermStructure, @time.Date, @time.Date, Double, Bool) -> Unit raise @base.QlError
+pub fn CPIVolatilitySurfaceBase::check_range_time(Self, &@volatility.VolatilityTermStructure, @time.Date, Double, Double, Bool) -> Unit raise @base.QlError
+pub fn CPIVolatilitySurfaceBase::frequency(Self) -> @time.Frequency
+pub fn CPIVolatilitySurfaceBase::index_is_interpolated(Self) -> Bool
+pub fn CPIVolatilitySurfaceBase::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool) -> Self raise @base.QlError
+pub fn CPIVolatilitySurfaceBase::observation_lag(Self) -> @time.Period
+pub fn CPIVolatilitySurfaceBase::set_base_level(Self, Double) -> Unit
+pub fn CPIVolatilitySurfaceBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+
+pub struct ConstantYoYOptionletVolatility {
+  base_ : YoYOptionletVolatilitySurfaceBase
+  volatility_ : @observe.Handle[&@quotes.Quote]
+  min_strike_ : Double
+  max_strike_ : Double
+}
+pub fn ConstantYoYOptionletVolatility::max_strike(Self) -> Double
+pub fn ConstantYoYOptionletVolatility::min_strike(Self) -> Double
+pub fn ConstantYoYOptionletVolatility::new(Double, Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, min_strike? : Double, max_strike? : Double, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub fn ConstantYoYOptionletVolatility::with_quote(@observe.Handle[&@quotes.Quote], Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, min_strike? : Double, max_strike? : Double, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ConstantYoYOptionletVolatility
+pub impl @observe.Observable for ConstantYoYOptionletVolatility
+pub impl @volatility.VolatilityTermStructure for ConstantYoYOptionletVolatility
+pub impl YoYOptionletVolatilitySurface for ConstantYoYOptionletVolatility
+
+pub struct YoYOptionletVolatilitySurfaceBase {
+  cpi_base : CPIVolatilitySurfaceBase
+  volatility_type_ : @volatility.VolatilityType
+  displacement_ : Double
+}
+pub fn YoYOptionletVolatilitySurfaceBase::base_level(Self) -> Double raise @base.QlError
+pub fn YoYOptionletVolatilitySurfaceBase::displacement(Self) -> Double
+pub fn YoYOptionletVolatilitySurfaceBase::frequency(Self) -> @time.Frequency
+pub fn YoYOptionletVolatilitySurfaceBase::index_is_interpolated(Self) -> Bool
+pub fn YoYOptionletVolatilitySurfaceBase::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, @volatility.VolatilityType, Double) -> Self raise @base.QlError
+pub fn YoYOptionletVolatilitySurfaceBase::observation_lag(Self) -> @time.Period
+pub fn YoYOptionletVolatilitySurfaceBase::set_base_level(Self, Double) -> Unit
+pub fn YoYOptionletVolatilitySurfaceBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+pub fn YoYOptionletVolatilitySurfaceBase::volatility_type(Self) -> @volatility.VolatilityType
+
+// Type aliases
+
+// Traits
+pub(open) trait CPIVolatilitySurface : @volatility.VolatilityTermStructure {
+  fn cpi_base(Self) -> CPIVolatilitySurfaceBase
+  fn volatility_impl(Self, Double, Double) -> Double raise @base.QlError
+  fn check_range_date(Self, @time.Date, Double, Bool) -> Unit raise @base.QlError = _
+  fn check_range_time(Self, Double, Double, Bool) -> Unit raise @base.QlError = _
+  fn volatility(Self, @time.Date, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_tenor(Self, @time.Period, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time(Self, Double, Double) -> Double raise @base.QlError = _
+  fn total_variance(Self, @time.Date, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn total_variance_tenor(Self, @time.Period, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn observation_lag(Self) -> @time.Period = _
+  fn frequency(Self) -> @time.Frequency = _
+  fn index_is_interpolated(Self) -> Bool = _
+  fn base_date(Self) -> @time.Date raise @base.QlError = _
+  fn time_from_base(Self, @time.Date, obs_lag? : @time.Period) -> Double raise @base.QlError = _
+  fn base_level(Self) -> Double raise @base.QlError = _
+}
+
+pub(open) trait YoYOptionletVolatilitySurface : @volatility.VolatilityTermStructure {
+  fn yoy_base(Self) -> YoYOptionletVolatilitySurfaceBase
+  fn volatility_impl(Self, Double, Double) -> Double raise @base.QlError
+  fn check_range_date(Self, @time.Date, Double, Bool) -> Unit raise @base.QlError = _
+  fn check_range_time(Self, Double, Double, Bool) -> Unit raise @base.QlError = _
+  fn volatility(Self, @time.Date, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_tenor(Self, @time.Period, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time(Self, Double, Double) -> Double raise @base.QlError = _
+  fn total_variance(Self, @time.Date, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn total_variance_tenor(Self, @time.Period, Double, obs_lag? : @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_type(Self) -> @volatility.VolatilityType = _
+  fn displacement(Self) -> Double = _
+  fn observation_lag(Self) -> @time.Period = _
+  fn frequency(Self) -> @time.Frequency = _
+  fn index_is_interpolated(Self) -> Bool = _
+  fn base_date(Self) -> @time.Date raise @base.QlError = _
+  fn time_from_base(Self, @time.Date, obs_lag? : @time.Period) -> Double raise @base.QlError = _
+  fn base_level(Self) -> Double raise @base.QlError = _
+}

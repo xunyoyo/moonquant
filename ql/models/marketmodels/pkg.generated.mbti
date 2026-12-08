@@ -45,6 +45,12 @@ pub fn terminalMeasure(EvolutionDescription) -> Array[Int32]
 // Errors
 
 // Types and methods
+pub struct AccountingEngine {
+  // private fields
+}
+pub fn AccountingEngine::multiplePathValues(Self, @statistics.GenericSequenceStatistics[@statistics.IncrementalStatistics], Int32) -> Unit raise @base.QlError
+pub fn AccountingEngine::new(&MarketModelEvolver, &MarketModelMultiProduct, Double) -> Self raise @base.QlError
+
 pub(all) struct CashFlow {
   time_index : Int32
   amount : Double

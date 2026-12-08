@@ -48,6 +48,18 @@ pub struct CoxIngersollRossDynamics {
 pub fn CoxIngersollRossDynamics::new(Double, Double, Double, Double) -> Self raise @base.QlError
 pub impl @shortrate.ShortRateDynamics for CoxIngersollRossDynamics
 
+pub struct ExtendedCoxIngersollRoss {
+  // private fields
+}
+pub fn ExtendedCoxIngersollRoss::new(@observe.Handle[&@yield.YieldTermStructure], theta? : Double, k? : Double, sigma? : Double, x0? : Double, with_feller_constraint? : Bool) -> Self raise
+pub impl @models.AffineModel for ExtendedCoxIngersollRoss
+pub impl @models.CalibratedModel for ExtendedCoxIngersollRoss
+pub impl @models.ShortRateModel for ExtendedCoxIngersollRoss
+pub impl @models.TermStructureConsistentModel for ExtendedCoxIngersollRoss
+pub impl @shortrate.OneFactorAffineModel for ExtendedCoxIngersollRoss
+pub impl @shortrate.OneFactorModel for ExtendedCoxIngersollRoss
+pub impl @observe.Observable for ExtendedCoxIngersollRoss
+
 pub struct HullWhite {
   // private fields
 }

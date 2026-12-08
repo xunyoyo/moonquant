@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/quanto"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct QuantoEngine[A] {
+  core : @valuation.GenericEngine[A, @options.QuantoOptionResults[@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]]
+  process : @equity.GeneralizedBlackScholesProcess
+  foreign_risk_free_rate : @observe.Handle[&@yield.YieldTermStructure]
+  exchange_rate_volatility : @observe.Handle[&@equityfx.BlackVolTermStructure]
+  correlation : @observe.Handle[&@quotes.Quote]
+  // private fields
+}
+pub fn[A : QuantoArguments] QuantoEngine::calculate(Self[A]) -> Unit raise
+pub fn[A : QuantoArguments, E : @valuation.AbstractPricingEngine] QuantoEngine::new(@equity.GeneralizedBlackScholesProcess, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], @observe.Handle[&@quotes.Quote], (@equity.GeneralizedBlackScholesProcess) -> E raise, (E) -> @valuation.GenericEngine[A, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]) -> Self[A] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.QuantoBarrierOptionEngine for QuantoEngine[@options.BarrierOptionArguments]
+pub impl @options.QuantoForwardVanillaOptionEngine for QuantoEngine[@options.ForwardOptionArguments[@valuation.OptionArguments]]
+pub impl @options.QuantoVanillaOptionEngine for QuantoEngine[@valuation.OptionArguments]
+pub impl[A] @observe.Observable for QuantoEngine[A]
+pub impl[A : QuantoArguments] @valuation.AbstractPricingEngine for QuantoEngine[A]
+
+// Type aliases
+
+// Traits
+pub(open) trait QuantoArguments : @valuation.PricingEngineArguments {
+  fn create() -> Self
+  fn payoff(Self) -> &@valuation.Payoff?
+  fn exercise(Self) -> &@valuation.Exercise?
+  fn assign_from(Self, Self, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff) -> Unit raise
+}
+pub impl QuantoArguments for @options.BarrierOptionArguments
+pub impl QuantoArguments for @options.ForwardOptionArguments[@valuation.OptionArguments]
+pub impl QuantoArguments for @valuation.OptionArguments

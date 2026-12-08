@@ -45,6 +45,48 @@ pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::variance(Self[T,
 pub fn[T : ConvergenceStatisticsBase, U] ConvergenceStatistics::weight_sum(Self[T, U]) -> Double
 pub fn[T : ConvergenceStatisticsBase] ConvergenceStatistics::with_doubling_steps(T) -> Self[T, DoublingConvergenceSteps]
 
+pub struct DiscrepancyStatistics {
+  // private fields
+}
+pub fn DiscrepancyStatistics::add(Self, ArrayView[Double], weight? : Double) -> Unit raise @base.QlError
+pub fn DiscrepancyStatistics::add_from_iter(Self, Iter[Double], weight? : Double) -> Unit raise @base.QlError
+pub fn DiscrepancyStatistics::add_sequence(Self, ArrayView[Array[Double]], weights? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn DiscrepancyStatistics::averageShortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::correlation(Self) -> @linear_algebra.Matrix raise
+pub fn DiscrepancyStatistics::covariance(Self) -> @linear_algebra.Matrix raise
+pub fn DiscrepancyStatistics::discrepancy(Self) -> Double
+pub fn DiscrepancyStatistics::downsideDeviation(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::downsideVariance(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::errorEstimate(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::error_estimate(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::expectedShortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianAverageShortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianExpectedShortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianPercentile(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianPotentialUpside(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianShortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::gaussianValueAtRisk(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::kurtosis(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::max(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::mean(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::min(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::new(Int32) -> Self raise @base.QlError
+pub fn DiscrepancyStatistics::percentile(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::potentialUpside(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::regret(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::reset(Self, dimension? : Int32) -> Unit raise @base.QlError
+pub fn DiscrepancyStatistics::samples(Self) -> Int32
+pub fn DiscrepancyStatistics::semiDeviation(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::semiVariance(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::shortfall(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::size(Self) -> Int32
+pub fn DiscrepancyStatistics::skewness(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::standardDeviation(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::valueAtRisk(Self, Double) -> Array[Double] raise
+pub fn DiscrepancyStatistics::variance(Self) -> Array[Double] raise
+pub fn DiscrepancyStatistics::weightSum(Self) -> Double
+pub fn DiscrepancyStatistics::weight_sum(Self) -> Double
+
 pub(all) struct DoublingConvergenceSteps {
 }
 pub fn DoublingConvergenceSteps::initial_samples(Self) -> Int32

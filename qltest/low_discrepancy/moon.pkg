@@ -1,0 +1,5 @@
+import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+} for "test"

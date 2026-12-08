@@ -11,7 +11,11 @@ import {
 // Values
 pub fn as_cash_or_nothing_payoff(&@valuation.Payoff) -> CashOrNothingPayoff?
 
+pub fn as_null_payoff(&@valuation.Payoff) -> NullPayoff?
+
 pub fn as_one_asset_option_engine(&@valuation.AbstractPricingEngine) -> &OneAssetOptionEngine?
+
+pub fn as_plain_vanilla_payoff(&@valuation.Payoff) -> PlainVanillaPayoff?
 
 pub fn as_striked_type_payoff(&@valuation.Payoff) -> &StrikedTypePayoff?
 

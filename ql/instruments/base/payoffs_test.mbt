@@ -43,6 +43,68 @@ impl @base.StrikedTypePayoff for CustomCashNamedPayoff with fn striked_type_payo
 }
 
 ///|
+struct CustomNamedPayoff {
+  label : String
+}
+
+///|
+impl @valuation.Payoff for CustomNamedPayoff with fn name(self) {
+  self.label
+}
+
+///|
+impl @valuation.Payoff for CustomNamedPayoff with fn description(self) {
+  self.label
+}
+
+///|
+impl @valuation.Payoff for CustomNamedPayoff with fn evaluate(_, _) {
+  0.0
+}
+
+///|
+test "exact built-in payoff downcasts accept only their concrete types" {
+  let vanilla : &@valuation.Payoff = PlainVanillaPayoff::new(Call, 100.0)
+  let null_payoff : &@valuation.Payoff = NullPayoff::new()
+  let cash : &@valuation.Payoff = CashOrNothingPayoff::new(Call, 100.0, 5.0)
+  let custom_vanilla : &@valuation.Payoff = CustomNamedPayoff::{
+    label: "Vanilla",
+  }
+  let custom_null : &@valuation.Payoff = CustomNamedPayoff::{ label: "Null", }
+
+  guard as_plain_vanilla_payoff(vanilla) is Some(concrete_vanilla) else {
+    fail("plain vanilla payoff did not downcast")
+  }
+  assert_eq(StrikedTypePayoff::strike(concrete_vanilla), 100.0)
+  assert_true(as_null_payoff(null_payoff) is Some(_))
+
+  assert_true(as_plain_vanilla_payoff(cash) is None)
+  assert_true(as_plain_vanilla_payoff(null_payoff) is None)
+  assert_true(as_null_payoff(cash) is None)
+  assert_true(as_null_payoff(vanilla) is None)
+  assert_true(as_plain_vanilla_payoff(custom_vanilla) is None)
+  assert_true(as_null_payoff(custom_null) is None)
+}
+
+///|
+test "exact payoff downcast slots do not retain previous payoffs" {
+  let vanilla : &@valuation.Payoff = PlainVanillaPayoff::new(Put, 75.0)
+  let cash : &@valuation.Payoff = CashOrNothingPayoff::new(Call, 100.0, 5.0)
+  let null_payoff : &@valuation.Payoff = NullPayoff::new()
+  let custom_vanilla : &@valuation.Payoff = CustomNamedPayoff::{
+    label: "Vanilla",
+  }
+
+  assert_true(as_plain_vanilla_payoff(vanilla) is Some(_))
+  assert_true(as_plain_vanilla_payoff(cash) is None)
+  assert_true(as_plain_vanilla_payoff(custom_vanilla) is None)
+  assert_true(as_null_payoff(null_payoff) is Some(_))
+  assert_true(as_null_payoff(vanilla) is None)
+  assert_true(as_null_payoff(cash) is None)
+  assert_true(as_striked_type_payoff(vanilla) is Some(_))
+}
+
+///|
 test "built-in binary payoffs report their kinds" {
   let cash : &@base.StrikedTypePayoff = @base.CashOrNothingPayoff::new(
     Call,

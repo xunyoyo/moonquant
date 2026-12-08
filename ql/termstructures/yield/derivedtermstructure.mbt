@@ -6,6 +6,10 @@
 pub struct DerivedYieldTermStructureBase {
   priv original_curve_ : @observe.Handle[&YieldTermStructure]
   priv yield_base_ : YieldTermStructureBase
+  priv day_counter_fallback_ : @time.DayCounter
+  priv calendar_fallback_ : @time.Calendar
+  priv max_date_fallback_ : @time.Date
+  priv mut extrapolation_sample_ : (UInt64, Bool)?
 }
 
 ///|
@@ -13,10 +17,47 @@ pub fn DerivedYieldTermStructureBase::new(
   original_curve : @observe.Handle[&YieldTermStructure],
   yield_base : YieldTermStructureBase,
 ) -> DerivedYieldTermStructureBase raise @base.QlError {
-  yield_base.term_structure().node.register_with(
-    @observe.Observable::node(original_curve),
+  DerivedYieldTermStructureBase::create(
+    original_curve,
+    yield_base,
+    snapshot_metadata=false,
   )
-  { original_curve_: original_curve, yield_base_: yield_base, }
+}
+
+///|
+fn DerivedYieldTermStructureBase::create(
+  original_curve : @observe.Handle[&YieldTermStructure],
+  yield_base : YieldTermStructureBase,
+  snapshot_metadata~ : Bool = true,
+) -> DerivedYieldTermStructureBase raise @base.QlError {
+  let term_structure = yield_base.term_structure()
+  term_structure.node.register_with(@observe.Observable::node(original_curve))
+  // Snapshot the metadata for pure trait accessors after a handle reset (K0054).
+  let original = Some(original_curve.get()) catch { _ => None }
+  let (day_counter, calendar, max_date) = match original {
+    Some(curve) if snapshot_metadata =>
+      (
+        @curvebase.TermStructure::day_counter(curve),
+        @curvebase.TermStructure::calendar(curve),
+        @curvebase.TermStructure::max_date(curve),
+      )
+    _ =>
+      (
+        term_structure.day_counter(),
+        term_structure.calendar(),
+        @time.Date::max_date(),
+      )
+  }
+  let result = {
+    original_curve_: original_curve,
+    yield_base_: yield_base,
+    day_counter_fallback_: day_counter,
+    calendar_fallback_: calendar,
+    max_date_fallback_: max_date,
+    extrapolation_sample_: None,
+  }
+  result.sync_extrapolation()
+  result
 }
 
 ///|
@@ -38,14 +79,28 @@ pub fn DerivedYieldTermStructureBase::term_structure(
 ///|
 fn DerivedYieldTermStructureBase::sync_extrapolation(
   self : DerivedYieldTermStructureBase,
+  force~ : Bool = false,
 ) -> Unit {
-  if !self.original_curve_.empty() {
-    let original = self.original_curve_.get() catch { _ => return }
-    self.yield_base_
-    .term_structure()
-    .enable_extrapolation(
-      enabled=@curvebase.TermStructure::allows_extrapolation(original),
-    )
+  let original = self.original_curve_.get() catch { _ => return }
+  let base = self.yield_base_.term_structure()
+  let enabled = @curvebase.TermStructure::allows_extrapolation(original)
+  let sample = (base.node.verify(), enabled)
+  if force || self.extrapolation_sample_ != Some(sample) {
+    base.enable_extrapolation(enabled~)
+    self.extrapolation_sample_ = Some(sample)
+  }
+}
+
+///|
+fn DerivedYieldTermStructureBase::update_yield(
+  self : DerivedYieldTermStructureBase,
+  structure : &@curvebase.TermStructure,
+) -> Unit {
+  self.sync_extrapolation(force=true)
+  self.yield_base_.term_structure().update()
+  let reference_date = structure.reference_date() catch { _ => return }
+  self.yield_base_.update_jumps(reference_date) catch {
+    _ => ()
   }
 }
 
@@ -68,12 +123,12 @@ impl DerivedYieldTermStructure with fn day_counter(self) raise @base.QlError {
 }
 
 ///|
-/// For an empty handle the pure parent method returns the base day counter.
+/// For an empty handle the pure parent method returns the construction snapshot.
 pub fn derived_term_structure_day_counter(
   curve : &DerivedYieldTermStructure,
 ) -> @time.DayCounter {
   DerivedYieldTermStructure::day_counter(curve) catch {
-    _ => curve.derived_base().term_structure().day_counter()
+    _ => curve.derived_base().day_counter_fallback_
   }
 }
 
@@ -87,17 +142,17 @@ pub fn max_date_checked(
 }
 
 ///|
-/// The pure trait method falls back to the global maximum date when empty.
+/// The pure trait method returns the construction snapshot when empty.
 /// Use max_date_checked for QuantLib's empty-handle error.
 impl DerivedYieldTermStructure with fn max_date(self) {
   max_date_checked(self) catch {
-    _ => @time.Date::max_date()
+    _ => self.derived_base().max_date_fallback_
   }
 }
 
 ///|
 impl DerivedYieldTermStructure with fn update(self) {
-  self.derived_base().sync_extrapolation()
+  self.derived_base().sync_extrapolation(force=true)
   YieldTermStructure::update(self)
 }
 
@@ -123,7 +178,7 @@ impl RelativeDerivedYieldTermStructure with fn reference_date(self) raise @base.
 ///|
 impl RelativeDerivedYieldTermStructure with fn calendar(self) {
   relative_calendar_checked(self) catch {
-    _ => self.derived_base().term_structure().calendar()
+    _ => self.derived_base().calendar_fallback_
   }
 }
 
@@ -151,7 +206,7 @@ pub fn relative_term_structure_reference_date(
 }
 
 ///|
-/// The pure parent method falls back to the base calendar for an empty handle.
+/// The pure parent method returns the construction snapshot for an empty handle.
 /// Use relative_calendar_checked for QuantLib's empty-handle error.
 pub fn relative_term_structure_calendar(
   curve : &RelativeDerivedYieldTermStructure,

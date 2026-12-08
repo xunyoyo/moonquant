@@ -3,10 +3,34 @@ package "xunyoyo/moonquant/ql/models/marketmodels/curvestates"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models/marketmodels",
 }
 
 // Values
+pub fn annuity(&@marketmodels.CurveState, Int32, Int32, Int32) -> Double raise @base.QlError
+
+pub fn cm_swap_forward_jacobian(&@marketmodels.CurveState, Int32) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn cm_swap_zed_matrix(&@marketmodels.CurveState, Int32, Double) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn coinitial_swap_forward_jacobian(&@marketmodels.CurveState) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn coinitial_swap_zed_matrix(&@marketmodels.CurveState, Double) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn coterminal_swap_forward_jacobian(&@marketmodels.CurveState) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn coterminal_swap_zed_matrix(&@marketmodels.CurveState, Double) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn forward_forward_jacobian(&@marketmodels.CurveState, Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn restrict_curve_state(&@marketmodels.CurveState, Int32, Int32) -> LMMCurveState raise @base.QlError
+
+pub fn swap_derivative(&@marketmodels.CurveState, Int32, Int32, Int32) -> Double raise @base.QlError
+
+pub fn swaption_implied_volatility(&@marketmodels.MarketModel, Int32, Int32) -> Double raise @base.QlError
+
+pub fn y_matrix(&@marketmodels.CurveState, ArrayView[Double], ArrayView[Double], Int32, Int32) -> @linear_algebra.Matrix raise @base.QlError
 
 // Errors
 
@@ -83,6 +107,9 @@ pub fn LMMCurveState::set_on_discount_ratios(Self, ArrayView[Double], first_vali
 pub fn LMMCurveState::set_on_forward_rates(Self, ArrayView[Double], first_valid_index? : Int32) -> Unit raise @base.QlError
 pub fn LMMCurveState::swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
 pub impl @marketmodels.CurveState for LMMCurveState
+
+pub struct SwapForwardMappings {
+}
 
 // Type aliases
 

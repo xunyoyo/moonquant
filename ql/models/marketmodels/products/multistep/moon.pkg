@@ -2,6 +2,7 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/models/marketmodels/products",
   "xunyoyo/moonquant/ql/valuation",

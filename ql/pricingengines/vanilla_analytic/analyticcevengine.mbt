@@ -162,3 +162,10 @@ pub impl @instruments.OneAssetOptionEngine for AnalyticCEVEngine with fn core(
 ) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for AnalyticCEVEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

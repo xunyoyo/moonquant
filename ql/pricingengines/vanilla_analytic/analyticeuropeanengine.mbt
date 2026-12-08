@@ -183,3 +183,10 @@ pub impl @instruments.OneAssetOptionEngine for AnalyticEuropeanEngine with fn co
 ) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for AnalyticEuropeanEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

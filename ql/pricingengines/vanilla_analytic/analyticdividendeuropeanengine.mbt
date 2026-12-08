@@ -152,3 +152,10 @@ pub impl @instruments.OneAssetOptionEngine for AnalyticDividendEuropeanEngine wi
 ) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for AnalyticDividendEuropeanEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

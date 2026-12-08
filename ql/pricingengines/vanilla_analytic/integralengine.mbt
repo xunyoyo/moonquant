@@ -94,3 +94,10 @@ pub impl @valuation.AbstractPricingEngine for IntegralEngine with fn calculate(
 pub impl @instruments.OneAssetOptionEngine for IntegralEngine with fn core(self) {
   self.engine
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for IntegralEngine with fn publish_self(
+  self,
+) {
+  @instruments.publish_one_asset_option_engine(self)
+}

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/swaption"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
@@ -78,6 +79,31 @@ pub fn SwaptionVolatilityDiscreteBase::with_reference_date(Array[@time.Period], 
 pub fn SwaptionVolatilityDiscreteBase::with_settlement_days(Array[@time.Period], Array[@time.Period], Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter) -> Self raise @base.QlError
 pub impl @observe.LazyObjectBehavior for SwaptionVolatilityDiscreteBase
 pub impl @observe.Observable for SwaptionVolatilityDiscreteBase
+
+pub struct SwaptionVolatilityMatrix {
+  // private fields
+}
+pub fn SwaptionVolatilityMatrix::locate(Self, Double, Double) -> (Int32, Int32) raise @base.QlError
+pub fn SwaptionVolatilityMatrix::locate_date(Self, @time.Date, @time.Period) -> (Int32, Int32) raise @base.QlError
+pub fn SwaptionVolatilityMatrix::max_date(Self) -> @time.Date
+pub fn SwaptionVolatilityMatrix::max_strike(Self) -> Double
+pub fn SwaptionVolatilityMatrix::max_swap_tenor(Self) -> @time.Period
+pub fn SwaptionVolatilityMatrix::min_strike(Self) -> Double
+pub fn SwaptionVolatilityMatrix::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn SwaptionVolatilityMatrix::shift_impl(Self, Double, Double) -> Double raise @base.QlError
+pub fn SwaptionVolatilityMatrix::volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn SwaptionVolatilityMatrix::volatility_type(Self) -> @volatility.VolatilityType
+pub fn SwaptionVolatilityMatrix::with_option_dates(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Date], Array[@time.Period], @linear_algebra.Matrix, @time.DayCounter, flat_extrapolation? : Bool, volatility_type? : @volatility.VolatilityType, shifts? : @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn SwaptionVolatilityMatrix::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@time.Period], @linear_algebra.Matrix, @time.DayCounter, flat_extrapolation? : Bool, volatility_type? : @volatility.VolatilityType, shifts? : @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn SwaptionVolatilityMatrix::with_reference_date_quote(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@time.Period], Array[Array[@observe.Handle[&@quotes.Quote]]], @time.DayCounter, flat_extrapolation? : Bool, volatility_type? : @volatility.VolatilityType, shifts? : Array[Array[Double]]) -> Self raise @base.QlError
+pub fn SwaptionVolatilityMatrix::with_settlement_days(@time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@time.Period], @linear_algebra.Matrix, @time.DayCounter, flat_extrapolation? : Bool, volatility_type? : @volatility.VolatilityType, shifts? : @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn SwaptionVolatilityMatrix::with_settlement_days_quote(@time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@time.Period], Array[Array[@observe.Handle[&@quotes.Quote]]], @time.DayCounter, flat_extrapolation? : Bool, volatility_type? : @volatility.VolatilityType, shifts? : Array[Array[Double]]) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for SwaptionVolatilityMatrix
+pub impl @observe.LazyObjectBehavior for SwaptionVolatilityMatrix
+pub impl @observe.Observable for SwaptionVolatilityMatrix
+pub impl @volatility.VolatilityTermStructure for SwaptionVolatilityMatrix
+pub impl SwaptionVolatilityDiscrete for SwaptionVolatilityMatrix
+pub impl SwaptionVolatilityStructure for SwaptionVolatilityMatrix
 
 pub struct SwaptionVolatilityStructureBase {
   volatility_base_ : @volatility.VolatilityTermStructureBase

@@ -2,9 +2,15 @@
 package "xunyoyo/moonquant/ql/pricingengines/barrier"
 
 import {
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/observe",
-  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -17,7 +23,7 @@ pub struct AnalyticBarrierEngine {
   // private fields
 }
 pub fn AnalyticBarrierEngine::calculate(Self) -> Unit raise
-pub fn AnalyticBarrierEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @options.BarrierOptionEngine for AnalyticBarrierEngine
 pub impl @observe.Observable for AnalyticBarrierEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticBarrierEngine
@@ -26,7 +32,7 @@ pub struct AnalyticBinaryBarrierEngine {
   // private fields
 }
 pub fn AnalyticBinaryBarrierEngine::calculate(Self) -> Unit raise
-pub fn AnalyticBinaryBarrierEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticBinaryBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @options.BarrierOptionEngine for AnalyticBinaryBarrierEngine
 pub impl @observe.Observable for AnalyticBinaryBarrierEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticBinaryBarrierEngine
@@ -35,7 +41,7 @@ pub struct AnalyticDoubleBarrierBinaryEngine {
   // private fields
 }
 pub fn AnalyticDoubleBarrierBinaryEngine::calculate(Self) -> Unit raise
-pub fn AnalyticDoubleBarrierBinaryEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticDoubleBarrierBinaryEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @options.DoubleBarrierOptionEngine for AnalyticDoubleBarrierBinaryEngine
 pub impl @observe.Observable for AnalyticDoubleBarrierBinaryEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticDoubleBarrierBinaryEngine
@@ -44,7 +50,7 @@ pub struct AnalyticDoubleBarrierEngine {
   // private fields
 }
 pub fn AnalyticDoubleBarrierEngine::calculate(Self) -> Unit raise
-pub fn AnalyticDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess, series? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticDoubleBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, series? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @options.DoubleBarrierOptionEngine for AnalyticDoubleBarrierEngine
 pub impl @observe.Observable for AnalyticDoubleBarrierEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticDoubleBarrierEngine
@@ -53,10 +59,67 @@ pub struct AnalyticPartialTimeBarrierOptionEngine {
   // private fields
 }
 pub fn AnalyticPartialTimeBarrierOptionEngine::calculate(Self) -> Unit raise
-pub fn AnalyticPartialTimeBarrierOptionEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticPartialTimeBarrierOptionEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @options.PartialTimeBarrierOptionEngine for AnalyticPartialTimeBarrierOptionEngine
 pub impl @observe.Observable for AnalyticPartialTimeBarrierOptionEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticPartialTimeBarrierOptionEngine
+
+pub struct AnalyticSoftBarrierEngine {
+  // private fields
+}
+pub fn AnalyticSoftBarrierEngine::calculate(Self) -> Unit raise
+pub fn AnalyticSoftBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.SoftBarrierOptionEngine for AnalyticSoftBarrierEngine
+pub impl @observe.Observable for AnalyticSoftBarrierEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticSoftBarrierEngine
+
+pub struct AnalyticTwoAssetBarrierEngine {
+  // private fields
+}
+pub fn AnalyticTwoAssetBarrierEngine::calculate(Self) -> Unit raise
+pub fn AnalyticTwoAssetBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, @observe.Handle[&@quotes.Quote]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.TwoAssetBarrierOptionEngine for AnalyticTwoAssetBarrierEngine
+pub impl @observe.Observable for AnalyticTwoAssetBarrierEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticTwoAssetBarrierEngine
+
+pub struct DiscretizedBarrierOption {
+  // private fields
+}
+pub fn DiscretizedBarrierOption::arguments(Self) -> @options.BarrierOptionArguments
+pub fn DiscretizedBarrierOption::check_barrier(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise
+pub fn DiscretizedBarrierOption::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedBarrierOption::new(@options.BarrierOptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscretizedBarrierOption::reset(Self, Int32) -> Unit raise
+pub fn DiscretizedBarrierOption::vanilla(Self) -> @linear_algebra.QlArray
+pub impl @lattice.DiscretizedAsset for DiscretizedBarrierOption
+
+pub struct DiscretizedDermanKaniBarrierOption {
+  // private fields
+}
+pub fn DiscretizedDermanKaniBarrierOption::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedDermanKaniBarrierOption::new(@options.BarrierOptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscretizedDermanKaniBarrierOption::reset(Self, Int32) -> Unit raise
+pub impl @lattice.DiscretizedAsset for DiscretizedDermanKaniBarrierOption
+
+pub struct FdBlackScholesRebateEngine {
+  // private fields
+}
+pub fn FdBlackScholesRebateEngine::calculate(Self) -> Unit raise
+pub fn FdBlackScholesRebateEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesRebateEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for FdBlackScholesRebateEngine
+pub impl @observe.Observable for FdBlackScholesRebateEngine
+pub impl @valuation.AbstractPricingEngine for FdBlackScholesRebateEngine
+
+pub struct FdHestonRebateEngine {
+  // private fields
+}
+pub fn FdHestonRebateEngine::calculate(Self) -> Unit raise
+pub fn FdHestonRebateEngine::new(@xunyoyo/moonquant/ql/models/equity.HestonModel, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonRebateEngine::with_dividends(@xunyoyo/moonquant/ql/models/equity.HestonModel, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for FdHestonRebateEngine
+pub impl @observe.Observable for FdHestonRebateEngine
+pub impl @valuation.AbstractPricingEngine for FdHestonRebateEngine
 
 // Type aliases
 

@@ -13,6 +13,8 @@ import {
 }
 
 // Values
+pub fn[T : CrossCurrencySwapSubclass] set_const_notional_cross_currency_swap_pricing_engine(T, &ConstNotionalCrossCurrencySwapEngine) -> Unit raise @base.QlError
+
 pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, &CrossCurrencySwapEngine) -> Unit raise @base.QlError
 
 pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
@@ -20,6 +22,24 @@ pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &Z
 // Errors
 
 // Types and methods
+pub struct ConstNotionalCrossCurrencySwap {
+  // private fields
+}
+pub fn ConstNotionalCrossCurrencySwap::fetch_results(Self, CrossCurrencySwapResults) -> Unit raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::leg_currency(Self, Int32) -> @currency.Currency raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::new(Array[&@core.CashFlow], @currency.Currency, Array[&@core.CashFlow], @currency.Currency) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::npv_date_discounts(Self, Int32) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::set_leg(Self, Int32, Array[&@core.CashFlow], Bool, @currency.Currency) -> Unit raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::setup_arguments(Self, CrossCurrencySwapArguments) -> Unit
+pub fn ConstNotionalCrossCurrencySwap::with_legs(Array[Array[&@core.CashFlow]], Array[Bool], Array[@currency.Currency]) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwap::with_number_of_legs(Int32) -> Self raise @base.QlError
+pub impl @swapbase.Swap for ConstNotionalCrossCurrencySwap
+pub impl CrossCurrencySwapSubclass for ConstNotionalCrossCurrencySwap
+pub impl @observe.Observable for ConstNotionalCrossCurrencySwap
+pub impl @valuation.Instrument for ConstNotionalCrossCurrencySwap
+
 pub struct CrossCurrencySwap {
   // private fields
 }
@@ -40,6 +60,7 @@ pub impl CrossCurrencySwapSubclass for CrossCurrencySwap
 pub impl @observe.Observable for CrossCurrencySwap
 pub impl @valuation.Instrument for CrossCurrencySwap
 
+#alias(ConstNotionalCrossCurrencySwapArguments)
 pub(all) struct CrossCurrencySwapArguments {
   mut legs : Array[Array[&@core.CashFlow]]
   mut payer : Array[Double]
@@ -48,6 +69,7 @@ pub(all) struct CrossCurrencySwapArguments {
 pub fn CrossCurrencySwapArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for CrossCurrencySwapArguments
 
+#alias(ConstNotionalCrossCurrencySwapResults)
 pub(all) struct CrossCurrencySwapResults {
   mut swap_results : @swapbase.SwapResults
   mut in_ccy_leg_npv : Array[Double]
@@ -99,6 +121,9 @@ pub impl @valuation.PricingEngineArguments for ZeroCouponInflationSwapArguments
 // Type aliases
 
 // Traits
+pub(open) trait ConstNotionalCrossCurrencySwapEngine : CrossCurrencySwapEngine {
+}
+
 pub(open) trait CrossCurrencySwapEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[CrossCurrencySwapArguments, CrossCurrencySwapResults]
 }

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/barrier"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticPartialTimeBarrierOptionEngine {
+  // private fields
+}
+pub fn AnalyticPartialTimeBarrierOptionEngine::calculate(Self) -> Unit raise
+pub fn AnalyticPartialTimeBarrierOptionEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.PartialTimeBarrierOptionEngine for AnalyticPartialTimeBarrierOptionEngine
+pub impl @observe.Observable for AnalyticPartialTimeBarrierOptionEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticPartialTimeBarrierOptionEngine
+
+// Type aliases
+
+// Traits

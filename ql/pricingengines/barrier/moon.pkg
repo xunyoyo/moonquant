@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/core/math",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+}
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/instruments/base" @test_instruments,
+  "xunyoyo/moonquant/ql/instruments/options" @test_options,
+  "xunyoyo/moonquant/ql/observe" @test_observe,
+  "xunyoyo/moonquant/ql/processes/equity" @test_equity,
+  "xunyoyo/moonquant/ql/quotes" @test_quotes,
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx" @test_equityfx,
+  "xunyoyo/moonquant/ql/termstructures/yield" @test_yield,
+  "xunyoyo/moonquant/ql/time" @test_time,
+  "xunyoyo/moonquant/ql/time/daycounters" @test_daycounters,
+  "xunyoyo/moonquant/ql/time/calendars" @test_calendars,
+  "xunyoyo/moonquant/ql/valuation" @test_valuation,
+} for "test"

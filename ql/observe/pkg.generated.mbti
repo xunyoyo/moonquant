@@ -151,6 +151,7 @@ pub(open) trait LazyObjectBehavior : Observable {
   fn forward_first_notification_only(Self) -> Unit = _
   fn always_forward_notifications(Self) -> Unit = _
   fn update(Self) -> Unit = _
+  fn deep_update(Self) -> Unit = _
 }
 
 pub(open) trait Observable {

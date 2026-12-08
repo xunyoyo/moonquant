@@ -3,6 +3,7 @@ struct LazyObjectOverrideTest {
   base : LazyObjectBase
   mut value : Int32
   mut override_count : Int32
+  mut update_count : Int32
 }
 
 ///|
@@ -26,6 +27,42 @@ impl LazyObjectBehavior for LazyObjectOverrideTest with fn perform_calculations(
 impl LazyObjectBehavior for LazyObjectOverrideTest with fn calculate(self) {
   self.override_count += 1
   self.base.calculate(fn() { LazyObjectBehavior::perform_calculations(self) })
+}
+
+///|
+impl LazyObjectBehavior for LazyObjectOverrideTest with fn update(self) {
+  self.update_count += 1
+  self.base.update()
+}
+
+///|
+struct LazyObjectDeepUpdateOverrideTest {
+  base : LazyObjectBase
+  mut deep_update_count : Int32
+}
+
+///|
+impl Observable for LazyObjectDeepUpdateOverrideTest with fn node(self) {
+  self.base.node()
+}
+
+///|
+impl LazyObjectBehavior for LazyObjectDeepUpdateOverrideTest with fn base(self) {
+  self.base
+}
+
+///|
+impl LazyObjectBehavior for LazyObjectDeepUpdateOverrideTest with fn perform_calculations(
+  _self,
+) {
+
+}
+
+///|
+impl LazyObjectBehavior for LazyObjectDeepUpdateOverrideTest with fn deep_update(
+  self,
+) {
+  self.deep_update_count += 1
 }
 
 ///|
@@ -174,9 +211,38 @@ test "lazy behavior recalculate dispatches through an overridden calculate" {
     base: LazyObjectBase::new(),
     value: 0,
     override_count: 0,
+    update_count: 0,
   }
   LazyObjectBehavior::recalculate(custom)
   assert_eq(custom.override_count, 1)
   assert_eq(custom.value, 1)
   assert_true(LazyObjectBehavior::is_calculated(custom))
+}
+
+///|
+test "lazy behavior deep update dispatches through an overridden update" {
+  let custom : LazyObjectOverrideTest = {
+    base: LazyObjectBase::new(),
+    value: 0,
+    override_count: 0,
+    update_count: 0,
+  }
+  let behavior : &LazyObjectBehavior = custom
+
+  LazyObjectBehavior::deep_update(behavior)
+
+  assert_eq(custom.update_count, 1)
+}
+
+///|
+test "lazy behavior deep update dispatches through an override" {
+  let custom : LazyObjectDeepUpdateOverrideTest = {
+    base: LazyObjectBase::new(),
+    deep_update_count: 0,
+  }
+  let behavior : &LazyObjectBehavior = custom
+
+  LazyObjectBehavior::deep_update(behavior)
+
+  assert_eq(custom.deep_update_count, 1)
 }

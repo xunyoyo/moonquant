@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/swapbase"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn set_swap_pricing_engine(&Swap, &SwapEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub(all) struct SwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+}
+pub fn SwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for SwapArguments
+
+pub(all) struct SwapBase {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut leg_npv : Array[Double?]
+  mut leg_bps : Array[Double?]
+  mut start_discounts : Array[Double?]
+  mut end_discounts : Array[Double?]
+  mut npv_date_discount : Double?
+  // private fields
+}
+pub fn SwapBase::deep_update(Self, &@valuation.Instrument) -> Unit
+pub fn SwapBase::instrument(Self) -> @valuation.InstrumentBase
+pub fn SwapBase::is_expired(Self) -> Bool raise @base.QlError
+pub fn SwapBase::new(Array[&@core.CashFlow], Array[&@core.CashFlow]) -> Self raise @base.QlError
+pub fn SwapBase::setup_expired(Self) -> Unit
+pub fn SwapBase::with_legs(Array[Array[&@core.CashFlow]], Array[Bool]) -> Self raise @base.QlError
+pub fn SwapBase::with_number_of_legs(Int32) -> Self raise @base.QlError
+pub impl Swap for SwapBase
+pub impl @observe.Observable for SwapBase
+pub impl @valuation.Instrument for SwapBase
+
+pub(all) struct SwapResults {
+  instrument_results : @valuation.InstrumentResults
+  mut leg_npv : Array[Double]
+  mut leg_bps : Array[Double]
+  mut start_discounts : Array[Double]
+  mut end_discounts : Array[Double]
+  mut npv_date_discount : Double?
+}
+pub fn SwapResults::new() -> Self
+pub fn SwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for SwapResults
+pub impl @valuation.PricingEngineResults for SwapResults
+
+#alias(Type)
+#derive(Eq)
+pub(all) enum SwapType {
+  Receiver
+  Payer
+}
+pub fn SwapType::to_int(Self) -> Int32
+pub impl Show for SwapType
+
+// Type aliases
+
+// Traits
+pub(open) trait Swap : @valuation.Instrument {
+  fn swap_base(Self) -> SwapBase
+  fn swap_is_expired(Self) -> Bool raise = _
+  fn setup_swap_expired(Self) -> Unit = _
+  fn deep_update_swap(Self) -> Unit = _
+  fn number_of_legs(Self) -> Int32 = _
+  fn legs(Self) -> Array[Array[&@core.CashFlow]] = _
+  fn start_date(Self) -> @time.Date raise = _
+  fn maturity_date(Self) -> @time.Date raise = _
+  fn leg_bps(Self, Int32) -> Double raise = _
+  fn leg_npv(Self, Int32) -> Double raise = _
+  fn start_discounts(Self, Int32) -> Double raise = _
+  fn end_discounts(Self, Int32) -> Double raise = _
+  fn npv_date_discount(Self) -> Double raise = _
+  fn leg(Self, Int32) -> Array[&@core.CashFlow] raise = _
+  fn payer(Self, Int32) -> Bool raise = _
+  fn setup_arguments(Self, SwapArguments) -> Unit raise = _
+  fn fetch_results(Self, SwapResults) -> Unit raise = _
+}
+
+pub(open) trait SwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[SwapArguments, SwapResults]
+}

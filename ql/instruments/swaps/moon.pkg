@@ -1,0 +1,12 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/inflation" @inflation_cashflows,
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/instruments/swapbase" @swap,
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/inflation" @inflation_index,
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}

@@ -1,0 +1,122 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/swaps"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/inflation",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, &CrossCurrencySwapEngine) -> Unit raise @base.QlError
+
+pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct CrossCurrencySwap {
+  // private fields
+}
+pub fn CrossCurrencySwap::add_notional_exchanges_to_leg(Array[&@core.CashFlow], @time.Calendar, @time.Date, @time.Date, @time.BusinessDayConvention, Double, payment_lag? : Int32) -> Unit raise @base.QlError
+pub fn CrossCurrencySwap::fetch_results(Self, CrossCurrencySwapResults) -> Unit raise @base.QlError
+pub fn CrossCurrencySwap::in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError
+pub fn CrossCurrencySwap::in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError
+pub fn CrossCurrencySwap::leg_currency(Self, Int32) -> @currency.Currency raise @base.QlError
+pub fn CrossCurrencySwap::new(Array[&@core.CashFlow], @currency.Currency, Array[&@core.CashFlow], @currency.Currency) -> Self raise @base.QlError
+pub fn CrossCurrencySwap::npv_date_discounts(Self, Int32) -> Double raise @base.QlError
+pub fn CrossCurrencySwap::set_leg(Self, Int32, Array[&@core.CashFlow], Bool, @currency.Currency) -> Unit raise @base.QlError
+pub fn CrossCurrencySwap::setup_arguments(Self, CrossCurrencySwapArguments) -> Unit
+pub fn CrossCurrencySwap::sort_leg_by_date(Array[&@core.CashFlow]) -> Unit
+pub fn CrossCurrencySwap::with_legs(Array[Array[&@core.CashFlow]], Array[Bool], Array[@currency.Currency]) -> Self raise @base.QlError
+pub fn CrossCurrencySwap::with_number_of_legs(Int32) -> Self raise @base.QlError
+pub impl @swapbase.Swap for CrossCurrencySwap
+pub impl CrossCurrencySwapSubclass for CrossCurrencySwap
+pub impl @observe.Observable for CrossCurrencySwap
+pub impl @valuation.Instrument for CrossCurrencySwap
+
+pub(all) struct CrossCurrencySwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut currencies : Array[@currency.Currency]
+}
+pub fn CrossCurrencySwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for CrossCurrencySwapArguments
+
+pub(all) struct CrossCurrencySwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut in_ccy_leg_npv : Array[Double]
+  mut in_ccy_leg_bps : Array[Double]
+  mut npv_date_discounts : Array[Double]
+}
+pub fn CrossCurrencySwapResults::new() -> Self
+pub fn CrossCurrencySwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for CrossCurrencySwapResults
+pub impl @valuation.PricingEngineResults for CrossCurrencySwapResults
+
+pub struct ZeroCouponInflationSwap {
+  // private fields
+}
+pub fn ZeroCouponInflationSwap::adjust_observation_dates(Self) -> Bool
+pub fn ZeroCouponInflationSwap::day_counter(Self) -> @time.DayCounter
+pub fn ZeroCouponInflationSwap::fair_rate(Self) -> Double raise @base.QlError
+pub fn ZeroCouponInflationSwap::fixed_calendar(Self) -> @time.Calendar
+pub fn ZeroCouponInflationSwap::fixed_convention(Self) -> @time.BusinessDayConvention
+pub fn ZeroCouponInflationSwap::fixed_leg(Self) -> Array[&@core.CashFlow]
+pub fn ZeroCouponInflationSwap::fixed_leg_bps(Self) -> Double raise @base.QlError
+pub fn ZeroCouponInflationSwap::fixed_leg_npv(Self) -> Double raise @base.QlError
+pub fn ZeroCouponInflationSwap::fixed_rate(Self) -> Double
+pub fn ZeroCouponInflationSwap::inflation_calendar(Self) -> @time.Calendar
+pub fn ZeroCouponInflationSwap::inflation_convention(Self) -> @time.BusinessDayConvention
+pub fn ZeroCouponInflationSwap::inflation_index(Self) -> @inflation.ZeroInflationIndex
+pub fn ZeroCouponInflationSwap::inflation_leg(Self) -> Array[&@core.CashFlow]
+pub fn ZeroCouponInflationSwap::inflation_leg_npv(Self) -> Double raise @base.QlError
+pub fn ZeroCouponInflationSwap::maturity_date(Self) -> @time.Date
+pub fn ZeroCouponInflationSwap::new(@swapbase.SwapType, Double, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, Double, @inflation.ZeroInflationIndex, @time.Period, @inflation.InterpolationType, adjust_observation_dates? : Bool, inflation_calendar? : @time.Calendar, inflation_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub fn ZeroCouponInflationSwap::nominal(Self) -> Double
+pub fn ZeroCouponInflationSwap::observation_interpolation(Self) -> @inflation.InterpolationType
+pub fn ZeroCouponInflationSwap::observation_lag(Self) -> @time.Period
+pub fn ZeroCouponInflationSwap::setup_arguments(Self, ZeroCouponInflationSwapArguments) -> Unit
+pub fn ZeroCouponInflationSwap::start_date(Self) -> @time.Date
+pub fn ZeroCouponInflationSwap::type_(Self) -> @swapbase.SwapType
+pub impl @swapbase.Swap for ZeroCouponInflationSwap
+pub impl @observe.Observable for ZeroCouponInflationSwap
+pub impl @valuation.Instrument for ZeroCouponInflationSwap
+
+pub(all) struct ZeroCouponInflationSwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut fixed_rate : Double
+}
+pub fn ZeroCouponInflationSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for ZeroCouponInflationSwapArguments
+
+// Type aliases
+
+// Traits
+pub(open) trait CrossCurrencySwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CrossCurrencySwapArguments, CrossCurrencySwapResults]
+}
+
+pub(open) trait CrossCurrencySwapSubclass : @swapbase.Swap {
+  fn cross_currency_swap(Self) -> CrossCurrencySwap
+  fn subclass_is_expired(Self) -> Bool raise = _
+  fn subclass_setup_expired(Self) -> Unit = _
+  fn subclass_deep_update(Self) -> Unit = _
+  fn subclass_setup_arguments(Self, CrossCurrencySwapArguments) -> Unit = _
+  fn subclass_fetch_results(Self, CrossCurrencySwapResults) -> Unit raise = _
+  fn reject_subclass_swap_arguments(Self, @swapbase.SwapArguments) -> Unit raise = _
+  fn subclass_leg_currency(Self, Int32) -> @currency.Currency raise @base.QlError = _
+  fn subclass_in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError = _
+  fn subclass_in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError = _
+  fn subclass_npv_date_discounts(Self, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait ZeroCouponInflationSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[ZeroCouponInflationSwapArguments, @swapbase.SwapResults]
+}

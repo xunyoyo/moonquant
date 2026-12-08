@@ -30,6 +30,27 @@ pub fn as_striked_type_payoff(
 }
 
 ///|
+/// D0238, K0056: keeps the C++ CashOrNothingPayoff cast independent from
+/// the existing StrikedTypePayoff cast slot.
+let cash_or_nothing_payoff_slot : Ref[CashOrNothingPayoff?] = Ref(None)
+
+///|
+pub fn publish_cash_or_nothing_payoff(payoff : CashOrNothingPayoff) -> Unit {
+  cash_or_nothing_payoff_slot.val = Some(payoff)
+}
+
+///|
+pub fn as_cash_or_nothing_payoff(
+  payoff : &@valuation.Payoff,
+) -> CashOrNothingPayoff? {
+  cash_or_nothing_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = cash_or_nothing_payoff_slot.val
+  cash_or_nothing_payoff_slot.val = None
+  result
+}
+
+///|
 pub using @valuation {type OptionType}
 
 ///|
@@ -442,6 +463,7 @@ pub impl @valuation.Payoff for CashOrNothingPayoff with fn name(_) {
 ///|
 pub impl @valuation.Payoff for CashOrNothingPayoff with fn publish_self(self) {
   publish_striked_type_payoff(self)
+  publish_cash_or_nothing_payoff(self)
 }
 
 ///|

@@ -9,9 +9,13 @@ import {
 }
 
 // Values
+pub fn as_cash_or_nothing_payoff(&@valuation.Payoff) -> CashOrNothingPayoff?
+
 pub fn as_one_asset_option_engine(&@valuation.AbstractPricingEngine) -> &OneAssetOptionEngine?
 
 pub fn as_striked_type_payoff(&@valuation.Payoff) -> &StrikedTypePayoff?
+
+pub fn publish_cash_or_nothing_payoff(CashOrNothingPayoff) -> Unit
 
 pub fn publish_one_asset_option_engine(&OneAssetOptionEngine) -> Unit
 

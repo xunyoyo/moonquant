@@ -13,6 +13,42 @@ import {
 // Errors
 
 // Types and methods
+pub struct AnalyticBarrierEngine {
+  // private fields
+}
+pub fn AnalyticBarrierEngine::calculate(Self) -> Unit raise
+pub fn AnalyticBarrierEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for AnalyticBarrierEngine
+pub impl @observe.Observable for AnalyticBarrierEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticBarrierEngine
+
+pub struct AnalyticBinaryBarrierEngine {
+  // private fields
+}
+pub fn AnalyticBinaryBarrierEngine::calculate(Self) -> Unit raise
+pub fn AnalyticBinaryBarrierEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for AnalyticBinaryBarrierEngine
+pub impl @observe.Observable for AnalyticBinaryBarrierEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticBinaryBarrierEngine
+
+pub struct AnalyticDoubleBarrierBinaryEngine {
+  // private fields
+}
+pub fn AnalyticDoubleBarrierBinaryEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDoubleBarrierBinaryEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for AnalyticDoubleBarrierBinaryEngine
+pub impl @observe.Observable for AnalyticDoubleBarrierBinaryEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDoubleBarrierBinaryEngine
+
+pub struct AnalyticDoubleBarrierEngine {
+  // private fields
+}
+pub fn AnalyticDoubleBarrierEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess, series? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for AnalyticDoubleBarrierEngine
+pub impl @observe.Observable for AnalyticDoubleBarrierEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDoubleBarrierEngine
+
 pub struct AnalyticPartialTimeBarrierOptionEngine {
   // private fields
 }

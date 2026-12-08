@@ -117,3 +117,19 @@ test "successive striked payoff downcasts do not retain the prior slot value" {
   assert_striked_downcast(first, 90.0, Call, PlainVanilla)
   assert_striked_downcast(second, 120.0, Put, CashOrNothing)
 }
+
+///|
+test "cash-or-nothing payoff cross-package cast is independent" {
+  let cash : &@valuation.Payoff = CashOrNothingPayoff::new(Call, 100.0, 10.0)
+  let vanilla : &@valuation.Payoff = PlainVanillaPayoff::new(Call, 100.0)
+  let floating : &@valuation.Payoff = FloatingTypePayoff::new(Put)
+  guard as_cash_or_nothing_payoff(cash) is Some(binary) else {
+    fail("cash payoff did not downcast")
+  }
+  assert_eq(CashOrNothingPayoff::cash_payoff(binary), 10.0)
+  assert_true(as_cash_or_nothing_payoff(vanilla) is None)
+  assert_true(as_cash_or_nothing_payoff(floating) is None)
+  assert_true(as_cash_or_nothing_payoff(cash) is Some(_))
+  assert_true(as_striked_type_payoff(cash) is Some(_))
+  assert_true(as_cash_or_nothing_payoff(vanilla) is None)
+}

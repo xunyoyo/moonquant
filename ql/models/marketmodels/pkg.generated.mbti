@@ -2,10 +2,12 @@
 package "xunyoyo/moonquant/ql/models/marketmodels"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -90,6 +92,32 @@ pub fn HistoricalRatesAnalysis::skipped_dates(Self) -> Array[@time.Date]
 pub fn HistoricalRatesAnalysis::skipped_dates_error_message(Self) -> Array[String]
 pub fn HistoricalRatesAnalysis::stats(Self) -> @statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
 
+pub struct MarketModelBase {
+  covariance_ : @ref.Ref[Array[@linear_algebra.Matrix]]
+  total_covariance_ : @ref.Ref[Array[@linear_algebra.Matrix]]
+}
+pub fn MarketModelBase::covariance_impl(Self, &MarketModel, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub fn MarketModelBase::new() -> Self
+pub fn MarketModelBase::time_dependent_volatility_impl(Self, &MarketModel, Int32) -> Array[Double] raise @base.QlError
+pub fn MarketModelBase::total_covariance_impl(Self, &MarketModel, Int32) -> @linear_algebra.Matrix raise @base.QlError
+
+pub struct MarketModelDiscounter {
+  before_ : Int32
+  before_weight_ : Double
+}
+pub fn MarketModelDiscounter::new(Double, ArrayView[Double]) -> Self raise @base.QlError
+pub fn MarketModelDiscounter::numeraireBonds(Self, &CurveState, Int32) -> Double raise @base.QlError
+
+pub struct MarketModelPathwiseDiscounter {
+  before_ : Int32
+  number_rates_ : Int32
+  before_weight_ : Double
+  post_weight_ : Double
+  taus_ : Array[Double]
+}
+pub fn MarketModelPathwiseDiscounter::getFactors(Self, @linear_algebra.Matrix, @linear_algebra.Matrix, Int32, Array[Double]) -> Unit
+pub fn MarketModelPathwiseDiscounter::new(Double, ArrayView[Double]) -> Self raise @base.QlError
+
 pub(all) struct PathwiseCashFlow {
   time_index : Int32
   amount : Array[Double]
@@ -110,6 +138,11 @@ pub(open) trait BrownianGeneratorFactory {
   fn create(Self, Int32, Int32) -> &BrownianGenerator raise
 }
 
+pub(open) trait ConstrainedEvolver : MarketModelEvolver {
+  fn setConstraintType(Self, ArrayView[Int32], ArrayView[Int32]) -> Unit raise @base.QlError
+  fn setThisConstraint(Self, ArrayView[Double], ArrayView[Bool]) -> Unit raise @base.QlError
+}
+
 pub(open) trait CurveState {
   fn base(Self) -> CurveStateBase
   fn discount_ratio(Self, Int32, Int32) -> Double raise @base.QlError
@@ -128,6 +161,20 @@ pub(open) trait CurveState {
   fn swap_rate(Self, Int32, Int32) -> Double raise @base.QlError = _
 }
 
+pub(open) trait MarketModel {
+  fn base(Self) -> MarketModelBase
+  fn initial_rates(Self) -> Array[Double]
+  fn displacements(Self) -> Array[Double]
+  fn evolution(Self) -> EvolutionDescription
+  fn number_of_rates(Self) -> Int32
+  fn number_of_factors(Self) -> Int32
+  fn number_of_steps(Self) -> Int32
+  fn pseudo_root(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+  fn covariance(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn total_covariance(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn time_dependent_volatility(Self, Int32) -> Array[Double] raise @base.QlError = _
+}
+
 pub(open) trait MarketModelEvolver {
   fn numeraires(Self) -> Array[Int32]
   fn start_new_path(Self) -> Double raise
@@ -135,6 +182,10 @@ pub(open) trait MarketModelEvolver {
   fn current_step(Self) -> Int32
   fn current_state(Self) -> &CurveState
   fn set_initial_state(Self, &CurveState) -> Unit raise
+}
+
+pub(open) trait MarketModelFactory : @observe.Observable {
+  fn create(Self, EvolutionDescription, Int32) -> &MarketModel raise @base.QlError
 }
 
 pub(open) trait MarketModelMultiProduct {

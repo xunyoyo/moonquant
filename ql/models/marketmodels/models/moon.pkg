@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",

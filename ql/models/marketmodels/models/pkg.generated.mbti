@@ -35,6 +35,32 @@ pub struct AlphaFormLinearHyperbolic {
 pub fn AlphaFormLinearHyperbolic::new(Array[Double], alpha? : Double) -> Self
 pub impl AlphaForm for AlphaFormLinearHyperbolic
 
+pub struct CTSMMCapletCalibrationBase {
+  // private fields
+}
+pub fn CTSMMCapletCalibrationBase::caplet_max_error(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::caplet_rms_error(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::correlation(Self) -> &@marketmodels.PiecewiseConstantCorrelation
+pub fn CTSMMCapletCalibrationBase::curve_state(Self) -> &@marketmodels.CurveState
+pub fn CTSMMCapletCalibrationBase::deformation_size(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::displaced_swap_variances(Self) -> Array[&PiecewiseConstantVariance]
+pub fn CTSMMCapletCalibrationBase::displacement(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::evolution(Self) -> @marketmodels.EvolutionDescription raise @base.QlError
+pub fn CTSMMCapletCalibrationBase::failures(Self) -> UInt32
+pub fn CTSMMCapletCalibrationBase::is_calibrated(Self) -> Bool
+pub fn CTSMMCapletCalibrationBase::model_caplet_volatilities(Self) -> Array[Double]
+pub fn CTSMMCapletCalibrationBase::model_swaption_volatilities(Self) -> Array[Double]
+pub fn CTSMMCapletCalibrationBase::new(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState, Double) -> Self raise @base.QlError
+pub fn CTSMMCapletCalibrationBase::number_of_rates(Self) -> Int32
+pub fn CTSMMCapletCalibrationBase::perform_checks(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState) -> Unit raise @base.QlError
+pub fn CTSMMCapletCalibrationBase::set_deformation_size(Self, Double) -> Unit
+pub fn CTSMMCapletCalibrationBase::set_swap_covariance_pseudo_roots(Self, Array[@linear_algebra.Matrix]) -> Unit
+pub fn CTSMMCapletCalibrationBase::swap_covariance_pseudo_root(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub fn CTSMMCapletCalibrationBase::swap_covariance_pseudo_roots(Self) -> Array[@linear_algebra.Matrix]
+pub fn CTSMMCapletCalibrationBase::swaption_max_error(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::swaption_rms_error(Self) -> Double
+pub fn CTSMMCapletCalibrationBase::used_caplet_volatilities(Self) -> Array[Double]
+
 pub struct CotSwapToFwdAdapter {
   // private fields
 }
@@ -88,12 +114,41 @@ pub fn FwdToCotSwapAdapterFactory::update(Self) -> Unit
 pub impl @marketmodels.MarketModelFactory for FwdToCotSwapAdapterFactory
 pub impl @observe.Observable for FwdToCotSwapAdapterFactory
 
+pub struct PseudoRootFacade {
+  // private fields
+}
+pub fn PseudoRootFacade::from_calibrator(&CTSMMCapletCalibration) -> Self raise @base.QlError
+pub fn PseudoRootFacade::new(Array[@linear_algebra.Matrix], Array[Double], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for PseudoRootFacade
+
 // Type aliases
 
 // Traits
 pub(open) trait AlphaForm {
   fn call(Self, Int32) -> Double
   fn set_alpha(Self, Double) -> Unit
+}
+
+pub(open) trait CTSMMCapletCalibration {
+  fn base(Self) -> CTSMMCapletCalibrationBase
+  fn calibration_impl(Self, UInt32, UInt32, Double) -> UInt32 raise @base.QlError
+  fn calibrate(Self, UInt32, UInt32, Double, inner_max_iterations? : UInt32, inner_tolerance? : Double) -> Bool raise @base.QlError = _
+  fn failures(Self) -> UInt32 raise @base.QlError = _
+  fn deformation_size(Self) -> Double raise @base.QlError = _
+  fn caplet_rms_error(Self) -> Double raise @base.QlError = _
+  fn caplet_max_error(Self) -> Double raise @base.QlError = _
+  fn swaption_rms_error(Self) -> Double raise @base.QlError = _
+  fn swaption_max_error(Self) -> Double raise @base.QlError = _
+  fn swap_pseudo_roots(Self) -> Array[@linear_algebra.Matrix] raise @base.QlError = _
+  fn swap_pseudo_root(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn market_caplet_volatilities(Self) -> Array[Double] = _
+  fn model_caplet_volatilities(Self) -> Array[Double] raise @base.QlError = _
+  fn market_swaption_volatilities(Self) -> Array[Double] = _
+  fn model_swaption_volatilities(Self) -> Array[Double] raise @base.QlError = _
+  fn time_dependent_calibrated_swaption_volatilities(Self, Int32) -> Array[Double] raise @base.QlError = _
+  fn time_dependent_uncalibrated_swaption_volatilities(Self, Int32) -> Array[Double] raise @base.QlError = _
+  fn curve_state(Self) -> &@marketmodels.CurveState = _
+  fn displacements(Self) -> Array[Double] = _
 }
 
 pub(open) trait PiecewiseConstantVariance {

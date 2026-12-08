@@ -1,0 +1,89 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/curvestates"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CMSwapCurveState {
+  // private fields
+}
+pub fn CMSwapCurveState::clone(Self) -> &@marketmodels.CurveState
+pub fn CMSwapCurveState::cm_swap_annuity(Self, Int32, Int32, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::cm_swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::cm_swap_rates(Self, Int32) -> Array[Double]
+pub fn CMSwapCurveState::cm_swap_rates_checked(Self, Int32) -> Array[Double] raise @base.QlError
+pub fn CMSwapCurveState::coterminal_swap_annuity(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::coterminal_swap_rate(Self, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::coterminal_swap_rates(Self) -> Array[Double]
+pub fn CMSwapCurveState::coterminal_swap_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn CMSwapCurveState::discount_ratio(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::forward_rate(Self, Int32) -> Double raise @base.QlError
+pub fn CMSwapCurveState::forward_rates(Self) -> Array[Double]
+pub fn CMSwapCurveState::forward_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn CMSwapCurveState::new(ArrayView[Double], Int32) -> Self raise @base.QlError
+pub fn CMSwapCurveState::number_of_rates(Self) -> Int32
+pub fn CMSwapCurveState::rate_taus(Self) -> Array[Double]
+pub fn CMSwapCurveState::rate_times(Self) -> Array[Double]
+pub fn CMSwapCurveState::set_on_cm_swap_rates(Self, ArrayView[Double], first_valid_index? : Int32) -> Unit raise @base.QlError
+pub fn CMSwapCurveState::swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub impl @marketmodels.CurveState for CMSwapCurveState
+
+pub struct CoterminalSwapCurveState {
+  // private fields
+}
+pub fn CoterminalSwapCurveState::clone(Self) -> &@marketmodels.CurveState
+pub fn CoterminalSwapCurveState::cm_swap_annuity(Self, Int32, Int32, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::cm_swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::cm_swap_rates(Self, Int32) -> Array[Double]
+pub fn CoterminalSwapCurveState::cm_swap_rates_checked(Self, Int32) -> Array[Double] raise @base.QlError
+pub fn CoterminalSwapCurveState::coterminal_swap_annuity(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::coterminal_swap_rate(Self, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::coterminal_swap_rates(Self) -> Array[Double]
+pub fn CoterminalSwapCurveState::coterminal_swap_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn CoterminalSwapCurveState::discount_ratio(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::forward_rate(Self, Int32) -> Double raise @base.QlError
+pub fn CoterminalSwapCurveState::forward_rates(Self) -> Array[Double]
+pub fn CoterminalSwapCurveState::forward_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn CoterminalSwapCurveState::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn CoterminalSwapCurveState::number_of_rates(Self) -> Int32
+pub fn CoterminalSwapCurveState::rate_taus(Self) -> Array[Double]
+pub fn CoterminalSwapCurveState::rate_times(Self) -> Array[Double]
+pub fn CoterminalSwapCurveState::set_on_coterminal_swap_rates(Self, ArrayView[Double], first_valid_index? : Int32) -> Unit raise @base.QlError
+pub fn CoterminalSwapCurveState::swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub impl @marketmodels.CurveState for CoterminalSwapCurveState
+
+pub struct LMMCurveState {
+  // private fields
+}
+pub fn LMMCurveState::clone(Self) -> &@marketmodels.CurveState
+pub fn LMMCurveState::cm_swap_annuity(Self, Int32, Int32, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::cm_swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::cm_swap_rates(Self, Int32) -> Array[Double]
+pub fn LMMCurveState::cm_swap_rates_checked(Self, Int32) -> Array[Double] raise @base.QlError
+pub fn LMMCurveState::coterminal_swap_annuity(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::coterminal_swap_rate(Self, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::coterminal_swap_rates(Self) -> Array[Double]
+pub fn LMMCurveState::coterminal_swap_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn LMMCurveState::discount_ratio(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::forward_rate(Self, Int32) -> Double raise @base.QlError
+pub fn LMMCurveState::forward_rates(Self) -> Array[Double]
+pub fn LMMCurveState::forward_rates_checked(Self) -> Array[Double] raise @base.QlError
+pub fn LMMCurveState::new(ArrayView[Double]) -> Self raise @base.QlError
+pub fn LMMCurveState::number_of_rates(Self) -> Int32
+pub fn LMMCurveState::rate_taus(Self) -> Array[Double]
+pub fn LMMCurveState::rate_times(Self) -> Array[Double]
+pub fn LMMCurveState::set_on_discount_ratios(Self, ArrayView[Double], first_valid_index? : Int32) -> Unit raise @base.QlError
+pub fn LMMCurveState::set_on_forward_rates(Self, ArrayView[Double], first_valid_index? : Int32) -> Unit raise @base.QlError
+pub fn LMMCurveState::swap_rate(Self, Int32, Int32) -> Double raise @base.QlError
+pub impl @marketmodels.CurveState for LMMCurveState
+
+// Type aliases
+
+// Traits

@@ -194,7 +194,9 @@ pub impl DefaultProbabilityTermStructure for InterpolatedHazardRateCurve with fn
 ) raise @base.QlError {
   let times = self.base_.curve.times()
   let last = times.length() - 1
-  if time <= times[last] {
+  if time == times[last] {
+    self.base_.curve.data()[last]
+  } else if time < times[last] {
     self.base_.curve.interpolation().call(time, allow_extrapolation=true)
   } else {
     self.base_.curve.data()[last]

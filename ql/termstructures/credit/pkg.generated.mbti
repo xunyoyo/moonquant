@@ -16,6 +16,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct DefaultDensity(Unit)
+pub fn DefaultDensity::guess(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double raise @base.QlError
+pub fn DefaultDensity::initial_date(&DefaultProbabilityTermStructure) -> @time.Date raise @base.QlError
+pub fn DefaultDensity::initial_value(&DefaultProbabilityTermStructure) -> Double
+pub fn DefaultDensity::max_iterations() -> Int32
+pub fn DefaultDensity::max_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn DefaultDensity::min_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn DefaultDensity::update_guess(Array[Double], Double, Int32) -> Unit
+
 pub struct DefaultDensityStructureBase {
   // private fields
 }
@@ -46,6 +55,15 @@ pub impl @observe.Observable for FlatHazardRate
 pub impl DefaultProbabilityTermStructure for FlatHazardRate
 pub impl HazardRateStructure for FlatHazardRate
 
+pub struct HazardRate(Unit)
+pub fn HazardRate::guess(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double raise @base.QlError
+pub fn HazardRate::initial_date(&DefaultProbabilityTermStructure) -> @time.Date raise @base.QlError
+pub fn HazardRate::initial_value(&DefaultProbabilityTermStructure) -> Double
+pub fn HazardRate::max_iterations() -> Int32
+pub fn HazardRate::max_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn HazardRate::min_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn HazardRate::update_guess(Array[Double], Double, Int32) -> Unit
+
 pub struct HazardRateStructureBase {
   // private fields
 }
@@ -54,6 +72,7 @@ pub fn HazardRateStructureBase::new(day_counter? : @time.DayCounter, jumps? : Ar
 pub fn HazardRateStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn HazardRateStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
+#alias(DefaultDensityCurve)
 pub struct InterpolatedDefaultDensityCurve {
   // private fields
 }
@@ -67,6 +86,7 @@ pub impl @curvebase.TermStructure for InterpolatedDefaultDensityCurve
 pub impl @observe.Observable for InterpolatedDefaultDensityCurve
 pub impl DefaultDensityStructure for InterpolatedDefaultDensityCurve
 pub impl DefaultProbabilityTermStructure for InterpolatedDefaultDensityCurve
+pub impl ProbabilityBootstrapCurve for InterpolatedDefaultDensityCurve
 
 pub struct InterpolatedDefaultDensityCurveBase {
   // private fields
@@ -79,6 +99,7 @@ pub fn InterpolatedDefaultDensityCurveBase::set_dates(Self, Array[@time.Date]) -
 pub fn InterpolatedDefaultDensityCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 pub fn InterpolatedDefaultDensityCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 
+#alias(HazardRateCurve)
 pub struct InterpolatedHazardRateCurve {
   // private fields
 }
@@ -92,6 +113,7 @@ pub impl @curvebase.TermStructure for InterpolatedHazardRateCurve
 pub impl @observe.Observable for InterpolatedHazardRateCurve
 pub impl DefaultProbabilityTermStructure for InterpolatedHazardRateCurve
 pub impl HazardRateStructure for InterpolatedHazardRateCurve
+pub impl ProbabilityBootstrapCurve for InterpolatedHazardRateCurve
 
 pub struct InterpolatedHazardRateCurveBase {
   // private fields
@@ -104,6 +126,7 @@ pub fn InterpolatedHazardRateCurveBase::set_dates(Self, Array[@time.Date]) -> Un
 pub fn InterpolatedHazardRateCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 pub fn InterpolatedHazardRateCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 
+#alias(SurvivalProbabilityCurve)
 pub struct InterpolatedSurvivalProbabilityCurve {
   // private fields
 }
@@ -116,6 +139,7 @@ pub fn InterpolatedSurvivalProbabilityCurve::times(Self) -> Array[Double]
 pub impl @curvebase.TermStructure for InterpolatedSurvivalProbabilityCurve
 pub impl @observe.Observable for InterpolatedSurvivalProbabilityCurve
 pub impl DefaultProbabilityTermStructure for InterpolatedSurvivalProbabilityCurve
+pub impl ProbabilityBootstrapCurve for InterpolatedSurvivalProbabilityCurve
 pub impl SurvivalProbabilityStructure for InterpolatedSurvivalProbabilityCurve
 
 pub struct InterpolatedSurvivalProbabilityCurveBase {
@@ -129,6 +153,15 @@ pub fn InterpolatedSurvivalProbabilityCurveBase::survival_base(Self) -> Survival
 pub fn InterpolatedSurvivalProbabilityCurveBase::with_reference_date(@time.Date, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 pub fn InterpolatedSurvivalProbabilityCurveBase::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
 
+pub struct SurvivalProbability(Unit)
+pub fn SurvivalProbability::guess(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double raise @base.QlError
+pub fn SurvivalProbability::initial_date(&DefaultProbabilityTermStructure) -> @time.Date raise @base.QlError
+pub fn SurvivalProbability::initial_value(&DefaultProbabilityTermStructure) -> Double
+pub fn SurvivalProbability::max_iterations() -> Int32
+pub fn SurvivalProbability::max_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn SurvivalProbability::min_value_after(Int32, &ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn SurvivalProbability::update_guess(Array[Double], Double, Int32) -> Unit
+
 pub struct SurvivalProbabilityStructureBase {
   // private fields
 }
@@ -138,6 +171,7 @@ pub fn SurvivalProbabilityStructureBase::with_reference_date(@time.Date, calenda
 pub fn SurvivalProbabilityStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 
 // Type aliases
+pub type DefaultProbabilityBootstrapHelper = &@termstructures.BootstrapHelper
 
 // Traits
 pub(open) trait DefaultDensityStructure : DefaultProbabilityTermStructure {
@@ -171,6 +205,12 @@ pub(open) trait HazardRateStructure : DefaultProbabilityTermStructure {
   fn default_base(Self) -> DefaultProbabilityTermStructureBase = _
   fn integrated_survival_probability(Self, Double) -> Double raise @base.QlError = _
   fn hazard_default_density(Self, Double) -> Double raise @base.QlError = _
+}
+
+pub(open) trait ProbabilityBootstrapCurve : DefaultProbabilityTermStructure {
+  fn data(Self) -> Array[Double]
+  fn dates(Self) -> Array[@time.Date]
+  fn times(Self) -> Array[Double]
 }
 
 pub(open) trait SurvivalProbabilityStructure : DefaultProbabilityTermStructure {

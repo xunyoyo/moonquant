@@ -205,7 +205,9 @@ pub impl DefaultProbabilityTermStructure for InterpolatedSurvivalProbabilityCurv
   let data = self.base_.curve.data()
   let last = times.length() - 1
   let interpolation = self.base_.curve.interpolation()
-  if time <= times[last] {
+  if time == times[last] {
+    data[last]
+  } else if time < times[last] {
     interpolation.call(time, allow_extrapolation=true)
   } else {
     let max_time = times[last]

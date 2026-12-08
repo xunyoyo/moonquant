@@ -163,6 +163,13 @@ pub impl @observe.Observable for InterpolatedDefaultDensityCurve with fn node(
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedDefaultDensityCurve with fn publish_self(
+  self,
+) {
+  publish_default_probability_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedDefaultDensityCurve with fn base(
   self,
 ) {

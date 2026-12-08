@@ -169,6 +169,13 @@ pub impl @observe.Observable for InterpolatedSurvivalProbabilityCurve with fn no
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedSurvivalProbabilityCurve with fn publish_self(
+  self,
+) {
+  publish_default_probability_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedSurvivalProbabilityCurve with fn base(
   self,
 ) {

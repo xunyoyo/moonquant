@@ -7,6 +7,30 @@
 // Copyright (C) 2009 Ferdinando Ametrano
 
 ///|
+// D0239, K0056. Bootstrap helpers hold a type-erased TermStructure.
+let default_probability_slot : Ref[&DefaultProbabilityTermStructure?] = Ref(
+  None,
+)
+
+///|
+pub fn publish_default_probability_term_structure(
+  structure : &DefaultProbabilityTermStructure,
+) -> Unit {
+  default_probability_slot.val = Some(structure)
+}
+
+///|
+pub fn as_default_probability_term_structure(
+  structure : &@curvebase.TermStructure,
+) -> &DefaultProbabilityTermStructure? {
+  default_probability_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = default_probability_slot.val
+  default_probability_slot.val = None
+  result
+}
+
+///|
 /// Shared state for default-probability term structures.
 pub struct DefaultProbabilityTermStructureBase {
   priv term_structure : @curvebase.TermStructureBase

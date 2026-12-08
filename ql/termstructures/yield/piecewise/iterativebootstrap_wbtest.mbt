@@ -14,6 +14,11 @@ impl BootstrapInterpolator for BootstrapTestInterpolator with fn required_points
 }
 
 ///|
+impl BootstrapInterpolator for BootstrapTestInterpolator with fn factory(_) {
+  bootstrap_test_factory()
+}
+
+///|
 priv struct BootstrapTestTraits {
   update_first_node : Bool
   mut initial_value_calls : Int32

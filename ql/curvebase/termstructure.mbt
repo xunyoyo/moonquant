@@ -163,10 +163,18 @@ pub fn TermStructureBase::disable_extrapolation(
 ///|
 /// Invalidates a moving reference date and publishes a change to observers.
 pub fn TermStructureBase::update(self : TermStructureBase) -> Unit {
+  self.invalidate_reference_date()
+  self.node.touch()
+}
+
+///|
+/// Invalidates the protected moving reference date without notifying observers.
+pub fn TermStructureBase::invalidate_reference_date(
+  self : TermStructureBase,
+) -> Unit {
   if self.moving {
     self.updated = false
   }
-  self.node.touch()
 }
 
 ///|
@@ -231,6 +239,8 @@ pub fn TermStructureBase::check_range_time(
 pub(open) trait TermStructure: @observe.Observable {
   fn base(Self) -> TermStructureBase
   fn max_date(Self) -> @time.Date
+  /// D0239, K0056. Derived packages can publish a typed view of this instance.
+  fn publish_self(Self) -> Unit = _
   fn day_counter(Self) -> @time.DayCounter = _
   fn calendar(Self) -> @time.Calendar = _
   fn settlement_days(Self) -> Int32 raise @base.QlError = _
@@ -271,6 +281,11 @@ impl TermStructure with fn time_from_reference(self, date) raise @base.QlError {
 ///|
 impl TermStructure with fn max_time(self) raise @base.QlError {
   self.time_from_reference(self.max_date())
+}
+
+///|
+impl TermStructure with fn publish_self(_) {
+  ()
 }
 
 ///|

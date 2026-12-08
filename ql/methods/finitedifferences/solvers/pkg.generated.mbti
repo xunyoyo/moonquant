@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
@@ -45,6 +46,20 @@ pub fn Fdm2DimSolver::new(@models.FdmSolverDesc, FdmSchemeDesc, &@grid.FdmLinear
 pub fn Fdm2DimSolver::thetaAt(Self, Double, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for Fdm2DimSolver
 pub impl @observe.Observable for Fdm2DimSolver
+
+pub struct Fdm2dBlackScholesSolver {
+  // private fields
+}
+pub fn Fdm2dBlackScholesSolver::deltaXat(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::deltaYat(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::gammaXYat(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::gammaXat(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::gammaYat(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::new(@observe.Handle[@equity.GeneralizedBlackScholesProcess], @observe.Handle[@equity.GeneralizedBlackScholesProcess], Double, @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @base.QlError
+pub fn Fdm2dBlackScholesSolver::thetaAt(Self, Double, Double) -> Double raise
+pub fn Fdm2dBlackScholesSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for Fdm2dBlackScholesSolver
+pub impl @observe.Observable for Fdm2dBlackScholesSolver
 
 pub struct Fdm3DimSolver {
   // private fields
@@ -93,6 +108,14 @@ pub fn FdmHestonSolver::thetaAt(Self, Double, Double) -> Double raise
 pub fn FdmHestonSolver::valueAt(Self, Double, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for FdmHestonSolver
 pub impl @observe.Observable for FdmHestonSolver
+
+pub struct FdmHullWhiteSolver {
+  // private fields
+}
+pub fn FdmHullWhiteSolver::new(@observe.Handle[@onefactormodels.HullWhite], @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc) -> Self raise @base.QlError
+pub fn FdmHullWhiteSolver::valueAt(Self, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmHullWhiteSolver
+pub impl @observe.Observable for FdmHullWhiteSolver
 
 pub struct FdmNdimSolver {
   // private fields

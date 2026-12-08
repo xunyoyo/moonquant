@@ -8,7 +8,16 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/methods/finitedifferences/schemes",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

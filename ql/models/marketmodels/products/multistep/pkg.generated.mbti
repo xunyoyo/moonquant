@@ -2,9 +2,9 @@
 package "xunyoyo/moonquant/ql/models/marketmodels/products/multistep"
 
 import {
-  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -18,12 +18,12 @@ pub struct MarketModelCashRebate {
 pub fn MarketModelCashRebate::clone(Self) -> &@marketmodels.MarketModelMultiProduct
 pub fn MarketModelCashRebate::evolution(Self) -> @marketmodels.EvolutionDescription
 pub fn MarketModelCashRebate::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
-pub fn MarketModelCashRebate::new(@marketmodels.EvolutionDescription, Array[Double], @linear_algebra.Matrix, Int32) -> Self raise @base.QlError
+pub fn MarketModelCashRebate::new(@marketmodels.EvolutionDescription, Array[Double], @linear_algebra.Matrix, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn MarketModelCashRebate::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
 pub fn MarketModelCashRebate::number_of_products(Self) -> Int32
 pub fn MarketModelCashRebate::possible_cash_flow_times(Self) -> Array[Double]
 pub fn MarketModelCashRebate::reset(Self) -> Unit
-pub fn MarketModelCashRebate::suggested_numeraires_checked(Self) -> Array[Int32] raise @base.QlError
+pub fn MarketModelCashRebate::suggested_numeraires_checked(Self) -> Array[Int32] raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @marketmodels.MarketModelMultiProduct for MarketModelCashRebate
 
 pub struct MultiProductPathwiseWrapper {
@@ -39,6 +39,114 @@ pub fn MultiProductPathwiseWrapper::possible_cash_flow_times(Self) -> Array[Doub
 pub fn MultiProductPathwiseWrapper::reset(Self) -> Unit
 pub fn MultiProductPathwiseWrapper::suggested_numeraires(Self) -> Array[Int32]
 pub impl @marketmodels.MarketModelMultiProduct for MultiProductPathwiseWrapper
+
+pub struct MultiStepCoinitialSwaps {
+  // private fields
+}
+pub fn MultiStepCoinitialSwaps::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepCoinitialSwaps::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepCoinitialSwaps::new(Array[Double], Array[Double], Array[Double], Array[Double], Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepCoinitialSwaps::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepCoinitialSwaps::number_of_products(Self) -> Int32
+pub fn MultiStepCoinitialSwaps::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepCoinitialSwaps::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepCoinitialSwaps
+
+pub struct MultiStepCoterminalSwaps {
+  // private fields
+}
+pub fn MultiStepCoterminalSwaps::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepCoterminalSwaps::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepCoterminalSwaps::new(Array[Double], Array[Double], Array[Double], Array[Double], Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepCoterminalSwaps::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepCoterminalSwaps::number_of_products(Self) -> Int32
+pub fn MultiStepCoterminalSwaps::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepCoterminalSwaps::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepCoterminalSwaps
+
+pub struct MultiStepCoterminalSwaptions {
+  // private fields
+}
+pub fn MultiStepCoterminalSwaptions::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepCoterminalSwaptions::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepCoterminalSwaptions::new(Array[Double], Array[Double], Array[&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepCoterminalSwaptions::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
+pub fn MultiStepCoterminalSwaptions::number_of_products(Self) -> Int32
+pub fn MultiStepCoterminalSwaptions::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepCoterminalSwaptions::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepCoterminalSwaptions
+
+pub struct MultiStepForwards {
+  // private fields
+}
+pub fn MultiStepForwards::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepForwards::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepForwards::new(Array[Double], Array[Double], Array[Double], Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepForwards::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepForwards::number_of_products(Self) -> Int32
+pub fn MultiStepForwards::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepForwards::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepForwards
+
+pub struct MultiStepInverseFloater {
+  // private fields
+}
+pub fn MultiStepInverseFloater::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepInverseFloater::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepInverseFloater::new(Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], Array[Double], payer? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepInverseFloater::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepInverseFloater::number_of_products(Self) -> Int32
+pub fn MultiStepInverseFloater::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepInverseFloater::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepInverseFloater
+
+pub struct MultiStepNothing {
+  // private fields
+}
+pub fn MultiStepNothing::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepNothing::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepNothing::new(@marketmodels.EvolutionDescription, number_of_products? : Int32, done_index? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepNothing::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool
+pub fn MultiStepNothing::number_of_products(Self) -> Int32
+pub fn MultiStepNothing::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepNothing::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepNothing
+
+pub struct MultiStepOptionlets {
+  // private fields
+}
+pub fn MultiStepOptionlets::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepOptionlets::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepOptionlets::new(Array[Double], Array[Double], Array[Double], Array[&@valuation.Payoff]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepOptionlets::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
+pub fn MultiStepOptionlets::number_of_products(Self) -> Int32
+pub fn MultiStepOptionlets::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepOptionlets::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepOptionlets
+
+pub struct MultiStepPeriodCapletSwaptions {
+  // private fields
+}
+pub fn MultiStepPeriodCapletSwaptions::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepPeriodCapletSwaptions::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepPeriodCapletSwaptions::new(Array[Double], Array[Double], Array[Double], Array[&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff], Array[&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff], Int32, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepPeriodCapletSwaptions::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise
+pub fn MultiStepPeriodCapletSwaptions::number_of_products(Self) -> Int32
+pub fn MultiStepPeriodCapletSwaptions::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepPeriodCapletSwaptions::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepPeriodCapletSwaptions
+
+pub struct MultiStepRatchet {
+  // private fields
+}
+pub fn MultiStepRatchet::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn MultiStepRatchet::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MultiStepRatchet::new(Array[Double], Array[Double], Array[Double], Double, Double, Double, Double, Double, payer? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepRatchet::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultiStepRatchet::number_of_products(Self) -> Int32
+pub fn MultiStepRatchet::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MultiStepRatchet::reset(Self) -> Unit
+pub impl @marketmodels.MarketModelMultiProduct for MultiStepRatchet
 
 // Type aliases
 

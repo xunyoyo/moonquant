@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/driftcomputation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CMSMMDriftCalculator {
+  // private fields
+}
+pub fn CMSMMDriftCalculator::compute(Self, @curvestates.CMSwapCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn CMSMMDriftCalculator::new(@linear_algebra.Matrix, ArrayView[Double], ArrayView[Double], Int32, Int32, Int32) -> Self raise @base.QlError
+
+pub struct LMMDriftCalculator {
+  // private fields
+}
+pub fn LMMDriftCalculator::compute(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::compute_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::compute_plain(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::compute_plain_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::compute_reduced(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::compute_reduced_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMDriftCalculator::new(@linear_algebra.Matrix, ArrayView[Double], ArrayView[Double], Int32, Int32) -> Self raise @base.QlError
+
+pub struct LMMNormalDriftCalculator {
+  // private fields
+}
+pub fn LMMNormalDriftCalculator::compute(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::compute_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::compute_plain(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::compute_plain_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::compute_reduced(Self, @curvestates.LMMCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::compute_reduced_forwards(Self, ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn LMMNormalDriftCalculator::new(@linear_algebra.Matrix, ArrayView[Double], Int32, Int32) -> Self raise @base.QlError
+
+pub struct SMMDriftCalculator {
+  // private fields
+}
+pub fn SMMDriftCalculator::compute(Self, @curvestates.CoterminalSwapCurveState, Array[Double]) -> Unit raise @base.QlError
+pub fn SMMDriftCalculator::new(@linear_algebra.Matrix, ArrayView[Double], ArrayView[Double], Int32, Int32) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits

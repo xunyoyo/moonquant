@@ -13,6 +13,16 @@ pub fn exponentialCorrelations(ArrayView[Double], long_term_corr? : Double, beta
 // Errors
 
 // Types and methods
+pub struct CotSwapFromFwdCorrelation {
+  // private fields
+}
+pub fn CotSwapFromFwdCorrelation::correlations(Self) -> Array[@linear_algebra.Matrix]
+pub fn CotSwapFromFwdCorrelation::new(&@marketmodels.PiecewiseConstantCorrelation, &@marketmodels.CurveState, Double) -> Self raise @base.QlError
+pub fn CotSwapFromFwdCorrelation::number_of_rates(Self) -> Int32
+pub fn CotSwapFromFwdCorrelation::rate_times(Self) -> Array[Double]
+pub fn CotSwapFromFwdCorrelation::times(Self) -> Array[Double]
+pub impl @marketmodels.PiecewiseConstantCorrelation for CotSwapFromFwdCorrelation
+
 pub struct ExponentialForwardCorrelation {
   // private fields
 }

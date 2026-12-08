@@ -6,6 +6,9 @@ import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/quotes",
 }
 
 import {

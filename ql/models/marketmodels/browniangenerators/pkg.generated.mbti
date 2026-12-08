@@ -1,0 +1,98 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/browniangenerators"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Burley2020SobolBrownianGenerator {
+  // private fields
+}
+pub fn Burley2020SobolBrownianGenerator::new(Int32, Int32, Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers, scramble_seed? : UInt64) -> Self raise @base.QlError
+pub fn Burley2020SobolBrownianGenerator::next_path(Self) -> Double raise
+pub fn Burley2020SobolBrownianGenerator::next_step(Self, Array[Double]) -> Double raise
+pub fn Burley2020SobolBrownianGenerator::number_of_factors(Self) -> Int32
+pub fn Burley2020SobolBrownianGenerator::number_of_steps(Self) -> Int32
+pub fn Burley2020SobolBrownianGenerator::ordered_indices(Self) -> Array[Array[Int32]]
+pub fn Burley2020SobolBrownianGenerator::transform(Self, ArrayView[Array[Double]]) -> Array[Array[Double]] raise @base.QlError
+pub impl @marketmodels.BrownianGenerator for Burley2020SobolBrownianGenerator
+pub impl SobolBrownianSequence for Burley2020SobolBrownianGenerator
+
+pub struct Burley2020SobolBrownianGeneratorFactory {
+  // private fields
+}
+pub fn Burley2020SobolBrownianGeneratorFactory::create(Self, Int32, Int32) -> &@marketmodels.BrownianGenerator raise
+pub fn Burley2020SobolBrownianGeneratorFactory::new(Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers, scramble_seed? : UInt64) -> Self
+pub impl @marketmodels.BrownianGeneratorFactory for Burley2020SobolBrownianGeneratorFactory
+
+pub struct MTBrownianGenerator {
+  // private fields
+}
+pub fn MTBrownianGenerator::new(Int32, Int32, seed? : UInt64) -> Self raise @base.QlError
+pub fn MTBrownianGenerator::next_path(Self) -> Double raise
+pub fn MTBrownianGenerator::next_step(Self, Array[Double]) -> Double raise
+pub fn MTBrownianGenerator::number_of_factors(Self) -> Int32
+pub fn MTBrownianGenerator::number_of_steps(Self) -> Int32
+pub impl @marketmodels.BrownianGenerator for MTBrownianGenerator
+
+pub struct MTBrownianGeneratorFactory {
+  // private fields
+}
+pub fn MTBrownianGeneratorFactory::create(Self, Int32, Int32) -> &@marketmodels.BrownianGenerator raise
+pub fn MTBrownianGeneratorFactory::new(seed? : UInt64) -> Self
+pub impl @marketmodels.BrownianGeneratorFactory for MTBrownianGeneratorFactory
+
+pub(all) enum Ordering {
+  Factors
+  Steps
+  Diagonal
+}
+
+pub struct SobolBrownianGenerator {
+  // private fields
+}
+pub fn SobolBrownianGenerator::new(Int32, Int32, Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers) -> Self raise @base.QlError
+pub fn SobolBrownianGenerator::next_path(Self) -> Double raise
+pub fn SobolBrownianGenerator::next_step(Self, Array[Double]) -> Double raise
+pub fn SobolBrownianGenerator::number_of_factors(Self) -> Int32
+pub fn SobolBrownianGenerator::number_of_steps(Self) -> Int32
+pub fn SobolBrownianGenerator::ordered_indices(Self) -> Array[Array[Int32]]
+pub fn SobolBrownianGenerator::transform(Self, ArrayView[Array[Double]]) -> Array[Array[Double]] raise @base.QlError
+pub impl @marketmodels.BrownianGenerator for SobolBrownianGenerator
+pub impl SobolBrownianSequence for SobolBrownianGenerator
+
+pub struct SobolBrownianGeneratorBase {
+  // private fields
+}
+pub fn SobolBrownianGeneratorBase::new(Int32, Int32, Ordering) -> Self raise @base.QlError
+pub fn SobolBrownianGeneratorBase::next_path(Self, @randomnumbers.Sample[Array[Double]]) -> Double raise @base.QlError
+pub fn SobolBrownianGeneratorBase::next_step(Self, Array[Double]) -> Double raise @base.QlError
+pub fn SobolBrownianGeneratorBase::number_of_factors(Self) -> Int32
+pub fn SobolBrownianGeneratorBase::number_of_steps(Self) -> Int32
+pub fn SobolBrownianGeneratorBase::ordered_indices(Self) -> Array[Array[Int32]]
+pub fn SobolBrownianGeneratorBase::transform(Self, ArrayView[Array[Double]]) -> Array[Array[Double]] raise @base.QlError
+
+pub struct SobolBrownianGeneratorFactory {
+  // private fields
+}
+pub fn SobolBrownianGeneratorFactory::create(Self, Int32, Int32) -> &@marketmodels.BrownianGenerator raise
+pub fn SobolBrownianGeneratorFactory::new(Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers) -> Self
+pub impl @marketmodels.BrownianGeneratorFactory for SobolBrownianGeneratorFactory
+
+// Type aliases
+
+// Traits
+pub(open) trait SobolBrownianSequence : @marketmodels.BrownianGenerator {
+  fn base(Self) -> SobolBrownianGeneratorBase
+  fn next_sequence(Self) -> @randomnumbers.Sample[Array[Double]] raise
+  fn next_bridged_path(Self) -> Double raise = _
+  fn ordered_indices(Self) -> Array[Array[Int32]] = _
+  fn transform(Self, ArrayView[Array[Double]]) -> Array[Array[Double]] raise @base.QlError = _
+}

@@ -38,6 +38,15 @@ pub impl @observe.Observable for BjerksundStenslandSpreadEngine
 pub impl SpreadBlackScholesVanillaEngine for BjerksundStenslandSpreadEngine
 pub impl @valuation.AbstractPricingEngine for BjerksundStenslandSpreadEngine
 
+pub struct ChoiBasketEngine {
+  // private fields
+}
+pub fn ChoiBasketEngine::calculate(Self) -> Unit raise
+pub fn ChoiBasketEngine::new(Array[@equity.GeneralizedBlackScholesProcess], @linear_algebra.Matrix, lambda? : Double, max_nr_integration_steps? : Int32, calc_fwd_delta? : Bool, control_variate? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for ChoiBasketEngine
+pub impl @observe.Observable for ChoiBasketEngine
+pub impl @valuation.AbstractPricingEngine for ChoiBasketEngine
+
 pub struct DengLiZhouBasketEngine {
   // private fields
 }
@@ -165,6 +174,15 @@ pub(all) enum Order {
   First
   Second
 }
+
+pub struct PearsonSpreadEngine {
+  // private fields
+}
+pub fn PearsonSpreadEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double, integration_tolerance? : Double, max_integration_iterations? : Int32, n_std? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for PearsonSpreadEngine
+pub impl @observe.Observable for PearsonSpreadEngine
+pub impl SpreadBlackScholesVanillaEngine for PearsonSpreadEngine
+pub impl @valuation.AbstractPricingEngine for PearsonSpreadEngine
 
 pub struct SingleFactorBsmBasketEngine {
   // private fields

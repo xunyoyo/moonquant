@@ -22,6 +22,7 @@ import {
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/multi",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",

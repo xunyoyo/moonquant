@@ -4,13 +4,17 @@ package "xunyoyo/moonquant/ql/pricingengines/asian"
 import {
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -49,6 +53,12 @@ pub impl @options.DiscreteAveragingAsianOptionEngine for AnalyticDiscreteGeometr
 pub impl @observe.Observable for AnalyticDiscreteGeometricAverageStrikeAsianEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticDiscreteGeometricAverageStrikeAsianEngine
 
+pub struct ArithmeticASOPathPricer {
+  // private fields
+}
+pub fn ArithmeticASOPathPricer::call(Self, @montecarlo.Path) -> Double raise
+pub fn ArithmeticASOPathPricer::new(@valuation.OptionType, Double, running_sum? : Double, past_fixings? : Int32, fixing_count? : Int32) -> Self
+
 pub struct ContinuousArithmeticAsianLevyEngine {
   // private fields
 }
@@ -66,6 +76,31 @@ pub fn FdBlackScholesAsianEngine::new(@equity.GeneralizedBlackScholesProcess, t_
 pub impl @options.DiscreteAveragingAsianOptionEngine for FdBlackScholesAsianEngine
 pub impl @observe.Observable for FdBlackScholesAsianEngine
 pub impl @valuation.AbstractPricingEngine for FdBlackScholesAsianEngine
+
+pub struct GeometricAPOHestonPathPricer {
+  // private fields
+}
+pub fn GeometricAPOHestonPathPricer::call(Self, @montecarlo.MultiPath) -> Double raise
+pub fn GeometricAPOHestonPathPricer::new(@valuation.OptionType, Double, Double, Array[Int32], running_product? : Double, past_fixings? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct GeometricAPOPathPricer {
+  // private fields
+}
+pub fn GeometricAPOPathPricer::call(Self, @montecarlo.Path) -> Double raise
+pub fn GeometricAPOPathPricer::new(@valuation.OptionType, Double, Double, running_product? : Double, past_fixings? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct MCDiscreteArithmeticASEngine[Statistics] {
+  // private fields
+}
+pub fn[Statistics] MCDiscreteArithmeticASEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCDiscreteArithmeticASEngine::new(@equity.GeneralizedBlackScholesProcess, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Statistics] MCDiscreteArithmeticASEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCDiscreteArithmeticASEngine::value(Self[Statistics], Double, max_samples? : Int32) -> Double raise
+pub fn[Statistics] MCDiscreteArithmeticASEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCDiscreteArithmeticASEngine::with_policy(@equity.GeneralizedBlackScholesProcess, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.SingleVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @options.DiscreteAveragingAsianOptionEngine for MCDiscreteArithmeticASEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCDiscreteArithmeticASEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCDiscreteArithmeticASEngine[Statistics]
 
 pub struct MCDiscreteAsianSimulation[PathType, Statistics] {
   // private fields
@@ -103,6 +138,72 @@ pub fn[PathType, Statistics] MCDiscreteAveragingAsianEngineBase::value_with_samp
 pub impl[PathType, Statistics : @statistics.ConvergenceStatisticsBase] @options.DiscreteAveragingAsianOptionEngine for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
 pub impl[PathType, Statistics] @observe.Observable for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
 pub impl[PathType, Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCDiscreteAveragingAsianEngineBase[PathType, Statistics]
+
+pub struct MCDiscreteGeometricAPEngine[Statistics] {
+  // private fields
+}
+pub fn[Statistics] MCDiscreteGeometricAPEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCDiscreteGeometricAPEngine::new(@equity.GeneralizedBlackScholesProcess, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Statistics] MCDiscreteGeometricAPEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCDiscreteGeometricAPEngine::value(Self[Statistics], Double, max_samples? : Int32) -> Double raise
+pub fn[Statistics] MCDiscreteGeometricAPEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCDiscreteGeometricAPEngine::with_policy(@equity.GeneralizedBlackScholesProcess, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.SingleVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @options.DiscreteAveragingAsianOptionEngine for MCDiscreteGeometricAPEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCDiscreteGeometricAPEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCDiscreteGeometricAPEngine[Statistics]
+
+pub struct MCDiscreteGeometricAPHestonEngine[Statistics] {
+  // private fields
+}
+pub fn[Statistics] MCDiscreteGeometricAPHestonEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCDiscreteGeometricAPHestonEngine::new(@heston_hybrid.HestonProcess, Bool, Int32, Double, Int32, UInt64, time_steps? : Int32, time_steps_per_year? : Int32) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Statistics] MCDiscreteGeometricAPHestonEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCDiscreteGeometricAPHestonEngine::value(Self[Statistics], Double, max_samples? : Int32) -> Double raise
+pub fn[Statistics] MCDiscreteGeometricAPHestonEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCDiscreteGeometricAPHestonEngine::with_policy(&@processes.StochasticProcess, Bool, Int32, Double, Int32, UInt64, time_steps? : Int32, time_steps_per_year? : Int32, risk_free_rate~ : () -> @observe.Handle[&@yield.YieldTermStructure], policy~ : @montecarlo.MultiVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @options.DiscreteAveragingAsianOptionEngine for MCDiscreteGeometricAPHestonEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCDiscreteGeometricAPHestonEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCDiscreteGeometricAPHestonEngine[Statistics]
+
+pub struct MakeMCDiscreteArithmeticASEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCDiscreteArithmeticASEngine::build(Self[Rng, Generator, Statistics]) -> MCDiscreteArithmeticASEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDiscreteArithmeticASEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_absolute_tolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_antithetic_variate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_brownian_bridge(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_max_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_policy(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteArithmeticASEngine::with_seed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+
+pub struct MakeMCDiscreteGeometricAPEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCDiscreteGeometricAPEngine::build(Self[Rng, Generator, Statistics]) -> MCDiscreteGeometricAPEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDiscreteGeometricAPEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_absolute_tolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_antithetic_variate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_brownian_bridge(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_max_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_policy(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPEngine::with_seed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+
+pub struct MakeMCDiscreteGeometricAPHestonEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::build(Self[Rng, Generator, Statistics]) -> MCDiscreteGeometricAPHestonEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDiscreteGeometricAPHestonEngine::new(@heston_hybrid.HestonProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_absolute_tolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_antithetic_variate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_max_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_policy(&@processes.StochasticProcess, risk_free_rate~ : () -> @observe.Handle[&@yield.YieldTermStructure], @montecarlo.MultiVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_samples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_seed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_steps(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCDiscreteGeometricAPHestonEngine::with_steps_per_year(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
 
 pub struct TurnbullWakemanAsianEngine {
   // private fields

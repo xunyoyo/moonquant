@@ -67,6 +67,44 @@ pub fn InterpolatedZeroInflationCurveBase::new(@time.Date, @time.Date, @time.Fre
 pub fn InterpolatedZeroInflationCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
 pub fn InterpolatedZeroInflationCurveBase::zero_rate_impl(Self, Double) -> Double raise @base.QlError
 
+pub struct PiecewiseYoYInflationCurve {
+  // private fields
+}
+pub fn PiecewiseYoYInflationCurve::data(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::max_date(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::new(@time.Date, @time.Date, Double, @time.Frequency, @time.DayCounter, Array[&@termstructures.BootstrapHelper], seasonality? : &@inflation.Seasonality, accuracy? : Double, interpolator? : &@piecewise.BootstrapInterpolator, bootstrap? : @piecewise.IterativeBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::rates(Self) -> Array[Double]
+pub fn PiecewiseYoYInflationCurve::times(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYoYInflationCurve::update(Self) -> Unit
+pub impl @curvebase.TermStructure for PiecewiseYoYInflationCurve
+pub impl @observe.LazyObjectBehavior for PiecewiseYoYInflationCurve
+pub impl @observe.Observable for PiecewiseYoYInflationCurve
+pub impl @inflation.InflationTermStructure for PiecewiseYoYInflationCurve
+pub impl @inflation.YoYInflationTermStructure for PiecewiseYoYInflationCurve
+pub impl @piecewise.BootstrapCurve for PiecewiseYoYInflationCurve
+
+pub struct PiecewiseZeroInflationCurve {
+  // private fields
+}
+pub fn PiecewiseZeroInflationCurve::base_date(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::data(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::max_date(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::new(@time.Date, @time.Date, @time.Frequency, @time.DayCounter, Array[&@termstructures.BootstrapHelper], seasonality? : &@inflation.Seasonality, accuracy? : Double, interpolator? : &@piecewise.BootstrapInterpolator, bootstrap? : @piecewise.IterativeBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::rates(Self) -> Array[Double]
+pub fn PiecewiseZeroInflationCurve::times(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseZeroInflationCurve::update(Self) -> Unit
+pub fn PiecewiseZeroInflationCurve::with_base_date_function(@time.Date, () -> @time.Date raise, @time.Frequency, @time.DayCounter, Array[&@termstructures.BootstrapHelper], seasonality? : &@inflation.Seasonality, accuracy? : Double, interpolator? : &@piecewise.BootstrapInterpolator, bootstrap? : @piecewise.IterativeBootstrap) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for PiecewiseZeroInflationCurve
+pub impl @observe.LazyObjectBehavior for PiecewiseZeroInflationCurve
+pub impl @observe.Observable for PiecewiseZeroInflationCurve
+pub impl @inflation.InflationTermStructure for PiecewiseZeroInflationCurve
+pub impl @inflation.ZeroInflationTermStructure for PiecewiseZeroInflationCurve
+pub impl @piecewise.BootstrapCurve for PiecewiseZeroInflationCurve
+
 pub struct YoYInflationTraits(Unit)
 pub fn YoYInflationTraits::new() -> Self
 pub impl @piecewise.BootstrapTraits for YoYInflationTraits

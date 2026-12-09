@@ -8,3 +8,9 @@ import {
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

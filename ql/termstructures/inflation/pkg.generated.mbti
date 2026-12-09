@@ -13,11 +13,19 @@ import {
 // Values
 pub fn as_inflation_term_structure(&@curvebase.TermStructure) -> &InflationTermStructure?
 
+pub fn as_yoy_inflation_term_structure(&@curvebase.TermStructure) -> &YoYInflationTermStructure?
+
+pub fn as_zero_inflation_term_structure(&@curvebase.TermStructure) -> &ZeroInflationTermStructure?
+
 pub fn inflation_period(@time.Date, @time.Frequency) -> (@time.Date, @time.Date) raise @base.QlError
 
 pub fn inflation_year_fraction(@time.Frequency, Bool, @time.DayCounter, @time.Date, @time.Date) -> Double raise @base.QlError
 
 pub fn publish_inflation_term_structure(&InflationTermStructure) -> Unit
+
+pub fn publish_yoy_inflation_term_structure(&YoYInflationTermStructure) -> Unit
+
+pub fn publish_zero_inflation_term_structure(&ZeroInflationTermStructure) -> Unit
 
 // Errors
 

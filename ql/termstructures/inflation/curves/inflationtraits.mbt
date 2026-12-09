@@ -68,6 +68,28 @@ fn inflation_traits_curve(
 }
 
 ///|
+fn zero_inflation_traits_curve(
+  curve : &@piecewise.BootstrapCurve,
+) -> &@inflation.ZeroInflationTermStructure raise @base.QlError {
+  match @inflation.as_zero_inflation_term_structure(curve) {
+    Some(inflation_curve) => inflation_curve
+    None =>
+      @base.ql_fail("bootstrap curve is not a zero inflation term structure")
+  }
+}
+
+///|
+fn yoy_inflation_traits_curve(
+  curve : &@piecewise.BootstrapCurve,
+) -> &@inflation.YoYInflationTermStructure raise @base.QlError {
+  match @inflation.as_yoy_inflation_term_structure(curve) {
+    Some(inflation_curve) => inflation_curve
+    None =>
+      @base.ql_fail("bootstrap curve is not a YoY inflation term structure")
+  }
+}
+
+///|
 fn inflation_traits_initial_date(
   curve : &@inflation.InflationTermStructure,
 ) -> @time.Date raise @base.QlError {

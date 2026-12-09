@@ -9,5 +9,6 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/math/statistics",
 } for "test"

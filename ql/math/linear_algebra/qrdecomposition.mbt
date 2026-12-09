@@ -72,7 +72,7 @@ pub fn qrDecomposition(
           v.set(j, 0.0)
         }
         for j in i..<m {
-          v.set(j, transposed[(j, i)])
+          v.set(j, transposed[(i, j)])
         }
         let w = QlArray::new(n)
         for l in 0..<n {

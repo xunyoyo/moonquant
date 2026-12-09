@@ -230,6 +230,27 @@ pub fn GlobalBootstrap::new(
 }
 
 ///|
+/// Copies configuration for a new curve with fresh calibration state.
+fn GlobalBootstrap::copy_configuration(
+  self : GlobalBootstrap,
+) -> GlobalBootstrap {
+  let bootstrap = GlobalBootstrap::new(
+    accuracy=self.accuracy,
+    optimizer?=self.optimizer,
+    end_criteria?=self.end_criteria,
+    instrument_weights=self.instrument_weights,
+    initial_guess_fn?=self.initial_guess_fn,
+  )
+  {
+    ..bootstrap,
+    additional_helpers: self.additional_helpers.copy(),
+    additional_dates: self.additional_dates,
+    additional_penalties: self.additional_penalties,
+    additional_variables: self.additional_variables,
+  }
+}
+
+///|
 pub fn GlobalBootstrap::with_additional(
   additional_helpers : Array[&@termstructures.BootstrapHelper],
   additional_dates : () -> Array[@time.Date] raise,

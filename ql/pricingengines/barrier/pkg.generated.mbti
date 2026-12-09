@@ -122,6 +122,25 @@ pub impl @options.BarrierOptionEngine for FdBlackScholesRebateEngine
 pub impl @observe.Observable for FdBlackScholesRebateEngine
 pub impl @valuation.AbstractPricingEngine for FdBlackScholesRebateEngine
 
+pub struct FdHestonBarrierEngine {
+  // private fields
+}
+pub fn FdHestonBarrierEngine::calculate(Self) -> Unit raise
+pub fn FdHestonBarrierEngine::new(@xunyoyo/moonquant/ql/models/equity.HestonModel, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonBarrierEngine::with_dividends(@xunyoyo/moonquant/ql/models/equity.HestonModel, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for FdHestonBarrierEngine
+pub impl @observe.Observable for FdHestonBarrierEngine
+pub impl @valuation.AbstractPricingEngine for FdHestonBarrierEngine
+
+pub struct FdHestonDoubleBarrierEngine {
+  // private fields
+}
+pub fn FdHestonDoubleBarrierEngine::calculate(Self) -> Unit raise
+pub fn FdHestonDoubleBarrierEngine::new(@xunyoyo/moonquant/ql/models/equity.HestonModel, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for FdHestonDoubleBarrierEngine
+pub impl @observe.Observable for FdHestonDoubleBarrierEngine
+pub impl @valuation.AbstractPricingEngine for FdHestonDoubleBarrierEngine
+
 pub struct FdHestonRebateEngine {
   // private fields
 }

@@ -65,6 +65,15 @@ pub struct ArithmeticASOPathPricer {
 pub fn ArithmeticASOPathPricer::call(Self, @montecarlo.Path) -> Double raise
 pub fn ArithmeticASOPathPricer::new(@valuation.OptionType, Double, running_sum? : Double, past_fixings? : Int32, fixing_count? : Int32) -> Self
 
+pub struct ChoiAsianEngine {
+  // private fields
+}
+pub fn ChoiAsianEngine::calculate(Self) -> Unit raise
+pub fn ChoiAsianEngine::new(@equity.GeneralizedBlackScholesProcess, lambda? : Double, max_nr_integration_steps? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DiscreteAveragingAsianOptionEngine for ChoiAsianEngine
+pub impl @observe.Observable for ChoiAsianEngine
+pub impl @valuation.AbstractPricingEngine for ChoiAsianEngine
+
 pub struct ContinuousArithmeticAsianLevyEngine {
   // private fields
 }

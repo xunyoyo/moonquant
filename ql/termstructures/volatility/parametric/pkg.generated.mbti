@@ -40,6 +40,32 @@ pub fn validate_sabr_parameters(Double, Double, Double, Double) -> Unit raise @b
 // Errors
 
 // Types and methods
+pub(all) struct AbcdCalibration {
+  mut a_is_fixed_ : Bool
+  mut b_is_fixed_ : Bool
+  mut c_is_fixed_ : Bool
+  mut d_is_fixed_ : Bool
+  mut a_ : Double
+  mut b_ : Double
+  mut c_ : Double
+  mut d_ : Double
+  mut transformation_ : &@optimization.ParametersTransformation?
+  // private fields
+}
+pub fn AbcdCalibration::a(Self) -> Double
+pub fn AbcdCalibration::b(Self) -> Double
+pub fn AbcdCalibration::c(Self) -> Double
+pub fn AbcdCalibration::compute(Self) -> Unit raise
+pub fn AbcdCalibration::d(Self) -> Double
+pub fn AbcdCalibration::end_criteria(Self) -> @optimization.Type
+pub fn AbcdCalibration::error(Self) -> Double raise @base.QlError
+pub fn AbcdCalibration::errors(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub fn AbcdCalibration::k(Self, Array[Double], Array[Double]) -> Array[Double] raise @base.QlError
+pub fn AbcdCalibration::max_error(Self) -> Double raise @base.QlError
+pub fn AbcdCalibration::new(Array[Double], Array[Double], a_guess? : Double, b_guess? : Double, c_guess? : Double, d_guess? : Double, a_is_fixed? : Bool, b_is_fixed? : Bool, c_is_fixed? : Bool, d_is_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod) -> Self raise @base.QlError
+pub fn AbcdCalibration::new_default() -> Self raise @base.QlError
+pub fn AbcdCalibration::value(Self, Double) -> Double raise @base.QlError
+
 pub struct AbcdFunction {
   function_ : @math.AbcdMathFunction
 }

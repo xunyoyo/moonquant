@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/cashflows/pricers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn as_equity_cash_flow(&@core.CashFlow) -> EquityCashFlow?
+
+pub fn publish_equity_cash_flow(EquityCashFlow) -> Unit
+
+pub fn setCouponPricer(Array[&@core.CashFlow], &EquityCashFlowPricer?) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct EquityCashFlow {
+  // private fields
+}
+pub fn EquityCashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn EquityCashFlow::accept_indexed_cash_flow(Self, @observe.Visitor[&IndexedCashFlowView]) -> Unit raise
+pub fn EquityCashFlow::amount(Self) -> Double raise @base.QlError
+pub fn EquityCashFlow::base_date(Self) -> @time.Date
+pub fn EquityCashFlow::base_fixing(Self) -> Double raise @base.QlError
+pub fn EquityCashFlow::date(Self) -> @time.Date
+pub fn EquityCashFlow::fixing_date(Self) -> @time.Date
+pub fn EquityCashFlow::growth_only(Self) -> Bool
+pub fn EquityCashFlow::index(Self) -> &@curvebase.Index
+pub fn EquityCashFlow::index_fixing(Self) -> Double raise @base.QlError
+pub fn EquityCashFlow::new(Double, @indexes.EquityIndex, @time.Date, @time.Date, @time.Date, growth_only? : Bool) -> Self raise @base.QlError
+pub fn EquityCashFlow::notional(Self) -> Double
+pub fn EquityCashFlow::pricer(Self) -> &EquityCashFlowPricer?
+pub fn EquityCashFlow::setPricer(Self, &EquityCashFlowPricer?) -> Unit raise @base.QlError
+pub impl @core.CashFlow for EquityCashFlow
+pub impl IndexedCashFlowView for EquityCashFlow
+pub impl @observe.Event for EquityCashFlow
+pub impl @observe.LazyObjectBehavior for EquityCashFlow
+pub impl @observe.Observable for EquityCashFlow
+
+pub struct EquityCashFlowPricerBase {
+  node : @observe.Node
+  mut index : @indexes.EquityIndex?
+  mut base_date : @time.Date
+  mut fixing_date : @time.Date
+  mut growth_only_payoff : Bool
+}
+pub fn EquityCashFlowPricerBase::new() -> Self
+pub fn EquityCashFlowPricerBase::set_base_date(Self, @time.Date) -> Unit
+pub fn EquityCashFlowPricerBase::set_cash_flow(Self, EquityCashFlow) -> Unit
+pub fn EquityCashFlowPricerBase::set_fixing_date(Self, @time.Date) -> Unit
+pub fn EquityCashFlowPricerBase::set_growth_only_payoff(Self, Bool) -> Unit
+pub fn EquityCashFlowPricerBase::set_index(Self, @indexes.EquityIndex?) -> Unit
+
+pub struct EquityQuantoCashFlowPricer {
+  base : EquityCashFlowPricerBase
+  quanto_currency_term_structure : @observe.Handle[&@yield.YieldTermStructure]
+  equity_volatility : @observe.Handle[&@equityfx.BlackVolTermStructure]
+  fx_volatility : @observe.Handle[&@equityfx.BlackVolTermStructure]
+  correlation : @observe.Handle[&@quotes.Quote]
+}
+pub fn EquityQuantoCashFlowPricer::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl EquityCashFlowPricer for EquityQuantoCashFlowPricer
+pub impl @observe.Observable for EquityQuantoCashFlowPricer
+
+// Type aliases
+
+// Traits
+pub(open) trait EquityCashFlowPricer : @observe.Observable {
+  fn pricer_base(Self) -> EquityCashFlowPricerBase
+  fn price(Self) -> Double raise @base.QlError
+  fn initialize(Self, EquityCashFlow) -> Unit raise @base.QlError
+  fn update(Self) -> Unit = _
+}
+
+pub(open) trait IndexedCashFlowView : @core.CashFlow {
+  fn notional(Self) -> Double
+  fn index(Self) -> &@curvebase.Index
+  fn base_date(Self) -> @time.Date
+  fn fixing_date(Self) -> @time.Date
+  fn growth_only(Self) -> Bool
+  fn base_fixing(Self) -> Double raise @base.QlError
+  fn index_fixing(Self) -> Double raise @base.QlError
+}
+pub impl IndexedCashFlowView for @core.IndexedCashFlow

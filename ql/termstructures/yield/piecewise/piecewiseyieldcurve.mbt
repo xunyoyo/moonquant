@@ -1,4 +1,5 @@
 // Ported from QuantLib v1.44 ql/termstructures/yield/piecewiseyieldcurve.hpp.
+// Ported from QuantLib v1.44 ql/termstructures/yield/piecewisespreadyieldcurve.hpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2005, 2006, 2007, 2008 StatPro Italia srl
 // Copyright (C) 2007, 2008, 2009 Ferdinando Ametrano
@@ -17,6 +18,7 @@ priv enum PiecewiseYieldCurveBase {
   DiscountCurve(@yield.InterpolatedDiscountCurveBase)
   ZeroCurve(@yield.InterpolatedZeroCurveBase)
   ForwardCurve(@yield.InterpolatedForwardCurveBase)
+  SpreadCurve(@yield.InterpolatedSpreadDiscountCurveBase)
 }
 
 ///|
@@ -67,6 +69,7 @@ fn PiecewiseYieldCurveBase::interpolated(
     DiscountCurve(curve) => curve.curve_base()
     ZeroCurve(curve) => curve.curve_base()
     ForwardCurve(curve) => curve.curve_base()
+    SpreadCurve(curve) => curve.curve_base()
   }
 }
 
@@ -85,6 +88,7 @@ fn PiecewiseYieldCurveBase::yield_base(
     DiscountCurve(curve) => curve.yield_base()
     ZeroCurve(curve) => curve.zero_base().yield_base()
     ForwardCurve(curve) => curve.zero_base().yield_base()
+    SpreadCurve(curve) => curve.yield_base()
   }
 }
 
@@ -96,6 +100,7 @@ fn PiecewiseYieldCurveBase::dates(
     DiscountCurve(curve) => curve.dates()
     ZeroCurve(curve) => curve.dates()
     ForwardCurve(curve) => curve.dates()
+    SpreadCurve(curve) => curve.dates()
   }
 }
 
@@ -108,6 +113,7 @@ fn PiecewiseYieldCurveBase::set_dates(
     DiscountCurve(curve) => curve.set_dates(dates)
     ZeroCurve(curve) => curve.set_dates(dates)
     ForwardCurve(curve) => curve.set_dates(dates)
+    SpreadCurve(curve) => curve.set_dates(dates)
   }
 }
 
@@ -118,6 +124,7 @@ fn PiecewiseYieldCurveBase::discount_impl(
 ) -> Double raise @base.QlError {
   match self {
     DiscountCurve(curve) => curve.discount_impl(time)
+    SpreadCurve(curve) => curve.discount_impl(time)
     ZeroCurve(curve) =>
       if time == 0.0 {
         1.0
@@ -382,7 +389,10 @@ pub fn PiecewiseYieldCurve::max_date(
   self : PiecewiseYieldCurve,
 ) -> @time.Date raise @base.QlError {
   self.ensure_calculated()
-  self.curve.interpolated().max_date()
+  match self.curve {
+    SpreadCurve(curve) => curve.max_date_checked()
+    _ => self.curve.interpolated().max_date()
+  }
 }
 
 ///|
@@ -475,6 +485,60 @@ pub impl @observe.LazyObjectBehavior for PiecewiseYieldCurve with fn update(
 ///|
 pub impl @curvebase.TermStructure for PiecewiseYieldCurve with fn base(self) {
   self.curve.term_structure()
+}
+
+///|
+pub impl @curvebase.TermStructure for PiecewiseYieldCurve with fn reference_date(
+  self,
+) raise @base.QlError {
+  match self.curve {
+    SpreadCurve(curve) =>
+      @curvebase.TermStructure::reference_date(
+        curve.derived_base().original_curve().get(),
+      )
+    _ => self.curve.term_structure().reference_date(self)
+  }
+}
+
+///|
+pub impl @curvebase.TermStructure for PiecewiseYieldCurve with fn day_counter(
+  self,
+) {
+  match self.curve {
+    SpreadCurve(curve) =>
+      @curvebase.TermStructure::day_counter(
+        curve.derived_base().original_curve().get(),
+      ) catch {
+        _ => self.curve.term_structure().day_counter()
+      }
+    _ => self.curve.term_structure().day_counter()
+  }
+}
+
+///|
+pub impl @curvebase.TermStructure for PiecewiseYieldCurve with fn calendar(self) {
+  match self.curve {
+    SpreadCurve(curve) =>
+      @curvebase.TermStructure::calendar(
+        curve.derived_base().original_curve().get(),
+      ) catch {
+        _ => self.curve.term_structure().calendar()
+      }
+    _ => self.curve.term_structure().calendar()
+  }
+}
+
+///|
+pub impl @curvebase.TermStructure for PiecewiseYieldCurve with fn settlement_days(
+  self,
+) raise @base.QlError {
+  match self.curve {
+    SpreadCurve(curve) =>
+      @curvebase.TermStructure::settlement_days(
+        curve.derived_base().original_curve().get(),
+      )
+    _ => self.curve.term_structure().settlement_days()
+  }
 }
 
 ///|
@@ -601,7 +665,7 @@ pub impl BootstrapCurve for PiecewiseYieldCurve with fn interpolator_type(self) 
 ///|
 pub impl BootstrapCurve for PiecewiseYieldCurve with fn traits(self) {
   match self.curve {
-    DiscountCurve(_) => {
+    DiscountCurve(_) | SpreadCurve(_) => {
       let traits : &BootstrapTraits = Discount::Discount(())
       traits
     }

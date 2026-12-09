@@ -50,6 +50,16 @@ pub fn InterpolatedSpreadDiscountCurveBase::derived_base(
 }
 
 ///|
+/// Returns the shared yield-structure state for bootstrapped spread curves.
+pub fn InterpolatedSpreadDiscountCurveBase::yield_base(
+  self : InterpolatedSpreadDiscountCurveBase,
+) -> YieldTermStructureBase {
+  // Notification-time extrapolation sampling follows the pull-based model (K0046).
+  self.derived_base_.sync_extrapolation()
+  self.derived_base_.yield_base_
+}
+
+///|
 /// Returns the protected interpolation state for bootstrapping.
 pub fn InterpolatedSpreadDiscountCurveBase::curve_base(
   self : InterpolatedSpreadDiscountCurveBase,

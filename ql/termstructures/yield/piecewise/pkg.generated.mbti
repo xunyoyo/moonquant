@@ -61,6 +61,27 @@ pub fn MultiCurveBootstrap::new(optimizer? : &@optimization.OptimizationMethod, 
 pub fn MultiCurveBootstrap::run_multi_curve_bootstrap(Self) -> Unit raise
 pub fn MultiCurveBootstrap::with_accuracy(Double) -> Self raise @base.QlError
 
+pub struct PiecewiseSpreadYieldCurve {
+  // private fields
+}
+pub fn PiecewiseSpreadYieldCurve::base_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn PiecewiseSpreadYieldCurve::data(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::max_date(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor?
+pub fn PiecewiseSpreadYieldCurve::new(@observe.Handle[&@yield.YieldTermStructure], Array[&@termstructures.BootstrapHelper], interpolator? : &BootstrapInterpolator, bootstrap? : IterativeBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::new_with_global_bootstrap(@observe.Handle[&@yield.YieldTermStructure], Array[&@termstructures.BootstrapHelper], interpolator? : &BootstrapInterpolator, bootstrap~ : GlobalBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::times(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseSpreadYieldCurve::update(Self) -> Unit
+pub impl @curvebase.TermStructure for PiecewiseSpreadYieldCurve
+pub impl @observe.LazyObjectBehavior for PiecewiseSpreadYieldCurve
+pub impl @observe.Observable for PiecewiseSpreadYieldCurve
+pub impl @yield.DerivedYieldTermStructure for PiecewiseSpreadYieldCurve
+pub impl @yield.RelativeDerivedYieldTermStructure for PiecewiseSpreadYieldCurve
+pub impl @yield.YieldTermStructure for PiecewiseSpreadYieldCurve
+pub impl MultiCurveBootstrapProvider for PiecewiseSpreadYieldCurve
+
 pub struct PiecewiseYieldCurve {
   // private fields
 }

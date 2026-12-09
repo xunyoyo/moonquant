@@ -167,6 +167,13 @@ pub impl @observe.Observable for InterpolatedYoYInflationCurve with fn node(
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedYoYInflationCurve with fn publish_self(
+  self,
+) {
+  @inflation.publish_inflation_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedYoYInflationCurve with fn base(
   self,
 ) {

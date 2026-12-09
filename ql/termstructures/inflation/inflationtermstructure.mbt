@@ -4,6 +4,30 @@
 // Copyright (C) 2007, 2009 Chris Kenyon
 
 ///|
+/// D0262, K0056. Bootstrap curves erase their concrete term-structure type.
+let inflation_term_structure_slot : Ref[&InflationTermStructure?] = Ref(None)
+
+///|
+/// Publishes an inflation term structure for type-erased bootstrap callers.
+pub fn publish_inflation_term_structure(
+  structure : &InflationTermStructure,
+) -> Unit {
+  inflation_term_structure_slot.val = Some(structure)
+}
+
+///|
+/// Converts a type-erased term structure to its inflation interface.
+pub fn as_inflation_term_structure(
+  structure : &@curvebase.TermStructure,
+) -> &InflationTermStructure? {
+  inflation_term_structure_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = inflation_term_structure_slot.val
+  inflation_term_structure_slot.val = None
+  result
+}
+
+///|
 /// Common state and constructors for zero and year-on-year inflation curves (K0016).
 /// Zero curves use the default null base rate. YoY curves pass their base rate.
 pub struct InflationTermStructureBase {

@@ -165,6 +165,13 @@ pub impl @observe.Observable for InterpolatedZeroInflationCurve with fn node(
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedZeroInflationCurve with fn publish_self(
+  self,
+) {
+  @inflation.publish_inflation_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedZeroInflationCurve with fn base(
   self,
 ) {

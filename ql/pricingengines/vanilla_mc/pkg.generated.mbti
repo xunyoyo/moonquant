@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/pricingengines/vanilla_mc"
 
 import {
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
@@ -19,6 +20,14 @@ import {
 // Errors
 
 // Types and methods
+pub struct AmericanPathPricer {
+  // private fields
+}
+pub fn AmericanPathPricer::basis_system(Self) -> Array[(Double) -> Double raise]
+pub fn AmericanPathPricer::new(&@valuation.Payoff, Int32, @montecarlo.PolynomialType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AmericanPathPricer::operator(Self, @montecarlo.Path, Int32) -> Double raise
+pub fn AmericanPathPricer::state(Self, @montecarlo.Path, Int32) -> Double
+
 pub struct DigitalPathPricer {
   payoff : @xunyoyo/moonquant/ql/instruments/base.CashOrNothingPayoff
   exercise : @valuation.AmericanExercise
@@ -42,6 +51,15 @@ pub struct EuropeanPathPricer {
 }
 pub fn EuropeanPathPricer::new(@valuation.OptionType, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn EuropeanPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct MCAmericanEngine {
+  // private fields
+}
+pub fn MCAmericanEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, Int32, @montecarlo.PolynomialType, calibration_samples? : Int32, antithetic_variate_calibration? : Bool, seed_calibration? : UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MCAmericanEngine::with_rng(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, Int32, @montecarlo.PolynomialType, @montecarlo.SingleVariate[R, G], calibration_samples? : Int32, antithetic_variate_calibration? : Bool, seed_calibration? : UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCAmericanEngine
+pub impl @observe.Observable for MCAmericanEngine
+pub impl @valuation.AbstractPricingEngine for MCAmericanEngine
 
 pub struct MCDigitalEngine {
   state : MCVanillaEngineState[@montecarlo.Path, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, @statistics.GeneralStatistics]
@@ -130,6 +148,26 @@ pub fn[PathType, Arguments, Results, Statistics] MCVanillaEngineState::value_wit
 pub impl[PathType, Arguments, Results, Statistics] @observe.Observable for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
 pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] MCVanillaEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
 pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] @valuation.AbstractPricingEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
+
+pub struct MakeMCAmericanEngine[R, G] {
+  // private fields
+}
+pub fn MakeMCAmericanEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MakeMCAmericanEngine::operator(Self[R, G]) -> MCAmericanEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G] MakeMCAmericanEngine::withAbsoluteTolerance(Self[R, G], Double) -> Self[R, G] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G] MakeMCAmericanEngine::withAntitheticVariate(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withAntitheticVariateCalibration(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withBasisSystem(Self[R, G], @montecarlo.PolynomialType) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withCalibrationSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withControlVariate(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withMaxSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withPolynomialOrder(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withSamples(Self[R, G], Int32) -> Self[R, G] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G] MakeMCAmericanEngine::withSeed(Self[R, G], UInt64) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withSeedCalibration(Self[R, G], UInt64) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withSteps(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::withStepsPerYear(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanEngine::with_rng(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[R, G]) -> Self[R, G]
 
 pub struct MakeMCDigitalEngine {
   process : &MCBlackScholesProcess

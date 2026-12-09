@@ -28,6 +28,7 @@ pub(open) trait InflationCouponPricer: @observe.Observable {
   fn floorletRate(Self, Double) -> Double raise @base.QlError
   fn initialize(Self, &InflationCoupon) -> Unit raise @base.QlError
   fn supports_yoy(Self) -> Bool = _
+  fn as_cpi_pricer(Self) -> &CPICouponPricerContract? = _
   fn update(Self) -> Unit = _
 }
 
@@ -44,6 +45,11 @@ impl InflationCouponPricer with fn node(self) {
 ///|
 impl InflationCouponPricer with fn supports_yoy(_) {
   false
+}
+
+///|
+impl InflationCouponPricer with fn as_cpi_pricer(_) {
+  None
 }
 
 ///|

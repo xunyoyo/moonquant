@@ -13,7 +13,13 @@ import {
 }
 
 // Values
+pub fn as_cpi_coupon(&InflationCoupon) -> CPICoupon?
+
+pub fn as_cpi_coupon_pricer(&InflationCouponPricer) -> &CPICouponPricerContract?
+
 pub fn as_inflation_coupon(&@core.CashFlow) -> &InflationCoupon?
+
+pub fn publish_cpi_coupon(CPICoupon) -> Unit
 
 pub fn publish_inflation_coupon(&InflationCoupon) -> Unit
 
@@ -39,6 +45,122 @@ pub fn BlackYoYInflationCouponPricer::new(volatility? : @observe.Handle[&@xunyoy
 pub impl InflationCouponPricer for BlackYoYInflationCouponPricer
 pub impl YoYInflationCouponPricer for BlackYoYInflationCouponPricer
 pub impl @observe.Observable for BlackYoYInflationCouponPricer
+
+pub struct CPICashFlow {
+  indexed_cash_flow : @core.IndexedCashFlow
+  base_fixing_ : Double
+  observation_date_ : @time.Date
+  observation_lag_ : @time.Period
+  interpolation_ : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+  frequency_ : @time.Frequency
+  index_ : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+}
+pub fn CPICashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CPICashFlow::baseDate(Self) -> @time.Date raise @base.QlError
+pub fn CPICashFlow::baseFixing(Self) -> Double raise @base.QlError
+pub fn CPICashFlow::cpiIndex(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn CPICashFlow::fixingDate(Self) -> @time.Date
+pub fn CPICashFlow::frequency(Self) -> @time.Frequency
+pub fn CPICashFlow::growthOnly(Self) -> Bool
+pub fn CPICashFlow::index(Self) -> &@curvebase.Index
+pub fn CPICashFlow::indexFixing(Self) -> Double raise @base.QlError
+pub fn CPICashFlow::interpolation(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+pub fn CPICashFlow::new(Double, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Date, Double, @time.Date, @time.Period, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @time.Date, growth_only? : Bool) -> Self raise @base.QlError
+pub fn CPICashFlow::notional(Self) -> Double
+pub fn CPICashFlow::observationDate(Self) -> @time.Date
+pub fn CPICashFlow::observationLag(Self) -> @time.Period
+pub impl @core.CashFlow for CPICashFlow
+pub impl @observe.Event for CPICashFlow
+pub impl @observe.LazyObjectBehavior for CPICashFlow
+pub impl @observe.Observable for CPICashFlow
+
+pub struct CPICoupon {
+  state : CPICouponBase
+}
+pub fn CPICoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CPICoupon::adjustedIndexGrowth(Self) -> Double raise @base.QlError
+pub fn CPICoupon::baseCPI(Self) -> Double
+pub fn CPICoupon::baseDate(Self) -> @time.Date
+pub fn CPICoupon::cpiIndex(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn CPICoupon::fixedRate(Self) -> Double
+pub fn CPICoupon::indexFixing(Self) -> Double raise @base.QlError
+pub fn CPICoupon::indexRatio(Self, @time.Date) -> Double raise @base.QlError
+pub fn CPICoupon::new(Double, @time.Date, Double, @time.Date, @time.Date, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Period, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @time.DayCounter, Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self raise @base.QlError
+pub fn CPICoupon::observationInterpolation(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+pub fn CPICoupon::with_base_cpi_and_date(Double, @time.Date, @time.Date, Double, @time.Date, @time.Date, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Period, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @time.DayCounter, Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self raise @base.QlError
+pub fn CPICoupon::with_base_date(@time.Date, @time.Date, Double, @time.Date, @time.Date, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Period, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @time.DayCounter, Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, ex_coupon_date? : @time.Date) -> Self raise @base.QlError
+pub impl @core.CashFlow for CPICoupon
+pub impl @core.Coupon for CPICoupon
+pub impl InflationCoupon for CPICoupon
+pub impl @observe.Event for CPICoupon
+pub impl @observe.LazyObjectBehavior for CPICoupon
+pub impl @observe.Observable for CPICoupon
+
+pub struct CPICouponBase {
+  inflation : InflationCouponBase
+  base_cpi : Double
+  cpi_index : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+  fixed_rate : Double
+  observation_interpolation : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+  base_date : @time.Date
+}
+pub fn CPICouponBase::accept(Self, @observe.Visitor[Self]) -> Unit raise
+
+pub struct CPICouponPricer {
+  state : CPICouponPricerBase
+}
+pub fn CPICouponPricer::new(nominal_term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self
+pub fn CPICouponPricer::with_volatility(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.CPIVolatilitySurface], nominal_term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self
+pub impl CPICouponPricerContract for CPICouponPricer
+pub impl InflationCouponPricer for CPICouponPricer
+pub impl @observe.Observable for CPICouponPricer
+
+pub struct CPICouponPricerBase {
+  pricer : InflationCouponPricerBase
+  mut caplet_volatility : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.CPIVolatilitySurface]
+  mut nominal_term_structure : @observe.Handle[&@yield.YieldTermStructure]
+  mut coupon : CPICoupon?
+  mut gearing : Double
+  mut discount : Double
+}
+
+pub struct CPILeg {
+  schedule : @schedules.Schedule
+  index : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+  base_cpi : Double
+  observation_lag : @time.Period
+  mut notionals : Array[Double]
+  mut fixed_rates : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut payment_calendar : @time.Calendar
+  mut observation_interpolation : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+  mut subtract_inflation_nominal : Bool
+  mut caps : Array[Double]
+  mut floors : Array[Double]
+  mut ex_coupon_period : @time.Period
+  mut ex_coupon_calendar : @time.Calendar
+  mut ex_coupon_adjustment : @time.BusinessDayConvention
+  mut ex_coupon_end_of_month : Bool
+  mut base_date : @time.Date
+}
+pub fn CPILeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn CPILeg::new(@schedules.Schedule, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, Double, @time.Period) -> Self
+pub fn CPILeg::withBaseDate(Self, @time.Date) -> Self
+pub fn CPILeg::withCaps(Self, Double) -> Self
+pub fn CPILeg::withCapsArray(Self, Array[Double]) -> Self
+pub fn CPILeg::withExCouponPeriod(Self, @time.Period, @time.Calendar, @time.BusinessDayConvention, end_of_month? : Bool) -> Self
+pub fn CPILeg::withFixedRates(Self, Double) -> Self
+pub fn CPILeg::withFixedRatesArray(Self, Array[Double]) -> Self
+pub fn CPILeg::withFloors(Self, Double) -> Self
+pub fn CPILeg::withFloorsArray(Self, Array[Double]) -> Self
+pub fn CPILeg::withNotionals(Self, Double) -> Self
+pub fn CPILeg::withNotionalsArray(Self, Array[Double]) -> Self
+pub fn CPILeg::withObservationInterpolation(Self, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType) -> Self
+pub fn CPILeg::withPaymentAdjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn CPILeg::withPaymentCalendar(Self, @time.Calendar) -> Self
+pub fn CPILeg::withPaymentDayCounter(Self, @time.DayCounter) -> Self
+pub fn CPILeg::withSubtractInflationNominal(Self, Bool) -> Self
 
 pub struct CappedFlooredYoYInflationCoupon {
   capped_base : CappedFlooredYoYInflationCouponBase
@@ -191,8 +313,26 @@ pub impl @observe.LazyObjectBehavior for ZeroInflationCashFlow
 pub impl @observe.Observable for ZeroInflationCashFlow
 
 // Type aliases
+pub type Leg = Array[&@core.CashFlow]
 
 // Traits
+pub(open) trait CPICouponPricerContract : InflationCouponPricer {
+  fn cpi_base(Self) -> CPICouponPricerBase
+  fn capletVolatility(Self) -> @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.CPIVolatilitySurface]
+  fn nominalTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+  fn setCapletVolatility(Self, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.CPIVolatilitySurface]) -> Unit raise @base.QlError
+  fn accruedRate(Self, @time.Date) -> Double raise @base.QlError = _
+  fn swapletPrice(Self) -> Double raise @base.QlError = _
+  fn swapletRate(Self) -> Double raise @base.QlError = _
+  fn capletPrice(Self, Double) -> Double raise @base.QlError = _
+  fn capletRate(Self, Double) -> Double raise @base.QlError = _
+  fn floorletPrice(Self, Double) -> Double raise @base.QlError = _
+  fn floorletRate(Self, Double) -> Double raise @base.QlError = _
+  fn optionletPrice(Self, @valuation.OptionType, Double) -> Double raise @base.QlError = _
+  fn optionletRate(Self, @valuation.OptionType, Double) -> Double raise @base.QlError = _
+  fn optionletPriceImp(Self, @valuation.OptionType, Double, Double, Double) -> Double raise @base.QlError = _
+}
+
 pub(open) trait InflationCoupon : @core.Coupon {
   fn inflation_base(Self) -> InflationCouponBase
   fn price(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise @base.QlError = _
@@ -224,6 +364,7 @@ pub(open) trait InflationCouponPricer : @observe.Observable {
   fn floorletRate(Self, Double) -> Double raise @base.QlError
   fn initialize(Self, &InflationCoupon) -> Unit raise @base.QlError
   fn supports_yoy(Self) -> Bool = _
+  fn as_cpi_pricer(Self) -> &CPICouponPricerContract? = _
   fn update(Self) -> Unit = _
 }
 

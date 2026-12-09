@@ -9,5 +9,9 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+} for "test"
+
+import {
   "xunyoyo/moonquant/internal/testkit",
 } for "test"

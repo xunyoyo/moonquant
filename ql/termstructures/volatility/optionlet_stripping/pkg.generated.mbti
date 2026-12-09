@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet_stripping"
+
+import {
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct StrippedOptionletBaseBase {
+  lazy_base : @observe.LazyObjectBase
+}
+pub fn StrippedOptionletBaseBase::new() -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait StrippedOptionletBase : @observe.LazyObjectBehavior {
+  fn stripped_optionlet_base(Self) -> StrippedOptionletBaseBase
+  fn base(Self) -> @observe.LazyObjectBase = _
+  fn optionlet_strikes(Self, Int32) -> ArrayView[Double]
+  fn optionlet_volatilities(Self, Int32) -> ArrayView[Double]
+  fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date]
+  fn optionlet_fixing_times(Self) -> ArrayView[Double]
+  fn optionlet_maturities(Self) -> Int32
+  fn atm_optionlet_rates(Self) -> ArrayView[Double]
+  fn day_counter(Self) -> @time.DayCounter
+  fn calendar(Self) -> @time.Calendar
+  fn settlement_days(Self) -> UInt32
+  fn business_day_convention(Self) -> @time.BusinessDayConvention
+  fn volatility_type(Self) -> @volatility.VolatilityType
+  fn displacement(Self) -> Double
+}

@@ -1,0 +1,50 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/callablebonds"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CallableBondVolatilityStructureBase {
+  // private fields
+}
+pub fn CallableBondVolatilityStructureBase::check_range_date(Self, &CallableBondVolatilityStructure, @time.Date, @time.Period, Double, Bool) -> Unit raise @base.QlError
+pub fn CallableBondVolatilityStructureBase::check_range_time(Self, &CallableBondVolatilityStructure, Double, Double, Double, Bool) -> Unit raise @base.QlError
+pub fn CallableBondVolatilityStructureBase::new(day_counter? : @time.DayCounter, business_day_convention? : @time.BusinessDayConvention) -> Self
+pub fn CallableBondVolatilityStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn CallableBondVolatilityStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, business_day_convention? : @time.BusinessDayConvention) -> Self
+pub fn CallableBondVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, business_day_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait CallableBondVolatilityStructure : @curvebase.TermStructure {
+  fn callable_bond_base(Self) -> CallableBondVolatilityStructureBase
+  fn max_bond_tenor_parts(Self) -> (Int32, @time.TimeUnit)
+  fn max_bond_tenor(Self) -> @time.Period = _
+  fn max_bond_length(Self) -> Double raise @base.QlError = _
+  fn min_strike(Self) -> Double
+  fn max_strike(Self) -> Double
+  fn business_day_convention(Self) -> @time.BusinessDayConvention = _
+  fn option_date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+  fn convert_dates(Self, @time.Date, @time.Period) -> (Double, Double) raise @base.QlError = _
+  fn smile_section_impl(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+  fn volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+  fn volatility_impl_date_tenor(Self, @time.Date, @time.Period, Double) -> Double raise @base.QlError = _
+  fn volatility_time_length(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_date_tenor(Self, @time.Date, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_period_tenor(Self, @time.Period, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_time_length(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_date_tenor(Self, @time.Date, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn black_variance_period_tenor(Self, @time.Period, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn smile_section_date_tenor(Self, @time.Date, @time.Period) -> &@volatility.SmileSection raise @base.QlError = _
+  fn smile_section_period_tenor(Self, @time.Period, @time.Period) -> &@volatility.SmileSection raise @base.QlError = _
+}

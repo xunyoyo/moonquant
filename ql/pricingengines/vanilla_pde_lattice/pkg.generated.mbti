@@ -2,7 +2,10 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice"
 
 import {
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
@@ -31,6 +34,25 @@ pub fn DiscretizedVanillaOption::mandatory_times(Self) -> Array[Double]
 pub fn DiscretizedVanillaOption::new(@valuation.OptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn DiscretizedVanillaOption::reset(Self, Int32) -> Unit raise
 pub impl @lattice.DiscretizedAsset for DiscretizedVanillaOption
+
+pub struct FdBlackScholesShoutEngine {
+  // private fields
+}
+pub fn FdBlackScholesShoutEngine::calculate(Self) -> Unit raise
+pub fn FdBlackScholesShoutEngine::new(@equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesShoutEngine::with_dividends(@equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlackScholesShoutEngine
+pub impl @observe.Observable for FdBlackScholesShoutEngine
+pub impl @valuation.AbstractPricingEngine for FdBlackScholesShoutEngine
+
+pub struct FdSimpleBSSwingEngine {
+  // private fields
+}
+pub fn FdSimpleBSSwingEngine::calculate(Self) -> Unit raise
+pub fn FdSimpleBSSwingEngine::new(@equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self
+pub impl @options.VanillaSwingOptionEngine for FdSimpleBSSwingEngine
+pub impl @observe.Observable for FdSimpleBSSwingEngine
+pub impl @valuation.AbstractPricingEngine for FdSimpleBSSwingEngine
 
 // Type aliases
 

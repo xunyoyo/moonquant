@@ -4,3 +4,7 @@ import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/futures_codes",
 }
+
+import {
+  "xunyoyo/moonquant/ql/time/calendars",
+} for "test"

@@ -44,7 +44,9 @@ pub fn HestonProcess::new(
   rho : Double,
   discretization~ : Discretization = QuadraticExponentialMartingale,
 ) -> HestonProcess raise @base.QlError {
-  let base = @processes.StochasticProcessBase::new()
+  let base = @processes.StochasticProcessBase::new(
+    discretization=Some(@core.EulerDiscretization::new()),
+  )
   base.node().register_with(@observe.Observable::node(risk_free_rate))
   base.node().register_with(@observe.Observable::node(dividend_yield))
   base.node().register_with(@observe.Observable::node(s0))

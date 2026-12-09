@@ -88,6 +88,12 @@ pub(all) enum PiecewiseYieldCurveTraits {
   ForwardRate
 }
 
+pub struct SimpleQuoteVariables {
+  // private fields
+}
+pub fn SimpleQuoteVariables::new(Array[@quotes.SimpleQuote], initial_guesses? : Array[Double], lower_bounds? : Array[Double]) -> Self raise @base.QlError
+pub impl AdditionalBootstrapVariables for SimpleQuoteVariables
+
 pub struct SimpleZeroYield(Unit)
 pub fn SimpleZeroYield::new() -> Self
 pub impl BootstrapTraits for SimpleZeroYield
@@ -116,6 +122,8 @@ pub type ForwardRateHelper = &@termstructures.BootstrapHelper
 pub using @yield {type InterpolatedSimpleZeroCurve as SimpleZeroCurve}
 
 pub type SimpleZeroYieldHelper = &@termstructures.BootstrapHelper
+
+pub using @yield {type InterpolatedSpreadDiscountCurve as SpreadDiscountCurve}
 
 pub using @yield {type InterpolatedZeroCurve as ZeroCurve}
 

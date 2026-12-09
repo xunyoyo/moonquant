@@ -1,0 +1,29 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/asian"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticContinuousGeometricAveragePriceAsianHestonEngine {
+  // private fields
+}
+pub fn AnalyticContinuousGeometricAveragePriceAsianHestonEngine::calculate(Self) -> Unit raise
+pub fn AnalyticContinuousGeometricAveragePriceAsianHestonEngine::new(@heston_hybrid.HestonProcess, summation_cutoff? : Int32, xi_right_limit? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticContinuousGeometricAveragePriceAsianHestonEngine::phi(Self, @complex.Complex, @complex.Complex, Double, t? : Double, cutoff? : Int32) -> @complex.Complex
+pub impl @options.ContinuousAveragingAsianOptionEngine for AnalyticContinuousGeometricAveragePriceAsianHestonEngine
+pub impl @observe.Observable for AnalyticContinuousGeometricAveragePriceAsianHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticContinuousGeometricAveragePriceAsianHestonEngine
+
+// Type aliases
+
+// Traits

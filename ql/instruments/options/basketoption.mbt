@@ -122,6 +122,20 @@ pub struct AverageBasketPayoff {
 }
 
 ///|
+/// Temporary type publication slot for the approved cross-package payoff cast (D0265, K0056).
+let average_basket_payoff_slot : Ref[AverageBasketPayoff?] = Ref(None)
+
+///|
+/// Casts through Payoff::publish_self, clearing the slot before and after dispatch (D0265, K0056).
+pub fn as_average_basket_payoff(payoff : &BasketPayoff) -> AverageBasketPayoff? {
+  average_basket_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = average_basket_payoff_slot.val
+  average_basket_payoff_slot.val = None
+  result
+}
+
+///|
 pub fn AverageBasketPayoff::new(
   payoff : &@valuation.Payoff,
   weights : @linear_algebra.QlArray,
@@ -350,6 +364,8 @@ pub impl @valuation.Payoff for MaxBasketPayoff with fn publish_self(self) {
 
 ///|
 pub impl @valuation.Payoff for AverageBasketPayoff with fn publish_self(self) {
+  // Publish the concrete and base views (D0265, K0056).
+  average_basket_payoff_slot.val = Some(self)
   publish_basket_payoff(self)
 }
 

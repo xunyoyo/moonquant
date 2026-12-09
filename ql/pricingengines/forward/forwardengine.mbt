@@ -32,6 +32,68 @@ pub fn ForwardVanillaEngine::new(
 
 ///|
 pub fn ForwardVanillaEngine::calculate(self : Self) -> Unit raise {
+  let original_results = self.calculate_original()
+  let arguments = self.core.get_arguments()
+  let results = self.core.get_results()
+  let reset_date = arguments.reset_date.unwrap()
+  let original_values = original_results.instrument_results
+  let original_greeks = original_results.greeks
+  let original_more_greeks = original_results.more_greeks
+  let disc_q = self.process.dividend_yield().get().discount(reset_date)
+  let value = disc_q * original_values.value.unwrap_or(@base.null())
+  results.instrument_results.set_values(value~)
+  match (original_greeks.delta, original_more_greeks.strike_sensitivity) {
+    (Some(delta), Some(strike_sensitivity)) =>
+      results.greeks.set_delta(
+        Some(
+          disc_q * (delta + arguments.moneyness.unwrap() * strike_sensitivity),
+        ),
+      )
+    _ => ()
+  }
+  results.greeks.set_gamma(Some(0.0))
+  let dividend = self.process.dividend_yield().get()
+  let dividend_dc = @curvebase.TermStructure::day_counter(dividend)
+  let reset_time = @curvebase.TermStructure::day_counter(
+    self.process.risk_free_rate().get(),
+  ).year_fraction(
+    @curvebase.TermStructure::reference_date(
+      self.process.risk_free_rate().get(),
+    ),
+    reset_date,
+  )
+  results.greeks.set_theta(
+    Some(
+      dividend
+      .zero_rate_date(
+        reset_date,
+        dividend_dc,
+        @curvebase.Continuous,
+        frequency=@time.NoFrequency,
+      )
+      .rate() *
+      value,
+    ),
+  )
+  match original_greeks.vega {
+    Some(vega) => results.greeks.set_vega(Some(disc_q * vega))
+    None => ()
+  }
+  match original_greeks.rho {
+    Some(rho) => results.greeks.set_rho(Some(disc_q * rho))
+    None => ()
+  }
+  match original_greeks.dividend_rho {
+    Some(rho) =>
+      results.greeks.set_dividend_rho(Some(-reset_time * value + disc_q * rho))
+    None => ()
+  }
+}
+
+///|
+fn ForwardVanillaEngine::calculate_original(
+  self : Self,
+) -> @instruments.OneAssetOptionResults raise {
   let arguments = @valuation.GenericEngine::get_arguments(self.core)
   let results = @valuation.GenericEngine::get_results(self.core)
   @valuation.PricingEngineResults::reset(results)
@@ -97,59 +159,7 @@ pub fn ForwardVanillaEngine::calculate(self : Self) -> Unit raise {
   original_arguments.set_exercise(Some(exercise))
   @valuation.PricingEngineArguments::validate(original_arguments)
   @valuation.AbstractPricingEngine::calculate(original_engine)
-  let original_results = original_core.get_results()
-  let original_values = original_results.instrument_results
-  let original_greeks = original_results.greeks
-  let original_more_greeks = original_results.more_greeks
-  let disc_q = self.process.dividend_yield().get().discount(reset_date)
-  let value = disc_q * original_values.value.unwrap_or(@base.null())
-  results.instrument_results.set_values(value~)
-  match (original_greeks.delta, original_more_greeks.strike_sensitivity) {
-    (Some(delta), Some(strike_sensitivity)) =>
-      results.greeks.set_delta(
-        Some(
-          disc_q * (delta + arguments.moneyness.unwrap() * strike_sensitivity),
-        ),
-      )
-    _ => ()
-  }
-  results.greeks.set_gamma(Some(0.0))
-  let dividend = self.process.dividend_yield().get()
-  let dividend_dc = @curvebase.TermStructure::day_counter(dividend)
-  let reset_time = @curvebase.TermStructure::day_counter(
-    self.process.risk_free_rate().get(),
-  ).year_fraction(
-    @curvebase.TermStructure::reference_date(
-      self.process.risk_free_rate().get(),
-    ),
-    reset_date,
-  )
-  results.greeks.set_theta(
-    Some(
-      dividend
-      .zero_rate_date(
-        reset_date,
-        dividend_dc,
-        @curvebase.Continuous,
-        frequency=@time.NoFrequency,
-      )
-      .rate() *
-      value,
-    ),
-  )
-  match original_greeks.vega {
-    Some(vega) => results.greeks.set_vega(Some(disc_q * vega))
-    None => ()
-  }
-  match original_greeks.rho {
-    Some(rho) => results.greeks.set_rho(Some(disc_q * rho))
-    None => ()
-  }
-  match original_greeks.dividend_rho {
-    Some(rho) =>
-      results.greeks.set_dividend_rho(Some(-reset_time * value + disc_q * rho))
-    None => ()
-  }
+  original_core.get_results()
 }
 
 ///|

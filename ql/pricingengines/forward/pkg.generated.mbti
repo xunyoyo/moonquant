@@ -4,9 +4,15 @@ package "xunyoyo/moonquant/ql/pricingengines/forward"
 import {
   "xunyoyo/moonquant/ql/instruments/forwards",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -33,6 +39,28 @@ pub impl @forwards.FxForwardEngine for DiscountingFxForwardEngine
 pub impl @observe.Observable for DiscountingFxForwardEngine
 pub impl @valuation.AbstractPricingEngine for DiscountingFxForwardEngine
 
+pub struct ForwardEuropeanBSPathPricer {
+  // private fields
+}
+pub fn ForwardEuropeanBSPathPricer::new(@valuation.OptionType, Double, Int32, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ForwardEuropeanBSPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct ForwardEuropeanHestonPathPricer {
+  // private fields
+}
+pub fn ForwardEuropeanHestonPathPricer::new(@valuation.OptionType, Double, Int32, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ForwardEuropeanHestonPathPricer::operator(Self, @montecarlo.MultiPath) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct ForwardPerformanceVanillaEngine {
+  // private fields
+}
+pub fn ForwardPerformanceVanillaEngine::calculate(Self) -> Unit raise
+pub fn ForwardPerformanceVanillaEngine::get_original_results(Self, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ForwardPerformanceVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, make_original_engine~ : (@equity.GeneralizedBlackScholesProcess) -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ForwardVanillaOptionEngine for ForwardPerformanceVanillaEngine
+pub impl @observe.Observable for ForwardPerformanceVanillaEngine
+pub impl @valuation.AbstractPricingEngine for ForwardPerformanceVanillaEngine
+
 pub struct ForwardVanillaEngine {
   core : @valuation.GenericEngine[@options.ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
   process : @equity.GeneralizedBlackScholesProcess
@@ -43,6 +71,34 @@ pub fn ForwardVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, make_or
 pub impl @options.ForwardVanillaOptionEngine for ForwardVanillaEngine
 pub impl @observe.Observable for ForwardVanillaEngine
 pub impl @valuation.AbstractPricingEngine for ForwardVanillaEngine
+
+pub struct MCForwardEuropeanBSEngine[Statistics] {
+  base : MCForwardVanillaEngineState[@montecarlo.Path, Statistics]
+}
+pub fn[Statistics : @statistics.ConvergenceStatisticsBase] MCForwardEuropeanBSEngine::calculate(Self[Statistics]) -> Unit raise
+pub fn[Statistics] MCForwardEuropeanBSEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCForwardEuropeanBSEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Statistics] MCForwardEuropeanBSEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCForwardEuropeanBSEngine::value(Self[Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[Statistics] MCForwardEuropeanBSEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCForwardEuropeanBSEngine::with_policy(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.SingleVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @options.ForwardVanillaOptionEngine for MCForwardEuropeanBSEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCForwardEuropeanBSEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCForwardEuropeanBSEngine[Statistics]
+
+pub struct MCForwardEuropeanHestonEngine[Statistics] {
+  base : MCForwardVanillaEngineState[@montecarlo.MultiPath, Statistics]
+}
+pub fn[Statistics : @statistics.ConvergenceStatisticsBase] MCForwardEuropeanHestonEngine::calculate(Self[Statistics]) -> Unit raise
+pub fn[Statistics] MCForwardEuropeanHestonEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCForwardEuropeanHestonEngine::new(@heston_hybrid.HestonProcess, Int32, Int32, Bool, Int32, Double, Int32, UInt64, control_variate? : Bool) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Statistics] MCForwardEuropeanHestonEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCForwardEuropeanHestonEngine::value(Self[Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[Statistics] MCForwardEuropeanHestonEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCForwardEuropeanHestonEngine::with_policy(&@processes.StochasticProcess, Int32, Int32, Bool, Int32, Double, Int32, UInt64, control_variate? : Bool, risk_free_rate~ : () -> @observe.Handle[&@yield.YieldTermStructure], make_control_engine~ : () -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise, policy~ : @montecarlo.MultiVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @options.ForwardVanillaOptionEngine for MCForwardEuropeanHestonEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCForwardEuropeanHestonEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCForwardEuropeanHestonEngine[Statistics]
 
 pub struct MCForwardVanillaEngine {
   core : @valuation.GenericEngine[@options.ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
@@ -62,6 +118,23 @@ pub impl @options.ForwardVanillaOptionEngine for MCForwardVanillaEngine
 pub impl @observe.Observable for MCForwardVanillaEngine
 pub impl @valuation.AbstractPricingEngine for MCForwardVanillaEngine
 
+pub struct MCForwardVanillaEngineState[PathType, Statistics] {
+  core : @valuation.GenericEngine[@options.ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  // private fields
+}
+pub fn[PathType, Statistics : @statistics.ConvergenceStatisticsBase] MCForwardVanillaEngineState::calculate(Self[PathType, Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::control_path_pricer(Self[PathType, Statistics]) -> ((PathType) -> Double raise)? raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::control_pricing_engine(Self[PathType, Statistics]) -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine? raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::control_variate_value(Self[PathType, Statistics]) -> Double raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::error_estimate(Self[PathType, Statistics]) -> Double raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::new(&@processes.StochasticProcess, Int32, Int32, Bool, Int32, Double, Int32, make_path_source~ : (@lattice.TimeGrid) -> @montecarlo.McPathSource[PathType] raise, make_path_pricer~ : (@options.ForwardOptionArguments[@valuation.OptionArguments], @lattice.TimeGrid, Int32) -> ((PathType) -> Double raise) raise, make_control_engine? : () -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise, control_variate? : Bool, new_statistics~ : () -> Statistics, allows_error_estimate~ : Bool) -> Self[PathType, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::path_generator(Self[PathType, Statistics]) -> @montecarlo.McPathSource[PathType] raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::path_pricer(Self[PathType, Statistics]) -> ((PathType) -> Double raise) raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::sample_accumulator(Self[PathType, Statistics]) -> Statistics raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::time_grid(Self[PathType, Statistics]) -> @lattice.TimeGrid raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::value(Self[PathType, Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[PathType, Statistics] MCForwardVanillaEngineState::value_with_samples(Self[PathType, Statistics], Int32) -> Double raise
+
 pub struct MCVarianceSwapEngine {
   core : @valuation.GenericEngine[@options.VarianceSwapArguments, @options.VarianceSwapResults]
   process : @equity.GeneralizedBlackScholesProcess
@@ -79,6 +152,36 @@ pub fn MCVarianceSwapEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, 
 pub impl @options.VarianceSwapEngine for MCVarianceSwapEngine
 pub impl @observe.Observable for MCVarianceSwapEngine
 pub impl @valuation.AbstractPricingEngine for MCVarianceSwapEngine
+
+pub struct MakeMCForwardEuropeanBSEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCForwardEuropeanBSEngine::build(Self[Rng, Generator, Statistics]) -> MCForwardEuropeanBSEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCForwardEuropeanBSEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withAbsoluteTolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withAntitheticVariate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withBrownianBridge(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withMaxSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withSeed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withSteps(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::withStepsPerYear(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanBSEngine::with_policy(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+
+pub struct MakeMCForwardEuropeanHestonEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCForwardEuropeanHestonEngine::build(Self[Rng, Generator, Statistics]) -> MCForwardEuropeanHestonEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCForwardEuropeanHestonEngine::new(@heston_hybrid.HestonProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withAbsoluteTolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withAntitheticVariate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withControlVariate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withMaxSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withSeed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withSteps(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::withStepsPerYear(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCForwardEuropeanHestonEngine::with_policy(&@processes.StochasticProcess, @montecarlo.MultiVariate[Rng, Generator], () -> Statistics, risk_free_rate~ : () -> @observe.Handle[&@yield.YieldTermStructure], make_control_engine~ : () -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise) -> Self[Rng, Generator, Statistics]
 
 pub struct MakeMCVarianceSwapEngine {
   process : @equity.GeneralizedBlackScholesProcess

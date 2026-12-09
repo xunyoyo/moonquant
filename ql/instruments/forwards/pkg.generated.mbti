@@ -119,6 +119,9 @@ pub struct FxForwardResults {
   mut npv_target_currency : Double?
 }
 pub fn FxForwardResults::new() -> Self
+pub fn FxForwardResults::set_fair_forward_rate(Self, Double) -> Unit
+pub fn FxForwardResults::set_npv_source_currency(Self, Double) -> Unit
+pub fn FxForwardResults::set_npv_target_currency(Self, Double) -> Unit
 pub impl @valuation.InstrumentEngineResults for FxForwardResults
 pub impl @valuation.PricingEngineResults for FxForwardResults
 

@@ -74,6 +74,33 @@ pub fn FxForwardResults::new() -> FxForwardResults {
 }
 
 ///|
+/// D0243 adds cross-package result setters while keeping the fields private.
+pub fn FxForwardResults::set_fair_forward_rate(
+  self : Self,
+  value : Double,
+) -> Unit {
+  self.fair_forward_rate = Some(value)
+}
+
+///|
+/// D0243 setter for the source currency NPV result.
+pub fn FxForwardResults::set_npv_source_currency(
+  self : Self,
+  value : Double,
+) -> Unit {
+  self.npv_source_currency = Some(value)
+}
+
+///|
+/// D0243 setter for the target currency NPV result.
+pub fn FxForwardResults::set_npv_target_currency(
+  self : Self,
+  value : Double,
+) -> Unit {
+  self.npv_target_currency = Some(value)
+}
+
+///|
 pub impl @valuation.PricingEngineResults for FxForwardResults with fn reset(
   self,
 ) {

@@ -3,9 +3,14 @@ package "xunyoyo/moonquant/ql/pricingengines/vanilla_mc"
 
 import {
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -14,6 +19,62 @@ import {
 // Errors
 
 // Types and methods
+pub struct DigitalPathPricer {
+  payoff : @xunyoyo/moonquant/ql/instruments/base.CashOrNothingPayoff
+  exercise : @valuation.AmericanExercise
+  discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+  process : &@processes.StochasticProcess1D
+  sequence_generator : &@randomnumbers.UniformRsg
+}
+pub fn DigitalPathPricer::new(@xunyoyo/moonquant/ql/instruments/base.CashOrNothingPayoff, @valuation.AmericanExercise, @observe.Handle[&@yield.YieldTermStructure], &@processes.StochasticProcess1D, &@randomnumbers.UniformRsg) -> Self
+pub fn DigitalPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct EuropeanHestonPathPricer {
+  payoff : @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff
+  discount : Double
+}
+pub fn EuropeanHestonPathPricer::new(@valuation.OptionType, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EuropeanHestonPathPricer::operator(Self, @montecarlo.MultiPath) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct EuropeanPathPricer {
+  payoff : @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff
+  discount : Double
+}
+pub fn EuropeanPathPricer::new(@valuation.OptionType, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EuropeanPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct MCDigitalEngine {
+  state : MCVanillaEngineState[@montecarlo.Path, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, @statistics.GeneralStatistics]
+}
+pub fn MCDigitalEngine::new(&MCBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, low_discrepancy? : Bool, path_source_policy? : MCPathSourcePolicy[@montecarlo.Path]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCDigitalEngine
+pub impl @observe.Observable for MCDigitalEngine
+pub impl MCVanillaEngine for MCDigitalEngine
+pub impl @valuation.AbstractPricingEngine for MCDigitalEngine
+
+pub struct MCEuropeanEngine {
+  state : MCVanillaEngineState[@montecarlo.Path, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, @statistics.GeneralStatistics]
+}
+pub fn MCEuropeanEngine::new(&MCBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, low_discrepancy? : Bool, path_source_policy? : MCPathSourcePolicy[@montecarlo.Path]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCEuropeanEngine
+pub impl @observe.Observable for MCEuropeanEngine
+pub impl MCVanillaEngine for MCEuropeanEngine
+pub impl @valuation.AbstractPricingEngine for MCEuropeanEngine
+
+pub struct MCEuropeanHestonEngine {
+  state : MCVanillaEngineState[@montecarlo.MultiPath, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, @statistics.GeneralStatistics]
+}
+pub fn MCEuropeanHestonEngine::new(&MCHestonProcess, Int32, Int32, Bool, Int32, Double, Int32, UInt64, low_discrepancy? : Bool, path_source_policy? : MCPathSourcePolicy[@montecarlo.MultiPath]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCEuropeanHestonEngine
+pub impl @observe.Observable for MCEuropeanHestonEngine
+pub impl MCVanillaEngine for MCEuropeanHestonEngine
+pub impl @valuation.AbstractPricingEngine for MCEuropeanHestonEngine
+
+pub(all) struct MCPathSourcePolicy[PathType] {
+  make_source : (Int32, UInt64, &@processes.StochasticProcess, @lattice.TimeGrid, Bool) -> @montecarlo.McPathSource[PathType] raise
+  allows_error_estimate : Bool
+}
+
 pub struct MCVanillaEngineBase {
   // private fields
 }
@@ -70,9 +131,102 @@ pub impl[PathType, Arguments, Results, Statistics] @observe.Observable for MCVan
 pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] MCVanillaEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
 pub impl[PathType, Arguments, Results : @valuation.PricingEngineResults + @valuation.InstrumentEngineResults, Statistics] @valuation.AbstractPricingEngine for MCVanillaEngineState[PathType, Arguments, Results, Statistics]
 
+pub struct MakeMCDigitalEngine {
+  process : &MCBlackScholesProcess
+  mut steps : Int32?
+  mut steps_per_year : Int32?
+  mut samples : Int32?
+  mut tolerance : Double?
+  mut max_samples : Int32
+  mut seed : UInt64
+  mut brownian_bridge : Bool
+  mut antithetic_variate : Bool
+  mut low_discrepancy : Bool
+  mut path_source_policy : MCPathSourcePolicy[@montecarlo.Path]?
+}
+pub fn MakeMCDigitalEngine::new(&MCBlackScholesProcess) -> Self
+pub fn MakeMCDigitalEngine::operator(Self) -> MCDigitalEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDigitalEngine::with_absolute_tolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDigitalEngine::with_antithetic_variate(Self, enabled? : Bool) -> Self
+pub fn MakeMCDigitalEngine::with_brownian_bridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCDigitalEngine::with_low_discrepancy(Self) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDigitalEngine::with_max_samples(Self, Int32) -> Self
+pub fn MakeMCDigitalEngine::with_path_source_policy(Self, MCPathSourcePolicy[@montecarlo.Path]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDigitalEngine::with_pseudo_random(Self) -> Self
+pub fn MakeMCDigitalEngine::with_samples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCDigitalEngine::with_seed(Self, UInt64) -> Self
+pub fn MakeMCDigitalEngine::with_steps(Self, Int32) -> Self
+pub fn MakeMCDigitalEngine::with_steps_per_year(Self, Int32) -> Self
+
+pub struct MakeMCEuropeanEngine {
+  process : &MCBlackScholesProcess
+  mut steps : Int32?
+  mut steps_per_year : Int32?
+  mut samples : Int32?
+  mut tolerance : Double?
+  mut max_samples : Int32
+  mut seed : UInt64
+  mut brownian_bridge : Bool
+  mut antithetic_variate : Bool
+  mut low_discrepancy : Bool
+  mut path_source_policy : MCPathSourcePolicy[@montecarlo.Path]?
+}
+pub fn MakeMCEuropeanEngine::new(&MCBlackScholesProcess) -> Self
+pub fn MakeMCEuropeanEngine::operator(Self) -> MCEuropeanEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanEngine::with_absolute_tolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanEngine::with_antithetic_variate(Self, enabled? : Bool) -> Self
+pub fn MakeMCEuropeanEngine::with_brownian_bridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCEuropeanEngine::with_low_discrepancy(Self) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanEngine::with_max_samples(Self, Int32) -> Self
+pub fn MakeMCEuropeanEngine::with_path_source_policy(Self, MCPathSourcePolicy[@montecarlo.Path]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanEngine::with_pseudo_random(Self) -> Self
+pub fn MakeMCEuropeanEngine::with_samples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanEngine::with_seed(Self, UInt64) -> Self
+pub fn MakeMCEuropeanEngine::with_steps(Self, Int32) -> Self
+pub fn MakeMCEuropeanEngine::with_steps_per_year(Self, Int32) -> Self
+
+pub struct MakeMCEuropeanHestonEngine {
+  process : &MCHestonProcess
+  mut steps : Int32?
+  mut steps_per_year : Int32?
+  mut samples : Int32?
+  mut tolerance : Double?
+  mut max_samples : Int32
+  mut seed : UInt64
+  mut antithetic_variate : Bool
+  mut low_discrepancy : Bool
+  mut path_source_policy : MCPathSourcePolicy[@montecarlo.MultiPath]?
+}
+pub fn MakeMCEuropeanHestonEngine::new(&MCHestonProcess) -> Self
+pub fn MakeMCEuropeanHestonEngine::operator(Self) -> MCEuropeanHestonEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_absolute_tolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_antithetic_variate(Self, enabled? : Bool) -> Self
+pub fn MakeMCEuropeanHestonEngine::with_low_discrepancy(Self) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_max_samples(Self, Int32) -> Self
+pub fn MakeMCEuropeanHestonEngine::with_path_source_policy(Self, MCPathSourcePolicy[@montecarlo.MultiPath]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_pseudo_random(Self) -> Self
+pub fn MakeMCEuropeanHestonEngine::with_samples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_seed(Self, UInt64) -> Self
+pub fn MakeMCEuropeanHestonEngine::with_steps(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanHestonEngine::with_steps_per_year(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
 // Type aliases
 
 // Traits
+pub(open) trait MCBlackScholesProcess : @processes.StochasticProcess1D {
+  fn risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+}
+pub impl MCBlackScholesProcess for @equity.BlackProcess
+pub impl MCBlackScholesProcess for @equity.BlackScholesMertonProcess
+pub impl MCBlackScholesProcess for @equity.BlackScholesProcess
+pub impl MCBlackScholesProcess for @equity.GarmanKohlagenProcess
+pub impl MCBlackScholesProcess for @equity.GeneralizedBlackScholesProcess
+
+pub(open) trait MCHestonProcess : @processes.StochasticProcess {
+  fn risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+}
+pub impl MCHestonProcess for @heston_hybrid.HestonProcess
+
 pub(open) trait MCVanillaEngine : @valuation.AbstractPricingEngine {
   fn mc_engine(Self) -> &@valuation.AbstractPricingEngine
   fn calculate_mc(Self) -> Unit raise = _

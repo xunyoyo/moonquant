@@ -1,0 +1,54 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/equityfx_models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_heston",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GridModelLocalVolSurface {
+  // private fields
+}
+pub fn GridModelLocalVolSurface::max_date(Self) -> @time.Date
+pub fn GridModelLocalVolSurface::max_strike(Self) -> Double
+pub fn GridModelLocalVolSurface::max_time(Self) -> Double
+pub fn GridModelLocalVolSurface::min_strike(Self) -> Double
+pub fn GridModelLocalVolSurface::new(@time.Date, Array[@time.Date], Array[Array[Double]], @time.DayCounter, lower_extrapolation? : @equityfx.FixedLocalVolSurfaceExtrapolation, upper_extrapolation? : @equityfx.FixedLocalVolSurfaceExtrapolation) -> Self raise @base.QlError
+pub fn GridModelLocalVolSurface::update(Self) -> Unit
+pub impl @curvebase.TermStructure for GridModelLocalVolSurface
+pub impl @models.CalibratedModel for GridModelLocalVolSurface
+pub impl @observe.Observable for GridModelLocalVolSurface
+pub impl @volatility.VolatilityTermStructure for GridModelLocalVolSurface
+pub impl @equityfx.LocalVolTermStructure for GridModelLocalVolSurface
+
+pub struct HestonBlackVolSurface {
+  // private fields
+}
+pub fn HestonBlackVolSurface::atm_level(Self, Double) -> Double raise @base.QlError
+pub fn HestonBlackVolSurface::day_counter(Self) -> @time.DayCounter raise @base.QlError
+pub fn HestonBlackVolSurface::max_date(Self) -> @time.Date
+pub fn HestonBlackVolSurface::max_strike(Self) -> Double
+pub fn HestonBlackVolSurface::min_strike(Self) -> Double
+pub fn HestonBlackVolSurface::new(@observe.Handle[@equity.HestonModel], cpx_log_formula? : @vanilla_heston.ComplexLogFormula, integration? : @integrals.FourierIntegration) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for HestonBlackVolSurface
+pub impl @observe.Observable for HestonBlackVolSurface
+pub impl @volatility.VolatilityTermStructure for HestonBlackVolSurface
+pub impl @equityfx.BlackVolTermStructure for HestonBlackVolSurface
+
+// Type aliases
+pub using @equityfx {type FixedLocalVolSurfaceExtrapolation as Extrapolation}
+
+// Traits

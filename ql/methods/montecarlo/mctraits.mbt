@@ -167,7 +167,7 @@ pub fn[RngTraits, SequenceGenerator] SingleVariate::make_sequence_generator(
   dimension : Int32,
   seed : UInt64,
 ) -> SequenceGenerator raise {
-  self.make_sequence_generator(dimension, seed)
+  (self.make_sequence_generator)(dimension, seed)
 }
 
 ///|
@@ -268,7 +268,7 @@ pub fn[RngTraits, SequenceGenerator] MultiVariate::make_sequence_generator(
   dimension : Int32,
   seed : UInt64,
 ) -> SequenceGenerator raise {
-  self.make_sequence_generator(dimension, seed)
+  (self.make_sequence_generator)(dimension, seed)
 }
 
 ///|

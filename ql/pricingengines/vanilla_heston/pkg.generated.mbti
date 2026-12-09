@@ -2,12 +2,16 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_heston"
 
 import {
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/math/complex",
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/models/equity",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -111,10 +115,40 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Exponen
 pub impl @observe.Observable for ExponentialFittingHestonEngine
 pub impl @valuation.AbstractPricingEngine for ExponentialFittingHestonEngine
 
+pub struct FdHestonVanillaEngine {
+  // private fields
+}
+pub fn FdHestonVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdHestonVanillaEngine::core(Self) -> @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+pub fn FdHestonVanillaEngine::enableMultipleStrikesCaching(Self, Array[Double]) -> Unit
+pub fn FdHestonVanillaEngine::getSolverDesc(Self, Double) -> @models.FdmSolverDesc raise
+pub fn FdHestonVanillaEngine::new(@equity.HestonModel, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonVanillaEngine::update(Self) -> Unit
+pub fn FdHestonVanillaEngine::with_dividends(@equity.HestonModel, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonVanillaEngine::with_dividends_and_quanto(@equity.HestonModel, Array[&@core.Dividend], @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonVanillaEngine::with_quanto_helper(@equity.HestonModel, @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdHestonVanillaEngine
+pub impl @observe.Observable for FdHestonVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdHestonVanillaEngine
+
 pub struct HullWhiteAddOn {
   mut m : Double
 }
 pub impl HestonAddOn for HullWhiteAddOn
+
+pub struct MakeFdHestonVanillaEngine {
+  // private fields
+}
+pub fn MakeFdHestonVanillaEngine::build(Self) -> FdHestonVanillaEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdHestonVanillaEngine::new(@equity.HestonModel) -> Self
+pub fn MakeFdHestonVanillaEngine::withCashDividends(Self, Array[@time.Date], Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdHestonVanillaEngine::withDampingSteps(Self, Int32) -> Self
+pub fn MakeFdHestonVanillaEngine::withFdmSchemeDesc(Self, @solvers.FdmSchemeDesc) -> Self
+pub fn MakeFdHestonVanillaEngine::withLeverageFunction(Self, &@equityfx.LocalVolTermStructure?) -> Self
+pub fn MakeFdHestonVanillaEngine::withQuantoHelper(Self, @models.FdmQuantoHelper?) -> Self
+pub fn MakeFdHestonVanillaEngine::withTGrid(Self, Int32) -> Self
+pub fn MakeFdHestonVanillaEngine::withVGrid(Self, Int32) -> Self
+pub fn MakeFdHestonVanillaEngine::withXGrid(Self, Int32) -> Self
 
 pub struct OptimalAlpha {
   // private fields

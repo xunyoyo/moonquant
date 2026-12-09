@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/parametric"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
@@ -15,6 +16,8 @@ import {
 
 // Values
 pub const SABR_GLOBAL : Bool = true
+
+pub fn abcd_black_volatility(Double, Double, Double, Double, Double) -> Double raise @base.QlError
 
 pub fn sabr_floch_kennedy_volatility(Double, Double, Double, Double, Double, Double, Double) -> Double
 
@@ -37,6 +40,46 @@ pub fn validate_sabr_parameters(Double, Double, Double, Double) -> Unit raise @b
 // Errors
 
 // Types and methods
+pub struct AbcdFunction {
+  function_ : @math.AbcdMathFunction
+}
+pub fn AbcdFunction::a(Self) -> Double
+pub fn AbcdFunction::as_abcd_math_function(Self) -> @math.AbcdMathFunction
+pub fn AbcdFunction::b(Self) -> Double
+pub fn AbcdFunction::c(Self) -> Double
+pub fn AbcdFunction::coefficients(Self) -> Array[Double]
+pub fn AbcdFunction::covariance(Self, Double, Double, Double) -> Double
+pub fn AbcdFunction::d(Self) -> Double
+pub fn AbcdFunction::definite_derivative_coefficients(Self, Double, Double) -> Array[Double]
+pub fn AbcdFunction::definite_integral(Self, Double, Double) -> Double
+pub fn AbcdFunction::definite_integral_coefficients(Self, Double, Double) -> Array[Double]
+pub fn AbcdFunction::derivative(Self, Double) -> Double
+pub fn AbcdFunction::derivative_coefficients(Self) -> Array[Double]
+pub fn AbcdFunction::evaluate(Self, Double) -> Double
+pub fn AbcdFunction::instantaneous_covariance(Self, Double, Double, Double) -> Double
+pub fn AbcdFunction::instantaneous_variance(Self, Double, Double) -> Double
+pub fn AbcdFunction::instantaneous_volatility(Self, Double, Double) -> Double
+pub fn AbcdFunction::integrated_covariance(Self, Double, Double, Double, Double) -> Double raise @base.QlError
+pub fn AbcdFunction::long_term_value(Self) -> Double
+pub fn AbcdFunction::long_term_volatility(Self) -> Double
+pub fn AbcdFunction::maximum_location(Self) -> Double
+pub fn AbcdFunction::maximum_value(Self) -> Double
+pub fn AbcdFunction::maximum_volatility(Self) -> Double
+pub fn AbcdFunction::new(a? : Double, b? : Double, c? : Double, d? : Double) -> Self raise @base.QlError
+pub fn AbcdFunction::primitive(Self, Double, Double, Double) -> Double
+pub fn AbcdFunction::short_term_volatility(Self) -> Double
+pub fn AbcdFunction::validate(Double, Double, Double, Double) -> Unit raise @base.QlError
+pub fn AbcdFunction::variance(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn AbcdFunction::volatility(Self, Double, Double, Double) -> Double raise @base.QlError
+
+pub struct AbcdSquared {
+  abcd_ : AbcdFunction
+  t_ : Double
+  s_ : Double
+}
+pub fn AbcdSquared::evaluate(Self, Double) -> Double
+pub fn AbcdSquared::new(Double, Double, Double, Double, Double, Double) -> Self raise @base.QlError
+
 pub struct SABR {
   // private fields
 }
@@ -106,6 +149,29 @@ pub fn SabrInterpolatedSmileSection::with_handles(@time.Date, @observe.Handle[&@
 pub impl @observe.LazyObjectBehavior for SabrInterpolatedSmileSection
 pub impl @observe.Observable for SabrInterpolatedSmileSection
 pub impl @volatility.SmileSection for SabrInterpolatedSmileSection
+
+pub struct SabrSmileSection {
+  base_ : @volatility.SmileSectionBase
+  alpha_ : Double
+  beta_ : Double
+  nu_ : Double
+  rho_ : Double
+  forward_ : Double
+}
+pub fn SabrSmileSection::alpha(Self) -> Double
+pub fn SabrSmileSection::atm_level(Self) -> Double
+pub fn SabrSmileSection::base(Self) -> @volatility.SmileSectionBase
+pub fn SabrSmileSection::beta(Self) -> Double
+pub fn SabrSmileSection::max_strike(Self) -> Double
+pub fn SabrSmileSection::min_strike(Self) -> Double
+pub fn SabrSmileSection::nu(Self) -> Double
+pub fn SabrSmileSection::rho(Self) -> Double
+pub fn SabrSmileSection::variance_impl(Self, Double) -> Double raise @base.QlError
+pub fn SabrSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn SabrSmileSection::with_exercise_date(@time.Date, Double, Array[Double], reference_date? : @time.Date, day_counter? : @time.DayCounter, shift? : Double, volatility_type? : @volatility.VolatilityType) -> Self raise @base.QlError
+pub fn SabrSmileSection::with_exercise_time(Double, Double, Array[Double], shift? : Double, volatility_type? : @volatility.VolatilityType) -> Self raise @base.QlError
+pub impl @observe.Observable for SabrSmileSection
+pub impl @volatility.SmileSection for SabrSmileSection
 
 pub(all) struct XABRCoeffHolder {
   model : &XABRModel

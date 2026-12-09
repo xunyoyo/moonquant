@@ -32,6 +32,19 @@ pub fn CPIVolatilitySurfaceBase::observation_lag(Self) -> @time.Period
 pub fn CPIVolatilitySurfaceBase::set_base_level(Self, Double) -> Unit
 pub fn CPIVolatilitySurfaceBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
 
+pub struct ConstantCPIVolatility {
+  // private fields
+}
+pub fn ConstantCPIVolatility::max_date(Self) -> @time.Date
+pub fn ConstantCPIVolatility::max_strike(Self) -> Double
+pub fn ConstantCPIVolatility::min_strike(Self) -> Double
+pub fn ConstantCPIVolatility::new(Double, Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool) -> Self raise @base.QlError
+pub fn ConstantCPIVolatility::with_quote(@observe.Handle[&@quotes.Quote], Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ConstantCPIVolatility
+pub impl @observe.Observable for ConstantCPIVolatility
+pub impl @volatility.VolatilityTermStructure for ConstantCPIVolatility
+pub impl CPIVolatilitySurface for ConstantCPIVolatility
+
 pub struct ConstantYoYOptionletVolatility {
   base_ : YoYOptionletVolatilitySurfaceBase
   volatility_ : @observe.Handle[&@quotes.Quote]

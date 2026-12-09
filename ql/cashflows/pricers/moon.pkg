@@ -1,0 +1,20 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/quanto",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+}
+
+import {
+  "moonbitlang/core/math",
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

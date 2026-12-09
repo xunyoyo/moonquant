@@ -137,6 +137,20 @@ pub fn PseudoRootFacade::from_calibrator(&CTSMMCapletCalibration) -> Self raise 
 pub fn PseudoRootFacade::new(Array[@linear_algebra.Matrix], Array[Double], Array[Double], Array[Double]) -> Self raise @base.QlError
 pub impl @marketmodels.MarketModel for PseudoRootFacade
 
+pub struct VolatilityInterpolationSpecifierabcd {
+  // private fields
+}
+pub fn VolatilityInterpolationSpecifierabcd::get_no_big_rates(Self) -> Int32
+pub fn VolatilityInterpolationSpecifierabcd::get_no_small_rates(Self) -> Int32
+pub fn VolatilityInterpolationSpecifierabcd::get_offset(Self) -> Int32
+pub fn VolatilityInterpolationSpecifierabcd::get_period(Self) -> Int32
+pub fn VolatilityInterpolationSpecifierabcd::interpolated_variances(Self) -> Array[&PiecewiseConstantVariance]
+pub fn VolatilityInterpolationSpecifierabcd::new(Int32, Int32, Array[PiecewiseConstantAbcdVariance], Array[Double], last_caplet_vol? : Double) -> Self raise @base.QlError
+pub fn VolatilityInterpolationSpecifierabcd::original_variances(Self) -> Array[&PiecewiseConstantVariance]
+pub fn VolatilityInterpolationSpecifierabcd::set_last_caplet_vol_checked(Self, Double) -> Unit raise @base.QlError
+pub fn VolatilityInterpolationSpecifierabcd::set_scaling_factors_checked(Self, Array[Double]) -> Unit raise @base.QlError
+pub impl VolatilityInterpolationSpecifier for VolatilityInterpolationSpecifierabcd
+
 // Type aliases
 
 // Traits

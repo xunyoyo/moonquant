@@ -83,6 +83,9 @@ pub fn ExerciseBase::last_date(
 pub(open) trait Exercise {
   fn base(Self) -> ExerciseBase
   fn as_american_exercise(Self) -> AmericanExercise? = _
+  // QuantLib dynamic casts to EarlyExercise and EuropeanExercise (D0246, K0053).
+  fn as_early_exercise(Self) -> &EarlyExercise? = _
+  fn as_european_exercise(Self) -> EuropeanExercise? = _
   fn type_(Self) -> ExerciseType = _
   fn date(Self, Int32) -> @time.Date = _
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
@@ -92,6 +95,16 @@ pub(open) trait Exercise {
 
 ///|
 impl Exercise with fn as_american_exercise(_) {
+  None
+}
+
+///|
+impl Exercise with fn as_early_exercise(_) {
+  None
+}
+
+///|
+impl Exercise with fn as_european_exercise(_) {
   None
 }
 
@@ -186,6 +199,11 @@ pub impl Exercise for EarlyExerciseInstance with fn base(self) {
 }
 
 ///|
+pub impl Exercise for EarlyExerciseInstance with fn as_early_exercise(self) {
+  Some(self)
+}
+
+///|
 pub impl EarlyExercise for EarlyExerciseInstance with fn payoff_at_expiry(self) {
   self.early_exercise.payoff_at_expiry
 }
@@ -198,6 +216,11 @@ pub struct AmericanExercise {
 
 ///|
 pub impl Exercise for AmericanExercise with fn as_american_exercise(self) {
+  Some(self)
+}
+
+///|
+pub impl Exercise for AmericanExercise with fn as_early_exercise(self) {
   Some(self)
 }
 
@@ -276,6 +299,11 @@ pub impl Exercise for BermudanExercise with fn base(self) {
 }
 
 ///|
+pub impl Exercise for BermudanExercise with fn as_early_exercise(self) {
+  Some(self)
+}
+
+///|
 pub impl EarlyExercise for BermudanExercise with fn payoff_at_expiry(self) {
   self.early_exercise.payoff_at_expiry
 }
@@ -294,4 +322,9 @@ pub fn EuropeanExercise::new(date : @time.Date) -> EuropeanExercise {
 ///|
 pub impl Exercise for EuropeanExercise with fn base(self) {
   self.base
+}
+
+///|
+pub impl Exercise for EuropeanExercise with fn as_european_exercise(self) {
+  Some(self)
 }

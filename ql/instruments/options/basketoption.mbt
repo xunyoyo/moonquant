@@ -14,6 +14,26 @@ pub(open) trait BasketPayoff: @valuation.Payoff {
 }
 
 ///|
+let basket_payoff_slot : Ref[&BasketPayoff?] = Ref(None)
+
+///|
+/// External BasketPayoff implementations must call this from their
+/// Payoff::publish_self override to support as_basket_payoff (D0253, K0056).
+pub fn publish_basket_payoff(payoff : &BasketPayoff) -> Unit {
+  basket_payoff_slot.val = Some(payoff)
+}
+
+///|
+/// Recovers the basket payoff published by the original Payoff (D0253, K0056).
+pub fn as_basket_payoff(payoff : &@valuation.Payoff) -> &BasketPayoff? {
+  basket_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = basket_payoff_slot.val
+  basket_payoff_slot.val = None
+  result
+}
+
+///|
 impl BasketPayoff with fn evaluate_basket(self, prices) {
   @valuation.Payoff::evaluate(
     BasketPayoff::base_payoff(self),
@@ -29,6 +49,20 @@ pub struct MinBasketPayoff {
 ///|
 pub fn MinBasketPayoff::new(payoff : &@valuation.Payoff) -> MinBasketPayoff {
   { payoff, }
+}
+
+///|
+/// Temporary type publication slot for the approved cross-package payoff cast (D0232, K0056).
+let min_basket_payoff_slot : Ref[MinBasketPayoff?] = Ref(None)
+
+///|
+/// Casts through Payoff::publish_self, clearing the slot before and after dispatch (D0232, K0056).
+pub fn as_min_basket_payoff(payoff : &BasketPayoff) -> MinBasketPayoff? {
+  min_basket_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = min_basket_payoff_slot.val
+  min_basket_payoff_slot.val = None
+  result
 }
 
 ///|
@@ -52,6 +86,20 @@ pub struct MaxBasketPayoff {
 ///|
 pub fn MaxBasketPayoff::new(payoff : &@valuation.Payoff) -> MaxBasketPayoff {
   { payoff, }
+}
+
+///|
+/// Temporary type publication slot for the approved cross-package payoff cast (D0232, K0056).
+let max_basket_payoff_slot : Ref[MaxBasketPayoff?] = Ref(None)
+
+///|
+/// Casts through Payoff::publish_self, clearing the slot before and after dispatch (D0232, K0056).
+pub fn as_max_basket_payoff(payoff : &BasketPayoff) -> MaxBasketPayoff? {
+  max_basket_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = max_basket_payoff_slot.val
+  max_basket_payoff_slot.val = None
+  result
 }
 
 ///|
@@ -123,6 +171,25 @@ pub fn SpreadBasketPayoff::new(
   payoff : &@valuation.Payoff,
 ) -> SpreadBasketPayoff {
   { payoff, }
+}
+
+///|
+let spread_basket_payoff_slot : Ref[SpreadBasketPayoff?] = Ref(None)
+
+///|
+/// Casts through Payoff::publish_self (D0236, K0056).
+pub fn as_spread_basket_payoff(payoff : &BasketPayoff) -> SpreadBasketPayoff? {
+  spread_basket_payoff_slot.val = None
+  @valuation.Payoff::publish_self(payoff)
+  let result = spread_basket_payoff_slot.val
+  spread_basket_payoff_slot.val = None
+  result
+}
+
+///|
+pub impl @valuation.Payoff for SpreadBasketPayoff with fn publish_self(self) {
+  spread_basket_payoff_slot.val = Some(self)
+  publish_basket_payoff(self)
 }
 
 ///|
@@ -250,6 +317,12 @@ pub impl @valuation.Payoff for MinBasketPayoff with fn evaluate(self, price) {
 }
 
 ///|
+pub impl @valuation.Payoff for MinBasketPayoff with fn publish_self(self) {
+  min_basket_payoff_slot.val = Some(self)
+  publish_basket_payoff(self)
+}
+
+///|
 pub impl BasketPayoff for MaxBasketPayoff with fn base_payoff(self) {
   self.payoff
 }
@@ -267,6 +340,17 @@ pub impl @valuation.Payoff for MaxBasketPayoff with fn description(self) {
 ///|
 pub impl @valuation.Payoff for MaxBasketPayoff with fn evaluate(self, price) {
   @valuation.Payoff::evaluate(self.payoff, price)
+}
+
+///|
+pub impl @valuation.Payoff for MaxBasketPayoff with fn publish_self(self) {
+  max_basket_payoff_slot.val = Some(self)
+  publish_basket_payoff(self)
+}
+
+///|
+pub impl @valuation.Payoff for AverageBasketPayoff with fn publish_self(self) {
+  publish_basket_payoff(self)
 }
 
 ///|

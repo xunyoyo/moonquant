@@ -1,0 +1,158 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/basket"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/multi",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AmericanBasketPathPricer {
+  // private fields
+}
+pub fn AmericanBasketPathPricer::basis_system(Self) -> Array[(@linear_algebra.QlArray) -> Double raise]
+pub fn AmericanBasketPathPricer::call(Self, @montecarlo.MultiPath, Int32) -> Double raise
+pub fn AmericanBasketPathPricer::new(Int32, &@valuation.Payoff, polynomial_order? : Int32, polynomial_type? : @montecarlo.PolynomialType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AmericanBasketPathPricer::state(Self, @montecarlo.MultiPath, Int32) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct EuropeanMultiPathPricer {
+  // private fields
+}
+pub fn EuropeanMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Double raise
+pub fn EuropeanMultiPathPricer::new(&@options.BasketPayoff, Double) -> Self
+
+pub struct Fd2dBlackScholesVanillaEngine {
+  core : @valuation.GenericEngine[@options.BasketOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+  p1 : @equity.GeneralizedBlackScholesProcess
+  p2 : @equity.GeneralizedBlackScholesProcess
+  correlation : Double
+  x_grid : Int32
+  y_grid : Int32
+  t_grid : Int32
+  damping_steps : Int32
+  scheme_desc : @solvers.FdmSchemeDesc
+  local_vol : Bool
+  illegal_local_vol_overwrite : Double
+}
+pub fn Fd2dBlackScholesVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double, x_grid? : Int32, y_grid? : Int32, t_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for Fd2dBlackScholesVanillaEngine
+pub impl @observe.Observable for Fd2dBlackScholesVanillaEngine
+pub impl @valuation.AbstractPricingEngine for Fd2dBlackScholesVanillaEngine
+
+pub struct MCAmericanBasketEngine {
+  // private fields
+}
+pub fn MCAmericanBasketEngine::calculate_mc(Self, Double, Int32, Int32) -> Unit raise
+pub fn MCAmericanBasketEngine::error_estimate(Self) -> Double raise
+pub fn MCAmericanBasketEngine::new(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, calibration_samples? : Int32, polynomial_order? : Int32, polynomial_type? : @montecarlo.PolynomialType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MCAmericanBasketEngine::sample_accumulator(Self) -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]] raise
+pub fn MCAmericanBasketEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCAmericanBasketEngine::value_with_samples(Self, Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MCAmericanBasketEngine::with_rng(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], calibration_samples? : Int32, polynomial_order? : Int32, polynomial_type? : @montecarlo.PolynomialType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for MCAmericanBasketEngine
+pub impl @observe.Observable for MCAmericanBasketEngine
+pub impl @valuation.AbstractPricingEngine for MCAmericanBasketEngine
+
+pub struct MCEuropeanBasketEngine[S] {
+  // private fields
+}
+pub fn[S] MCEuropeanBasketEngine::calculate_mc(Self[S], Double, Int32, Int32) -> Unit raise
+pub fn[S] MCEuropeanBasketEngine::error_estimate(Self[S]) -> Double raise
+pub fn MCEuropeanBasketEngine::new(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S] MCEuropeanBasketEngine::sample_accumulator(Self[S]) -> S raise
+pub fn[S] MCEuropeanBasketEngine::value(Self[S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[S] MCEuropeanBasketEngine::value_with_samples(Self[S], Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MCEuropeanBasketEngine::with_policies(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], () -> S, copy_statistics? : (S) -> S raise) -> Self[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S : @statistics.ConvergenceStatisticsBase] @options.BasketOptionEngine for MCEuropeanBasketEngine[S]
+pub impl[S] @observe.Observable for MCEuropeanBasketEngine[S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCEuropeanBasketEngine[S]
+
+pub struct MakeMCAmericanBasketEngine[R, G] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MakeMCAmericanBasketEngine::build(Self[R, G]) -> MCAmericanBasketEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCAmericanBasketEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G] MakeMCAmericanBasketEngine::withAbsoluteTolerance(Self[R, G], Double) -> Self[R, G] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G] MakeMCAmericanBasketEngine::withAntitheticVariate(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withBasisSystem(Self[R, G], @montecarlo.PolynomialType) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withBrownianBridge(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withCalibrationSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withMaxSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withPolynomialOrder(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withSamples(Self[R, G], Int32) -> Self[R, G] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G] MakeMCAmericanBasketEngine::withSeed(Self[R, G], UInt64) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withSteps(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::withStepsPerYear(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanBasketEngine::with_rng(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G]) -> Self[R, G]
+
+pub struct MakeMCEuropeanBasketEngine[R, G, S] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MakeMCEuropeanBasketEngine::build(Self[R, G, S]) -> MCEuropeanBasketEngine[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEuropeanBasketEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, S] MakeMCEuropeanBasketEngine::withAbsoluteTolerance(Self[R, G, S], Double) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withAntitheticVariate(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withBrownianBridge(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withMaxSamples(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withSamples(Self[R, G, S], Int32) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withSeed(Self[R, G, S], UInt64) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withSteps(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::withStepsPerYear(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEuropeanBasketEngine::with_policies(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G], () -> S, copy_statistics? : (S) -> S raise) -> Self[R, G, S]
+
+pub struct SpreadBlackScholesVanillaEngineBase {
+  core : @valuation.GenericEngine[@options.BasketOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+  process1 : @equity.GeneralizedBlackScholesProcess
+  process2 : @equity.GeneralizedBlackScholesProcess
+  correlation : Double
+}
+pub fn SpreadBlackScholesVanillaEngineBase::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct StulzEngine {
+  core : @valuation.GenericEngine[@options.BasketOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+  process1 : @equity.GeneralizedBlackScholesProcess
+  process2 : @equity.GeneralizedBlackScholesProcess
+  correlation : Double
+}
+pub fn StulzEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for StulzEngine
+pub impl @observe.Observable for StulzEngine
+pub impl @valuation.AbstractPricingEngine for StulzEngine
+
+pub struct VectorBsmProcessExtractor {
+  // private fields
+}
+pub fn VectorBsmProcessExtractor::getBlackStdDev(Self, @time.Date) -> @linear_algebra.QlArray raise
+pub fn VectorBsmProcessExtractor::getBlackVariance(Self, @time.Date) -> @linear_algebra.QlArray raise
+pub fn VectorBsmProcessExtractor::getDividendYieldDf(Self, @time.Date) -> @linear_algebra.QlArray raise
+pub fn VectorBsmProcessExtractor::getInterestRateDf(Self, @time.Date) -> Double raise
+pub fn VectorBsmProcessExtractor::getSpot(Self) -> @linear_algebra.QlArray raise
+pub fn VectorBsmProcessExtractor::new(Array[@equity.GeneralizedBlackScholesProcess]) -> Self
+
+// Type aliases
+pub using @montecarlo {type MultiPathGenerator as MCEuropeanBasketEnginePathGeneratorType}
+
+pub type MCEuropeanBasketEnginePathPricerType = @montecarlo.PathPricer[@montecarlo.MultiPath]
+
+pub type MCEuropeanBasketEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
+
+// Traits
+pub(open) trait SpreadBlackScholesVanillaEngine : @options.BasketOptionEngine {
+  fn spread_base(Self) -> SpreadBlackScholesVanillaEngineBase
+  fn calculate_spread(Self, Double, Double, Double, @valuation.OptionType, Double, Double, Double) -> Double raise
+  fn calculate_from_arguments(Self) -> Unit raise = _
+}

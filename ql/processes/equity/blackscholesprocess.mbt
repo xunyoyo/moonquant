@@ -134,6 +134,66 @@ pub impl @observe.Observable for GeneralizedBlackScholesProcess with fn node(
 }
 
 ///|
+/// Publishes the shared process through StochasticProcess1D (D0236, K0056).
+pub fn publish_generalized_black_scholes_process(
+  process : GeneralizedBlackScholesProcess,
+) -> Unit {
+  generalized_black_scholes_process_slot.val = Some(process)
+}
+
+///|
+let generalized_black_scholes_process_slot : Ref[
+  GeneralizedBlackScholesProcess?,
+] = Ref(None)
+
+///|
+/// Recovers a Black-Scholes process after erasing its one-dimensional type.
+pub fn as_generalized_black_scholes_process(
+  process : &@processes.StochasticProcess1D,
+) -> GeneralizedBlackScholesProcess? {
+  generalized_black_scholes_process_slot.val = None
+  @processes.StochasticProcess1D::publish_self(process)
+  let result = generalized_black_scholes_process_slot.val
+  generalized_black_scholes_process_slot.val = None
+  result
+}
+
+///|
+pub impl @processes.StochasticProcess1D for GeneralizedBlackScholesProcess with fn publish_self(
+  self,
+) {
+  publish_generalized_black_scholes_process(self)
+}
+
+///|
+pub impl @processes.StochasticProcess1D for BlackScholesProcess with fn publish_self(
+  self,
+) {
+  publish_generalized_black_scholes_process(self.process)
+}
+
+///|
+pub impl @processes.StochasticProcess1D for BlackScholesMertonProcess with fn publish_self(
+  self,
+) {
+  publish_generalized_black_scholes_process(self.process)
+}
+
+///|
+pub impl @processes.StochasticProcess1D for BlackProcess with fn publish_self(
+  self,
+) {
+  publish_generalized_black_scholes_process(self.process)
+}
+
+///|
+pub impl @processes.StochasticProcess1D for GarmanKohlagenProcess with fn publish_self(
+  self,
+) {
+  publish_generalized_black_scholes_process(self.process)
+}
+
+///|
 /// Returns the current underlying value.
 pub impl @processes.StochasticProcess1D for GeneralizedBlackScholesProcess with fn x0(
   self,

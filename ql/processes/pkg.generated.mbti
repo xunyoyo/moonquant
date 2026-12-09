@@ -58,6 +58,7 @@ pub(open) trait StochasticProcess : @observe.Observable {
 
 pub(open) trait StochasticProcess1D : @observe.Observable {
   fn node(Self) -> @observe.Node = _
+  fn publish_self(Self) -> Unit = _
   fn time(Self, @time.Date) -> Double raise @base.QlError = _
   fn update(Self) -> Unit = _
   fn base_1d(Self) -> StochasticProcess1DBase

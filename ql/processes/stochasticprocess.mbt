@@ -200,6 +200,7 @@ pub fn StochasticProcess1DBase::node(
 ///|
 pub(open) trait StochasticProcess1D: @observe.Observable {
   fn node(Self) -> @observe.Node = _
+  fn publish_self(Self) -> Unit = _
   fn time(Self, @time.Date) -> Double raise @base.QlError = _
   fn update(Self) -> Unit = _
   fn base_1d(Self) -> StochasticProcess1DBase
@@ -212,6 +213,12 @@ pub(open) trait StochasticProcess1D: @observe.Observable {
   fn variance(Self, Double, Double, Double) -> Double raise @base.QlError = _
   fn evolve(Self, Double, Double, Double, Double) -> Double raise @base.QlError = _
   fn apply(Self, Double, Double) -> Double = _
+}
+
+///|
+// Allows downstream process types to implement the cast protocol (D0236, K0056).
+impl StochasticProcess1D with fn publish_self(_) {
+  ()
 }
 
 ///|

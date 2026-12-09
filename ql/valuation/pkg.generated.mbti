@@ -214,6 +214,8 @@ pub(open) trait EarlyExercise : Exercise {
 pub(open) trait Exercise {
   fn base(Self) -> ExerciseBase
   fn as_american_exercise(Self) -> AmericanExercise? = _
+  fn as_early_exercise(Self) -> &EarlyExercise? = _
+  fn as_european_exercise(Self) -> EuropeanExercise? = _
   fn type_(Self) -> ExerciseType = _
   fn date(Self, Int32) -> @time.Date = _
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _

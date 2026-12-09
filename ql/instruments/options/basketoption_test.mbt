@@ -62,3 +62,105 @@ test "basket NPV passes a vector payoff to a reusable engine and clears expired 
     }
   })
 }
+
+///|
+test "basket payoff type publication casts only matching Min and Max payoffs" {
+  let base_payoff : &@valuation.Payoff = @instruments.NullPayoff::new()
+  let minimum : &@options.BasketPayoff = @options.MinBasketPayoff::new(
+    base_payoff,
+  )
+  let maximum : &@options.BasketPayoff = @options.MaxBasketPayoff::new(
+    base_payoff,
+  )
+  let average : &@options.BasketPayoff = @options.AverageBasketPayoff::new(
+    base_payoff,
+    @linear_algebra.QlArray::from_buffer([0.5, 0.5]),
+  )
+  let spread : &@options.BasketPayoff = @options.SpreadBasketPayoff::new(
+    base_payoff,
+  )
+
+  assert_true(@options.as_min_basket_payoff(minimum) is Some(_))
+  assert_true(@options.as_max_basket_payoff(maximum) is Some(_))
+  assert_true(@options.as_min_basket_payoff(maximum) is None)
+  assert_true(@options.as_max_basket_payoff(minimum) is None)
+  assert_true(@options.as_min_basket_payoff(average) is None)
+  assert_true(@options.as_max_basket_payoff(average) is None)
+  assert_true(@options.as_min_basket_payoff(spread) is None)
+  assert_true(@options.as_max_basket_payoff(spread) is None)
+
+  assert_true(@options.as_min_basket_payoff(minimum) is Some(_))
+  assert_true(@options.as_max_basket_payoff(maximum) is Some(_))
+  assert_true(@options.as_min_basket_payoff(average) is None)
+}
+
+///|
+test "spread basket payoff publication clears between casts" {
+  let call = @instruments.PlainVanillaPayoff::new(@valuation.Call, 5.0)
+  let put = @instruments.PlainVanillaPayoff::new(@valuation.Put, 15.0)
+  let first = @options.SpreadBasketPayoff::new(call)
+  let second = @options.SpreadBasketPayoff::new(put)
+  let minimum = @options.MinBasketPayoff::new(call)
+  let maximum = @options.MaxBasketPayoff::new(call)
+  let average = @options.AverageBasketPayoff::equal_weighted(call, 2)
+  assert_true(@options.as_spread_basket_payoff(minimum) is None)
+  assert_true(@options.as_spread_basket_payoff(maximum) is None)
+  let first = @options.as_spread_basket_payoff(first).unwrap()
+  let second = @options.as_spread_basket_payoff(second).unwrap()
+  assert_true(@options.as_spread_basket_payoff(average) is None)
+  assert_eq(@valuation.Payoff::evaluate(first.payoff, 10.0), 5.0)
+  assert_eq(@valuation.Payoff::evaluate(second.payoff, 20.0), 0.0)
+}
+
+///|
+struct CountingBasketUnderlying {
+  calls : Ref[Int32]
+}
+
+///|
+impl @valuation.Payoff for CountingBasketUnderlying with fn name(_) {
+  "CountingBasketUnderlying"
+}
+
+///|
+impl @valuation.Payoff for CountingBasketUnderlying with fn description(_) {
+  "Counts evaluations of the underlying payoff"
+}
+
+///|
+impl @valuation.Payoff for CountingBasketUnderlying with fn evaluate(
+  self,
+  price,
+) {
+  self.calls.val += 1
+  price
+}
+
+///|
+test "basket cast preserves each erased payoff and its underlying" {
+  let calls = Array::makei(4, _ => Ref(0))
+  let underlyings = calls.map(calls => CountingBasketUnderlying::{ calls, })
+  let payoffs : Array[&@valuation.Payoff] = [
+    @options.MinBasketPayoff::new(underlyings[0]),
+    @options.MaxBasketPayoff::new(underlyings[1]),
+    @options.AverageBasketPayoff::equal_weighted(underlyings[2], 2),
+    @options.SpreadBasketPayoff::new(underlyings[3]),
+  ]
+  let prices = @linear_algebra.QlArray::from_buffer([10.0, 6.0])
+  let expected = [6.0, 10.0, 8.0, 4.0]
+  let plain = @instruments.PlainVanillaPayoff::new(@valuation.Call, 5.0)
+  for i in 0..<payoffs.length() {
+    let recovered = @options.as_basket_payoff(payoffs[i]).unwrap()
+    assert_eq(@options.as_min_basket_payoff(recovered) is Some(_), i == 0)
+    assert_eq(@options.as_max_basket_payoff(recovered) is Some(_), i == 1)
+    assert_eq(@options.as_spread_basket_payoff(recovered) is Some(_), i == 3)
+    assert_eq(
+      @options.BasketPayoff::evaluate_basket(recovered, prices),
+      expected[i],
+    )
+    for j in 0..<calls.length() {
+      assert_eq(calls[j].val, if j <= i { 1 } else { 0 })
+    }
+    assert_true(@options.as_basket_payoff(plain) is None)
+  }
+}

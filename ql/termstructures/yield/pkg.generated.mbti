@@ -247,6 +247,7 @@ pub fn InterpolatedSpreadDiscountCurveBase::discount_impl(Self, Double) -> Doubl
 pub fn InterpolatedSpreadDiscountCurveBase::max_date_checked(Self) -> @time.Date raise @base.QlError
 pub fn InterpolatedSpreadDiscountCurveBase::new(@observe.Handle[&YieldTermStructure], @interpolations.InterpolationFactory) -> Self raise @base.QlError
 pub fn InterpolatedSpreadDiscountCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedSpreadDiscountCurveBase::yield_base(Self) -> YieldTermStructureBase
 
 #alias(ZeroCurve)
 pub struct InterpolatedZeroCurve {

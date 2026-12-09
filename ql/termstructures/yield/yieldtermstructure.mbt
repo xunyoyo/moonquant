@@ -258,6 +258,29 @@ pub(open) trait YieldTermStructure: @curvebase.TermStructure {
 }
 
 ///|
+/// D0250, K0056. Temporary typed slot used by concrete yield curves to publish
+/// themselves through the common term-structure interface.
+let yield_term_structure_slot : Ref[&YieldTermStructure?] = Ref(None)
+
+///|
+/// Publishes a yield curve while its `TermStructure::publish_self` hook runs.
+pub fn publish_yield_term_structure(structure : &YieldTermStructure) -> Unit {
+  yield_term_structure_slot.val = Some(structure)
+}
+
+///|
+/// Recovers the yield-structure view of a concrete term structure.
+pub fn as_yield_term_structure(
+  structure : &@curvebase.TermStructure,
+) -> &YieldTermStructure? {
+  yield_term_structure_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = yield_term_structure_slot.val
+  yield_term_structure_slot.val = None
+  result
+}
+
+///|
 /// Zero-yield callback used by the default discount implementation. Curves
 /// with another representation override `discount_impl` instead.
 impl YieldTermStructure with fn zero_yield_impl(_, _) raise @base.QlError {

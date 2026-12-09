@@ -17,6 +17,14 @@ import {
 // Errors
 
 // Types and methods
+pub struct Discount(Unit)
+pub fn Discount::new() -> Self
+pub impl BootstrapTraits for Discount
+
+pub struct ForwardRate(Unit)
+pub fn ForwardRate::new() -> Self
+pub impl BootstrapTraits for ForwardRate
+
 pub struct GlobalBootstrap {
   // private fields
 }
@@ -52,6 +60,10 @@ pub fn MultiCurveBootstrap::new(optimizer? : &@optimization.OptimizationMethod, 
 pub fn MultiCurveBootstrap::run_multi_curve_bootstrap(Self) -> Unit raise
 pub fn MultiCurveBootstrap::with_accuracy(Double) -> Self raise @base.QlError
 
+pub struct SimpleZeroYield(Unit)
+pub fn SimpleZeroYield::new() -> Self
+pub impl BootstrapTraits for SimpleZeroYield
+
 pub(all) enum StandardBootstrapInterpolator {
   Linear
   LogLinear
@@ -60,7 +72,26 @@ pub(all) enum StandardBootstrapInterpolator {
 }
 pub impl BootstrapInterpolator for StandardBootstrapInterpolator
 
+pub struct ZeroYield(Unit)
+pub fn ZeroYield::new() -> Self
+pub impl BootstrapTraits for ZeroYield
+
 // Type aliases
+pub using @yield {type InterpolatedDiscountCurve as DiscountCurve}
+
+pub type DiscountHelper = &@termstructures.BootstrapHelper
+
+pub using @yield {type InterpolatedForwardCurve as ForwardCurve}
+
+pub type ForwardRateHelper = &@termstructures.BootstrapHelper
+
+pub using @yield {type InterpolatedSimpleZeroCurve as SimpleZeroCurve}
+
+pub type SimpleZeroYieldHelper = &@termstructures.BootstrapHelper
+
+pub using @yield {type InterpolatedZeroCurve as ZeroCurve}
+
+pub type ZeroYieldHelper = &@termstructures.BootstrapHelper
 
 // Traits
 pub(open) trait AdditionalBootstrapVariables {
@@ -111,6 +142,9 @@ pub(open) trait BootstrapTraits {
   fn guess_checked(Self, Int32, &BootstrapCurve, Bool, Int32) -> Double raise @base.QlError = _
   fn update_guess(Self, Array[Double], Double, Int32) -> Unit
   fn max_iterations(Self) -> Int32
+  fn global_guess(Self, &BootstrapCurve, Bool) -> (Array[Double], Bool)? = _
+  fn transform_direct(Self, Double, Int32, &BootstrapCurve) -> Double = _
+  fn transform_inverse(Self, Double, Int32, &BootstrapCurve) -> Double = _
 }
 
 pub(open) trait MultiCurveBootstrapContributor {

@@ -39,6 +39,12 @@ pub(open) trait BootstrapTraits {
   fn update_guess(Self, Array[Double], Double, Int32) -> Unit
   /// C++ `Traits::maxIterations` (line 251).
   fn max_iterations(Self) -> Int32
+  /// C++ `Traits::globalGuess` where supported.
+  fn global_guess(Self, &BootstrapCurve, Bool) -> (Array[Double], Bool)? = _
+  /// C++ `Traits::transformDirect` where supported.
+  fn transform_direct(Self, Double, Int32, &BootstrapCurve) -> Double = _
+  /// C++ `Traits::transformInverse` where supported.
+  fn transform_inverse(Self, Double, Int32, &BootstrapCurve) -> Double = _
 }
 
 ///|
@@ -50,6 +56,21 @@ impl BootstrapTraits with fn guess_checked(
   first_alive_helper,
 ) raise @base.QlError {
   self.guess(i, curve, valid_data, first_alive_helper)
+}
+
+///|
+impl BootstrapTraits with fn global_guess(_, _, _) {
+  None
+}
+
+///|
+impl BootstrapTraits with fn transform_direct(_, value, _, _) {
+  value
+}
+
+///|
+impl BootstrapTraits with fn transform_inverse(_, value, _, _) {
+  value
 }
 
 ///|

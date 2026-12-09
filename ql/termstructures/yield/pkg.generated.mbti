@@ -12,9 +12,13 @@ import {
 }
 
 // Values
+pub fn as_yield_term_structure(&@curvebase.TermStructure) -> &YieldTermStructure?
+
 pub fn derived_term_structure_day_counter(&DerivedYieldTermStructure) -> @time.DayCounter
 
 pub fn max_date_checked(&DerivedYieldTermStructure) -> @time.Date raise @base.QlError
+
+pub fn publish_yield_term_structure(&YieldTermStructure) -> Unit
 
 pub fn relative_calendar_checked(&RelativeDerivedYieldTermStructure) -> @time.Calendar raise @base.QlError
 

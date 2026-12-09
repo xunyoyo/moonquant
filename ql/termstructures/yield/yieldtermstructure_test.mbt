@@ -52,6 +52,115 @@ fn actual_365_fixed() -> @time.DayCounter {
 }
 
 ///|
+test "yield term structures recover all interpolated curve types" {
+  let reference_date = @time.Date::new(2025, 1, 2)
+  let pillar_date = reference_date.add_days(365)
+  let jump_date = reference_date.add_days(180)
+  let day_counter = actual_365_fixed()
+
+  let discount_quote = @quotes.SimpleQuote::new(Some(0.99))
+  let discount_curve = @yield.InterpolatedDiscountCurve::new(
+    [reference_date, pillar_date],
+    [1.0, 0.97],
+    day_counter,
+    jumps=[@quotes.quote_handle(discount_quote)],
+    jump_dates=[jump_date],
+  )
+  let discount_structure : &@curvebase.TermStructure = discount_curve
+  guard as_yield_term_structure(discount_structure) is Some(discount) else {
+    fail("discount curve was not recovered")
+  }
+  discount_quote.set_value(0.98)
+  assert_true(
+    (YieldTermStructure::discount(discount, pillar_date) - 0.97 * 0.98).abs() <
+    1.0e-12,
+  )
+
+  let zero_quote = @quotes.SimpleQuote::new(Some(0.99))
+  let zero_curve = @yield.InterpolatedZeroCurve::new(
+    [reference_date, pillar_date],
+    [0.03, 0.03],
+    day_counter,
+    jumps=[@quotes.quote_handle(zero_quote)],
+    jump_dates=[jump_date],
+  )
+  let zero_structure : &@curvebase.TermStructure = zero_curve
+  guard as_yield_term_structure(zero_structure) is Some(zero) else {
+    fail("zero curve was not recovered")
+  }
+  zero_quote.set_value(0.97)
+  assert_true(
+    (YieldTermStructure::discount(zero, pillar_date) - @math.exp(-0.03) * 0.97).abs() <
+    1.0e-12,
+  )
+
+  let forward_quote = @quotes.SimpleQuote::new(Some(0.99))
+  let forward_curve = @yield.InterpolatedForwardCurve::new(
+    [reference_date, pillar_date],
+    [0.04, 0.04],
+    day_counter,
+    jumps=[@quotes.quote_handle(forward_quote)],
+    jump_dates=[jump_date],
+  )
+  let forward_structure : &@curvebase.TermStructure = forward_curve
+  guard as_yield_term_structure(forward_structure) is Some(forward) else {
+    fail("forward curve was not recovered")
+  }
+  forward_quote.set_value(0.96)
+  assert_true(
+    (YieldTermStructure::discount(forward, pillar_date) -
+    @math.exp(-0.04) * 0.96).abs() <
+    1.0e-12,
+  )
+
+  let simple_zero_quote = @quotes.SimpleQuote::new(Some(0.99))
+  let simple_zero_curve = @yield.InterpolatedSimpleZeroCurve::new(
+    [reference_date, pillar_date],
+    [0.05, 0.05],
+    day_counter,
+    jumps=[@quotes.quote_handle(simple_zero_quote)],
+    jump_dates=[jump_date],
+  )
+  let simple_zero_structure : &@curvebase.TermStructure = simple_zero_curve
+  guard as_yield_term_structure(simple_zero_structure) is Some(simple_zero) else {
+    fail("simple zero curve was not recovered")
+  }
+  simple_zero_quote.set_value(0.95)
+  assert_true(
+    (YieldTermStructure::discount(simple_zero, pillar_date) - 1.0 / 1.05 * 0.95).abs() <
+    1.0e-12,
+  )
+}
+
+///|
+test "yield term structure recovery clears its slot after misses" {
+  let reference_date = @time.Date::new(2025, 1, 2)
+  let unrelated = yield_regression_curve(
+    YieldTermStructureBase::with_reference_date(
+      reference_date,
+      day_counter=actual_365_fixed(),
+    ),
+  )
+  let unrelated_structure : &@curvebase.TermStructure = unrelated
+  assert_true(as_yield_term_structure(unrelated_structure) is None)
+
+  let curve = @yield.InterpolatedDiscountCurve::new(
+    [reference_date, reference_date.add_days(365)],
+    [1.0, 0.97],
+    actual_365_fixed(),
+  )
+  let structure : &@curvebase.TermStructure = curve
+  guard as_yield_term_structure(structure) is Some(recovered) else {
+    fail("discount curve was not recovered after a miss")
+  }
+  assert_true(
+    (YieldTermStructure::discount(recovered, reference_date.add_days(365)) -
+    0.97).abs() <
+    1.0e-12,
+  )
+}
+
+///|
 fn null_calendar() -> @time.Calendar {
   let implementation : &@time.CalendarImpl = @time.NullCalendar::new()
   @time.Calendar::new(implementation=Some(implementation))

@@ -228,6 +228,13 @@ pub impl @curvebase.TermStructure for InterpolatedSimpleZeroCurve with fn base(
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedSimpleZeroCurve with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}
+
+///|
 pub impl @curvebase.TermStructure for InterpolatedSimpleZeroCurve with fn max_date(
   self,
 ) {

@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -59,6 +60,33 @@ pub fn MultiCurveBootstrap::add_observer(Self, @observe.Node) -> Unit
 pub fn MultiCurveBootstrap::new(optimizer? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria) -> Self raise @base.QlError
 pub fn MultiCurveBootstrap::run_multi_curve_bootstrap(Self) -> Unit raise
 pub fn MultiCurveBootstrap::with_accuracy(Double) -> Self raise @base.QlError
+
+pub struct PiecewiseYieldCurve {
+  // private fields
+}
+pub fn PiecewiseYieldCurve::data(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYieldCurve::dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn PiecewiseYieldCurve::max_date(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseYieldCurve::multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor?
+pub fn PiecewiseYieldCurve::new(@time.Date, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], bootstrap? : IterativeBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseYieldCurve::new_with_global_bootstrap(@time.Date, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, bootstrap~ : GlobalBootstrap, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn PiecewiseYieldCurve::new_with_settlement_days(Int32, @time.Calendar, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], bootstrap? : IterativeBootstrap) -> Self raise @base.QlError
+pub fn PiecewiseYieldCurve::new_with_settlement_days_global_bootstrap(Int32, @time.Calendar, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, bootstrap~ : GlobalBootstrap, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn PiecewiseYieldCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
+pub fn PiecewiseYieldCurve::times(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYieldCurve::update(Self) -> Unit
+pub impl @curvebase.TermStructure for PiecewiseYieldCurve
+pub impl @observe.LazyObjectBehavior for PiecewiseYieldCurve
+pub impl @observe.Observable for PiecewiseYieldCurve
+pub impl @yield.YieldTermStructure for PiecewiseYieldCurve
+pub impl BootstrapCurve for PiecewiseYieldCurve
+pub impl MultiCurveBootstrapProvider for PiecewiseYieldCurve
+
+pub(all) enum PiecewiseYieldCurveTraits {
+  Discount
+  ZeroYield
+  ForwardRate
+}
 
 pub struct SimpleZeroYield(Unit)
 pub fn SimpleZeroYield::new() -> Self
@@ -156,5 +184,5 @@ pub(open) trait MultiCurveBootstrapContributor {
 }
 
 pub(open) trait MultiCurveBootstrapProvider : @yield.YieldTermStructure {
-  fn multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor
+  fn multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor?
 }

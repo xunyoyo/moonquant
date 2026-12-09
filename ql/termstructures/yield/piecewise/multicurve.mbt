@@ -5,11 +5,10 @@
 // Copyright (C) 2025 Peter Caspers
 
 ///|
-/// Capability implemented by a curve that contributes to a joint bootstrap.
-/// C++ discovers this capability with dynamic_pointer_cast. D0233 maps that
-/// check to this statically typed trait, so a failed runtime cast is impossible.
+/// Statically typed provider for a joint bootstrap (D0233).
+/// D0261 preserves the nullable contributor returned by QuantLib.
 pub(open) trait MultiCurveBootstrapProvider: @yield.YieldTermStructure {
-  fn multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor
+  fn multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor?
 }
 
 ///|
@@ -61,7 +60,12 @@ pub fn MultiCurve::add_bootstrapped_curve(
     internal_handle.empty(),
     "internal handle must be empty; was the curve added already?",
   )
-  self.bootstrapper.add(curve.multi_curve_bootstrap_contributor())
+  let contributor = curve.multi_curve_bootstrap_contributor()
+  @base.ql_require(
+    contributor is Some(_),
+    "curve does not provide a valid multi curve bootstrap contributor",
+  )
+  self.bootstrapper.add(contributor.unwrap())
   self.add_curve(internal_handle, curve)
 }
 

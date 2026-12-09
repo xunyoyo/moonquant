@@ -1,4 +1,128 @@
 ///|
+priv struct MultiCurveBootstrapTestHelper {
+  base : @termstructures.BootstrapHelperBase
+}
+
+///|
+impl @observe.Observable for MultiCurveBootstrapTestHelper with fn node(self) {
+  self.base.node
+}
+
+///|
+impl @termstructures.BootstrapHelper for MultiCurveBootstrapTestHelper with fn base(
+  self,
+) {
+  self.base
+}
+
+///|
+impl @termstructures.BootstrapHelper for MultiCurveBootstrapTestHelper with fn implied_quote(
+  self,
+) raise @base.QlError {
+  guard self.base.term_structure_ is Some(structure) else {
+    @base.ql_fail("helper has no term structure")
+  }
+  guard @yield.as_yield_term_structure(structure) is Some(curve) else {
+    @base.ql_fail("helper needs a yield term structure")
+  }
+  @yield.YieldTermStructure::discount(curve, self.base.pillar_date_)
+}
+
+///|
+fn make_bootstrapped_curve_helper(
+  date : @time.Date,
+  discount : Double,
+) -> &@termstructures.BootstrapHelper raise @base.QlError {
+  let base = @termstructures.BootstrapHelperBase::new(@quotes.Value(discount))
+  base.set_pillar_date(date)
+  MultiCurveBootstrapTestHelper::{ base, }
+}
+
+///|
+test "iterative piecewise curve is rejected by bootstrapped multi-curve add" {
+  let reference_date = @time.Date::new(2020, 1, 1)
+  let helper = make_bootstrapped_curve_helper(@time.Date::new(2021, 1, 1), 0.95)
+  let interpolator = @piecewise.StandardBootstrapInterpolator::LogLinear
+  let curve = @piecewise.PiecewiseYieldCurve::new(
+    reference_date,
+    [helper],
+    @daycounters.Actual365Fixed::new().to_day_counter(),
+    traits=Discount,
+    interpolator~,
+  )
+  let internal_handle = @observe.RelinkableHandle::new(
+    @observe.Observable::node,
+  )
+  let multicurve = @piecewise.MultiCurve::new()
+  let result = Ok(multicurve.add_bootstrapped_curve(internal_handle, curve)) catch {
+    error => Err(error)
+  }
+  let message = match result {
+    Err(@base.QlError::Requirement(message)) => message
+    _ => ""
+  }
+  assert_eq(
+    message, "curve does not provide a valid multi curve bootstrap contributor",
+  )
+  assert_true(internal_handle.empty())
+}
+
+///|
+test "global piecewise curves join and calibrate through multi-curve handles" {
+  @observe.with_saved_settings(fn() raise {
+    let reference_date = @time.Date::new(2020, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(reference_date))
+    let pillar = @time.Date::new(2021, 1, 1)
+    let day_counter = @daycounters.Actual365Fixed::new().to_day_counter()
+    let bootstrap = @piecewise.GlobalBootstrap::new()
+    let curve = @piecewise.PiecewiseYieldCurve::new_with_global_bootstrap(
+      reference_date,
+      [make_bootstrapped_curve_helper(pillar, 0.95)],
+      day_counter,
+      traits=Discount,
+      interpolator=@piecewise.StandardBootstrapInterpolator::LogLinear,
+      bootstrap~,
+    )
+    let calendar : &@time.CalendarImpl = @time.NullCalendar::new()
+    let moving = @piecewise.PiecewiseYieldCurve::new_with_settlement_days_global_bootstrap(
+      0,
+      @time.Calendar::new(implementation=Some(calendar)),
+      [make_bootstrapped_curve_helper(pillar, 0.97)],
+      day_counter,
+      traits=ZeroYield,
+      interpolator=@piecewise.StandardBootstrapInterpolator::Linear,
+      bootstrap~,
+    )
+    let multicurve = @piecewise.MultiCurve::new()
+    let curves = [(curve, 0.95), (moving, 0.97)]
+    let added = curves.map(entry => {
+      let (curve, quote) = entry
+      let internal_handle = @observe.RelinkableHandle::new(
+        @observe.Observable::node,
+      )
+      let external_handle = multicurve.add_bootstrapped_curve(
+        internal_handle, curve,
+      )
+      assert_true(curve.multi_curve_bootstrap_contributor() is Some(_))
+      let node = @observe.Observable::node(curve)
+      assert_true(
+        physical_equal(@observe.Observable::node(internal_handle.get()), node),
+      )
+      let external_curve = external_handle.get()
+      assert_true(
+        physical_equal(@observe.Observable::node(external_curve), node),
+      )
+      (external_curve, quote)
+    })
+    for entry in added {
+      let (curve, quote) = entry
+      let discount = @yield.YieldTermStructure::discount(curve, pillar)
+      assert_true((discount - quote).abs() < 1.0e-10)
+    }
+  })
+}
+
+///|
 priv struct MultiCurveTestCurve {
   yield_base : @yield.YieldTermStructureBase
   rate : @observe.LazyObject[Double]

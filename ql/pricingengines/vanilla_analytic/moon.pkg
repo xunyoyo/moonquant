@@ -27,5 +27,6 @@ import {
 import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx" @american_approx,
   "xunyoyo/moonquant/internal/testkit",
 } for "test"

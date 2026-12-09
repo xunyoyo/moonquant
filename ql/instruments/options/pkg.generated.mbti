@@ -9,6 +9,8 @@ import {
 }
 
 // Values
+pub fn as_average_basket_payoff(&BasketPayoff) -> AverageBasketPayoff?
+
 pub fn as_basket_payoff(&@valuation.Payoff) -> &BasketPayoff?
 
 pub fn as_max_basket_payoff(&BasketPayoff) -> MaxBasketPayoff?

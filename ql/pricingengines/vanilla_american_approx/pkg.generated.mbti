@@ -47,6 +47,14 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Bjerksu
 pub impl @observe.Observable for BjerksundStenslandApproximationEngine
 pub impl @valuation.AbstractPricingEngine for BjerksundStenslandApproximationEngine
 
+pub struct JuQuadraticApproximationEngine {
+  // private fields
+}
+pub fn JuQuadraticApproximationEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for JuQuadraticApproximationEngine
+pub impl @observe.Observable for JuQuadraticApproximationEngine
+pub impl @valuation.AbstractPricingEngine for JuQuadraticApproximationEngine
+
 // Type aliases
 
 // Traits

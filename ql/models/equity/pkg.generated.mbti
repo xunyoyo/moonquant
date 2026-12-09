@@ -21,11 +21,95 @@ import {
 // Errors
 
 // Types and methods
+pub struct BatesDetJumpModel {
+  // private fields
+}
+pub fn BatesDetJumpModel::delta(Self) -> Double raise
+pub fn BatesDetJumpModel::kappa(Self) -> Double raise
+pub fn BatesDetJumpModel::kappa_lambda(Self) -> Double raise
+pub fn BatesDetJumpModel::lambda(Self) -> Double raise
+pub fn BatesDetJumpModel::new(@heston_hybrid.BatesProcess, kappa_lambda? : Double, theta_lambda? : Double) -> Self raise @base.QlError
+pub fn BatesDetJumpModel::nu(Self) -> Double raise
+pub fn BatesDetJumpModel::process(Self) -> @heston_hybrid.BatesProcess
+pub fn BatesDetJumpModel::rho(Self) -> Double raise
+pub fn BatesDetJumpModel::sigma(Self) -> Double raise
+pub fn BatesDetJumpModel::theta(Self) -> Double raise
+pub fn BatesDetJumpModel::theta_lambda(Self) -> Double raise
+pub fn BatesDetJumpModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for BatesDetJumpModel
+pub impl @observe.Observable for BatesDetJumpModel
+
+pub struct BatesDoubleExpDetJumpModel {
+  // private fields
+}
+pub fn BatesDoubleExpDetJumpModel::kappa(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::kappa_lambda(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::lambda(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::new(@heston_hybrid.HestonProcess, lambda? : Double, nu_up? : Double, nu_down? : Double, p? : Double, kappa_lambda? : Double, theta_lambda? : Double) -> Self raise @base.QlError
+pub fn BatesDoubleExpDetJumpModel::nu_down(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::nu_up(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::p(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::process(Self) -> @heston_hybrid.HestonProcess
+pub fn BatesDoubleExpDetJumpModel::rho(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::sigma(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::theta(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::theta_lambda(Self) -> Double raise
+pub fn BatesDoubleExpDetJumpModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for BatesDoubleExpDetJumpModel
+pub impl @observe.Observable for BatesDoubleExpDetJumpModel
+
+pub struct BatesDoubleExpModel {
+  // private fields
+}
+pub fn BatesDoubleExpModel::kappa(Self) -> Double raise
+pub fn BatesDoubleExpModel::lambda(Self) -> Double raise
+pub fn BatesDoubleExpModel::new(@heston_hybrid.HestonProcess, lambda? : Double, nu_up? : Double, nu_down? : Double, p? : Double) -> Self raise @base.QlError
+pub fn BatesDoubleExpModel::nu_down(Self) -> Double raise
+pub fn BatesDoubleExpModel::nu_up(Self) -> Double raise
+pub fn BatesDoubleExpModel::p(Self) -> Double raise
+pub fn BatesDoubleExpModel::process(Self) -> @heston_hybrid.HestonProcess
+pub fn BatesDoubleExpModel::rho(Self) -> Double raise
+pub fn BatesDoubleExpModel::sigma(Self) -> Double raise
+pub fn BatesDoubleExpModel::theta(Self) -> Double raise
+pub fn BatesDoubleExpModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for BatesDoubleExpModel
+pub impl @observe.Observable for BatesDoubleExpModel
+
+pub struct BatesModel {
+  // private fields
+}
+pub fn BatesModel::delta(Self) -> Double raise
+pub fn BatesModel::kappa(Self) -> Double raise
+pub fn BatesModel::lambda(Self) -> Double raise
+pub fn BatesModel::new(@heston_hybrid.BatesProcess) -> Self raise @base.QlError
+pub fn BatesModel::nu(Self) -> Double raise
+pub fn BatesModel::process(Self) -> @heston_hybrid.BatesProcess
+pub fn BatesModel::rho(Self) -> Double raise
+pub fn BatesModel::sigma(Self) -> Double raise
+pub fn BatesModel::theta(Self) -> Double raise
+pub fn BatesModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for BatesModel
+pub impl @observe.Observable for BatesModel
+
 pub struct FellerConstraint(Unit)
 pub fn FellerConstraint::as_constraint(Self) -> @optimization.Constraint
 pub fn FellerConstraint::new() -> Self
 pub fn FellerConstraint::test_parameters(Self, @linear_algebra.QlArray) -> Bool raise @base.QlError
 pub impl @optimization.ConstraintImpl for FellerConstraint
+
+pub struct GJRGARCHModel {
+  // private fields
+}
+pub fn GJRGARCHModel::alpha(Self) -> Double raise
+pub fn GJRGARCHModel::beta(Self) -> Double raise
+pub fn GJRGARCHModel::gamma(Self) -> Double raise
+pub fn GJRGARCHModel::lambda(Self) -> Double raise
+pub fn GJRGARCHModel::new(@heston_hybrid.GJRGARCHProcess) -> Self raise @base.QlError
+pub fn GJRGARCHModel::omega(Self) -> Double raise
+pub fn GJRGARCHModel::process(Self) -> @heston_hybrid.GJRGARCHProcess
+pub fn GJRGARCHModel::v0(Self) -> Double raise
+pub impl @models.CalibratedModel for GJRGARCHModel
+pub impl @observe.Observable for GJRGARCHModel
 
 pub struct HestonModel {
   // private fields

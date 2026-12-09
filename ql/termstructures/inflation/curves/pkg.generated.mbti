@@ -1,0 +1,71 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/inflation/curves"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/inflation",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#alias(YoYInflationCurve)
+pub struct InterpolatedYoYInflationCurve {
+  // private fields
+}
+pub fn InterpolatedYoYInflationCurve::data(Self) -> Array[Double]
+pub fn InterpolatedYoYInflationCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedYoYInflationCurve::new(@time.Date, Array[@time.Date], Array[Double], @time.Frequency, @time.DayCounter, seasonality? : &@inflation.Seasonality, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedYoYInflationCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedYoYInflationCurve::rates(Self) -> Array[Double]
+pub fn InterpolatedYoYInflationCurve::times(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedYoYInflationCurve
+pub impl @observe.Observable for InterpolatedYoYInflationCurve
+pub impl @inflation.InflationTermStructure for InterpolatedYoYInflationCurve
+pub impl @inflation.YoYInflationTermStructure for InterpolatedYoYInflationCurve
+
+pub struct InterpolatedYoYInflationCurveBase {
+  // private fields
+}
+pub fn InterpolatedYoYInflationCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedYoYInflationCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedYoYInflationCurveBase::inflation_base(Self) -> @inflation.InflationTermStructureBase
+pub fn InterpolatedYoYInflationCurveBase::new(@time.Date, @time.Date, Double, @time.Frequency, @time.DayCounter, seasonality? : &@inflation.Seasonality, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedYoYInflationCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedYoYInflationCurveBase::yoy_rate_impl(Self, Double) -> Double raise @base.QlError
+
+#alias(ZeroInflationCurve)
+pub struct InterpolatedZeroInflationCurve {
+  // private fields
+}
+pub fn InterpolatedZeroInflationCurve::data(Self) -> Array[Double]
+pub fn InterpolatedZeroInflationCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedZeroInflationCurve::new(@time.Date, Array[@time.Date], Array[Double], @time.Frequency, @time.DayCounter, seasonality? : &@inflation.Seasonality, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedZeroInflationCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedZeroInflationCurve::rates(Self) -> Array[Double]
+pub fn InterpolatedZeroInflationCurve::times(Self) -> Array[Double]
+pub impl @curvebase.TermStructure for InterpolatedZeroInflationCurve
+pub impl @observe.Observable for InterpolatedZeroInflationCurve
+pub impl @inflation.InflationTermStructure for InterpolatedZeroInflationCurve
+pub impl @inflation.ZeroInflationTermStructure for InterpolatedZeroInflationCurve
+
+pub struct InterpolatedZeroInflationCurveBase {
+  // private fields
+}
+pub fn InterpolatedZeroInflationCurveBase::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedZeroInflationCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedZeroInflationCurveBase::inflation_base(Self) -> @inflation.InflationTermStructureBase
+pub fn InterpolatedZeroInflationCurveBase::new(@time.Date, @time.Date, @time.Frequency, @time.DayCounter, seasonality? : &@inflation.Seasonality, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedZeroInflationCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedZeroInflationCurveBase::zero_rate_impl(Self, Double) -> Double raise @base.QlError
+
+// Type aliases
+
+// Traits

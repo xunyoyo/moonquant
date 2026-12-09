@@ -8,6 +8,16 @@
 let inflation_term_structure_slot : Ref[&InflationTermStructure?] = Ref(None)
 
 ///|
+let zero_inflation_term_structure_slot : Ref[&ZeroInflationTermStructure?] = Ref(
+  None,
+)
+
+///|
+let yoy_inflation_term_structure_slot : Ref[&YoYInflationTermStructure?] = Ref(
+  None,
+)
+
+///|
 /// Publishes an inflation term structure for type-erased bootstrap callers.
 pub fn publish_inflation_term_structure(
   structure : &InflationTermStructure,
@@ -24,6 +34,46 @@ pub fn as_inflation_term_structure(
   @curvebase.TermStructure::publish_self(structure)
   let result = inflation_term_structure_slot.val
   inflation_term_structure_slot.val = None
+  result
+}
+
+///|
+/// Publishes a zero inflation term structure for type-erased bootstrap callers.
+pub fn publish_zero_inflation_term_structure(
+  structure : &ZeroInflationTermStructure,
+) -> Unit {
+  zero_inflation_term_structure_slot.val = Some(structure)
+}
+
+///|
+/// Converts a type-erased term structure to its zero inflation interface.
+pub fn as_zero_inflation_term_structure(
+  structure : &@curvebase.TermStructure,
+) -> &ZeroInflationTermStructure? {
+  zero_inflation_term_structure_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = zero_inflation_term_structure_slot.val
+  zero_inflation_term_structure_slot.val = None
+  result
+}
+
+///|
+/// Publishes a YoY inflation term structure for type-erased bootstrap callers.
+pub fn publish_yoy_inflation_term_structure(
+  structure : &YoYInflationTermStructure,
+) -> Unit {
+  yoy_inflation_term_structure_slot.val = Some(structure)
+}
+
+///|
+/// Converts a type-erased term structure to its YoY inflation interface.
+pub fn as_yoy_inflation_term_structure(
+  structure : &@curvebase.TermStructure,
+) -> &YoYInflationTermStructure? {
+  yoy_inflation_term_structure_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = yoy_inflation_term_structure_slot.val
+  yoy_inflation_term_structure_slot.val = None
   result
 }
 

@@ -9,8 +9,10 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/math/integrals",
@@ -18,6 +20,8 @@ import {
   "xunyoyo/moonquant/ql/valuation",
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
   "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels" @onefactor,
 }
 
 import {

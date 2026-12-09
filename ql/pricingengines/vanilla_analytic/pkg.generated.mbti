@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic"
 import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
@@ -17,6 +18,24 @@ pub fn analytic_european_engine(&@quotes.Quote, @yield.FlatForward, @yield.FlatF
 // Errors
 
 // Types and methods
+pub struct AnalyticBSMHullWhiteEngine {
+  // private fields
+}
+pub fn AnalyticBSMHullWhiteEngine::calculate(Self) -> Unit raise
+pub fn AnalyticBSMHullWhiteEngine::new(Double, @equity.GeneralizedBlackScholesProcess, @onefactormodels.HullWhite) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticBSMHullWhiteEngine
+pub impl @observe.Observable for AnalyticBSMHullWhiteEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticBSMHullWhiteEngine
+
+pub struct AnalyticBlackVasicekEngine {
+  // private fields
+}
+pub fn AnalyticBlackVasicekEngine::calculate(Self) -> Unit raise
+pub fn AnalyticBlackVasicekEngine::new(@equity.GeneralizedBlackScholesProcess, @onefactormodels.Vasicek, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticBlackVasicekEngine
+pub impl @observe.Observable for AnalyticBlackVasicekEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticBlackVasicekEngine
+
 pub struct AnalyticCEVEngine {
   // private fields
 }

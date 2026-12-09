@@ -43,7 +43,31 @@ test "CashFlows yield dispatches to the caller's solver" {
     guess~,
   )
   assert_eq(solver.inputs, Some((accuracy, guess, guess / 10.0)))
+  assert_true(result > 0.0)
   assert_true((result - 0.05).abs() < 1.0e-8)
+  let unfixed_coupon = UnfixedCoupon::{
+    terms: @core.CouponBase::new(payment, 100.0, settlement, payment),
+    dc: day_counter,
+  }
+  assert_missing_fixing(fn() {
+    @core.CashFlows::yield_with_solver(
+      solver,
+      [unfixed_coupon],
+      100.0,
+      day_counter,
+      Compounded,
+      Annual,
+      settlement_date=settlement,
+    )
+  })
+}
+
+///|
+test "CashFlow publish_self has a no-op default" {
+  let payment_date = @time.Date::new(2026, 1, 1)
+  let cashflow = @core.SimpleCashFlow::new(100.0, payment_date)
+  let cashflow_view : &@core.CashFlow = cashflow
+  @core.CashFlow::publish_self(cashflow_view)
 }
 
 ///|

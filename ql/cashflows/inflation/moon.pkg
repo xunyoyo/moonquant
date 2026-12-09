@@ -3,6 +3,18 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/termstructures/volatility/inflation" @volatility,
   "xunyoyo/moonquant/ql/termstructures/inflation" @inflation_index,
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
   "xunyoyo/moonquant/ql/time",
 }
+
+import {
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math",
+} for "test"

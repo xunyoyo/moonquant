@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct YoYInflationBachelierCapFloorEngine {
+  // private fields
+}
+pub fn YoYInflationBachelierCapFloorEngine::new(@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @rates_options.YoYInflationCapFloorEngine for YoYInflationBachelierCapFloorEngine
+pub impl @observe.Observable for YoYInflationBachelierCapFloorEngine
+pub impl YoYInflationCapFloorEngine for YoYInflationBachelierCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for YoYInflationBachelierCapFloorEngine
+
+pub struct YoYInflationBlackCapFloorEngine {
+  // private fields
+}
+pub fn YoYInflationBlackCapFloorEngine::new(@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @rates_options.YoYInflationCapFloorEngine for YoYInflationBlackCapFloorEngine
+pub impl @observe.Observable for YoYInflationBlackCapFloorEngine
+pub impl YoYInflationCapFloorEngine for YoYInflationBlackCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for YoYInflationBlackCapFloorEngine
+
+pub struct YoYInflationCapFloorEngineBase {
+  // private fields
+}
+pub fn YoYInflationCapFloorEngineBase::core(Self) -> @valuation.GenericEngine[@rates_options.YoYInflationCapFloorArguments, @valuation.InstrumentResults]
+pub fn YoYInflationCapFloorEngineBase::index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YoYInflationCapFloorEngineBase::new(@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn YoYInflationCapFloorEngineBase::nominalTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn YoYInflationCapFloorEngineBase::setVolatility(Self, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]) -> Unit raise @base.QlError
+pub fn YoYInflationCapFloorEngineBase::volatility(Self) -> @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]
+
+pub struct YoYInflationUnitDisplacedBlackCapFloorEngine {
+  // private fields
+}
+pub fn YoYInflationUnitDisplacedBlackCapFloorEngine::new(@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @rates_options.YoYInflationCapFloorEngine for YoYInflationUnitDisplacedBlackCapFloorEngine
+pub impl @observe.Observable for YoYInflationUnitDisplacedBlackCapFloorEngine
+pub impl YoYInflationCapFloorEngine for YoYInflationUnitDisplacedBlackCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for YoYInflationUnitDisplacedBlackCapFloorEngine
+
+// Type aliases
+
+// Traits
+pub(open) trait YoYInflationCapFloorEngine : @rates_options.YoYInflationCapFloorEngine {
+  fn base(Self) -> YoYInflationCapFloorEngineBase
+  fn optionlet_impl(Self, @valuation.OptionType, Double, Double, Double, Double) -> Double raise @base.QlError
+  fn index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex = _
+  fn volatility(Self) -> @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface] = _
+  fn nominalTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure] = _
+  fn setVolatility(Self, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]) -> Unit raise @base.QlError = _
+  fn calculate_cap_floor(Self) -> Unit raise @base.QlError = _
+}

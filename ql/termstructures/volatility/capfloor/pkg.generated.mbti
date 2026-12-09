@@ -3,6 +3,10 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/capfloor"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -12,6 +16,44 @@ import {
 // Errors
 
 // Types and methods
+pub struct CapFloorTermVolCurve {
+  // private fields
+}
+pub fn CapFloorTermVolCurve::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn CapFloorTermVolCurve::option_dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn CapFloorTermVolCurve::option_tenors(Self) -> Array[@time.Period]
+pub fn CapFloorTermVolCurve::option_times(Self) -> Array[Double] raise @base.QlError
+pub fn CapFloorTermVolCurve::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn CapFloorTermVolCurve::update(Self) -> Unit
+pub fn CapFloorTermVolCurve::with_reference_date_handles(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@observe.Handle[&@quotes.Quote]], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolCurve::with_reference_date_volatilities(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolCurve::with_settlement_days_handles(Int32, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[@observe.Handle[&@quotes.Quote]], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolCurve::with_settlement_days_volatilities(Int32, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for CapFloorTermVolCurve
+pub impl @observe.LazyObjectBehavior for CapFloorTermVolCurve
+pub impl @observe.Observable for CapFloorTermVolCurve
+pub impl @volatility.VolatilityTermStructure for CapFloorTermVolCurve
+pub impl CapFloorTermVolatilityStructure for CapFloorTermVolCurve
+
+pub struct CapFloorTermVolSurface {
+  // private fields
+}
+pub fn CapFloorTermVolSurface::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn CapFloorTermVolSurface::option_dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn CapFloorTermVolSurface::option_tenors(Self) -> Array[@time.Period]
+pub fn CapFloorTermVolSurface::option_times(Self) -> Array[Double] raise @base.QlError
+pub fn CapFloorTermVolSurface::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn CapFloorTermVolSurface::strikes(Self) -> Array[Double]
+pub fn CapFloorTermVolSurface::update(Self) -> Unit
+pub fn CapFloorTermVolSurface::with_reference_date_handles(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolSurface::with_reference_date_volatilities(@time.Date, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], @linear_algebra.Matrix, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolSurface::with_settlement_days_handles(Int32, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CapFloorTermVolSurface::with_settlement_days_volatilities(Int32, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], @linear_algebra.Matrix, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for CapFloorTermVolSurface
+pub impl @observe.Observable for CapFloorTermVolSurface
+pub impl @volatility.VolatilityTermStructure for CapFloorTermVolSurface
+pub impl CapFloorTermVolatilityStructure for CapFloorTermVolSurface
+
 pub struct CapFloorTermVolatilityStructureBase {
   volatility_base_ : @volatility.VolatilityTermStructureBase
 }
@@ -19,6 +61,18 @@ pub fn CapFloorTermVolatilityStructureBase::new(@time.BusinessDayConvention, day
 pub fn CapFloorTermVolatilityStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
 pub fn CapFloorTermVolatilityStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn CapFloorTermVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+pub struct ConstantCapFloorTermVolatility {
+  // private fields
+}
+pub fn ConstantCapFloorTermVolatility::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, Double, day_counter? : @time.DayCounter) -> Self
+pub fn ConstantCapFloorTermVolatility::with_reference_date_quote(@time.Date, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn ConstantCapFloorTermVolatility::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, Double, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn ConstantCapFloorTermVolatility::with_settlement_days_quote(Int32, @time.Calendar, @time.BusinessDayConvention, @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for ConstantCapFloorTermVolatility
+pub impl @observe.Observable for ConstantCapFloorTermVolatility
+pub impl @volatility.VolatilityTermStructure for ConstantCapFloorTermVolatility
+pub impl CapFloorTermVolatilityStructure for ConstantCapFloorTermVolatility
 
 // Type aliases
 

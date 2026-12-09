@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/forward"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/forwards",
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscountingFxForwardEngine {
+  core : @valuation.GenericEngine[@forwards.FxForwardArguments, @forwards.FxForwardResults]
+  source_currency_discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+  target_currency_discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+  spot_fx : @observe.Handle[&@quotes.Quote]
+}
+pub fn DiscountingFxForwardEngine::calculate(Self) -> Unit raise
+pub fn DiscountingFxForwardEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscountingFxForwardEngine::sourceCurrencyDiscountCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingFxForwardEngine::spotFx(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn DiscountingFxForwardEngine::targetCurrencyDiscountCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub impl @forwards.FxForwardEngine for DiscountingFxForwardEngine
+pub impl @observe.Observable for DiscountingFxForwardEngine
+pub impl @valuation.AbstractPricingEngine for DiscountingFxForwardEngine
+
+pub struct ForwardVanillaEngine {
+  core : @valuation.GenericEngine[@options.ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : @equity.GeneralizedBlackScholesProcess
+  make_original_engine : (@equity.GeneralizedBlackScholesProcess) -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise
+}
+pub fn ForwardVanillaEngine::calculate(Self) -> Unit raise
+pub fn ForwardVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, make_original_engine~ : (@equity.GeneralizedBlackScholesProcess) -> &@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine raise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ForwardVanillaOptionEngine for ForwardVanillaEngine
+pub impl @observe.Observable for ForwardVanillaEngine
+pub impl @valuation.AbstractPricingEngine for ForwardVanillaEngine
+
+pub struct MCForwardVanillaEngine {
+  core : @valuation.GenericEngine[@options.ForwardOptionArguments[@valuation.OptionArguments], @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : @equity.GeneralizedBlackScholesProcess
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  antithetic_variate : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+}
+pub fn MCForwardVanillaEngine::calculate(Self) -> Unit raise
+pub fn MCForwardVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ForwardVanillaOptionEngine for MCForwardVanillaEngine
+pub impl @observe.Observable for MCForwardVanillaEngine
+pub impl @valuation.AbstractPricingEngine for MCForwardVanillaEngine
+
+pub struct MCVarianceSwapEngine {
+  core : @valuation.GenericEngine[@options.VarianceSwapArguments, @options.VarianceSwapResults]
+  process : @equity.GeneralizedBlackScholesProcess
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  antithetic_variate : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+}
+pub fn MCVarianceSwapEngine::calculate(Self) -> Unit raise
+pub fn MCVarianceSwapEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.VarianceSwapEngine for MCVarianceSwapEngine
+pub impl @observe.Observable for MCVarianceSwapEngine
+pub impl @valuation.AbstractPricingEngine for MCVarianceSwapEngine
+
+pub struct MakeMCVarianceSwapEngine {
+  process : @equity.GeneralizedBlackScholesProcess
+  mut steps : Int32
+  mut steps_per_year : Int32
+  mut samples : Int32
+  mut max_samples : Int32
+  mut tolerance : Double
+  mut brownian_bridge : Bool
+  mut antithetic : Bool
+  mut seed : UInt64
+}
+pub fn MakeMCVarianceSwapEngine::build(Self) -> MCVarianceSwapEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCVarianceSwapEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self
+pub fn MakeMCVarianceSwapEngine::withAbsoluteTolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCVarianceSwapEngine::withAntitheticVariate(Self, enabled? : Bool) -> Self
+pub fn MakeMCVarianceSwapEngine::withBrownianBridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCVarianceSwapEngine::withMaxSamples(Self, Int32) -> Self
+pub fn MakeMCVarianceSwapEngine::withSamples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCVarianceSwapEngine::withSeed(Self, UInt64) -> Self
+pub fn MakeMCVarianceSwapEngine::withSteps(Self, Int32) -> Self
+pub fn MakeMCVarianceSwapEngine::withStepsPerYear(Self, Int32) -> Self
+
+pub struct ReplicatingVarianceSwapEngine {
+  core : @valuation.GenericEngine[@options.VarianceSwapArguments, @options.VarianceSwapResults]
+  process : @equity.GeneralizedBlackScholesProcess
+  dk : Double
+  call_strikes : Array[Double]
+  put_strikes : Array[Double]
+}
+pub fn ReplicatingVarianceSwapEngine::calculate(Self) -> Unit raise
+pub fn ReplicatingVarianceSwapEngine::compute_log_payoff(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ReplicatingVarianceSwapEngine::compute_option_weights(Self) -> Array[(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double)] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ReplicatingVarianceSwapEngine::compute_replicating_portfolio(Self, Array[(&@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, Double)], @time.Date) -> Double raise
+pub fn ReplicatingVarianceSwapEngine::new(@equity.GeneralizedBlackScholesProcess, dk? : Double, call_strikes? : Array[Double], put_strikes? : Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ReplicatingVarianceSwapEngine::residual_time(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ReplicatingVarianceSwapEngine::risk_free_discount(Self) -> Double raise
+pub fn ReplicatingVarianceSwapEngine::risk_free_rate(Self) -> Double raise
+pub fn ReplicatingVarianceSwapEngine::underlying(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.VarianceSwapEngine for ReplicatingVarianceSwapEngine
+pub impl @observe.Observable for ReplicatingVarianceSwapEngine
+pub impl @valuation.AbstractPricingEngine for ReplicatingVarianceSwapEngine
+
+pub struct VariancePathPricer {
+  process : @equity.GeneralizedBlackScholesProcess
+}
+pub fn VariancePathPricer::new(@equity.GeneralizedBlackScholesProcess) -> Self
+pub fn VariancePathPricer::operator(Self, @montecarlo.Path) -> Double raise
+
+// Type aliases
+
+// Traits

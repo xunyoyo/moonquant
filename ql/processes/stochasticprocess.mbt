@@ -212,7 +212,8 @@ pub(open) trait StochasticProcess1D: @observe.Observable {
   fn std_deviation(Self, Double, Double, Double) -> Double raise @base.QlError = _
   fn variance(Self, Double, Double, Double) -> Double raise @base.QlError = _
   fn evolve(Self, Double, Double, Double, Double) -> Double raise @base.QlError = _
-  fn apply(Self, Double, Double) -> Double = _
+  // D0267 aligns the one-dimensional signature with other raising process methods.
+  fn apply(Self, Double, Double) -> Double raise @base.QlError = _
 }
 
 ///|
@@ -274,7 +275,7 @@ impl StochasticProcess1D with fn evolve(self, t0, x0, dt, dw) raise {
 }
 
 ///|
-impl StochasticProcess1D with fn apply(_self, x0, dx) {
+impl StochasticProcess1D with fn apply(_self, x0, dx) raise {
   x0 + dx
 }
 

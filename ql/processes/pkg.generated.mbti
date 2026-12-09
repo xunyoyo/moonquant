@@ -70,7 +70,7 @@ pub(open) trait StochasticProcess1D : @observe.Observable {
   fn std_deviation(Self, Double, Double, Double) -> Double raise @base.QlError = _
   fn variance(Self, Double, Double, Double) -> Double raise @base.QlError = _
   fn evolve(Self, Double, Double, Double, Double) -> Double raise @base.QlError = _
-  fn apply(Self, Double, Double) -> Double = _
+  fn apply(Self, Double, Double) -> Double raise @base.QlError = _
 }
 pub fn &StochasticProcess1D::stochastic_process_1d_as_process(Self) -> StochasticProcess1DView
 

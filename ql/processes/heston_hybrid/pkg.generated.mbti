@@ -4,8 +4,10 @@ package "xunyoyo/moonquant/ql/processes/heston_hybrid"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -16,6 +18,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct BatesProcess {
+  heston : HestonProcess
+  lambda : Double
+  nu : Double
+  delta : Double
+  jump_mean_correction : Double
+}
+pub fn BatesProcess::delta(Self) -> Double
+pub fn BatesProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BatesProcess::kappa(Self) -> Double
+pub fn BatesProcess::lambda(Self) -> Double
+pub fn BatesProcess::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, Double, Double, Double, Double, Double, Double, Double, discretization? : Discretization) -> Self raise @base.QlError
+pub fn BatesProcess::nu(Self) -> Double
+pub fn BatesProcess::pdf(Self, Double, Double, Double, eps? : Double) -> Double raise @base.QlError
+pub fn BatesProcess::rho(Self) -> Double
+pub fn BatesProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BatesProcess::s0(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn BatesProcess::sigma(Self) -> Double
+pub fn BatesProcess::theta(Self) -> Double
+pub fn BatesProcess::v0(Self) -> Double
+pub impl @processes.StochasticProcess for BatesProcess
+
 #derive(Eq)
 pub(all) enum Discretization {
   PartialTruncation
@@ -28,6 +52,40 @@ pub(all) enum Discretization {
   BroadieKayaExactSchemeLaguerre
   BroadieKayaExactSchemeTrapezoidal
 }
+
+#derive(Eq)
+pub(all) enum GJRGARCHDiscretization {
+  GJRPartialTruncation
+  GJRFullTruncation
+  GJRReflection
+}
+
+pub struct GJRGARCHProcess {
+  base : @processes.StochasticProcessBase
+  risk_free_rate : @observe.Handle[&@yield.YieldTermStructure]
+  dividend_yield : @observe.Handle[&@yield.YieldTermStructure]
+  s0 : @observe.Handle[&@quotes.Quote]
+  initial_variance : Double
+  omega : Double
+  alpha : Double
+  beta : Double
+  gamma : Double
+  lambda : Double
+  days_per_year : Double
+  discretization : GJRGARCHDiscretization
+}
+pub fn GJRGARCHProcess::alpha(Self) -> Double
+pub fn GJRGARCHProcess::beta(Self) -> Double
+pub fn GJRGARCHProcess::daysPerYear(Self) -> Double
+pub fn GJRGARCHProcess::dividendYield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GJRGARCHProcess::gamma(Self) -> Double
+pub fn GJRGARCHProcess::lambda(Self) -> Double
+pub fn GJRGARCHProcess::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, Double, Double, Double, Double, Double, days_per_year? : Double, discretization? : GJRGARCHDiscretization) -> Self raise @base.QlError
+pub fn GJRGARCHProcess::omega(Self) -> Double
+pub fn GJRGARCHProcess::riskFreeRate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn GJRGARCHProcess::s0(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn GJRGARCHProcess::v0(Self) -> Double
+pub impl @processes.StochasticProcess for GJRGARCHProcess
 
 type HestonCdfEquation
 
@@ -58,6 +116,34 @@ pub fn HestonProcess::theta(Self) -> Double
 pub fn HestonProcess::v0(Self) -> Double
 pub impl @observe.Observable for HestonProcess
 pub impl @processes.StochasticProcess for HestonProcess
+
+#derive(Eq)
+pub(all) enum HybridHestonHullWhiteDiscretization {
+  Euler
+  BSMHullWhite
+}
+
+pub struct HybridHestonHullWhiteProcess {
+  base : @processes.StochasticProcessBase
+  heston_process : HestonProcess
+  hull_white_process : @rates.HullWhiteForwardProcess
+  hull_white_model : @onefactormodels.HullWhite
+  correlation : Double
+  discretization_value : HybridHestonHullWhiteDiscretization
+  max_correlation : Double
+  maturity : Double
+  mut end_discount : Double
+}
+pub fn HybridHestonHullWhiteProcess::discretization(Self) -> HybridHestonHullWhiteDiscretization
+pub fn HybridHestonHullWhiteProcess::eta(Self) -> Double
+pub fn HybridHestonHullWhiteProcess::heston_process(Self) -> HestonProcess
+pub fn HybridHestonHullWhiteProcess::hull_white_process(Self) -> @rates.HullWhiteForwardProcess
+pub fn HybridHestonHullWhiteProcess::new(HestonProcess, @rates.HullWhiteForwardProcess, Double, discretization? : HybridHestonHullWhiteDiscretization) -> Self raise @base.QlError
+pub fn HybridHestonHullWhiteProcess::numeraire(Self, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn HybridHestonHullWhiteProcess::time(Self, @time.Date) -> Double raise @base.QlError
+pub fn HybridHestonHullWhiteProcess::update(Self) -> Unit raise @base.QlError
+pub impl @observe.Observable for HybridHestonHullWhiteProcess
+pub impl @processes.StochasticProcess for HybridHestonHullWhiteProcess
 
 // Type aliases
 

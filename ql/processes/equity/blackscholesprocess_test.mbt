@@ -1,4 +1,71 @@
 ///|
+test "Black-Scholes process publication preserves shared state across all variants" {
+  let reference_date = @time.Date::new(2025, 1, 1)
+  let day_counter = @daycounters.Actual365Fixed::new().to_day_counter()
+  let vol = @equityfx.BlackConstantVol::new(
+    reference_date,
+    @time.Calendar::new(),
+    0.2,
+    day_counter,
+  )
+  let generalized = black_scholes_test_market(vol)
+  let spot = generalized.state_variable()
+  let rate = generalized.risk_free_rate()
+  let dividend = generalized.dividend_yield()
+  let volatility = generalized.black_volatility()
+  let processes : Array[
+    (
+      &@processes.StochasticProcess1D,
+      @observe.Handle[&@yield.YieldTermStructure],
+      @observe.Handle[&@yield.YieldTermStructure],
+    ),
+  ] = []
+  processes.push((generalized, rate, dividend))
+  let black_scholes = @equity.BlackScholesProcess::new(spot, rate, volatility)
+  processes.push(
+    (
+      black_scholes,
+      black_scholes.risk_free_rate(),
+      black_scholes.dividend_yield(),
+    ),
+  )
+  let merton = @equity.BlackScholesMertonProcess::new(
+    spot, dividend, rate, volatility,
+  )
+  processes.push((merton, merton.risk_free_rate(), merton.dividend_yield()))
+  let black = @equity.BlackProcess::new(spot, rate, volatility)
+  processes.push((black, black.risk_free_rate(), black.dividend_yield()))
+  let garman_kohlagen = @equity.GarmanKohlagenProcess::new(
+    spot, dividend, rate, volatility,
+  )
+  processes.push(
+    (
+      garman_kohlagen,
+      garman_kohlagen.risk_free_rate(),
+      garman_kohlagen.dividend_yield(),
+    ),
+  )
+  let unrelated = @core.OrnsteinUhlenbeckProcess::new(0.1, 0.2)
+  for entry in processes {
+    let (original, original_rate, original_dividend) = entry
+    let recovered = @equity.as_generalized_black_scholes_process(original).unwrap()
+    assert_true(physical_equal(recovered.risk_free_rate(), original_rate))
+    assert_true(physical_equal(recovered.dividend_yield(), original_dividend))
+    assert_true(
+      physical_equal(
+        @observe.Observable::node(recovered),
+        @observe.Observable::node(original),
+      ),
+    )
+    assert_eq(
+      @processes.StochasticProcess1D::x0(recovered),
+      @processes.StochasticProcess1D::x0(original),
+    )
+    assert_true(@equity.as_generalized_black_scholes_process(unrelated) is None)
+  }
+}
+
+///|
 fn black_scholes_test_market(
   black_volatility : &@equityfx.BlackVolTermStructure,
 ) -> GeneralizedBlackScholesProcess raise @base.QlError {

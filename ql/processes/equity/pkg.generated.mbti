@@ -12,6 +12,9 @@ import {
 }
 
 // Values
+pub fn as_generalized_black_scholes_process(&@processes.StochasticProcess1D) -> GeneralizedBlackScholesProcess?
+
+pub fn publish_generalized_black_scholes_process(GeneralizedBlackScholesProcess) -> Unit
 
 // Errors
 

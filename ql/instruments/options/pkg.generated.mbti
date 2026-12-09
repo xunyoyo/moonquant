@@ -9,9 +9,19 @@ import {
 }
 
 // Values
+pub fn as_basket_payoff(&@valuation.Payoff) -> &BasketPayoff?
+
+pub fn as_max_basket_payoff(&BasketPayoff) -> MaxBasketPayoff?
+
+pub fn as_min_basket_payoff(&BasketPayoff) -> MinBasketPayoff?
+
+pub fn as_spread_basket_payoff(&BasketPayoff) -> SpreadBasketPayoff?
+
 pub fn barrier_triggered(&BarrierOptionEngine, Double) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
 
 pub fn double_barrier_triggered(&DoubleBarrierOptionEngine, Double) -> Bool
+
+pub fn publish_basket_payoff(&BasketPayoff) -> Unit
 
 // Errors
 

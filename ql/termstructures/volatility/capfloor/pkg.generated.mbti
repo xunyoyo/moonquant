@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/capfloor"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CapFloorTermVolatilityStructureBase {
+  volatility_base_ : @volatility.VolatilityTermStructureBase
+}
+pub fn CapFloorTermVolatilityStructureBase::new(@time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn CapFloorTermVolatilityStructureBase::volatility_base(Self) -> @volatility.VolatilityTermStructureBase
+pub fn CapFloorTermVolatilityStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn CapFloorTermVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait CapFloorTermVolatilityStructure : @volatility.VolatilityTermStructure {
+  fn cap_floor_base(Self) -> CapFloorTermVolatilityStructureBase
+  fn volatility_base(Self) -> @volatility.VolatilityTermStructureBase = _
+  fn volatility_impl(Self, Double, Double) -> Double raise @base.QlError
+  fn volatility_period(Self, @time.Period, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_date(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn volatility_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+}

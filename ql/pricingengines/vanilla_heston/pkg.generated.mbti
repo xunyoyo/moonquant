@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -52,6 +53,43 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Analyti
 pub impl @observe.Observable for AnalyticHestonEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticHestonEngine
 
+pub struct AnalyticHestonHullWhiteEngine {
+  base : AnalyticHestonEngine
+  heston_model : @equity.HestonModel
+  hull_white_model : @onefactormodels.HullWhite
+  mut m : Double
+  mut a : Double
+  mut sigma : Double
+  // private fields
+}
+pub fn AnalyticHestonHullWhiteEngine::calculate(Self) -> Unit raise
+pub fn AnalyticHestonHullWhiteEngine::new(@equity.HestonModel, @onefactormodels.HullWhite, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticHestonHullWhiteEngine::update(Self) -> Unit
+pub fn AnalyticHestonHullWhiteEngine::with_tolerance(@equity.HestonModel, @onefactormodels.HullWhite, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticHestonHullWhiteEngine
+pub impl @observe.Observable for AnalyticHestonHullWhiteEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticHestonHullWhiteEngine
+
+pub struct COSHestonEngine {
+  // private fields
+}
+pub fn COSHestonEngine::c1(Self, Double) -> Double
+pub fn COSHestonEngine::c2(Self, Double) -> Double
+pub fn COSHestonEngine::c3(Self, Double) -> Double
+pub fn COSHestonEngine::c4(Self, Double) -> Double
+pub fn COSHestonEngine::calculate(Self) -> Unit raise
+pub fn COSHestonEngine::chF(Self, Double, Double) -> @complex.Complex
+pub fn COSHestonEngine::kurtosis(Self, Double) -> Double
+pub fn COSHestonEngine::mu(Self, Double) -> Double
+pub fn COSHestonEngine::new(@equity.HestonModel, l? : Double, n? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn COSHestonEngine::skew(Self, Double) -> Double
+pub fn COSHestonEngine::update(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn COSHestonEngine::variance(Self, Double) -> Double
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for COSHestonEngine
+pub impl @observe.Observable for COSHestonEngine
+pub impl @valuation.AbstractPricingEngine for COSHestonEngine
+
+#alias(ControlVariate)
 #derive(Eq)
 pub(all) enum ComplexLogFormula {
   Gatheral
@@ -63,6 +101,20 @@ pub(all) enum ComplexLogFormula {
   AngledContourNoCV
   OptimalCV
 }
+
+pub struct ExponentialFittingHestonEngine {
+  // private fields
+}
+pub fn ExponentialFittingHestonEngine::calculate(Self) -> Unit raise
+pub fn ExponentialFittingHestonEngine::new(@equity.HestonModel, control_variate? : ComplexLogFormula, scaling? : Double, alpha? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for ExponentialFittingHestonEngine
+pub impl @observe.Observable for ExponentialFittingHestonEngine
+pub impl @valuation.AbstractPricingEngine for ExponentialFittingHestonEngine
+
+pub struct HullWhiteAddOn {
+  mut m : Double
+}
+pub impl HestonAddOn for HullWhiteAddOn
 
 pub struct OptimalAlpha {
   // private fields

@@ -1,0 +1,55 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/quotes/derived"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct EurodollarFuturesImpliedStdDevQuote {
+  // private fields
+}
+pub fn EurodollarFuturesImpliedStdDevQuote::is_valid(Self) -> Bool
+pub fn EurodollarFuturesImpliedStdDevQuote::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], Double, guess? : Double, accuracy? : Double, max_iter? : UInt32) -> Self raise @base.QlError
+pub fn EurodollarFuturesImpliedStdDevQuote::update(Self) -> Unit
+pub fn EurodollarFuturesImpliedStdDevQuote::value(Self) -> Double raise
+pub impl @observe.Observable for EurodollarFuturesImpliedStdDevQuote
+pub impl @quotes.Quote for EurodollarFuturesImpliedStdDevQuote
+
+pub struct FuturesConvAdjustmentQuote {
+  // private fields
+}
+pub fn FuturesConvAdjustmentQuote::from_imm_code(@indexes.IborIndex, String, @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn FuturesConvAdjustmentQuote::futures_value(Self) -> Double raise @base.QlError
+pub fn FuturesConvAdjustmentQuote::imm_date(Self) -> @time.Date
+pub fn FuturesConvAdjustmentQuote::is_valid(Self) -> Bool
+pub fn FuturesConvAdjustmentQuote::mean_reversion(Self) -> Double raise @base.QlError
+pub fn FuturesConvAdjustmentQuote::new(@indexes.IborIndex, @time.Date, @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn FuturesConvAdjustmentQuote::update(Self) -> Unit
+pub fn FuturesConvAdjustmentQuote::value(Self) -> Double raise @base.QlError
+pub fn FuturesConvAdjustmentQuote::volatility(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for FuturesConvAdjustmentQuote
+pub impl @quotes.Quote for FuturesConvAdjustmentQuote
+
+pub struct ImpliedStdDevQuote {
+  // private fields
+}
+pub fn ImpliedStdDevQuote::is_valid(Self) -> Bool
+pub fn ImpliedStdDevQuote::new(@valuation.OptionType, @observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], Double, Double, accuracy? : Double, max_iter? : UInt32) -> Self raise @base.QlError
+pub fn ImpliedStdDevQuote::update(Self) -> Unit
+pub fn ImpliedStdDevQuote::value(Self) -> Double raise
+pub impl @observe.Observable for ImpliedStdDevQuote
+pub impl @quotes.Quote for ImpliedStdDevQuote
+
+// Type aliases
+
+// Traits

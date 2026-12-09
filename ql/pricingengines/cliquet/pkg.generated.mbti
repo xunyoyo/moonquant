@@ -1,0 +1,69 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/cliquet"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticCliquetEngine {
+  // private fields
+}
+pub fn AnalyticCliquetEngine::calculate(Self) -> Unit raise
+pub fn AnalyticCliquetEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.CliquetOptionEngine for AnalyticCliquetEngine
+pub impl @observe.Observable for AnalyticCliquetEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticCliquetEngine
+
+pub struct AnalyticPerformanceEngine {
+  // private fields
+}
+pub fn AnalyticPerformanceEngine::calculate(Self) -> Unit raise
+pub fn AnalyticPerformanceEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.CliquetOptionEngine for AnalyticPerformanceEngine
+pub impl @observe.Observable for AnalyticPerformanceEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticPerformanceEngine
+
+pub struct MCPerformanceEngine {
+  // private fields
+}
+pub fn MCPerformanceEngine::calculate(Self) -> Unit raise
+pub fn MCPerformanceEngine::error_estimate(Self) -> Double raise
+pub fn MCPerformanceEngine::new(@equity.GeneralizedBlackScholesProcess, Bool, Bool, Int32, Double, Int32, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MCPerformanceEngine::sample_accumulator(Self) -> @statistics.IncrementalStatistics raise
+pub fn MCPerformanceEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCPerformanceEngine::value_with_samples(Self, Int32) -> Double raise
+pub impl @options.CliquetOptionEngine for MCPerformanceEngine
+pub impl @observe.Observable for MCPerformanceEngine
+pub impl @valuation.AbstractPricingEngine for MCPerformanceEngine
+
+pub struct MakeMCPerformanceEngine {
+  // private fields
+}
+pub fn MakeMCPerformanceEngine::build(Self) -> MCPerformanceEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCPerformanceEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self
+pub fn MakeMCPerformanceEngine::with_absolute_tolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCPerformanceEngine::with_antithetic_variate(Self, enabled? : Bool) -> Self
+pub fn MakeMCPerformanceEngine::with_brownian_bridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCPerformanceEngine::with_max_samples(Self, Int32) -> Self
+pub fn MakeMCPerformanceEngine::with_samples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCPerformanceEngine::with_seed(Self, UInt64) -> Self
+
+pub struct PerformanceOptionPathPricer {
+  // private fields
+}
+pub fn PerformanceOptionPathPricer::new(@valuation.OptionType, Double, Array[Double]) -> Self
+pub fn PerformanceOptionPathPricer::operator(Self, @montecarlo.Path) -> Double raise
+
+// Type aliases
+
+// Traits

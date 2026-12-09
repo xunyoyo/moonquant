@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/quotes",
@@ -81,6 +82,16 @@ pub fn AnalyticTwoAssetBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity
 pub impl @options.TwoAssetBarrierOptionEngine for AnalyticTwoAssetBarrierEngine
 pub impl @observe.Observable for AnalyticTwoAssetBarrierEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticTwoAssetBarrierEngine
+
+pub struct BinomialBarrierEngine {
+  // private fields
+}
+pub fn BinomialBarrierEngine::calculate(Self) -> Unit raise
+pub fn BinomialBarrierEngine::crr(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, max_time_steps? : Int32, option_factory? : (@options.BarrierOptionArguments, &@processes.StochasticProcess, @lattice.TimeGrid) -> &@lattice.DiscretizedAsset raise @xunyoyo/moonquant/ql/base.QlError) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BinomialBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, (&@processes.StochasticProcess1D, Double, Int32, Double) -> &@lattices.BinomialTree raise @xunyoyo/moonquant/ql/base.QlError, Bool, max_time_steps? : Int32, option_factory? : (@options.BarrierOptionArguments, &@processes.StochasticProcess, @lattice.TimeGrid) -> &@lattice.DiscretizedAsset raise @xunyoyo/moonquant/ql/base.QlError) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for BinomialBarrierEngine
+pub impl @observe.Observable for BinomialBarrierEngine
+pub impl @valuation.AbstractPricingEngine for BinomialBarrierEngine
 
 pub struct DiscretizedBarrierOption {
   // private fields

@@ -21,6 +21,12 @@ pub fn rateVolDifferences(&@marketmodels.MarketModel, &@marketmodels.MarketModel
 // Errors
 
 // Types and methods
+pub struct AbcdVol {
+  // private fields
+}
+pub fn AbcdVol::new(Double, Double, Double, Double, Array[Double], &@marketmodels.PiecewiseConstantCorrelation, @marketmodels.EvolutionDescription, Int32, Array[Double], Array[Double]) -> Self raise @base.QlError
+pub impl @marketmodels.MarketModel for AbcdVol
+
 pub struct AlphaFormInverseLinear {
   times : Array[Double]
   mut alpha : Double
@@ -113,6 +119,16 @@ pub fn FwdToCotSwapAdapterFactory::new(&@marketmodels.MarketModelFactory) -> Sel
 pub fn FwdToCotSwapAdapterFactory::update(Self) -> Unit
 pub impl @marketmodels.MarketModelFactory for FwdToCotSwapAdapterFactory
 pub impl @observe.Observable for FwdToCotSwapAdapterFactory
+
+pub struct PiecewiseConstantAbcdVariance {
+  // private fields
+}
+pub fn PiecewiseConstantAbcdVariance::getABCD(Self) -> (Double, Double, Double, Double)
+pub fn PiecewiseConstantAbcdVariance::new(Double, Double, Double, Double, Int32, Array[Double]) -> Self raise @base.QlError
+pub fn PiecewiseConstantAbcdVariance::rate_times(Self) -> Array[Double]
+pub fn PiecewiseConstantAbcdVariance::variances(Self) -> Array[Double]
+pub fn PiecewiseConstantAbcdVariance::volatilities(Self) -> Array[Double]
+pub impl PiecewiseConstantVariance for PiecewiseConstantAbcdVariance
 
 pub struct PseudoRootFacade {
   // private fields

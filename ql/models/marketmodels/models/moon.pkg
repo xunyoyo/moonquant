@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/models/marketmodels/correlations",
   "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
   "xunyoyo/moonquant/ql/termstructures/yield",
 }
 

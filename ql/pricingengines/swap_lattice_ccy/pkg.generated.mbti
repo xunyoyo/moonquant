@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/swap_lattice_ccy"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/instruments/swaps",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscountingConstNotionalCrossCurrencySwapEngine {
+  // private fields
+}
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::domestic_ccy_discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::domestic_currency(Self) -> @currency.Currency
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::foreign_ccy_discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::foreign_currency(Self) -> @currency.Currency
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::new(@currency.Currency, @observe.Handle[&@yield.YieldTermStructure], @currency.Currency, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], include_settlement_date_flows? : Bool, settlement_date? : @time.Date, npv_date? : @time.Date, spot_fx_settle_date? : @time.Date) -> Self raise @base.QlError
+pub fn DiscountingConstNotionalCrossCurrencySwapEngine::spot_fx(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @swaps.ConstNotionalCrossCurrencySwapEngine for DiscountingConstNotionalCrossCurrencySwapEngine
+pub impl @swaps.CrossCurrencySwapEngine for DiscountingConstNotionalCrossCurrencySwapEngine
+pub impl @observe.Observable for DiscountingConstNotionalCrossCurrencySwapEngine
+pub impl @valuation.AbstractPricingEngine for DiscountingConstNotionalCrossCurrencySwapEngine
+
+// Type aliases
+
+// Traits

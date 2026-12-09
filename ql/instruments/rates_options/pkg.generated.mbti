@@ -1,0 +1,133 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/rates_options"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct YoYInflationCap {
+  base : YoYInflationCapFloor
+}
+pub fn YoYInflationCap::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn YoYInflationCap::capRates(Self) -> Array[Double]
+pub fn YoYInflationCap::floorRates(Self) -> Array[Double]
+pub fn YoYInflationCap::impliedVolatility(Self, Double, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn YoYInflationCap::instrument(Self) -> YoYInflationCapFloor
+pub fn YoYInflationCap::isExpired(Self) -> Bool raise @base.QlError
+pub fn YoYInflationCap::lastYoYInflationCoupon(Self) -> &@xunyoyo/moonquant/ql/cashflows/inflation.YoYInflationCoupon?
+pub fn YoYInflationCap::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCap::new(Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub fn YoYInflationCap::optionlet(Self, Int32) -> YoYInflationCapFloor raise @base.QlError
+pub fn YoYInflationCap::set_pricing_engine(Self, &YoYInflationCapFloorEngine) -> Unit raise @base.QlError
+pub fn YoYInflationCap::setupArguments(Self, YoYInflationCapFloorArguments) -> Unit raise @base.QlError
+pub fn YoYInflationCap::startDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCap::type_(Self) -> YoYInflationCapFloorType
+pub fn YoYInflationCap::yoyLeg(Self) -> Array[&@core.CashFlow]
+pub impl @observe.Observable for YoYInflationCap
+pub impl @valuation.Instrument for YoYInflationCap
+
+pub struct YoYInflationCapFloor {
+  // private fields
+}
+pub fn YoYInflationCapFloor::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn YoYInflationCapFloor::capRates(Self) -> Array[Double]
+pub fn YoYInflationCapFloor::floorRates(Self) -> Array[Double]
+pub fn YoYInflationCapFloor::impliedVolatility(Self, Double, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn YoYInflationCapFloor::isExpired(Self) -> Bool raise @base.QlError
+pub fn YoYInflationCapFloor::lastYoYInflationCoupon(Self) -> &@xunyoyo/moonquant/ql/cashflows/inflation.YoYInflationCoupon?
+pub fn YoYInflationCapFloor::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCapFloor::new(YoYInflationCapFloorType, Array[&@core.CashFlow], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn YoYInflationCapFloor::optionlet(Self, Int32) -> Self raise @base.QlError
+pub fn YoYInflationCapFloor::set_pricing_engine(Self, &YoYInflationCapFloorEngine) -> Unit raise @base.QlError
+pub fn YoYInflationCapFloor::setupArguments(Self, YoYInflationCapFloorArguments) -> Unit raise @base.QlError
+pub fn YoYInflationCapFloor::startDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCapFloor::type_(Self) -> YoYInflationCapFloorType
+pub fn YoYInflationCapFloor::with_strikes(YoYInflationCapFloorType, Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub fn YoYInflationCapFloor::yoyLeg(Self) -> Array[&@core.CashFlow]
+pub impl @observe.Observable for YoYInflationCapFloor
+pub impl @valuation.Instrument for YoYInflationCapFloor
+
+pub(all) struct YoYInflationCapFloorArguments {
+  mut type_ : YoYInflationCapFloorType?
+  mut index : @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex?
+  mut observation_lag : @time.Period?
+  mut start_dates : Array[@time.Date]
+  mut fixing_dates : Array[@time.Date]
+  mut pay_dates : Array[@time.Date]
+  mut accrual_times : Array[Double]
+  mut cap_rates : Array[Double]
+  mut floor_rates : Array[Double]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut nominals : Array[Double]
+}
+pub fn YoYInflationCapFloorArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for YoYInflationCapFloorArguments
+
+#alias(Type)
+#derive(Eq)
+pub(all) enum YoYInflationCapFloorType {
+  Cap
+  Floor
+  Collar
+}
+pub impl Show for YoYInflationCapFloorType
+
+pub struct YoYInflationCollar {
+  base : YoYInflationCapFloor
+}
+pub fn YoYInflationCollar::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn YoYInflationCollar::capRates(Self) -> Array[Double]
+pub fn YoYInflationCollar::floorRates(Self) -> Array[Double]
+pub fn YoYInflationCollar::impliedVolatility(Self, Double, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn YoYInflationCollar::instrument(Self) -> YoYInflationCapFloor
+pub fn YoYInflationCollar::isExpired(Self) -> Bool raise @base.QlError
+pub fn YoYInflationCollar::lastYoYInflationCoupon(Self) -> &@xunyoyo/moonquant/ql/cashflows/inflation.YoYInflationCoupon?
+pub fn YoYInflationCollar::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCollar::new(Array[&@core.CashFlow], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn YoYInflationCollar::optionlet(Self, Int32) -> YoYInflationCapFloor raise @base.QlError
+pub fn YoYInflationCollar::set_pricing_engine(Self, &YoYInflationCapFloorEngine) -> Unit raise @base.QlError
+pub fn YoYInflationCollar::setupArguments(Self, YoYInflationCapFloorArguments) -> Unit raise @base.QlError
+pub fn YoYInflationCollar::startDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationCollar::type_(Self) -> YoYInflationCapFloorType
+pub fn YoYInflationCollar::yoyLeg(Self) -> Array[&@core.CashFlow]
+pub impl @observe.Observable for YoYInflationCollar
+pub impl @valuation.Instrument for YoYInflationCollar
+
+pub struct YoYInflationFloor {
+  base : YoYInflationCapFloor
+}
+pub fn YoYInflationFloor::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn YoYInflationFloor::capRates(Self) -> Array[Double]
+pub fn YoYInflationFloor::floorRates(Self) -> Array[Double]
+pub fn YoYInflationFloor::impliedVolatility(Self, Double, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn YoYInflationFloor::instrument(Self) -> YoYInflationCapFloor
+pub fn YoYInflationFloor::isExpired(Self) -> Bool raise @base.QlError
+pub fn YoYInflationFloor::lastYoYInflationCoupon(Self) -> &@xunyoyo/moonquant/ql/cashflows/inflation.YoYInflationCoupon?
+pub fn YoYInflationFloor::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationFloor::new(Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub fn YoYInflationFloor::optionlet(Self, Int32) -> YoYInflationCapFloor raise @base.QlError
+pub fn YoYInflationFloor::set_pricing_engine(Self, &YoYInflationCapFloorEngine) -> Unit raise @base.QlError
+pub fn YoYInflationFloor::setupArguments(Self, YoYInflationCapFloorArguments) -> Unit raise @base.QlError
+pub fn YoYInflationFloor::startDate(Self) -> @time.Date raise @base.QlError
+pub fn YoYInflationFloor::type_(Self) -> YoYInflationCapFloorType
+pub fn YoYInflationFloor::yoyLeg(Self) -> Array[&@core.CashFlow]
+pub impl @observe.Observable for YoYInflationFloor
+pub impl @valuation.Instrument for YoYInflationFloor
+
+// Type aliases
+
+// Traits
+pub(open) trait YoYInflationCapFloorEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[YoYInflationCapFloorArguments, @valuation.InstrumentResults]
+}

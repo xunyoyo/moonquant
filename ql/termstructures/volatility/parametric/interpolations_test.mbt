@@ -762,3 +762,860 @@ test "interpolations.cpp::testLagrangeInterpolationAtSupportPoint" {
 }
 
 ///|
+test "interpolations.cpp::testLagrangeInterpolationDerivative" {
+  let f = @interpolations.LagrangeInterpolation::new(
+    [-1.0, -0.3, 0.1, 0.3, 0.9],
+    [2.0, 3.0, 6.0, 3.0, -1.0],
+  )
+  let eps = @base.QL_EPSILON.sqrt()
+  let mut x = -1.0
+  while x <= 0.9 {
+    let actual = f.derivative(x, allow_extrapolation=true)
+    let expected = (
+        f.call(x + eps, allow_extrapolation=true) -
+        f.call(x - eps, allow_extrapolation=true)
+      ) /
+      (2.0 * eps)
+    assert_true(!actual.is_nan())
+    check_interpolation_close(actual, expected, 25.0 * eps)
+    x += 0.01
+  }
+}
+
+///|
+test "interpolations.cpp::testLagrangeInterpolationOnChebyshevPoints" {
+  let n = 50
+  let nodes = Array::makei(n + 1, i => {
+    @core_math.cos(
+      (2 * i + 1).to_double() * @base.M_PI / (2 * n + 2).to_double(),
+    )
+  })
+  let values = nodes.map(x => @core_math.exp(x) / @core_math.cos(x))
+  let f = @interpolations.LagrangeInterpolation::new(nodes, values)
+  let mut x = -1.0
+  while x <= 1.0 {
+    let cos_x = @core_math.cos(x)
+    let exp_x = @core_math.exp(x)
+    let actual = f.call(x, allow_extrapolation=true)
+    assert_true(!actual.is_nan())
+    check_interpolation_close(actual, exp_x / cos_x, 1.0e-13)
+    check_interpolation_close(
+      f.derivative(x, allow_extrapolation=true),
+      exp_x * (cos_x + @core_math.sin(x)) / @math.squared(cos_x),
+      1.0e-11,
+    )
+    x += 0.03
+  }
+}
+
+///|
+test "interpolations.cpp::testLeFlochKennedySabrExample" {
+  for
+    (strike, expected) in [
+      (1.0, 0.408702473958),
+      (1.5, 0.428489933046),
+      (0.5, 0.585701651161),
+    ] {
+    check_interpolation_close(
+      @parametric.sabr_floch_kennedy_volatility(
+        strike, 1.0, 2.0, 0.35, 0.25, 1.0, 0.25,
+      ),
+      expected,
+      1.0e-8,
+    )
+  }
+}
+
+///|
+fn interpolation_grid(
+  start : Double,
+  finish : Double,
+  count : Int32,
+) -> Array[Double] {
+  let step = (finish - start) / (count - 1).to_double()
+  Array::makei(count, i => {
+    if i == count - 1 {
+      finish
+    } else {
+      start + i.to_double() * step
+    }
+  })
+}
+
+///|
+test "interpolations.cpp::testMixedLinearCubicMatchDerivatives" {
+  let x = interpolation_grid(-2.0, 2.0, 6)
+  let y = x.map(t => -t * t)
+  let k = 2
+  let f = @interpolations.MixedLinearCubicInterpolation::new(
+    x,
+    y,
+    k,
+    SplitRanges,
+    Spline,
+    false,
+    FirstDerivative,
+    @base.null(),
+    SecondDerivative,
+    0.0,
+  )
+  let tolerance = 1.0e-12
+  let eps = tolerance / 10.0
+  check_interpolation_close(
+    f.derivative(x[k] - eps),
+    f.derivative(x[k] + eps),
+    tolerance,
+  )
+}
+
+///|
+test "interpolations.cpp::testMixedLinearCubicSwitchPoint" {
+  let n = 5
+  let x = interpolation_grid(-2.0, 2.0, n)
+  let y = x.map(t => -t * t)
+  let result = Ok(@interpolations.MixedLinearCubicNaturalSpline::new(x, y, n)) catch {
+    error => Err(error)
+  }
+  match result {
+    Err(error) => {
+      assert_true(error is @base.QlError::Requirement(_))
+      assert_true(error.message().contains("n is too large"))
+    }
+    Ok(_) => fail("expected the out-of-range switch index to be rejected")
+  }
+  let f = @interpolations.MixedLinearCubicNaturalSpline::new(x, y, n - 1)
+  for i in 0..<n {
+    check_interpolation_close(f.call(x[i]), y[i], 1.0e-12)
+  }
+}
+
+///|
+fn multi_spline_reference(args : Array[Double]) -> Double {
+  let s = args[0]
+  let t = args[1]
+  let u = args[2]
+  let v = args[3]
+  let w = args[4]
+  (s * @core_math.sinh(@core_math.ln(t)) +
+  @core_math.exp(@core_math.sin(u) * @core_math.sin(3.0 * v)) +
+  @core_math.sinh(@core_math.ln(v * w))).sqrt()
+}
+
+///|
+test "interpolations.cpp::testMultiSpline" {
+  let dimensions = [6, 5, 5, 6, 4]
+  let offsets = [1.005, 14.0, 33.005, 35.025, 19.025]
+  let grid = Array::makei(5, axis => {
+    let mut value = offsets[axis]
+    Array::makei(dimensions[axis], _ => {
+      let point = value
+      value += 0.15
+      point
+    })
+  })
+  let table = @interpolations.DataTable::new(grid)
+  for i in 0..<dimensions[0] {
+    for j in 0..<dimensions[1] {
+      for k in 0..<dimensions[2] {
+        for l in 0..<dimensions[3] {
+          for m in 0..<dimensions[4] {
+            let point = [
+              grid[0][i],
+              grid[1][j],
+              grid[2][k],
+              grid[3][l],
+              grid[4][m],
+            ]
+            table.set([i, j, k, l, m], multi_spline_reference(point))
+          }
+        }
+      }
+    }
+  }
+  let spline = @interpolations.MultiCubicSpline::new(grid, table)
+  for i in 1..<(dimensions[0] - 1) {
+    for j in 1..<(dimensions[1] - 1) {
+      for k in 1..<(dimensions[2] - 1) {
+        for l in 1..<(dimensions[3] - 1) {
+          for m in 1..<(dimensions[4] - 1) {
+            let point = [
+              grid[0][i],
+              grid[1][j],
+              grid[2][k],
+              grid[3][l],
+              grid[4][m],
+            ]
+            check_interpolation_close(
+              spline.call(point),
+              table.get([i, j, k, l, m]),
+              1.0e-16,
+            )
+          }
+        }
+      }
+    }
+  }
+
+  let sobol = @randomnumbers.SobolRsg::new(5, seed=42)
+  for _ in 0..<1023 {
+    let draw = sobol.nextSequence().value
+    let point = Array::makei(5, axis => {
+      let coordinates = grid[axis]
+      coordinates[0] +
+      draw[axis] * (coordinates[dimensions[axis] - 1] - coordinates[0])
+    })
+    check_interpolation_close(
+      spline.call(point),
+      multi_spline_reference(point),
+      1.7e-4,
+    )
+  }
+}
+
+///|
+test "interpolations.cpp::testNonRestrictiveHymanFilter" {
+  let x = interpolation_grid(-2.0, 2.0, 4)
+  let y = x.map(t => -t * t)
+  let null : Double = @base.null()
+  let cases : Array[(@interpolations.BoundaryCondition, Double, Double)] = [
+    (NotAKnot, null, null),
+    (FirstDerivative, 4.0, -4.0),
+    (SecondDerivative, -2.0, -2.0),
+  ]
+  for (condition, left, right) in cases {
+    let f = @interpolations.CubicInterpolation::new(
+      x,
+      y,
+      approximation=Spline,
+      monotonic=true,
+      left_condition=condition,
+      left_condition_value=left,
+      right_condition=condition,
+      right_condition_value=right,
+    )
+    check_interpolation_close(f.call(0.0), 0.0, 1.0e-15)
+  }
+}
+
+///|
+fn interpolation_gaussian(x : Array[Double]) -> Array[Double] {
+  x.map(value => @core_math.exp(-value * value))
+}
+
+///|
+fn assert_cubic_knots(
+  interpolation : @interpolations.Interpolation,
+  x : Array[Double],
+  y : Array[Double],
+) -> Unit raise {
+  for i in 0..<x.length() {
+    check_interpolation_close(interpolation.call(x[i]), y[i], 2.0e-15)
+  }
+}
+
+///|
+fn assert_not_a_knot(
+  interpolation : @interpolations.Interpolation,
+) -> Unit raise {
+  let coefficients = interpolation.c_coefficients()
+  check_interpolation_close(coefficients[0], coefficients[1], 1.0e-14)
+  let last = coefficients.length() - 1
+  check_interpolation_close(coefficients[last - 1], coefficients[last], 1.0e-14)
+}
+
+///|
+fn assert_cubic_symmetry(
+  interpolation : @interpolations.Interpolation,
+  x_min : Double,
+) -> Unit raise {
+  let mut x = x_min
+  while x < 0.0 {
+    check_interpolation_close(
+      interpolation.call(x),
+      interpolation.call(-x),
+      1.0e-15,
+    )
+    x += 0.1
+  }
+}
+
+///|
+test "interpolations.cpp::testSimmetricEndConditions" {
+  let x = interpolation_grid(-1.8, 1.8, 9)
+  let y = interpolation_gaussian(x)
+  let standard = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=NotAKnot,
+    left_condition_value=@base.null(),
+    right_condition=NotAKnot,
+    right_condition_value=@base.null(),
+  )
+  assert_cubic_knots(standard, x, y)
+  assert_not_a_knot(standard)
+  assert_cubic_symmetry(standard, x[0])
+  let monotonic = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    monotonic=true,
+    left_condition=NotAKnot,
+    left_condition_value=@base.null(),
+    right_condition=NotAKnot,
+    right_condition_value=@base.null(),
+  )
+  assert_cubic_knots(monotonic, x, y)
+  assert_cubic_symmetry(monotonic, x[0])
+}
+
+///|
+test "interpolations.cpp::testSplineErrorOnGaussianValues" {
+  let points = [5, 9, 17, 33]
+  let tabulated_errors = [3.5e-2, 2.0e-3, 4.0e-5, 1.8e-6]
+  let error_tolerances = [0.1e-2, 0.1e-3, 0.1e-5, 0.1e-6]
+  let tabulated_monotonic_errors = [1.7e-2, 2.0e-3, 4.0e-5, 1.8e-6]
+  let monotonic_tolerances = [0.1e-2, 0.1e-3, 0.1e-5, 0.1e-6]
+  let integral : &@integrals.Integrator = @integrals.SimpsonIntegral::new(
+    1.0e-12, 10000,
+  )
+  let scale_factor = 1.9
+  for i in 0..<points.length() {
+    let x = interpolation_grid(-1.7, 1.9, points[i])
+    let y = interpolation_gaussian(x)
+    let spline = @interpolations.CubicInterpolation::new(
+      x,
+      y,
+      approximation=Spline,
+      left_condition=NotAKnot,
+      left_condition_value=@base.null(),
+      right_condition=NotAKnot,
+      right_condition_value=@base.null(),
+    )
+    let error_norm = integral
+      .call(
+        fn(value) raise {
+          let difference = spline.call(value) - @core_math.exp(-value * value)
+          difference * difference
+        },
+        -1.7,
+        1.9,
+      )
+      .sqrt() /
+      scale_factor
+    check_interpolation_close(
+      error_norm,
+      tabulated_errors[i],
+      error_tolerances[i],
+    )
+
+    let monotonic_spline = @interpolations.CubicInterpolation::new(
+      x,
+      y,
+      approximation=Spline,
+      monotonic=true,
+      left_condition=NotAKnot,
+      left_condition_value=@base.null(),
+      right_condition=NotAKnot,
+      right_condition_value=@base.null(),
+    )
+    let monotonic_error_norm = integral
+      .call(
+        fn(value) raise {
+          let difference = monotonic_spline.call(value) -
+            @core_math.exp(-value * value)
+          difference * difference
+        },
+        -1.7,
+        1.9,
+      )
+      .sqrt() /
+      scale_factor
+    check_interpolation_close(
+      monotonic_error_norm,
+      tabulated_monotonic_errors[i],
+      monotonic_tolerances[i],
+    )
+  }
+}
+
+///|
+test "interpolations.cpp::testSplineOnGaussianValues" {
+  for start in [-1.9, -1.7] {
+    let x = interpolation_grid(start, start + 3.6, 5)
+    let y = interpolation_gaussian(x)
+    let spline = @interpolations.CubicInterpolation::new(
+      x,
+      y,
+      approximation=Spline,
+      left_condition=NotAKnot,
+      left_condition_value=@base.null(),
+      right_condition=NotAKnot,
+      right_condition_value=@base.null(),
+    )
+    assert_cubic_knots(spline, x, y)
+    assert_not_a_knot(spline)
+    assert_true(spline.call(-1.7) <= 0.0 || spline.call(1.7) <= 0.0)
+
+    let monotonic_spline = @interpolations.CubicInterpolation::new(
+      x,
+      y,
+      approximation=Spline,
+      monotonic=true,
+      left_condition=NotAKnot,
+      left_condition_value=@base.null(),
+      right_condition=NotAKnot,
+      right_condition_value=@base.null(),
+    )
+    assert_cubic_knots(monotonic_spline, x, y)
+    assert_true(monotonic_spline.call(-1.7) >= 0.0)
+    assert_true(monotonic_spline.call(1.7) >= 0.0)
+  }
+}
+
+///|
+test "interpolations.cpp::testSplineOnGenericValues" {
+  let x = [0.0, 1.0, 3.0, 4.0]
+  let y = [0.0, 0.0, 2.0, 2.0]
+  let second_derivatives = [0.0, 1.5, -1.5, 0.0]
+  let natural = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=SecondDerivative,
+    left_condition_value=second_derivatives[0],
+    right_condition=SecondDerivative,
+    right_condition_value=second_derivatives[3],
+  )
+  assert_cubic_knots(natural, x, y)
+  for i in 0..<x.length() {
+    check_interpolation_close(
+      natural.second_derivative(x[i]),
+      second_derivatives[i],
+      3.0e-16,
+    )
+  }
+  let natural_at_35 = natural.call(3.5)
+
+  let clamped = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=FirstDerivative,
+    left_condition_value=0.0,
+    right_condition=FirstDerivative,
+    right_condition_value=0.0,
+  )
+  assert_cubic_knots(clamped, x, y)
+  check_interpolation_close(clamped.derivative(x[0]), 0.0, 1.0e-14)
+  check_interpolation_close(clamped.derivative(x[3]), 0.0, 1.0e-14)
+  let clamped_at_35 = clamped.call(3.5)
+
+  let not_a_knot = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=NotAKnot,
+    left_condition_value=@base.null(),
+    right_condition=NotAKnot,
+    right_condition_value=@base.null(),
+  )
+  assert_cubic_knots(not_a_knot, x, y)
+  assert_not_a_knot(not_a_knot)
+  let not_a_knot_at_35 = not_a_knot.call(3.5)
+  assert_true(clamped_at_35 <= natural_at_35)
+  assert_true(natural_at_35 <= not_a_knot_at_35)
+}
+
+///|
+test "interpolations.cpp::testSplineOnRPN15AValues" {
+  let x = [7.99, 8.09, 8.19, 8.7, 9.2, 10.0, 12.0, 15.0, 20.0]
+  let y = [
+    0.0, 2.76429e-5, 4.37498e-5, 0.169183, 0.469428, 0.943740, 0.998636, 0.999919,
+    0.999994,
+  ]
+  let x_bad = 11.0
+
+  let natural = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=SecondDerivative,
+    left_condition_value=0.0,
+    right_condition=SecondDerivative,
+    right_condition_value=0.0,
+  )
+  assert_cubic_knots(natural, x, y)
+  check_interpolation_close(natural.second_derivative(x[0]), 0.0, 1.0e-13)
+  check_interpolation_close(natural.second_derivative(x[8]), 0.0, 1.0e-13)
+  assert_true(natural.call(x_bad) >= 1.0)
+
+  let clamped = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=FirstDerivative,
+    left_condition_value=0.0,
+    right_condition=FirstDerivative,
+    right_condition_value=0.0,
+  )
+  assert_cubic_knots(clamped, x, y)
+  check_interpolation_close(clamped.derivative(x[0]), 0.0, 1.0e-14)
+  check_interpolation_close(clamped.derivative(x[8]), 0.0, 1.0e-14)
+  assert_true(clamped.call(x_bad) >= 1.0)
+
+  let not_a_knot = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    left_condition=NotAKnot,
+    left_condition_value=@base.null(),
+    right_condition=NotAKnot,
+    right_condition_value=@base.null(),
+  )
+  assert_cubic_knots(not_a_knot, x, y)
+  assert_not_a_knot(not_a_knot)
+  assert_true(not_a_knot.call(x_bad) >= 1.0)
+
+  let monotonic_natural = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    monotonic=true,
+    left_condition=SecondDerivative,
+    left_condition_value=0.0,
+    right_condition=SecondDerivative,
+    right_condition_value=0.0,
+  )
+  assert_cubic_knots(monotonic_natural, x, y)
+  assert_true(monotonic_natural.call(x_bad) <= 1.0)
+
+  let monotonic_clamped = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    monotonic=true,
+    left_condition=FirstDerivative,
+    left_condition_value=0.0,
+    right_condition=FirstDerivative,
+    right_condition_value=0.0,
+  )
+  assert_cubic_knots(monotonic_clamped, x, y)
+  check_interpolation_close(monotonic_clamped.derivative(x[0]), 0.0, 1.0e-14)
+  check_interpolation_close(monotonic_clamped.derivative(x[8]), 0.0, 1.0e-14)
+  assert_true(monotonic_clamped.call(x_bad) <= 1.0)
+
+  let monotonic_not_a_knot = @interpolations.CubicInterpolation::new(
+    x,
+    y,
+    approximation=Spline,
+    monotonic=true,
+    left_condition=NotAKnot,
+    left_condition_value=@base.null(),
+    right_condition=NotAKnot,
+    right_condition_value=@base.null(),
+  )
+  assert_cubic_knots(monotonic_not_a_knot, x, y)
+  assert_true(monotonic_not_a_knot.call(x_bad) <= 1.0)
+}
+
+///|
+test "interpolations.cpp::testRichardsonExtrapolation" {
+  let extrap = @solvers1d.RichardsonExtrapolation::new(
+    fn(h) raise { @core_math.pow(1.0 + h, 1.0 / h) },
+    0.1,
+    order=1.0,
+  )
+  check_interpolation_close(
+    extrap.evaluate_known_order(t=2.0),
+    2.71285,
+    0.00002,
+  )
+  check_interpolation_close(extrap.evaluate_known_order(), 2.71285, 0.00002)
+  check_interpolation_close(
+    extrap.evaluate_unknown_order(4.0, 2.0),
+    2.721376,
+    0.00002,
+  )
+}
+
+///|
+fn richardson_test_function(
+  exponent : Double,
+  factor : Double,
+) -> (Double) -> Double raise {
+  fn(h) raise {
+    @base.M_PI +
+    factor * @core_math.pow(h, exponent) +
+    @core_math.pow(factor * h, exponent + 1.0)
+  }
+}
+
+///|
+test "interpolations.cpp::testUnknownRichardsonExtrapolation" {
+  let step_size = 0.01
+  for
+    (exponent, factor) in [
+      (1.0, 1.0),
+      (1.0, -1.0),
+      (2.0, 0.25),
+      (2.0, -1.0),
+      (3.0, 2.0),
+      (3.0, -0.5),
+      (4.0, 1.0),
+      (4.0, 0.5),
+    ] {
+    let extrap = @solvers1d.RichardsonExtrapolation::new(
+      richardson_test_function(exponent, factor),
+      step_size,
+    )
+    let calculated = extrap.evaluate_unknown_order(4.0, 2.0)
+    check_interpolation_close(
+      calculated,
+      @base.M_PI,
+      @core_math.pow(step_size, exponent + 1.0),
+    )
+  }
+
+  let high_order = @solvers1d.RichardsonExtrapolation::new(
+    richardson_test_function(14.0, 1.0),
+    0.5,
+  )
+  check_interpolation_close(
+    high_order.evaluate_unknown_order(4.0, 2.0),
+    @base.M_PI,
+    1.0e-12,
+  )
+
+  let unsupported_order = @solvers1d.RichardsonExtrapolation::new(
+    richardson_test_function(16.0, 1.0),
+    0.5,
+  )
+  let failed = Ok(unsupported_order.evaluate_unknown_order(4.0, 2.0)) catch {
+    error => Err(error)
+  }
+  assert_true(failed is Err(_))
+
+  let limit_cos = @solvers1d.RichardsonExtrapolation::new(
+    fn(h) raise { -@core_math.cos(h) },
+    0.01,
+  )
+  check_interpolation_close(
+    limit_cos.evaluate_unknown_order(4.0, 2.0),
+    -1.0,
+    1.0e-6,
+  )
+}
+
+///|
+test "interpolations.cpp::testSabrGuess" {
+  let cases = [
+    (0.058, 2016.0, 0.271, 1.0, 1.010, -0.345),
+    (0.153, 2016.0, 0.256, 1.0, 0.933, -0.321),
+    (0.230, 2016.0, 0.256, 1.0, 0.820, -0.346),
+    (0.479, 2016.0, 0.255, 1.0, 0.629, -0.370),
+    (0.729, 2016.0, 0.257, 1.0, 0.528, -0.403),
+    (1.227, 2016.0, 0.260, 1.0, 0.448, -0.429),
+    (1.726, 2016.0, 0.261, 1.0, 0.392, -0.440),
+    (2.244, 2016.0, 0.262, 1.0, 0.355, -0.445),
+    (2.742, 2016.0, 0.262, 1.0, 0.329, -0.445),
+    (3.241, 2016.0, 0.262, 1.0, 0.310, -0.447),
+    (4.239, 2016.0, 0.263, 1.0, 0.284, -0.452),
+  ]
+  for (expiry, forward, alpha, beta, nu, rho) in cases {
+    for volatility_type in [@volatility.ShiftedLognormal, @volatility.Normal] {
+      for shift in [0.0, 0.01, 0.1] {
+        let k_m = forward * 0.95
+        let k_0 = forward
+        let k_p = forward * 1.05
+        let vol_m = @parametric.shifted_sabr_volatility(
+          k_m,
+          forward,
+          expiry,
+          alpha,
+          beta,
+          nu,
+          rho,
+          shift,
+          volatility_type~,
+        )
+        let vol_0 = @parametric.shifted_sabr_volatility(
+          k_0,
+          forward,
+          expiry,
+          alpha,
+          beta,
+          nu,
+          rho,
+          shift,
+          volatility_type~,
+        )
+        let vol_p = @parametric.shifted_sabr_volatility(
+          k_p,
+          forward,
+          expiry,
+          alpha,
+          beta,
+          nu,
+          rho,
+          shift,
+          volatility_type~,
+        )
+        let guessed = @parametric.sabr_guess(
+          k_m, vol_m, k_0, vol_0, k_p, vol_p, forward, expiry, beta, shift, volatility_type,
+        )
+        assert_true((guessed[0] - alpha).abs() <= 0.0001)
+        assert_eq(guessed[1], beta)
+        assert_true((guessed[2] - nu).abs() <= 0.01)
+        assert_true((guessed[3] - rho).abs() <= 0.005)
+      }
+    }
+  }
+}
+
+///|
+test "interpolations.cpp::testSabrInterpolation" {
+  let strikes = [
+    0.03, 0.032, 0.034, 0.036, 0.038, 0.04, 0.042, 0.044, 0.046, 0.048, 0.05, 0.052,
+    0.054, 0.056, 0.058, 0.06, 0.062, 0.064, 0.066, 0.068, 0.07, 0.072, 0.074, 0.076,
+    0.078, 0.08, 0.082, 0.084, 0.086, 0.088, 0.09,
+  ]
+  let volatilities = [
+    1.16725837321531, 1.15226075991385, 1.13829711098834, 1.12524190877505, 1.11299079244474,
+    1.10145609357162, 1.09056348513411, 1.08024942745106, 1.07045919457758, 1.06114533019077,
+    1.05226642581503, 1.04378614411707, 1.03567243073732, 1.0278968727451, 1.02043417226345,
+    1.01326171139321, 1.00635919013311, 0.999708323124949, 0.993292584155381, 0.987096989695393,
+    0.98110791455717, 0.975312934134512, 0.969700688771689, 0.964260766651027, 0.958983602256592,
+    0.953860388001395, 0.948882997029509, 0.944043915545469, 0.939336183299237, 0.934753341079515,
+    0.930289384251337,
+  ]
+  let forward = 0.039
+  let expiry = 1.0
+  let initial_alpha = 0.3
+  let initial_beta = 0.6
+  let initial_nu = 0.02
+  let initial_rho = 0.01
+  for i in 0..<strikes.length() {
+    check_interpolation_close(
+      @parametric.sabr_volatility(
+        strikes[i],
+        forward,
+        expiry,
+        initial_alpha,
+        initial_beta,
+        initial_nu,
+        initial_rho,
+      ),
+      volatilities[i],
+      1.0e-12,
+    )
+  }
+
+  let alpha_guess = 0.2.sqrt()
+  let beta_guess = 0.5
+  let nu_guess = 0.4.sqrt()
+  let rho_guess = 0.0
+  let calibration_tolerance = 5.0e-8
+  let simplex : &@optimization.OptimizationMethod = @optimization.Simplex::new(
+    0.01,
+  )
+  let levenberg_marquardt : &@optimization.OptimizationMethod = @optimization.LevenbergMarquardt::new(
+    epsfcn=1.0e-8,
+    xtol=1.0e-8,
+    gtol=1.0e-8,
+  )
+  let methods = [simplex, levenberg_marquardt]
+  let end_criteria = @optimization.EndCriteria::new(
+    100000, 100, 1.0e-8, 1.0e-8, 1.0e-8,
+  )
+  for method in methods {
+    for vega_weighted in [true, false] {
+      for alpha_fixed in [true, false] {
+        for beta_fixed in [true, false] {
+          for nu_fixed in [true, false] {
+            for rho_fixed in [true, false] {
+              let fitted = @parametric.SABRInterpolation::new(
+                strikes,
+                volatilities,
+                expiry,
+                @ref.Ref(forward),
+                if alpha_fixed {
+                  initial_alpha
+                } else {
+                  alpha_guess
+                },
+                if beta_fixed {
+                  initial_beta
+                } else {
+                  beta_guess
+                },
+                if nu_fixed {
+                  initial_nu
+                } else {
+                  nu_guess
+                },
+                if rho_fixed {
+                  initial_rho
+                } else {
+                  rho_guess
+                },
+                alpha_fixed,
+                beta_fixed,
+                nu_fixed,
+                rho_fixed,
+                vega_weighted~,
+                end_criteria~,
+                optimization_method=method,
+                error_accept=1.0e-10,
+              )
+              fitted.update()
+              check_interpolation_close(
+                fitted.alpha(),
+                initial_alpha,
+                calibration_tolerance,
+              )
+              check_interpolation_close(
+                fitted.beta(),
+                initial_beta,
+                calibration_tolerance,
+              )
+              check_interpolation_close(
+                fitted.nu(),
+                initial_nu,
+                calibration_tolerance,
+              )
+              check_interpolation_close(
+                fitted.rho(),
+                initial_rho,
+                calibration_tolerance,
+              )
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+///|
+test "interpolations.cpp::testSabrSingleCases" {
+  let strikes = [0.01, 0.01125, 0.0125, 0.01375, 0.015]
+  let volatilities = [0.1667, 0.2020, 0.2785, 0.3279, 0.3727]
+  let fitted = @parametric.SABRInterpolation::new(
+    strikes,
+    volatilities,
+    0.3833,
+    @ref.Ref(0.011025),
+    @base.null(),
+    0.25,
+    @base.null(),
+    @base.null(),
+    false,
+    true,
+    false,
+    false,
+  )
+  fitted.update()
+  assert_true(fitted.max_error() <= 0.01)
+  assert_true(fitted.rms_error() <= 0.01)
+}

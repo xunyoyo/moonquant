@@ -8,6 +8,8 @@
 ///|
 /// Base class for analytically tractable models.
 pub(open) trait AffineModel: @observe.Observable {
+  // K0053: analyticcapfloorengine.cpp:43-44 dynamic_pointer_cast from AffineModel.
+  fn as_term_structure_consistent_model(Self) -> &TermStructureConsistentModel? = _
   fn discount(Self, Double) -> Double raise
   fn discount_bond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise
   fn discount_bond_option(Self, @valuation.OptionType, Double, Double, Double) -> Double raise
@@ -19,6 +21,11 @@ pub(open) trait AffineModel: @observe.Observable {
     Double,
     Double,
   ) -> Double raise = _
+}
+
+///|
+impl AffineModel with fn as_term_structure_consistent_model(_) {
+  None
 }
 
 ///|

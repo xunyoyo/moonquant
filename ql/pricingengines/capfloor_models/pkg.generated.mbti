@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/capfloor_models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/capfloor",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticCapFloorEngine {
+  // private fields
+}
+pub fn AnalyticCapFloorEngine::calculate(Self) -> Unit raise
+pub fn AnalyticCapFloorEngine::model(Self) -> @observe.Handle[&@models.AffineModel]
+pub fn AnalyticCapFloorEngine::new(&@models.AffineModel, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @capfloor.CapFloorEngine for AnalyticCapFloorEngine
+pub impl @observe.Observable for AnalyticCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticCapFloorEngine
+
+pub struct DiscretizedCapFloor {
+  // private fields
+}
+pub fn DiscretizedCapFloor::mandatoryTimes(Self) -> Array[Double]
+pub fn DiscretizedCapFloor::new(@capfloor.CapFloorArguments, @time.Date, @time.DayCounter) -> Self raise @base.QlError
+pub impl @lattice.DiscretizedAsset for DiscretizedCapFloor
+
+pub struct HullWhiteCapFloorPricer {
+  // private fields
+}
+pub fn HullWhiteCapFloorPricer::new(@capfloor.CapFloorArguments, @onefactormodels.HullWhite, Double) -> Self raise @base.QlError
+pub fn HullWhiteCapFloorPricer::operator(Self, @montecarlo.Path) -> Double raise
+
+pub struct MCHullWhiteCapFloorEngine[Statistics] {
+  // private fields
+}
+pub fn[Statistics : @statistics.ConvergenceStatisticsBase] MCHullWhiteCapFloorEngine::calculate(Self[Statistics]) -> Unit raise
+pub fn[Statistics : @statistics.ConvergenceStatisticsBase] MCHullWhiteCapFloorEngine::calculate_simulation(Self[Statistics], Double, Int32, Int32) -> Unit raise
+pub fn[Statistics] MCHullWhiteCapFloorEngine::error_estimate(Self[Statistics]) -> Double raise
+pub fn MCHullWhiteCapFloorEngine::new(@onefactormodels.HullWhite, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @base.QlError
+pub fn[Statistics] MCHullWhiteCapFloorEngine::pathGenerator(Self[Statistics]) -> @montecarlo.McPathSource[@montecarlo.Path] raise
+pub fn[Statistics] MCHullWhiteCapFloorEngine::pathPricer(Self[Statistics]) -> HullWhiteCapFloorPricer raise @base.QlError
+pub fn[Statistics] MCHullWhiteCapFloorEngine::sample_accumulator(Self[Statistics]) -> Statistics raise
+pub fn[Statistics] MCHullWhiteCapFloorEngine::timeGrid(Self[Statistics]) -> @lattice.TimeGrid raise @base.QlError
+pub fn[Statistics] MCHullWhiteCapFloorEngine::value(Self[Statistics], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[Statistics] MCHullWhiteCapFloorEngine::value_with_samples(Self[Statistics], Int32) -> Double raise
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MCHullWhiteCapFloorEngine::with_policy(@onefactormodels.HullWhite, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.SingleVariate[Rng, Generator], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @capfloor.CapFloorEngine for MCHullWhiteCapFloorEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCHullWhiteCapFloorEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCHullWhiteCapFloorEngine[Statistics]
+
+pub struct MakeMCHullWhiteCapFloorEngine[Rng, Generator, Statistics] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, Statistics] MakeMCHullWhiteCapFloorEngine::build(Self[Rng, Generator, Statistics]) -> MCHullWhiteCapFloorEngine[Statistics] raise @base.QlError
+pub fn MakeMCHullWhiteCapFloorEngine::new(@onefactormodels.HullWhite) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withAbsoluteTolerance(Self[Rng, Generator, Statistics], Double) -> Self[Rng, Generator, Statistics] raise @base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withAntitheticVariate(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withBrownianBridge(Self[Rng, Generator, Statistics], enabled? : Bool) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withMaxSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @base.QlError
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withSeed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
+pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::with_policy(@onefactormodels.HullWhite, @montecarlo.SingleVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+
+// Type aliases
+
+// Traits

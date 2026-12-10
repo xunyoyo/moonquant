@@ -256,6 +256,13 @@ pub impl @shortrate.OneFactorAffineModel for ExtendedCoxIngersollRoss with fn b(
 }
 
 ///|
+pub impl @models.AffineModel for ExtendedCoxIngersollRoss with fn as_term_structure_consistent_model(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @models.AffineModel for ExtendedCoxIngersollRoss with fn discount(
   self,
   time,

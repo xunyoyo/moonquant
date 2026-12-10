@@ -1746,3 +1746,654 @@ test "overnightindexedcoupon.cpp::testInterestCalculatedAccrualDateFixingHoliday
     }
   })
 }
+
+///|
+test "overnightindexedcoupon.cpp::testPastCouponRate" {
+  with_overnight_coupon_vars(vars => {
+    let coupon = vars.make_coupon(
+      @time.Date::new(2021, 10, 18),
+      @time.Date::new(2021, 11, 18),
+    )
+    let expected_rate = 0.000987136104
+    let expected_amount = 10000.0 * expected_rate * 31.0 / 360.0
+    @testkit.assert_golden(
+      @core.Coupon::rate(coupon),
+      expected_rate,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(
+      @core.CashFlow::amount(coupon),
+      expected_amount,
+      atol=1.0e-8,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPastSpreadedCouponRate" {
+  with_overnight_coupon_vars(vars => {
+    let start = @time.Date::new(2021, 10, 18)
+    let end = @time.Date::new(2021, 11, 18)
+    let compounded = @coupons_swaps.OvernightIndexedCoupon::new(
+      end,
+      10000.0,
+      start,
+      end,
+      vars.sofr,
+      spread=0.0001,
+      compound_spread_daily=true,
+      rounding_precision=None,
+    )
+    let uncompounded = @coupons_swaps.OvernightIndexedCoupon::new(
+      end,
+      10000.0,
+      start,
+      end,
+      vars.sofr,
+      spread=0.0001,
+      compound_spread_daily=false,
+      rounding_precision=None,
+    )
+    let expected_rate = 0.0010871445057780704
+    let expected_amount = 10000.0 * expected_rate * 31.0 / 360.0
+    @testkit.assert_golden(
+      @core.Coupon::rate(compounded),
+      expected_rate,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(
+      @core.CashFlow::amount(compounded),
+      expected_amount,
+      atol=1.0e-8,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(
+      @core.Coupon::rate(uncompounded),
+      0.0010871361040194164,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testRateWhenTodayIsHoliday" {
+  with_overnight_coupon_vars(vars => {
+    @observe.Settings::set(evaluation_date=Some(@time.Date::new(2021, 11, 20)))
+    vars.link_flat_curve(0.0010)
+    let coupon = vars.make_coupon(
+      @time.Date::new(2021, 11, 10),
+      @time.Date::new(2021, 12, 10),
+    )
+    let expected_rate = 0.000930035180
+    let expected_amount = 10000.0 * expected_rate * 30.0 / 360.0
+    @testkit.assert_golden(
+      @core.Coupon::rate(coupon),
+      expected_rate,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(
+      @core.CashFlow::amount(coupon),
+      expected_amount,
+      atol=1.0e-8,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPastCouponRateWithLookback" {
+  with_overnight_coupon_vars(vars => {
+    let coupon = vars.make_coupon(
+      @time.Date::new(2019, 7, 1),
+      @time.Date::new(2019, 7, 15),
+      lookback_days=5,
+    )
+    @testkit.assert_golden(
+      @core.Coupon::rate(coupon),
+      0.024781644454,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPastCouponRateWithLookbackAndObservationShift" {
+  with_overnight_coupon_vars(vars => {
+    let coupon = vars.make_coupon(
+      @time.Date::new(2019, 7, 1),
+      @time.Date::new(2019, 7, 31),
+      lookback_days=5,
+      apply_observation_shift=true,
+    )
+    @testkit.assert_golden(
+      @core.Coupon::rate(coupon),
+      0.024603611707,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPastCouponRateWithLockout" {
+  with_overnight_coupon_vars(vars => {
+    let coupon = vars.make_coupon(
+      @time.Date::new(2019, 7, 1),
+      @time.Date::new(2019, 7, 31),
+      lockout_days=3,
+    )
+    let fixing_dates = coupon.fixingDates()
+    let count = fixing_dates.length()
+    let lockout_date = @time.Date::new(2019, 7, 25)
+    assert_eq(fixing_dates[count - 4], lockout_date)
+    assert_eq(fixing_dates[count - 3], lockout_date)
+    assert_eq(fixing_dates[count - 2], lockout_date)
+    assert_eq(fixing_dates[count - 1], lockout_date)
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPastCouponRateWithLookbackObservationShiftAndLockout" {
+  with_overnight_coupon_vars(vars => {
+    let coupon = vars.make_coupon(
+      @time.Date::new(2019, 7, 1),
+      @time.Date::new(2019, 7, 31),
+      lookback_days=5,
+      lockout_days=3,
+      apply_observation_shift=true,
+    )
+    @testkit.assert_golden(
+      @core.Coupon::rate(coupon),
+      0.024693783702,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testPartiallyAccruedAmountOfFutureCouponWithLookout" {
+  with_overnight_coupon_vars(today=@time.Date::new(2019, 3, 12), vars => {
+    vars.link_flat_curve(0.0250)
+    let start = @time.Date::new(2019, 7, 1)
+    let end = @time.Date::new(2019, 7, 15)
+    let coupon = vars.make_coupon(start, end, lockout_days=2)
+    let lockout_fixing = @curvebase.Index::fixing(
+      vars.sofr,
+      @time.Date::new(2019, 7, 10),
+    )
+    let curve = vars.forecast_curve.get()
+    let expected_rate = (
+        curve.discount(start) /
+        curve.discount(@time.Date::new(2019, 7, 11)) *
+        (1.0 + 1.0 / 360.0 * lockout_fixing) *
+        (1.0 + 2.0 / 360.0 * lockout_fixing) -
+        1.0
+      ) *
+      360.0 /
+      13.0
+    let accrual_date = @time.Date::new(2019, 7, 14)
+    let expected_amount = @core.Coupon::nominal(coupon) *
+      @core.Coupon::accrued_period(coupon, accrual_date) *
+      expected_rate
+    @testkit.assert_golden(
+      @core.Coupon::accrued_amount(coupon, accrual_date),
+      expected_amount,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testTelescopicFormulaWhenLookbackWithObservationShiftAndNoIndexFixingDelay" {
+  with_overnight_coupon_vars(today=@time.Date::new(2019, 3, 12), vars => {
+    vars.link_flat_curve(0.0250)
+    let start = @time.Date::new(2019, 7, 1)
+    let end = @time.Date::new(2019, 7, 15)
+    let coupon = vars.make_coupon(
+      start,
+      end,
+      lookback_days=3,
+      apply_observation_shift=true,
+    )
+    let actual_rate = @core.Coupon::rate(coupon)
+    let telescopic_coupon = vars.make_coupon(
+      start,
+      end,
+      lookback_days=3,
+      apply_observation_shift=true,
+      telescopic_value_dates=true,
+    )
+    @testkit.assert_golden(
+      actual_rate,
+      @core.Coupon::rate(telescopic_coupon),
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+
+    let curve = vars.forecast_curve.get()
+    let expected_telescopic_rate = (
+        curve.discount(@time.Date::new(2019, 6, 26)) /
+        curve.discount(@time.Date::new(2019, 7, 10)) -
+        1.0
+      ) *
+      360.0 /
+      14.0
+    @testkit.assert_golden(
+      actual_rate,
+      expected_telescopic_rate,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+
+    let fixing_dates = coupon.fixingDates()
+    let dts = coupon.dt()
+    let index = @coupons_swaps.FloatingRateCoupon::index(coupon)
+    let mut factor = 1.0
+    for i, fixing_date in fixing_dates {
+      factor *= 1.0 + dts[i] * @curvebase.Index::fixing(index, fixing_date)
+    }
+    let expected_iterative_rate = (factor - 1.0) /
+      @core.Coupon::accrual_period(coupon)
+    @testkit.assert_golden(
+      actual_rate,
+      expected_iterative_rate,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightIndexedCouponPaymentBeforeAccrualEnd" {
+  @observe.with_saved_settings(() => {
+    let start = @time.Date::new(2025, 9, 18)
+    @observe.Settings::set(evaluation_date=Some(start))
+    let curve = @yield.FlatForward::with_rate(
+      start,
+      0.05,
+      @daycounters.Actual365Fixed::new().to_day_counter(),
+    )
+    let handle : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+        @observe.Observable::node(curve)
+      },
+    )
+    handle.link_to(Some(curve))
+    let estr = @ibor.Estr::new(forwarding=handle).as_overnight_index()
+    let calendar = @time.Calendar::new(
+      implementation=Some(@calendars.WeekendsOnly::new()),
+    )
+    let end = calendar.advance_period(start, @time.Period::new(6, @time.Months))
+    let payment = calendar.advance_period(
+      end,
+      @time.Period::new(-1, @time.Days),
+    )
+    assert_overnight_coupon_error(
+      () => {
+        @coupons_swaps.OvernightIndexedCoupon::new(
+          payment,
+          1.0,
+          start,
+          end,
+          estr,
+          rounding_precision=None,
+        )
+      },
+      message="Payment date cannot be earlier than accrual end date",
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testRateComputationStartDateFixingHoliday" {
+  with_overnight_coupon_vars(today=@time.Date::new(2025, 4, 16), vars => {
+    vars.link_flat_curve(0.04)
+    let coupon = vars.make_coupon(
+      @time.Date::new(2025, 4, 21),
+      @time.Date::new(2026, 4, 21),
+      lookback_days=0,
+      telescopic_value_dates=true,
+      payment_date=@time.Date::new(2026, 4, 23),
+      nominal=10000000.0,
+      rate_computation_start_date=@time.Date::new(2025, 4, 18),
+      rate_computation_end_date=@time.Date::new(2026, 4, 20),
+    )
+    let calendar = @curvebase.Index::fixing_calendar(vars.sofr)
+    assert_true(calendar.is_holiday(coupon.rateComputationStartDate()))
+    let start = @core.Coupon::accrual_start_date(coupon)
+    @testkit.assert_golden(
+      @core.Coupon::accrued_amount(coupon, vars.today),
+      0.0,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(
+      @core.Coupon::accrued_amount(coupon, start),
+      0.0,
+      atol=1.0e-12,
+      rtol=0.0,
+    )
+    let april_17 = @curvebase.Index::fixing(
+      vars.sofr,
+      @time.Date::new(2025, 4, 17),
+    )
+    let april_21 = @curvebase.Index::fixing(
+      vars.sofr,
+      @time.Date::new(2025, 4, 21),
+    )
+    let accrued = (
+        (1.0 + april_17 * 3.0 / 360.0) * (1.0 + april_21 / 360.0) - 1.0
+      ) /
+      4.0 *
+      @core.Coupon::nominal(coupon)
+    @testkit.assert_golden(
+      @core.Coupon::accrued_amount(coupon, start.add_days(1)),
+      accrued,
+      atol=1.0e-8,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegWeekendStub" {
+  with_overnight_coupon_vars(today=@time.Date::new(2025, 4, 16), vars => {
+    vars.link_flat_curve(0.04)
+    let friday = @time.Date::new(2026, 3, 27)
+    let saturday = @time.Date::new(2026, 3, 28)
+    let monday = @time.Date::new(2026, 3, 30)
+    let schedule = @schedules.Schedule::from_dates([friday, saturday, monday])
+    let notional = 10000000.0
+    let leg = @coupons_swaps.OvernightLeg::new(schedule, vars.sofr)
+      .withNotional(notional)
+      .build()
+    assert_eq(leg.length(), 2)
+    let one_day_interest = @curvebase.Index::fixing(vars.sofr, friday) /
+      360.0 *
+      notional
+    let cases = [
+      (friday, 0.0),
+      (saturday, one_day_interest),
+      (@time.Date::new(2026, 3, 29), one_day_interest),
+      (monday, 2.0 * one_day_interest),
+      (@time.Date::new(2026, 3, 31), 0.0),
+    ]
+    for entry in cases {
+      let (date, expected) = entry
+      @testkit.assert_golden(
+        @core.CashFlows::accruedAmount(
+          leg,
+          include_settlement_date_flows=Some(true),
+          settlement_date=date,
+        ),
+        expected,
+        atol=1.0e-8,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+fn with_overnight_leg_vars(
+  run : (OvernightCouponTestVars, @coupons_swaps.OvernightLeg) -> Unit raise,
+) -> Unit raise {
+  with_overnight_coupon_vars(today=@time.Date::new(2025, 6, 1), vars => {
+    let day_counter = @daycounters.Actual360::new().to_day_counter()
+    let calendar = @time.Calendar::new(
+      implementation=Some(
+        @calendars.UnitedStates::new(market=@calendars.GovernmentBond),
+      ),
+    )
+    let schedule = @schedules.Schedule::new(
+      @time.Date::new(2025, 7, 1),
+      @time.Date::new(2026, 7, 1),
+      @time.Period::new(3, @time.Months),
+      calendar,
+      @time.ModifiedFollowing,
+      @time.ModifiedFollowing,
+      @time.Forward,
+      false,
+    )
+    // The upstream CommonVarsONLeg fixture supplies its own SOFR history.
+    @curvebase.Index::clear_fixings(vars.sofr)
+    overnight_coupon_add_fixings(vars.sofr, [
+      (2025, 6, 2, 0.0435),
+      (2025, 6, 3, 0.0432),
+      (2025, 6, 4, 0.0428),
+      (2025, 6, 5, 0.0429),
+      (2025, 6, 6, 0.0429),
+      (2025, 6, 9, 0.0429),
+      (2025, 6, 10, 0.0428),
+      (2025, 6, 11, 0.0428),
+      (2025, 6, 12, 0.0428),
+      (2025, 6, 13, 0.0428),
+      (2025, 6, 16, 0.0432),
+      (2025, 6, 17, 0.0431),
+      (2025, 6, 18, 0.0428),
+      (2025, 6, 20, 0.0429),
+      (2025, 6, 23, 0.0429),
+      (2025, 6, 24, 0.0430),
+      (2025, 6, 25, 0.0436),
+      (2025, 6, 26, 0.0440),
+      (2025, 6, 27, 0.0439),
+      (2025, 6, 30, 0.0445),
+      (2025, 7, 1, 0.0444),
+      (2025, 7, 2, 0.0440),
+      (2025, 7, 3, 0.0435),
+      (2025, 7, 7, 0.0433),
+      (2025, 7, 8, 0.0434),
+      (2025, 7, 9, 0.0432),
+      (2025, 7, 10, 0.0431),
+      (2025, 7, 11, 0.0431),
+      (2025, 7, 14, 0.0433),
+      (2025, 7, 15, 0.0437),
+      (2025, 7, 16, 0.0434),
+      (2025, 7, 17, 0.0434),
+      (2025, 7, 18, 0.0430),
+      (2025, 7, 21, 0.0428),
+      (2025, 7, 22, 0.0428),
+      (2025, 7, 23, 0.0428),
+      (2025, 7, 24, 0.0430),
+      (2025, 7, 25, 0.0436),
+      (2025, 7, 28, 0.0436),
+      (2025, 7, 29, 0.0436),
+      (2025, 7, 30, 0.0432),
+      (2025, 7, 31, 0.0439),
+      (2025, 8, 1, 0.0434),
+    ])
+    let leg = @coupons_swaps.OvernightLeg::new(schedule, vars.sofr)
+      .withNotional(1000000.0)
+      .withPaymentDayCounter(day_counter)
+    run(vars, leg)
+  })
+}
+
+///|
+fn OvernightCouponTestVars::link_leg_forecast_curve(
+  self : OvernightCouponTestVars,
+) -> Unit raise @base.QlError {
+  let calendar = @time.Calendar::new(
+    implementation=Some(@calendars.UnitedStates::new(market=@calendars.SOFR)),
+  )
+  let cubic = @interpolations.Cubic::new()
+  let interpolator = @interpolations.InterpolationFactory::with_update_flag((
+    times,
+    rates,
+    update,
+  ) => cubic.interpolate(times, rates, update~))
+  let curve : &@yield.YieldTermStructure = @yield.ZeroCurve::new(
+    [
+      self.today,
+      @time.Date::new(2025, 7, 30),
+      @time.Date::new(2025, 8, 29),
+      @time.Date::new(2025, 9, 30),
+      @time.Date::new(2025, 12, 30),
+      @time.Date::new(2026, 3, 30),
+      @time.Date::new(2026, 6, 30),
+    ],
+    [0.0434, 0.0436, 0.0431, 0.0413, 0.0390, 0.0370, 0.0348],
+    @daycounters.Actual360::new().to_day_counter(),
+    calendar~,
+    interpolator~,
+  )
+  @curvebase.TermStructure::enable_extrapolation(curve)
+  self.forecast_curve.link_to(Some(curve))
+}
+
+///|
+fn require_overnight_leg_coupon(
+  cashflow : &@core.CashFlow,
+) -> @coupons_swaps.OvernightIndexedCoupon raise {
+  match @coupons_swaps.as_overnight_indexed_coupon(cashflow) {
+    Some(coupon) => coupon
+    None => fail("Expected an OvernightIndexedCoupon in the leg")
+  }
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegBasicFunctionality" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let leg = builder.build()
+    assert_eq(leg.length(), 4)
+    for cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      assert_eq(@core.Coupon::nominal(coupon), 1000000.0)
+      assert_true(coupon.averagingMethod() == @core.Compound)
+      assert_eq(coupon.lockoutDays(), 0)
+      assert_false(coupon.applyObservationShift())
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegWithLookback" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let lookback_days = 5
+    let leg = builder.withLookbackDays(lookback_days).build()
+    for cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      let fixing_days = @coupons_swaps.FloatingRateCoupon::fixingDays(coupon)
+      let index = @coupons_swaps.FloatingRateCoupon::index(coupon)
+      assert_true(
+        fixing_days == lookback_days ||
+        fixing_days == @indexes.InterestRateIndex::fixing_days(index),
+      )
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegWithLockout" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let lockout_days = 3
+    let leg = builder.withLockoutDays(lockout_days).build()
+    for cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      assert_eq(coupon.lockoutDays(), lockout_days)
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegWithObservationShift" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let leg = builder.withObservationShift().build()
+    for cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      assert_true(coupon.applyObservationShift())
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegWithGearingsAndSpreads" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_leg_forecast_curve()
+    let gearings = [1.0, 1.25, 2.0, 0.5]
+    let spreads = [0.0001, 0.0001, 0.0002, 0.0002]
+    let leg = builder.withGearings(gearings).withSpreads(spreads).build()
+    assert_eq(leg.length(), 4)
+    for i, cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      @testkit.assert_close_percent(
+        @coupons_swaps.FloatingRateCoupon::gearing(coupon),
+        gearings[i],
+        1.0e-12,
+      )
+      @testkit.assert_close_percent(
+        @coupons_swaps.FloatingRateCoupon::spread(coupon),
+        spreads[i],
+        1.0e-12,
+      )
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegNPV" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_leg_forecast_curve()
+    let leg = builder.withLockoutDays(3).withTelescopicValueDates().build()
+    let calendar = @time.Calendar::new(
+      implementation=Some(@time.NullCalendar::new()),
+    )
+    let discount_curve = @yield.FlatForward::with_settlement_days_rate(
+      0,
+      calendar,
+      0.0015,
+      @daycounters.Actual360::new().to_day_counter(),
+    )
+    let mut npv = 0.0
+    for cashflow in leg {
+      let amount = @core.CashFlow::amount(cashflow)
+      let payment = @observe.Event::date(cashflow)
+      npv += amount * discount_curve.discount(payment)
+    }
+    @testkit.assert_golden(npv, 34883.949669756257, atol=1.0e-8, rtol=0.0)
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegSimpleAveraging" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let leg = builder.withAveragingMethod(@core.Simple).build()
+    for cashflow in leg {
+      let coupon = require_overnight_leg_coupon(cashflow)
+      assert_true(coupon.averagingMethod() == @core.Simple)
+    }
+  })
+}
+
+///|
+test "overnightindexedcoupon.cpp::testOvernightLegErrorConditions" {
+  with_overnight_leg_vars((vars, builder) => {
+    vars.link_flat_curve(0.0010)
+    let builder = builder.withAveragingMethod(@core.Simple)
+    let message = "Cannot price an overnight coupon with simple averaging with lookback or lockout."
+    assert_overnight_coupon_error(
+      () => builder.withLookbackDays(5).build(),
+      message~,
+    )
+    assert_overnight_coupon_error(
+      () => builder.withLookbackDays(@base.null()).withLockoutDays(3).build(),
+      message~,
+    )
+    assert_overnight_coupon_error(
+      () => builder.withLockoutDays(0).withObservationShift().build(),
+      message~,
+    )
+  })
+}

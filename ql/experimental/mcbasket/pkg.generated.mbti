@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/mcbasket"
+
+import {
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
+pub(open) trait PathPayoff {
+  fn name(Self) -> String
+  fn description(Self) -> String
+  fn value(Self, @linear_algebra.Matrix, Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray, @linear_algebra.QlArray, Array[@linear_algebra.QlArray]) -> Unit raise
+  fn basis_system_dimension(Self) -> Int32
+  fn accept(Self, @observe.Visitor[&PathPayoff]) -> Unit raise = _
+}

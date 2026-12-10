@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/swaption_models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct JamshidianSwaptionEngine {
+  // private fields
+}
+pub fn JamshidianSwaptionEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn JamshidianSwaptionEngine::new(&@shortrate.OneFactorAffineModel, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @observe.Observable for JamshidianSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for JamshidianSwaptionEngine
+
+// Type aliases
+
+// Traits

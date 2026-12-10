@@ -1,0 +1,1155 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/cashflows/coupons_swaps"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn as_cms_coupon(&@core.CashFlow) -> CmsCouponBase?
+
+pub fn as_cms_spread_coupon(&@core.CashFlow) -> CmsSpreadCoupon?
+
+pub fn as_floating_rate_coupon(&@core.CashFlow) -> &FloatingRateCoupon?
+
+pub fn as_ibor_coupon(&@core.CashFlow) -> IborCouponBase?
+
+pub fn as_multiple_resets_coupon(&@core.CashFlow) -> MultipleResetsCouponBase?
+
+pub fn as_overnight_indexed_coupon(&@core.CashFlow) -> OvernightIndexedCoupon?
+
+pub fn as_range_accrual_coupon(&@core.CashFlow) -> RangeAccrualFloatersCoupon?
+
+pub fn as_stub_ibor_coupon(&@core.CashFlow) -> StubIborCoupon?
+
+pub fn createAtParCoupons() -> Unit
+
+pub fn createIndexedCoupons() -> Unit
+
+pub fn publish_floating_rate_coupon(&FloatingRateCoupon) -> Unit
+
+pub fn setCouponPricer(Array[&@core.CashFlow], &FloatingRateCouponPricer) -> Unit raise @base.QlError
+
+pub fn setCouponPricers(Array[&@core.CashFlow], ArrayView[&FloatingRateCouponPricer]) -> Unit raise @base.QlError
+
+pub fn setCouponPricersFirstMatching(Array[&@core.CashFlow], &FloatingRateCouponPricer, &FloatingRateCouponPricer, third? : &FloatingRateCouponPricer, fourth? : &FloatingRateCouponPricer) -> Unit
+
+pub fn usingAtParCoupons() -> Bool
+
+// Errors
+
+// Types and methods
+pub struct ArithmeticAveragedOvernightIndexedCouponPricer {
+  base : OvernightIndexedCouponPricerBase
+  mean_reversion : Double
+  volatility : Double
+  by_approx : Bool
+}
+pub fn ArithmeticAveragedOvernightIndexedCouponPricer::new(mean_reversion? : Double, volatility? : Double, by_approx? : Bool, caplet_volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], effective_volatility_input? : Bool) -> Self raise @base.QlError
+pub impl FloatingRateCouponPricer for ArithmeticAveragedOvernightIndexedCouponPricer
+pub impl OvernightIndexedCouponPricer for ArithmeticAveragedOvernightIndexedCouponPricer
+pub impl @observe.Observable for ArithmeticAveragedOvernightIndexedCouponPricer
+
+pub struct AveragingMultipleResetsPricer {
+  base : MultipleResetsPricerBase
+}
+pub fn AveragingMultipleResetsPricer::new() -> Self
+pub impl FloatingRateCouponPricer for AveragingMultipleResetsPricer
+pub impl MultipleResetsPricer for AveragingMultipleResetsPricer
+pub impl @observe.Observable for AveragingMultipleResetsPricer
+
+pub struct BlackIborCouponPricer {
+  base : IborCouponPricerBase
+  timing_adjustment : TimingAdjustment
+  correlation : @observe.Handle[&@quotes.Quote]
+  mut discount : Double
+}
+pub fn BlackIborCouponPricer::adjustedFixing(Self, fixing? : Double) -> Double raise @base.QlError
+pub fn BlackIborCouponPricer::new(volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], timing_adjustment? : TimingAdjustment, correlation? : @observe.Handle[&@quotes.Quote], use_indexed_coupon? : Bool) -> Self raise @base.QlError
+pub fn BlackIborCouponPricer::optionletRate(Self, @valuation.OptionType, Double) -> Double raise @base.QlError
+pub impl FloatingRateCouponPricer for BlackIborCouponPricer
+pub impl IborCouponPricer for BlackIborCouponPricer
+pub impl @observe.Observable for BlackIborCouponPricer
+
+#alias(CappedFlooredCmsCoupon)
+#alias(CappedFlooredCmsSpreadCoupon)
+#alias(CappedFlooredIborCoupon)
+pub struct CappedFlooredCouponBase {
+  underlying_coupon : &FloatingRateCoupon
+  floating : FloatingRateCouponBase
+  cap_ : Double
+  floor_ : Double
+}
+pub fn CappedFlooredCouponBase::new(&FloatingRateCoupon, cap? : Double, floor? : Double) -> Self raise @base.QlError
+pub impl @core.CashFlow for CappedFlooredCouponBase
+pub impl @core.Coupon for CappedFlooredCouponBase
+pub impl CappedFlooredCoupon for CappedFlooredCouponBase
+pub impl FloatingRateCoupon for CappedFlooredCouponBase
+pub impl @observe.Event for CappedFlooredCouponBase
+pub impl @observe.LazyObjectBehavior for CappedFlooredCouponBase
+pub impl @observe.Observable for CappedFlooredCouponBase
+
+pub struct CappedFlooredOvernightIndexedCoupon {
+  floating : FloatingRateCouponBase
+  underlying : OvernightIndexedCoupon
+  cap_ : Double
+  floor_ : Double
+  naked_option : Bool
+  daily_cap_floor : Bool
+  mut rate_ : Double
+  mut effective_caplet_volatility : Double
+  mut effective_floorlet_volatility : Double
+}
+pub fn CappedFlooredOvernightIndexedCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CappedFlooredOvernightIndexedCoupon::alwaysForwardNotifications(Self) -> Unit
+pub fn CappedFlooredOvernightIndexedCoupon::averagingMethod(Self) -> @core.RateAveraging
+pub fn CappedFlooredOvernightIndexedCoupon::cap(Self) -> Double
+pub fn CappedFlooredOvernightIndexedCoupon::compoundSpreadDaily(Self) -> Bool
+pub fn CappedFlooredOvernightIndexedCoupon::dailyCapFloor(Self) -> Bool
+pub fn CappedFlooredOvernightIndexedCoupon::effectiveCap(Self) -> Double raise @base.QlError
+pub fn CappedFlooredOvernightIndexedCoupon::effectiveCapletVolatility(Self) -> Double raise @base.QlError
+pub fn CappedFlooredOvernightIndexedCoupon::effectiveFloor(Self) -> Double raise @base.QlError
+pub fn CappedFlooredOvernightIndexedCoupon::effectiveFloorletVolatility(Self) -> Double raise @base.QlError
+pub fn CappedFlooredOvernightIndexedCoupon::floor(Self) -> Double
+pub fn CappedFlooredOvernightIndexedCoupon::isCapped(Self) -> Bool
+pub fn CappedFlooredOvernightIndexedCoupon::isFloored(Self) -> Bool
+pub fn CappedFlooredOvernightIndexedCoupon::nakedOption(Self) -> Bool
+pub fn CappedFlooredOvernightIndexedCoupon::new(OvernightIndexedCoupon, cap? : Double, floor? : Double, naked_option? : Bool, daily_cap_floor? : Bool) -> Self raise @base.QlError
+pub fn CappedFlooredOvernightIndexedCoupon::underlying(Self) -> OvernightIndexedCoupon
+pub impl @core.CashFlow for CappedFlooredOvernightIndexedCoupon
+pub impl @core.Coupon for CappedFlooredOvernightIndexedCoupon
+pub impl FloatingRateCoupon for CappedFlooredOvernightIndexedCoupon
+pub impl @observe.Event for CappedFlooredOvernightIndexedCoupon
+pub impl @observe.LazyObjectBehavior for CappedFlooredOvernightIndexedCoupon
+pub impl @observe.Observable for CappedFlooredOvernightIndexedCoupon
+
+pub struct CmsCouponBase {
+  floating : FloatingRateCouponBase
+  swap_index : &SwapIndex
+}
+pub fn CmsCouponBase::new(@time.Date, Double, @time.Date, @time.Date, Int32, &SwapIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, is_in_arrears? : Bool, ex_coupon_date? : @time.Date, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl @core.CashFlow for CmsCouponBase
+pub impl @core.Coupon for CmsCouponBase
+pub impl CmsCoupon for CmsCouponBase
+pub impl FloatingRateCoupon for CmsCouponBase
+pub impl @observe.Event for CmsCouponBase
+pub impl @observe.LazyObjectBehavior for CmsCouponBase
+pub impl @observe.Observable for CmsCouponBase
+
+pub struct CmsLeg {
+  schedule : @schedules.Schedule
+  swap_index : &SwapIndex
+  mut notionals : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut fixing_days : Array[Int32]
+  mut fixing_convention : @time.BusinessDayConvention
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut caps : Array[Double]
+  mut floors : Array[Double]
+  mut in_arrears : Bool
+  mut zero_payments : Bool
+  mut ex_coupon_period : @time.Period
+  mut ex_coupon_calendar : @time.Calendar
+  mut ex_coupon_adjustment : @time.BusinessDayConvention
+  mut ex_coupon_end_of_month : Bool
+}
+pub fn CmsLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn CmsLeg::in_arrears(Self, flag? : Bool) -> Self
+pub fn CmsLeg::new(@schedules.Schedule, &SwapIndex) -> Self
+pub fn CmsLeg::with_caps(Self, Array[Double]) -> Self
+pub fn CmsLeg::with_ex_coupon_period(Self, @time.Period, @time.Calendar, @time.BusinessDayConvention, end_of_month? : Bool) -> Self
+pub fn CmsLeg::with_fixing_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn CmsLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn CmsLeg::with_floors(Self, Array[Double]) -> Self
+pub fn CmsLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn CmsLeg::with_notional(Self, Double) -> Self
+pub fn CmsLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn CmsLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn CmsLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn CmsLeg::with_spreads(Self, Array[Double]) -> Self
+pub fn CmsLeg::with_zero_payments(Self, flag? : Bool) -> Self
+
+pub struct CmsSpreadCoupon {
+  // private fields
+}
+pub fn CmsSpreadCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CmsSpreadCoupon::new(@time.Date, Double, @time.Date, @time.Date, Int32, SwapSpreadIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, is_in_arrears? : Bool, ex_coupon_date? : @time.Date, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub fn CmsSpreadCoupon::swap_spread_index(Self) -> SwapSpreadIndex
+pub impl @core.CashFlow for CmsSpreadCoupon
+pub impl @core.Coupon for CmsSpreadCoupon
+pub impl FloatingRateCoupon for CmsSpreadCoupon
+pub impl @observe.Event for CmsSpreadCoupon
+pub impl @observe.LazyObjectBehavior for CmsSpreadCoupon
+pub impl @observe.Observable for CmsSpreadCoupon
+
+pub struct CmsSpreadCouponPricerBase {
+  node : @observe.Node
+  mut correlation : @observe.Handle[&@quotes.Quote]
+}
+pub fn CmsSpreadCouponPricerBase::new(correlation? : @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl @observe.Observable for CmsSpreadCouponPricerBase
+
+pub struct CmsSpreadLeg {
+  // private fields
+}
+pub fn CmsSpreadLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn CmsSpreadLeg::in_arrears(Self, value? : Bool) -> Self
+pub fn CmsSpreadLeg::new(@schedules.Schedule, SwapSpreadIndex) -> Self
+pub fn CmsSpreadLeg::with_cap(Self, Double) -> Self
+pub fn CmsSpreadLeg::with_caps(Self, Array[Double]) -> Self
+pub fn CmsSpreadLeg::with_fixing_day(Self, Int32) -> Self
+pub fn CmsSpreadLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn CmsSpreadLeg::with_floor(Self, Double) -> Self
+pub fn CmsSpreadLeg::with_floors(Self, Array[Double]) -> Self
+pub fn CmsSpreadLeg::with_gearing(Self, Double) -> Self
+pub fn CmsSpreadLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn CmsSpreadLeg::with_notional(Self, Double) -> Self
+pub fn CmsSpreadLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn CmsSpreadLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn CmsSpreadLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn CmsSpreadLeg::with_spread(Self, Double) -> Self
+pub fn CmsSpreadLeg::with_spreads(Self, Array[Double]) -> Self
+pub fn CmsSpreadLeg::with_zero_payments(Self, value? : Bool) -> Self
+
+pub struct CompoundingMultipleResetsPricer {
+  base : MultipleResetsPricerBase
+}
+pub fn CompoundingMultipleResetsPricer::new() -> Self
+pub impl FloatingRateCouponPricer for CompoundingMultipleResetsPricer
+pub impl MultipleResetsPricer for CompoundingMultipleResetsPricer
+pub impl @observe.Observable for CompoundingMultipleResetsPricer
+
+pub struct CompoundingOvernightIndexedCouponPricer {
+  base : OvernightIndexedCouponPricerBase
+  mut swaplet_rate : Double
+  mut effective_spread : Double
+  mut effective_index_fixing : Double
+}
+pub fn CompoundingOvernightIndexedCouponPricer::new(volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], effective_volatility_input? : Bool) -> Self raise @base.QlError
+pub impl FloatingRateCouponPricer for CompoundingOvernightIndexedCouponPricer
+pub impl OvernightIndexedCouponPricer for CompoundingOvernightIndexedCouponPricer
+pub impl @observe.Observable for CompoundingOvernightIndexedCouponPricer
+
+pub struct DigitalCmsLeg {
+  schedule : @schedules.Schedule
+  index : &SwapIndex
+  mut notionals : Array[Double]
+  mut fixing_days : Array[Int32]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut call_strikes : Array[Double]
+  mut call_payoffs : Array[Double]
+  mut put_strikes : Array[Double]
+  mut put_payoffs : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut in_arrears : Bool
+  mut call_position : @valuation.Position
+  mut put_position : @valuation.Position
+  mut call_atm : Bool
+  mut put_atm : Bool
+  mut naked_option : Bool
+  mut replication : @core.DigitalReplication
+}
+pub fn DigitalCmsLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn DigitalCmsLeg::in_arrears(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::new(@schedules.Schedule, &SwapIndex) -> Self
+pub fn DigitalCmsLeg::with_call_atm(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::with_call_payoff(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_call_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_call_strike(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_call_strikes(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_fixing_day(Self, Int32) -> Self
+pub fn DigitalCmsLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn DigitalCmsLeg::with_gearing(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_long_call_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::with_long_put_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::with_naked_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::with_notional(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn DigitalCmsLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn DigitalCmsLeg::with_put_atm(Self, flag? : Bool) -> Self
+pub fn DigitalCmsLeg::with_put_payoff(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_put_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_put_strike(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_put_strikes(Self, Array[Double]) -> Self
+pub fn DigitalCmsLeg::with_replication(Self, @core.DigitalReplication) -> Self
+pub fn DigitalCmsLeg::with_spread(Self, Double) -> Self
+pub fn DigitalCmsLeg::with_spreads(Self, Array[Double]) -> Self
+
+pub struct DigitalCmsSpreadLeg {
+  schedule : @schedules.Schedule
+  index : SwapSpreadIndex
+  mut notionals : Array[Double]
+  mut fixing_days : Array[Int32]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut call_strikes : Array[Double]
+  mut call_payoffs : Array[Double]
+  mut put_strikes : Array[Double]
+  mut put_payoffs : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut in_arrears : Bool
+  mut call_position : @valuation.Position
+  mut put_position : @valuation.Position
+  mut call_atm : Bool
+  mut put_atm : Bool
+  mut naked_option : Bool
+  mut replication : @core.DigitalReplication
+}
+pub fn DigitalCmsSpreadLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn DigitalCmsSpreadLeg::in_arrears(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::new(@schedules.Schedule, SwapSpreadIndex) -> Self
+pub fn DigitalCmsSpreadLeg::with_call_atm(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::with_call_payoff(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_call_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_call_strike(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_call_strikes(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_fixing_day(Self, Int32) -> Self
+pub fn DigitalCmsSpreadLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn DigitalCmsSpreadLeg::with_gearing(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_long_call_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::with_long_put_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::with_naked_option(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::with_notional(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn DigitalCmsSpreadLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn DigitalCmsSpreadLeg::with_put_atm(Self, flag? : Bool) -> Self
+pub fn DigitalCmsSpreadLeg::with_put_payoff(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_put_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_put_strike(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_put_strikes(Self, Array[Double]) -> Self
+pub fn DigitalCmsSpreadLeg::with_replication(Self, @core.DigitalReplication) -> Self
+pub fn DigitalCmsSpreadLeg::with_spread(Self, Double) -> Self
+pub fn DigitalCmsSpreadLeg::with_spreads(Self, Array[Double]) -> Self
+
+#alias(DigitalCmsCoupon)
+#alias(DigitalCmsSpreadCoupon)
+#alias(DigitalIborCoupon)
+pub struct DigitalCouponBase {
+  underlying_coupon : &FloatingRateCoupon
+  floating : FloatingRateCouponBase
+  call_strike : Double
+  put_strike : Double
+  call_position : Double
+  put_position : Double
+  is_call_atm_included : Bool
+  is_put_atm_included : Bool
+  call_digital_payoff : Double
+  put_digital_payoff : Double
+  call_left_epsilon : Double
+  call_right_epsilon : Double
+  put_left_epsilon : Double
+  put_right_epsilon : Double
+  has_call_strike : Bool
+  has_put_strike : Bool
+  is_call_cash_or_nothing : Bool
+  is_put_cash_or_nothing : Bool
+  replication_type : @core.ReplicationType
+  naked_option : Bool
+}
+pub fn DigitalCouponBase::new(&FloatingRateCoupon, call_strike? : Double, call_position? : @valuation.Position, is_call_atm_included? : Bool, call_digital_payoff? : Double, put_strike? : Double, put_position? : @valuation.Position, is_put_atm_included? : Bool, put_digital_payoff? : Double, replication? : @core.DigitalReplication, naked_option? : Bool) -> Self raise @base.QlError
+pub impl @core.CashFlow for DigitalCouponBase
+pub impl @core.Coupon for DigitalCouponBase
+pub impl DigitalCoupon for DigitalCouponBase
+pub impl FloatingRateCoupon for DigitalCouponBase
+pub impl @observe.Event for DigitalCouponBase
+pub impl @observe.LazyObjectBehavior for DigitalCouponBase
+pub impl @observe.Observable for DigitalCouponBase
+
+pub struct DigitalIborLeg {
+  schedule : @schedules.Schedule
+  index : @indexes.IborIndex
+  mut notionals : Array[Double]
+  mut fixing_days : Array[Int32]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut call_strikes : Array[Double]
+  mut call_payoffs : Array[Double]
+  mut put_strikes : Array[Double]
+  mut put_payoffs : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut fixing_convention : @time.BusinessDayConvention
+  mut payment_lag : Int32
+  mut payment_calendar : @time.Calendar
+  mut in_arrears : Bool
+  mut call_position : @valuation.Position
+  mut put_position : @valuation.Position
+  mut call_atm : Bool
+  mut put_atm : Bool
+  mut naked_option : Bool
+  mut replication : @core.DigitalReplication
+}
+pub fn DigitalIborLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn DigitalIborLeg::in_arrears(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::new(@schedules.Schedule, @indexes.IborIndex) -> Self
+pub fn DigitalIborLeg::with_call_atm(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::with_call_payoff(Self, Double) -> Self
+pub fn DigitalIborLeg::with_call_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_call_strike(Self, Double) -> Self
+pub fn DigitalIborLeg::with_call_strikes(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_fixing_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn DigitalIborLeg::with_fixing_day(Self, Int32) -> Self
+pub fn DigitalIborLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn DigitalIborLeg::with_gearing(Self, Double) -> Self
+pub fn DigitalIborLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_long_call_option(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::with_long_put_option(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::with_naked_option(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::with_notional(Self, Double) -> Self
+pub fn DigitalIborLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn DigitalIborLeg::with_payment_calendar(Self, @time.Calendar) -> Self
+pub fn DigitalIborLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn DigitalIborLeg::with_payment_lag(Self, Int32) -> Self
+pub fn DigitalIborLeg::with_put_atm(Self, flag? : Bool) -> Self
+pub fn DigitalIborLeg::with_put_payoff(Self, Double) -> Self
+pub fn DigitalIborLeg::with_put_payoffs(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_put_strike(Self, Double) -> Self
+pub fn DigitalIborLeg::with_put_strikes(Self, Array[Double]) -> Self
+pub fn DigitalIborLeg::with_replication(Self, @core.DigitalReplication) -> Self
+pub fn DigitalIborLeg::with_spread(Self, Double) -> Self
+pub fn DigitalIborLeg::with_spreads(Self, Array[Double]) -> Self
+
+pub struct FloatingRateCouponBase {
+  coupon : @core.CouponBase
+  index : &@indexes.InterestRateIndex
+  day_counter : @time.DayCounter
+  fixing_days : Int32
+  gearing : Double
+  spread : Double
+  is_in_arrears : Bool
+  fixing_convention : @time.BusinessDayConvention
+  mut pricer : &FloatingRateCouponPricer?
+  mut rate : Double
+}
+pub fn FloatingRateCouponBase::new(@time.Date, Double, @time.Date, @time.Date, Int32, &@indexes.InterestRateIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, is_in_arrears? : Bool, ex_coupon_date? : @time.Date, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl @core.CashFlow for FloatingRateCouponBase
+pub impl @core.Coupon for FloatingRateCouponBase
+pub impl FloatingRateCoupon for FloatingRateCouponBase
+pub impl @observe.Event for FloatingRateCouponBase
+pub impl @observe.LazyObjectBehavior for FloatingRateCouponBase
+pub impl @observe.Observable for FloatingRateCouponBase
+
+pub struct IborCouponBase {
+  floating : FloatingRateCouponBase
+  ibor_index : @indexes.IborIndex
+  fixing_date : @time.Date
+  mut cached_data_initialized : Bool
+  mut fixing_value_date : @time.Date
+  mut fixing_end_date : @time.Date
+  mut fixing_maturity_date : @time.Date
+  mut spanning_time : Double
+  mut spanning_time_index_maturity : Double
+  // private fields
+}
+pub fn IborCouponBase::new(@time.Date, Double, @time.Date, @time.Date, Int32, @indexes.IborIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, is_in_arrears? : Bool, ex_coupon_date? : @time.Date, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl @core.CashFlow for IborCouponBase
+pub impl @core.Coupon for IborCouponBase
+pub impl FloatingRateCoupon for IborCouponBase
+pub impl IborCoupon for IborCouponBase
+pub impl @observe.Event for IborCouponBase
+pub impl @observe.LazyObjectBehavior for IborCouponBase
+pub impl @observe.Observable for IborCouponBase
+
+pub struct IborCouponPricerBase {
+  mut caplet_volatility : @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+  use_indexed_coupon : Bool
+  mut coupon : &FloatingRateCoupon?
+  mut index : &@indexes.InterestRateIndex?
+  mut fixing_date : @time.Date
+  mut gearing : Double
+  mut spread : Double
+  mut accrual_period : Double
+  mut fixing_value_date : @time.Date
+  mut fixing_end_date : @time.Date
+  mut fixing_maturity_date : @time.Date
+  mut spanning_time : Double
+  mut spanning_time_index_maturity : Double
+  node : @observe.Node
+}
+pub fn IborCouponPricerBase::new(@observe.Handle[&@optionlet.OptionletVolatilityStructure], use_indexed_coupon? : Bool) -> Self raise @base.QlError
+pub impl @observe.Observable for IborCouponPricerBase
+
+pub struct IborLeg {
+  schedule : @schedules.Schedule
+  index : @indexes.IborIndex
+  mut notionals : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut payment_lag : Int32
+  mut payment_calendar : @time.Calendar
+  mut fixing_days : Array[Int32]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut caps : Array[Double]
+  mut floors : Array[Double]
+  mut in_arrears : Bool
+  mut zero_payments : Bool
+  mut fixing_convention : @time.BusinessDayConvention
+  mut ex_coupon_period : @time.Period
+  mut ex_coupon_calendar : @time.Calendar
+  mut ex_coupon_adjustment : @time.BusinessDayConvention
+  mut ex_coupon_end_of_month : Bool
+  mut use_indexed_coupons : Bool?
+  // private fields
+}
+pub fn IborLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn IborLeg::in_arrears(Self, flag? : Bool) -> Self
+pub fn IborLeg::new(@schedules.Schedule, @indexes.IborIndex) -> Self
+pub fn IborLeg::with_at_par_coupons(Self, at_par? : Bool) -> Self
+pub fn IborLeg::with_cap(Self, Double) -> Self
+pub fn IborLeg::with_caps(Self, Array[Double]) -> Self
+pub fn IborLeg::with_ex_coupon_period(Self, @time.Period, @time.Calendar, @time.BusinessDayConvention, end_of_month? : Bool) -> Self
+pub fn IborLeg::with_fixing_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn IborLeg::with_fixing_days(Self, Int32) -> Self
+pub fn IborLeg::with_fixing_days_array(Self, Array[Int32]) -> Self
+pub fn IborLeg::with_floor(Self, Double) -> Self
+pub fn IborLeg::with_floors(Self, Array[Double]) -> Self
+pub fn IborLeg::with_gearing(Self, Double) -> Self
+pub fn IborLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn IborLeg::with_indexed_coupons(Self, indexed? : Bool) -> Self
+pub fn IborLeg::with_notional(Self, Double) -> Self
+pub fn IborLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn IborLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn IborLeg::with_payment_calendar(Self, @time.Calendar) -> Self
+pub fn IborLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn IborLeg::with_payment_lag(Self, Int32) -> Self
+pub fn IborLeg::with_spread(Self, Double) -> Self
+pub fn IborLeg::with_spreads(Self, Array[Double]) -> Self
+pub fn IborLeg::with_stub_index_selection(Self, StubIndexSelection) -> Self
+pub fn IborLeg::with_zero_payments(Self, flag? : Bool) -> Self
+
+pub struct MakeOIS {
+  // private fields
+}
+pub fn MakeOIS::build(Self) -> OvernightIndexedSwap raise
+pub fn MakeOIS::new(@time.Period, @indexes.OvernightIndex, fixed_rate? : Double, forward_start? : @time.Period) -> Self
+pub fn MakeOIS::receive_fixed(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_averaging_method(Self, @core.RateAveraging) -> Self
+pub fn MakeOIS::with_calendar(Self, @time.Calendar) -> Self
+pub fn MakeOIS::with_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_discounting_term_structure(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn MakeOIS::with_effective_date(Self, @time.Date) -> Self
+pub fn MakeOIS::with_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_fixed_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeOIS::with_fixed_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_fixed_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeOIS::with_fixed_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_fixed_leg_payment_frequency(Self, @time.Frequency) -> Self
+pub fn MakeOIS::with_fixed_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeOIS::with_fixed_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_fixed_rate(Self, Double) -> Self
+pub fn MakeOIS::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeOIS::with_lockout_days(Self, Int32) -> Self
+pub fn MakeOIS::with_lookback_days(Self, Int32) -> Self
+pub fn MakeOIS::with_maturity_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_nominal(Self, Double) -> Self
+pub fn MakeOIS::with_observation_shift(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_overnight_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeOIS::with_overnight_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_overnight_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeOIS::with_overnight_leg_payment_frequency(Self, @time.Frequency) -> Self
+pub fn MakeOIS::with_overnight_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeOIS::with_overnight_leg_spread(Self, Double) -> Self
+pub fn MakeOIS::with_overnight_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_payment_calendar(Self, @time.Calendar) -> Self
+pub fn MakeOIS::with_payment_frequency(Self, @time.Frequency) -> Self
+pub fn MakeOIS::with_payment_lag(Self, Int32) -> Self
+pub fn MakeOIS::with_pricing_engine(Self, &@swapbase.SwapEngine) -> Self
+pub fn MakeOIS::with_rounding_precision(Self, Int32?) -> Self
+pub fn MakeOIS::with_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeOIS::with_settlement_calendar(Self, @time.Calendar) -> Self
+pub fn MakeOIS::with_settlement_days(Self, Int32) -> Self
+pub fn MakeOIS::with_telescopic_value_dates(Self, Bool) -> Self
+pub fn MakeOIS::with_termination_date(Self, @time.Date) -> Self
+pub fn MakeOIS::with_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeOIS::with_type(Self, @swapbase.SwapType) -> Self
+
+pub struct MakeVanillaSwap {
+  // private fields
+}
+pub fn MakeVanillaSwap::build(Self) -> VanillaSwap raise
+pub fn MakeVanillaSwap::new(@time.Period, @indexes.IborIndex, fixed_rate? : Double, forward_start? : @time.Period) -> Self
+pub fn MakeVanillaSwap::receive_fixed(Self, flag? : Bool) -> Self
+pub fn MakeVanillaSwap::with_at_par_coupons(Self, at_par? : Bool) -> Self
+pub fn MakeVanillaSwap::with_discounting_term_structure(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn MakeVanillaSwap::with_effective_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_first_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_tenor(Self, @time.Period) -> Self
+pub fn MakeVanillaSwap::with_fixed_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeVanillaSwap::with_fixed_rate(Self, Double) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_first_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_spread(Self, Double) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_tenor(Self, @time.Period) -> Self
+pub fn MakeVanillaSwap::with_floating_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeVanillaSwap::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeVanillaSwap::with_indexed_coupons(Self, indexed? : Bool?) -> Self
+pub fn MakeVanillaSwap::with_maturity_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeVanillaSwap::with_nominal(Self, Double) -> Self
+pub fn MakeVanillaSwap::with_payment_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeVanillaSwap::with_pricing_engine(Self, &@swapbase.SwapEngine?) -> Self
+pub fn MakeVanillaSwap::with_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeVanillaSwap::with_settlement_calendar(Self, @time.Calendar) -> Self
+pub fn MakeVanillaSwap::with_settlement_days(Self, Int32) -> Self
+pub fn MakeVanillaSwap::with_termination_date(Self, @time.Date) -> Self
+pub fn MakeVanillaSwap::with_type(Self, @swapbase.SwapType) -> Self
+
+pub struct MultipleResetsCouponBase {
+  floating : FloatingRateCouponBase
+  fixing_dates_ : Array[@time.Date]
+  value_dates_ : Array[@time.Date]
+  dt_ : Array[Double]
+  rate_spread_ : Double
+}
+pub fn MultipleResetsCouponBase::new(@time.Date, Double, @schedules.Schedule, Int32, @indexes.IborIndex, gearing? : Double, coupon_spread? : Double, rate_spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, ex_coupon_date? : @time.Date) -> Self raise @base.QlError
+pub impl @core.CashFlow for MultipleResetsCouponBase
+pub impl @core.Coupon for MultipleResetsCouponBase
+pub impl FloatingRateCoupon for MultipleResetsCouponBase
+pub impl MultipleResetsCoupon for MultipleResetsCouponBase
+pub impl @observe.Event for MultipleResetsCouponBase
+pub impl @observe.LazyObjectBehavior for MultipleResetsCouponBase
+pub impl @observe.Observable for MultipleResetsCouponBase
+
+pub struct MultipleResetsLeg {
+  schedule : @schedules.Schedule
+  index : @indexes.IborIndex
+  resets_per_coupon : Int32
+  mut notionals : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut payment_calendar : @time.Calendar
+  mut payment_lag : Int32
+  mut fixing_days : Array[Int32]
+  mut gearings : Array[Double]
+  mut coupon_spreads : Array[Double]
+  mut rate_spreads : Array[Double]
+  mut averaging_method : @core.RateAveraging
+  mut ex_coupon_period : @time.Period
+  mut ex_coupon_calendar : @time.Calendar
+  mut ex_coupon_adjustment : @time.BusinessDayConvention
+  mut ex_coupon_end_of_month : Bool
+}
+pub fn MultipleResetsLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn MultipleResetsLeg::new(@schedules.Schedule, @indexes.IborIndex, Int32) -> Self raise @base.QlError
+pub fn MultipleResetsLeg::with_averaging_method(Self, @core.RateAveraging) -> Self
+pub fn MultipleResetsLeg::with_coupon_spread(Self, Double) -> Self
+pub fn MultipleResetsLeg::with_coupon_spreads(Self, Array[Double]) -> Self
+pub fn MultipleResetsLeg::with_ex_coupon_period(Self, @time.Period, @time.Calendar, @time.BusinessDayConvention, end_of_month? : Bool) -> Self
+pub fn MultipleResetsLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn MultipleResetsLeg::with_gearing(Self, Double) -> Self
+pub fn MultipleResetsLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn MultipleResetsLeg::with_notional(Self, Double) -> Self
+pub fn MultipleResetsLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn MultipleResetsLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn MultipleResetsLeg::with_payment_calendar(Self, @time.Calendar) -> Self
+pub fn MultipleResetsLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn MultipleResetsLeg::with_payment_lag(Self, Int32) -> Self
+pub fn MultipleResetsLeg::with_rate_spread(Self, Double) -> Self
+pub fn MultipleResetsLeg::with_rate_spreads(Self, Array[Double]) -> Self
+
+pub struct MultipleResetsPricerBase {
+  mut coupon : MultipleResetsCouponBase?
+  mut sub_period_fixings : Array[Double]
+  mut discount : Double
+  node : @observe.Node
+}
+pub fn MultipleResetsPricerBase::initialize(Self, &FloatingRateCoupon) -> Unit raise @base.QlError
+pub fn MultipleResetsPricerBase::new() -> Self
+pub impl @observe.Observable for MultipleResetsPricerBase
+
+pub struct OvernightIndexedCoupon {
+  floating : FloatingRateCouponBase
+  index : @indexes.OvernightIndex
+  value_dates : Array[@time.Date]
+  interest_dates : Array[@time.Date]
+  fixing_dates : Array[@time.Date]
+  fixing_dt : Array[Double]
+  averaging_method : @core.RateAveraging
+  lockout_days : Int32
+  observation_shift : Bool
+  compound_spread_daily : Bool
+  rate_computation_start_date : @time.Date
+  rate_computation_end_date : @time.Date
+  rounding_precision : Int32?
+}
+pub fn OvernightIndexedCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OvernightIndexedCoupon::applyObservationShift(Self) -> Bool
+pub fn OvernightIndexedCoupon::averagingMethod(Self) -> @core.RateAveraging
+pub fn OvernightIndexedCoupon::canApplyTelescopicFormula(Self) -> Bool
+pub fn OvernightIndexedCoupon::compoundSpreadDaily(Self) -> Bool
+pub fn OvernightIndexedCoupon::compoundingSpreadDaily(Self) -> Bool
+pub fn OvernightIndexedCoupon::dt(Self) -> Array[Double]
+pub fn OvernightIndexedCoupon::effectiveIndexFixing(Self) -> Double raise @base.QlError
+pub fn OvernightIndexedCoupon::effectiveSpread(Self) -> Double raise @base.QlError
+pub fn OvernightIndexedCoupon::fixingDates(Self) -> Array[@time.Date]
+pub fn OvernightIndexedCoupon::indexFixings(Self) -> Array[Double] raise @base.QlError
+pub fn OvernightIndexedCoupon::interestDates(Self) -> Array[@time.Date]
+pub fn OvernightIndexedCoupon::lockoutDays(Self) -> Int32
+pub fn OvernightIndexedCoupon::new(@time.Date, Double, @time.Date, @time.Date, @indexes.OvernightIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, telescopic_value_dates? : Bool, averaging_method? : @core.RateAveraging, lookback_days? : Int32, lockout_days? : Int32, apply_observation_shift? : Bool, compound_spread_daily? : Bool, rate_computation_start_date? : @time.Date, rate_computation_end_date? : @time.Date, ex_coupon_date? : @time.Date, rounding_precision~ : Int32?) -> Self raise @base.QlError
+pub fn OvernightIndexedCoupon::rateComputationEndDate(Self) -> @time.Date
+pub fn OvernightIndexedCoupon::rateComputationStartDate(Self) -> @time.Date
+pub fn OvernightIndexedCoupon::valueDates(Self) -> Array[@time.Date]
+pub impl @core.CashFlow for OvernightIndexedCoupon
+pub impl @core.Coupon for OvernightIndexedCoupon
+pub impl FloatingRateCoupon for OvernightIndexedCoupon
+pub impl @observe.Event for OvernightIndexedCoupon
+pub impl @observe.LazyObjectBehavior for OvernightIndexedCoupon
+pub impl @observe.Observable for OvernightIndexedCoupon
+
+pub struct OvernightIndexedCouponPricerBase {
+  node : @observe.Node
+  mut coupon : OvernightIndexedCoupon?
+  mut effective_volatility_input : Bool
+  mut caplet_volatility : @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+  effective_caplet_volatility : Double
+  effective_floorlet_volatility : Double
+}
+pub fn OvernightIndexedCouponPricerBase::new(volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], effective_volatility_input? : Bool) -> Self raise @base.QlError
+pub impl @observe.Observable for OvernightIndexedCouponPricerBase
+
+pub struct OvernightIndexedSwap {
+  // private fields
+}
+pub fn OvernightIndexedSwap::apply_observation_shift(Self) -> Bool
+pub fn OvernightIndexedSwap::averaging_method(Self) -> @core.RateAveraging
+pub fn OvernightIndexedSwap::lockout_days(Self) -> Int32
+pub fn OvernightIndexedSwap::lookback_days(Self) -> Int32
+pub fn OvernightIndexedSwap::new(@swapbase.SwapType, Double, @schedules.Schedule, Double, @time.DayCounter, @indexes.OvernightIndex, overnight_schedule? : @schedules.Schedule, spread? : Double, payment_lag? : Int32, payment_adjustment? : @time.BusinessDayConvention, payment_calendar? : @time.Calendar, telescopic_value_dates? : Bool, averaging_method? : @core.RateAveraging, lookback_days? : Int32, lockout_days? : Int32, observation_shift? : Bool, rounding_precision? : Int32) -> Self raise @base.QlError
+pub fn OvernightIndexedSwap::overnight_index(Self) -> @indexes.OvernightIndex
+pub fn OvernightIndexedSwap::overnight_leg(Self) -> Array[&@core.CashFlow]
+pub fn OvernightIndexedSwap::overnight_leg_bps(Self) -> Double raise
+pub fn OvernightIndexedSwap::overnight_leg_npv(Self) -> Double raise
+pub fn OvernightIndexedSwap::overnight_nominals(Self) -> Array[Double]
+pub fn OvernightIndexedSwap::overnight_schedule(Self) -> @schedules.Schedule
+pub fn OvernightIndexedSwap::payment_calendar(Self) -> @time.Calendar
+pub fn OvernightIndexedSwap::payment_frequency(Self) -> @time.Frequency raise @base.QlError
+pub fn OvernightIndexedSwap::payment_lag(Self) -> Int32
+pub fn OvernightIndexedSwap::rounding_precision(Self) -> Int32?
+pub fn OvernightIndexedSwap::telescopic_value_dates(Self) -> Bool
+pub fn OvernightIndexedSwap::with_notionals(@swapbase.SwapType, Array[Double], @schedules.Schedule, Double, @time.DayCounter, @indexes.OvernightIndex, overnight_notionals? : Array[Double], overnight_schedule? : @schedules.Schedule, spread? : Double, payment_lag? : Int32, payment_adjustment? : @time.BusinessDayConvention, payment_calendar? : @time.Calendar, telescopic_value_dates? : Bool, averaging_method? : @core.RateAveraging, lookback_days? : Int32, lockout_days? : Int32, observation_shift? : Bool, rounding_precision? : Int32) -> Self raise @base.QlError
+pub impl @swapbase.FixedVsFloatingSwap for OvernightIndexedSwap
+pub impl @swapbase.Swap for OvernightIndexedSwap
+pub impl @observe.Observable for OvernightIndexedSwap
+pub impl @valuation.Instrument for OvernightIndexedSwap
+
+pub struct OvernightIndexedSwapIndex {
+  // private fields
+}
+pub fn OvernightIndexedSwapIndex::new(String, @time.Period, Int32, @currency.Currency, @indexes.OvernightIndex, telescopic_value_dates? : Bool, averaging_method? : @core.RateAveraging) -> Self raise @base.QlError
+pub fn OvernightIndexedSwapIndex::overnight_index(Self) -> @indexes.OvernightIndex
+pub fn OvernightIndexedSwapIndex::underlying_overnight_swap(Self, @time.Date) -> OvernightIndexedSwap raise
+pub impl SwapIndex for OvernightIndexedSwapIndex
+pub impl @curvebase.Index for OvernightIndexedSwapIndex
+pub impl @indexes.InterestRateIndex for OvernightIndexedSwapIndex
+pub impl @observe.Observable for OvernightIndexedSwapIndex
+
+pub struct OvernightLeg {
+  schedule : @schedules.Schedule
+  index : @indexes.OvernightIndex
+  mut notionals : Array[Double]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut caps : Array[Double]
+  mut floors : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut payment_calendar : @time.Calendar
+  mut payment_lag : Int32
+  mut payment_dates : Array[@time.Date]
+  mut telescopic_value_dates : Bool
+  mut averaging_method : @core.RateAveraging
+  mut lookback_days : Int32
+  mut lockout_days : Int32
+  mut observation_shift : Bool
+  mut compound_spread_daily : Bool
+  mut rounding_precision : Int32?
+  mut daily_cap_floor : Bool
+  mut naked_option : Bool
+  mut in_arrears : Bool
+  mut last_recent_period : @time.Period?
+  mut last_recent_period_calendar : @time.Calendar
+  mut coupon_pricer : &OvernightIndexedCouponPricer?
+}
+pub fn OvernightLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn OvernightLeg::compoundingSpreadDaily(Self, value? : Bool) -> Self
+pub fn OvernightLeg::inArrears(Self, value? : Bool) -> Self
+pub fn OvernightLeg::new(@schedules.Schedule, @indexes.OvernightIndex) -> Self
+pub fn OvernightLeg::withAveragingMethod(Self, @core.RateAveraging) -> Self
+pub fn OvernightLeg::withCap(Self, Double) -> Self
+pub fn OvernightLeg::withCaps(Self, Array[Double]) -> Self
+pub fn OvernightLeg::withCouponPricer(Self, &OvernightIndexedCouponPricer) -> Self
+pub fn OvernightLeg::withDailyCapFloor(Self, value? : Bool) -> Self
+pub fn OvernightLeg::withFloor(Self, Double) -> Self
+pub fn OvernightLeg::withFloors(Self, Array[Double]) -> Self
+pub fn OvernightLeg::withGearing(Self, Double) -> Self
+pub fn OvernightLeg::withGearings(Self, Array[Double]) -> Self
+pub fn OvernightLeg::withLastRecentPeriod(Self, @time.Period?) -> Self
+pub fn OvernightLeg::withLastRecentPeriodCalendar(Self, @time.Calendar) -> Self
+pub fn OvernightLeg::withLockoutDays(Self, Int32) -> Self
+pub fn OvernightLeg::withLookbackDays(Self, Int32) -> Self
+pub fn OvernightLeg::withNakedOption(Self, value? : Bool) -> Self
+pub fn OvernightLeg::withNotional(Self, Double) -> Self
+pub fn OvernightLeg::withNotionals(Self, Array[Double]) -> Self
+pub fn OvernightLeg::withObservationShift(Self, value? : Bool) -> Self
+pub fn OvernightLeg::withPaymentAdjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn OvernightLeg::withPaymentCalendar(Self, @time.Calendar) -> Self
+pub fn OvernightLeg::withPaymentDates(Self, Array[@time.Date]) -> Self
+pub fn OvernightLeg::withPaymentDayCounter(Self, @time.DayCounter) -> Self
+pub fn OvernightLeg::withPaymentLag(Self, Int32) -> Self
+pub fn OvernightLeg::withRoundingPrecision(Self, Int32) -> Self
+pub fn OvernightLeg::withSpread(Self, Double) -> Self
+pub fn OvernightLeg::withSpreads(Self, Array[Double]) -> Self
+pub fn OvernightLeg::withTelescopicValueDates(Self, value? : Bool) -> Self
+
+pub struct RangeAccrualFloatersCoupon {
+  // private fields
+}
+pub fn RangeAccrualFloatersCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn RangeAccrualFloatersCoupon::end_time(Self) -> Double
+pub fn RangeAccrualFloatersCoupon::lower_trigger(Self) -> Double
+pub fn RangeAccrualFloatersCoupon::new(@time.Date, Double, @indexes.IborIndex, @time.Date, @time.Date, Int32, @time.DayCounter, @schedules.Schedule, Double, Double, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date) -> Self raise @base.QlError
+pub fn RangeAccrualFloatersCoupon::observation_dates(Self) -> Array[@time.Date]
+pub fn RangeAccrualFloatersCoupon::observation_schedule(Self) -> @schedules.Schedule
+pub fn RangeAccrualFloatersCoupon::observation_times(Self) -> Array[Double]
+pub fn RangeAccrualFloatersCoupon::observations_no(Self) -> Int32
+pub fn RangeAccrualFloatersCoupon::observations_schedule(Self) -> @schedules.Schedule
+pub fn RangeAccrualFloatersCoupon::price_without_optionality(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise @base.QlError
+pub fn RangeAccrualFloatersCoupon::start_time(Self) -> Double
+pub fn RangeAccrualFloatersCoupon::upper_trigger(Self) -> Double
+pub impl @core.CashFlow for RangeAccrualFloatersCoupon
+pub impl @core.Coupon for RangeAccrualFloatersCoupon
+pub impl FloatingRateCoupon for RangeAccrualFloatersCoupon
+pub impl @observe.Event for RangeAccrualFloatersCoupon
+pub impl @observe.LazyObjectBehavior for RangeAccrualFloatersCoupon
+pub impl @observe.Observable for RangeAccrualFloatersCoupon
+
+pub struct RangeAccrualLeg {
+  // private fields
+}
+pub fn RangeAccrualLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn RangeAccrualLeg::new(@schedules.Schedule, @indexes.IborIndex) -> Self
+pub fn RangeAccrualLeg::with_fixing_day(Self, Int32) -> Self
+pub fn RangeAccrualLeg::with_fixing_days(Self, Array[Int32]) -> Self
+pub fn RangeAccrualLeg::with_gearing(Self, Double) -> Self
+pub fn RangeAccrualLeg::with_gearings(Self, Array[Double]) -> Self
+pub fn RangeAccrualLeg::with_lower_trigger(Self, Double) -> Self
+pub fn RangeAccrualLeg::with_lower_triggers(Self, Array[Double]) -> Self
+pub fn RangeAccrualLeg::with_notional(Self, Double) -> Self
+pub fn RangeAccrualLeg::with_notionals(Self, Array[Double]) -> Self
+pub fn RangeAccrualLeg::with_observation_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn RangeAccrualLeg::with_observation_tenor(Self, @time.Period) -> Self
+pub fn RangeAccrualLeg::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn RangeAccrualLeg::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn RangeAccrualLeg::with_spread(Self, Double) -> Self
+pub fn RangeAccrualLeg::with_spreads(Self, Array[Double]) -> Self
+pub fn RangeAccrualLeg::with_upper_trigger(Self, Double) -> Self
+pub fn RangeAccrualLeg::with_upper_triggers(Self, Array[Double]) -> Self
+
+pub struct RangeAccrualPricerBase {
+  node : @observe.Node
+  // private fields
+}
+pub fn RangeAccrualPricerBase::initialize(Self, &FloatingRateCoupon) -> Unit raise @base.QlError
+pub fn RangeAccrualPricerBase::new() -> Self
+pub fn RangeAccrualPricerBase::pricing_data(Self) -> RangeAccrualPricingData raise @base.QlError
+
+pub struct RangeAccrualPricerByBgm {
+  // private fields
+}
+pub fn RangeAccrualPricerByBgm::drifts_over_period(Self, Double, Double, Double, Double) -> (Double, Double) raise @base.QlError
+pub fn RangeAccrualPricerByBgm::lambdas_over_period(Self, Double, Double, Double) -> (Double, Double) raise @base.QlError
+pub fn RangeAccrualPricerByBgm::new(Double, &@volatility.SmileSection, &@volatility.SmileSection, Bool, Bool) -> Self
+pub impl FloatingRateCouponPricer for RangeAccrualPricerByBgm
+pub impl RangeAccrualPricer for RangeAccrualPricerByBgm
+pub impl @observe.Observable for RangeAccrualPricerByBgm
+
+pub struct RangeAccrualPricingData {
+  coupon : RangeAccrualFloatersCoupon
+  initial_values : Array[Double]
+  discount : Double
+  accrual_factor : Double
+  spread_leg_value : Double
+}
+
+pub struct StubIborCoupon {
+  // private fields
+}
+pub fn StubIborCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn StubIborCoupon::new(@time.Date, Double, @time.Date, @time.Date, Int32, StubIndexSelection, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter, is_in_arrears? : Bool, ex_coupon_date? : @time.Date, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub fn StubIborCoupon::stub_index_selection(Self) -> StubIndexSelection
+pub impl @core.CashFlow for StubIborCoupon
+pub impl @core.Coupon for StubIborCoupon
+pub impl FloatingRateCoupon for StubIborCoupon
+pub impl IborCoupon for StubIborCoupon
+pub impl @observe.Event for StubIborCoupon
+pub impl @observe.LazyObjectBehavior for StubIborCoupon
+pub impl @observe.Observable for StubIborCoupon
+
+pub(all) enum StubIndexConvention {
+  ClosestIndex
+  Interpolated
+}
+
+pub struct StubIndexSelection {
+  // private fields
+}
+pub fn StubIndexSelection::convention(Self) -> StubIndexConvention
+pub fn StubIndexSelection::default_selection() -> Self
+pub fn StubIndexSelection::empty(Self) -> Bool
+pub fn StubIndexSelection::indices(Self) -> Array[@indexes.IborIndex]
+pub fn StubIndexSelection::new(StubIndexConvention, ArrayView[@indexes.IborIndex?]) -> Self raise @base.QlError
+
+pub struct SwapIndexBase {
+  // private fields
+}
+pub fn SwapIndexBase::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn SwapIndexBase::clone_with_tenor(Self, @time.Period) -> Self raise @base.QlError
+pub fn SwapIndexBase::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.Period, @time.BusinessDayConvention, @time.DayCounter, @indexes.IborIndex, discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn SwapIndexBase::underlying_vanilla_swap(Self, @time.Date) -> VanillaSwap raise
+pub impl SwapIndex for SwapIndexBase
+pub impl @curvebase.Index for SwapIndexBase
+pub impl @indexes.InterestRateIndex for SwapIndexBase
+pub impl @observe.Observable for SwapIndexBase
+
+pub struct SwapSpreadIndex {
+  base : @indexes.InterestRateIndexBase
+  name : String
+  swap_index1 : &SwapIndex
+  swap_index2 : &SwapIndex
+  gearing1 : Double
+  gearing2 : Double
+}
+pub fn SwapSpreadIndex::gearing1(Self) -> Double
+pub fn SwapSpreadIndex::gearing2(Self) -> Double
+pub fn SwapSpreadIndex::new(String, &SwapIndex, &SwapIndex, gearing1? : Double, gearing2? : Double) -> Self raise @base.QlError
+pub fn SwapSpreadIndex::swapIndex1(Self) -> &SwapIndex
+pub fn SwapSpreadIndex::swapIndex2(Self) -> &SwapIndex
+pub impl @curvebase.Index for SwapSpreadIndex
+pub impl @indexes.InterestRateIndex for SwapSpreadIndex
+pub impl @observe.Observable for SwapSpreadIndex
+
+#derive(Eq)
+pub(all) enum TimingAdjustment {
+  Black76
+  BivariateLognormal
+}
+
+pub struct VanillaSwap {
+  // private fields
+}
+pub fn VanillaSwap::new(@swapbase.SwapType, Double, @schedules.Schedule, Double, @time.DayCounter, @schedules.Schedule, @indexes.IborIndex, Double, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, use_indexed_coupons? : Bool) -> Self raise @base.QlError
+pub impl @swapbase.FixedVsFloatingSwap for VanillaSwap
+pub impl @swapbase.Swap for VanillaSwap
+pub impl @observe.Observable for VanillaSwap
+pub impl @valuation.Instrument for VanillaSwap
+
+pub struct WeightedIndex {
+  // private fields
+}
+pub fn WeightedIndex::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn WeightedIndex::components(Self) -> Array[WeightedIndexComponent]
+pub fn WeightedIndex::new(ArrayView[WeightedIndexComponent]) -> Self raise @base.QlError
+pub impl @curvebase.Index for WeightedIndex
+pub impl @indexes.InterestRateIndex for WeightedIndex
+pub impl @observe.Observable for WeightedIndex
+
+pub(all) struct WeightedIndexComponent {
+  index : @indexes.IborIndex
+  weight : Double
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait CappedFlooredCoupon : FloatingRateCoupon {
+  fn capped_floored_base(Self) -> CappedFlooredCouponBase
+  fn cap(Self) -> Double = _
+  fn floor(Self) -> Double = _
+  fn isCapped(Self) -> Bool = _
+  fn isFloored(Self) -> Bool = _
+  fn effectiveCap(Self) -> Double = _
+  fn effectiveFloor(Self) -> Double = _
+  fn underlying(Self) -> &FloatingRateCoupon = _
+}
+
+pub(open) trait CmsCoupon : FloatingRateCoupon {
+  fn cms_coupon_base(Self) -> CmsCouponBase
+  fn swapIndex(Self) -> &SwapIndex = _
+  fn inArrears(Self) -> Bool = _
+}
+
+pub(open) trait CmsCouponPricer : FloatingRateCouponPricer {
+  fn swaptionVolatility(Self) -> @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+  fn setSwaptionVolatility(Self, @observe.Handle[&@swaption.SwaptionVolatilityStructure]) -> Unit raise @base.QlError
+}
+
+pub(open) trait CmsSpreadCouponPricer : FloatingRateCouponPricer {
+  fn cms_spread_pricer_base(Self) -> CmsSpreadCouponPricerBase
+  fn correlation(Self) -> @observe.Handle[&@quotes.Quote] = _
+  fn set_correlation(Self, @observe.Handle[&@quotes.Quote]) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait DigitalCoupon : FloatingRateCoupon {
+  fn digital_coupon_base(Self) -> DigitalCouponBase
+  fn callStrike(Self) -> Double = _
+  fn putStrike(Self) -> Double = _
+  fn callDigitalPayoff(Self) -> Double = _
+  fn putDigitalPayoff(Self) -> Double = _
+  fn hasCall(Self) -> Bool = _
+  fn hasPut(Self) -> Bool = _
+  fn hasCollar(Self) -> Bool = _
+  fn isLongCall(Self) -> Bool = _
+  fn isLongPut(Self) -> Bool = _
+  fn underlying(Self) -> &FloatingRateCoupon = _
+  fn callOptionRate(Self) -> Double raise @base.QlError = _
+  fn putOptionRate(Self) -> Double raise @base.QlError = _
+  fn callPayoff(Self) -> Double raise @base.QlError = _
+  fn putPayoff(Self) -> Double raise @base.QlError = _
+}
+
+pub(open) trait FloatingRateCoupon : @core.Coupon {
+  fn floating_rate_base(Self) -> FloatingRateCouponBase
+  fn price(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise @base.QlError = _
+  fn index(Self) -> &@indexes.InterestRateIndex = _
+  fn fixingDays(Self) -> Int32 = _
+  fn fixingDate(Self) -> @time.Date raise @base.QlError = _
+  fn gearing(Self) -> Double = _
+  fn spread(Self) -> Double = _
+  fn indexFixing(Self) -> Double raise @base.QlError = _
+  fn convexityAdjustment(Self) -> Double raise @base.QlError = _
+  fn adjustedFixing(Self) -> Double raise @base.QlError = _
+  fn isInArrears(Self) -> Bool = _
+  fn fixingConvention(Self) -> @time.BusinessDayConvention = _
+  fn performCalculations(Self) -> Unit raise @base.QlError = _
+  fn rate(Self) -> Double raise @base.QlError = _
+  fn accruedAmount(Self, @time.Date) -> Double raise @base.QlError = _
+  fn setPricer(Self, &FloatingRateCouponPricer) -> Unit raise @base.QlError = _
+  fn pricer(Self) -> &FloatingRateCouponPricer? = _
+  fn capped_floored_underlying(Self) -> &FloatingRateCoupon? = _
+  fn digital_pricer_underlying(Self) -> &FloatingRateCoupon? = _
+  fn accept(Self, @observe.Visitor[&FloatingRateCoupon]) -> Unit raise = _
+}
+
+pub(open) trait FloatingRateCouponPricer : @observe.Observable {
+  fn swapletPrice(Self) -> Double raise @base.QlError
+  fn swapletRate(Self) -> Double raise @base.QlError
+  fn capletPrice(Self, Double) -> Double raise @base.QlError
+  fn capletRate(Self, Double) -> Double raise @base.QlError
+  fn floorletPrice(Self, Double) -> Double raise @base.QlError
+  fn floorletRate(Self, Double) -> Double raise @base.QlError
+  fn initialize(Self, &FloatingRateCoupon) -> Unit raise @base.QlError
+  fn update(Self) -> Unit = _
+  fn as_ibor_pricer(Self) -> &IborCouponPricer? = _
+  fn as_overnight_pricer(Self) -> &OvernightIndexedCouponPricer? = _
+  fn as_cms_pricer(Self) -> &CmsCouponPricer? = _
+  fn as_cms_spread_pricer(Self) -> &CmsSpreadCouponPricer? = _
+  fn as_range_accrual_pricer(Self) -> &RangeAccrualPricer? = _
+  fn as_multiple_resets_pricer(Self) -> &MultipleResetsPricer? = _
+}
+
+pub(open) trait IborCoupon : FloatingRateCoupon {
+  fn ibor_coupon_base(Self) -> IborCouponBase
+  fn iborIndex(Self) -> @indexes.IborIndex = _
+  fn hasFixed(Self) -> Bool raise @base.QlError = _
+  fn fixingDate(Self) -> @time.Date raise @base.QlError = _
+  fn indexFixing(Self) -> Double raise @base.QlError = _
+  fn fixingValueDate(Self) -> @time.Date raise @base.QlError = _
+  fn fixingEndDate(Self) -> @time.Date raise @base.QlError = _
+  fn fixingMaturityDate(Self) -> @time.Date raise @base.QlError = _
+  fn spanningTime(Self) -> Double raise @base.QlError = _
+  fn spanningTimeIndexMaturity(Self) -> Double raise @base.QlError = _
+}
+
+pub(open) trait IborCouponPricer : FloatingRateCouponPricer {
+  fn useIndexedCoupon(Self) -> Bool
+  fn capletVolatility(Self) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+  fn setCapletVolatility(Self, @observe.Handle[&@optionlet.OptionletVolatilityStructure]) -> Unit raise @base.QlError
+  fn initializeCachedData(Self, &IborCoupon) -> Unit raise @base.QlError
+}
+
+pub(open) trait MeanRevertingPricer {
+  fn meanReversion(Self) -> Double
+  fn setMeanReversion(Self, @observe.Handle[&@quotes.Quote]) -> Unit raise @base.QlError
+}
+
+pub(open) trait MultipleResetsCoupon : FloatingRateCoupon {
+  fn multiple_resets_base(Self) -> MultipleResetsCouponBase
+  fn fixingDates(Self) -> Array[@time.Date] = _
+  fn dt(Self) -> Array[Double] = _
+  fn valueDates(Self) -> Array[@time.Date] = _
+  fn rateSpread(Self) -> Double = _
+  fn fixingDate(Self) -> @time.Date raise @base.QlError = _
+}
+
+pub(open) trait MultipleResetsPricer : FloatingRateCouponPricer {
+  fn multiple_resets_pricer_base(Self) -> MultipleResetsPricerBase
+}
+
+pub(open) trait OvernightIndexedCouponPricer : FloatingRateCouponPricer {
+  fn overnight_coupon(Self) -> OvernightIndexedCoupon?
+  fn overnight_pricer_base(Self) -> OvernightIndexedCouponPricerBase
+  fn averaging_method(Self) -> @core.RateAveraging
+  fn effectiveVolatilityInput(Self) -> Bool
+  fn setEffectiveVolatilityInput(Self, Bool) -> Unit
+  fn capletVolatility(Self) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+  fn setCapletVolatility(Self, @observe.Handle[&@optionlet.OptionletVolatilityStructure]) -> Unit raise @base.QlError
+  fn effectiveCapletVolatility(Self) -> Double
+  fn effectiveFloorletVolatility(Self) -> Double
+  fn averageRate(Self, @time.Date) -> Double raise @base.QlError
+  fn caplet_rate_for(Self, Double, Bool) -> Double raise @base.QlError
+  fn floorlet_rate_for(Self, Double, Bool) -> Double raise @base.QlError
+  fn effectiveSpread(Self) -> Double raise @base.QlError
+  fn effectiveIndexFixing(Self) -> Double raise @base.QlError
+}
+
+pub(open) trait RangeAccrualPricer : FloatingRateCouponPricer {
+  fn range_accrual_pricer_base(Self) -> RangeAccrualPricerBase
+}
+
+pub(open) trait SwapIndex : @indexes.InterestRateIndex {
+  fn fixedLegTenor(Self) -> @time.Period
+  fn fixedLegConvention(Self) -> @time.BusinessDayConvention
+  fn exogenousDiscount(Self) -> Bool
+  fn discountingTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+  fn forwardingTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+  fn iborIndex(Self) -> @indexes.IborIndex?
+  fn overnightIndex(Self) -> @indexes.OvernightIndex?
+  fn underlyingSwap(Self, @time.Date) -> &@swapbase.Swap raise @base.QlError
+  fn clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> &SwapIndex raise @base.QlError
+}

@@ -3,6 +3,11 @@ package "xunyoyo/moonquant/ql/experimental/credit"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -10,6 +15,43 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) enum AtomicDefault {
+  Restructuring
+  Bankruptcy
+  FailureToPay
+  RepudiationMoratorium
+  Acceleration
+  Default
+  Downgrade
+  MergerEvent
+}
+pub fn AtomicDefault::cross_default() -> Self
+pub fn AtomicDefault::obligation_acceleration() -> Self
+pub fn AtomicDefault::obligation_default() -> Self
+
+pub struct CorrelationTermStructureBase {
+  term_structure : @curvebase.TermStructureBase
+  business_day_convention : @time.BusinessDayConvention
+}
+pub fn CorrelationTermStructureBase::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn CorrelationTermStructureBase::new(@time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn CorrelationTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
+pub fn CorrelationTermStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn CorrelationTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+pub struct DefaultType {
+  // private fields
+}
+pub fn DefaultType::as_failure_to_pay(Self) -> FailureToPay?
+pub fn DefaultType::contains_default_type(Self, AtomicDefault) -> Bool
+pub fn DefaultType::contains_restructuring_type(Self, Restructuring) -> Bool
+pub fn DefaultType::default_type(Self) -> AtomicDefault
+pub fn DefaultType::is_restructuring(Self) -> Bool
+pub fn DefaultType::new(default_type? : AtomicDefault, restructuring_type? : Restructuring) -> Self raise @base.QlError
+pub fn DefaultType::restructuring_type(Self) -> Restructuring
+pub impl Eq for DefaultType
+
 pub struct Distribution {
   // private fields
 }
@@ -39,10 +81,154 @@ pub fn Distribution::tranche_expected_value(Self, Double, Double) -> Double rais
 pub fn Distribution::x(Self, Int32) -> Double raise @base.QlError
 pub fn Distribution::x_values(Self) -> Array[Double]
 
+pub struct FactorSpreadedHazardRateCurve {
+  // private fields
+}
+pub fn FactorSpreadedHazardRateCurve::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn FactorSpreadedHazardRateCurve::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn FactorSpreadedHazardRateCurve::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn FactorSpreadedHazardRateCurve::max_time_checked(Self) -> Double raise @base.QlError
+pub fn FactorSpreadedHazardRateCurve::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn FactorSpreadedHazardRateCurve::reference_date_checked(Self) -> @time.Date raise @base.QlError
+pub impl @curvebase.TermStructure for FactorSpreadedHazardRateCurve
+pub impl @observe.Observable for FactorSpreadedHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure for FactorSpreadedHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for FactorSpreadedHazardRateCurve
+
+pub struct FailureToPay {
+  // private fields
+}
+pub fn FailureToPay::amount_required(Self) -> Double
+pub fn FailureToPay::as_default_type(Self) -> DefaultType
+pub fn FailureToPay::contains_default_type(Self, AtomicDefault) -> Bool
+pub fn FailureToPay::contains_restructuring_type(Self, Restructuring) -> Bool
+pub fn FailureToPay::default_type(Self) -> AtomicDefault
+pub fn FailureToPay::grace_period(Self) -> @time.Period
+pub fn FailureToPay::is_restructuring(Self) -> Bool
+pub fn FailureToPay::new(@time.Period, amount_required? : Double) -> Self
+pub fn FailureToPay::restructuring_type(Self) -> Restructuring
+pub impl Eq for FailureToPay
+
+pub(all) struct Loss {
+  mut time : Double
+  mut amount : Double
+}
+pub fn Loss::greater_than(Self, Self) -> Bool
+pub fn Loss::less_than(Self, Self) -> Bool
+pub fn Loss::new(time? : Double, amount? : Double) -> Self
+pub impl Compare for Loss
+pub impl Eq for Loss
+
 pub struct ManipulateDistribution {
 }
 pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribution raise @base.QlError
 
+pub struct OneFactorAffineSurvivalStructure {
+  // private fields
+}
+pub fn OneFactorAffineSurvivalStructure::conditional_survival_probability(Self, @time.Date, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn OneFactorAffineSurvivalStructure::conditional_survival_probability_time(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn OneFactorAffineSurvivalStructure::model(Self) -> &@shortrate.OneFactorAffineModel
+pub fn OneFactorAffineSurvivalStructure::new(&@shortrate.OneFactorAffineModel, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn OneFactorAffineSurvivalStructure::with_reference_date(&@shortrate.OneFactorAffineModel, @time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn OneFactorAffineSurvivalStructure::with_settlement_days(&@shortrate.OneFactorAffineModel, Int32, @time.Calendar, day_counter? : @time.DayCounter, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for OneFactorAffineSurvivalStructure
+pub impl OneFactorAffineSurvival for OneFactorAffineSurvivalStructure
+pub impl @observe.Observable for OneFactorAffineSurvivalStructure
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure for OneFactorAffineSurvivalStructure
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for OneFactorAffineSurvivalStructure
+
+pub struct OneFactorCopulaBase {
+  lazy_base : @observe.LazyObjectBase
+  correlation_ : @observe.Handle[&@quotes.Quote]
+  mut y_ : Array[Double]
+  mut cumulative_y_ : Array[Double]
+  // private fields
+}
+pub fn OneFactorCopulaBase::base(Self) -> @observe.LazyObjectBase
+pub fn OneFactorCopulaBase::correlation_handle(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn OneFactorCopulaBase::density_dm(Self, &OneFactorCopula, Int32) -> Double raise @base.QlError
+pub fn OneFactorCopulaBase::dm(Self, Int32) -> Double
+pub fn OneFactorCopulaBase::m(Self, Int32) -> Double raise @base.QlError
+pub fn OneFactorCopulaBase::new(@observe.Handle[&@quotes.Quote], maximum? : Double, integration_steps? : Int32, minimum? : Double) -> Self raise @base.QlError
+pub fn OneFactorCopulaBase::set_cumulative_y_table(Self, Array[Double], Array[Double]) -> Unit raise @base.QlError
+pub fn OneFactorCopulaBase::set_integration_grid(Self, Double, Double, Int32) -> Unit
+pub fn OneFactorCopulaBase::steps(Self) -> Int32
+pub impl @observe.Observable for OneFactorCopulaBase
+
+#derive(Eq)
+pub(all) enum Restructuring {
+  NoRestructuring
+  ModifiedRestructuring
+  ModifiedModifiedRestructuring
+  FullRestructuring
+  AnyRestructuring
+}
+pub fn Restructuring::cr() -> Self
+pub fn Restructuring::mm() -> Self
+pub fn Restructuring::mr() -> Self
+pub fn Restructuring::xr() -> Self
+
+#derive(Eq)
+pub(all) enum Seniority {
+  SecDom
+  SnrFor
+  SubLT2
+  JrSubT2
+  PrefT1
+  NoSeniority
+}
+pub fn Seniority::senior_sec() -> Self
+pub fn Seniority::senior_un_sec() -> Self
+pub fn Seniority::sub_lowe_tier2() -> Self
+pub fn Seniority::sub_tier1() -> Self
+pub fn Seniority::sub_upper_tier2() -> Self
+
+pub struct SpreadedHazardRateCurve {
+  // private fields
+}
+pub fn SpreadedHazardRateCurve::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn SpreadedHazardRateCurve::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn SpreadedHazardRateCurve::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn SpreadedHazardRateCurve::max_time_checked(Self) -> Double raise @base.QlError
+pub fn SpreadedHazardRateCurve::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn SpreadedHazardRateCurve::reference_date_checked(Self) -> @time.Date raise @base.QlError
+pub impl @curvebase.TermStructure for SpreadedHazardRateCurve
+pub impl @observe.Observable for SpreadedHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure for SpreadedHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
+
 // Type aliases
 
 // Traits
+pub(open) trait CorrelationTermStructure : @curvebase.TermStructure {
+  fn correlation_base(Self) -> CorrelationTermStructureBase
+  fn correlation_size(Self) -> Int32
+  fn business_day_convention(Self) -> @time.BusinessDayConvention = _
+  fn date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+}
+
+pub(open) trait OneFactorAffineSurvival : @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure {
+  fn affine_survival_base(Self) -> OneFactorAffineSurvivalStructure
+  fn affine_hazard_rate_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn affine_survival_probability_impl(Self, Double) -> Double raise @base.QlError = _
+  fn affine_default_density_impl(Self, Double) -> Double raise @base.QlError = _
+  fn conditional_survival_probability_impl(Self, Double, Double, Double) -> Double raise @base.QlError = _
+  fn conditional_survival_probability(Self, @time.Date, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn conditional_survival_probability_time(Self, Double, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+}
+
+pub(open) trait OneFactorCopula : @observe.LazyObjectBehavior {
+  fn copula_base(Self) -> OneFactorCopulaBase
+  fn density(Self, Double) -> Double raise @base.QlError
+  fn cumulative_z(Self, Double) -> Double raise @base.QlError
+  fn cumulative_y(Self, Double) -> Double raise @base.QlError = _
+  fn inverse_cumulative_y(Self, Double) -> Double raise @base.QlError = _
+  fn correlation(Self) -> Double raise @base.QlError = _
+  fn conditional_probability(Self, Double, Double) -> Double raise @base.QlError = _
+}
+pub fn &OneFactorCopula::check_moments(Self, Double) -> Int32 raise @base.QlError
+pub fn &OneFactorCopula::conditional_probability_vector(Self, ArrayView[Double], Double) -> Array[Double] raise @base.QlError
+pub fn &OneFactorCopula::integral(Self, Double) -> Double raise @base.QlError
+pub fn &OneFactorCopula::integral_distribution(Self, (ArrayView[Double], Array[Double]) -> Distribution raise, ArrayView[Double], ArrayView[Double], buckets~ : Int32, maximum~ : Double) -> Distribution raise
+pub fn &OneFactorCopula::integral_with(Self, (Array[Double]) -> Double raise, ArrayView[Double]) -> Double raise

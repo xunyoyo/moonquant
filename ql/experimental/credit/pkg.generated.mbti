@@ -72,6 +72,17 @@ pub impl @curvebase.TermStructure for BaseCorrelationTermStructure
 pub impl CorrelationTermStructure for BaseCorrelationTermStructure
 pub impl @observe.Observable for BaseCorrelationTermStructure
 
+pub struct ConstantRecoveryModel {
+  // private fields
+}
+pub fn ConstantRecoveryModel::applies_to_seniority(Self, Seniority) -> Bool
+pub fn ConstantRecoveryModel::new(@observe.Handle[RecoveryRateQuote]) -> Self raise @base.QlError
+pub fn ConstantRecoveryModel::recovery_value(Self, @time.Date, default_key? : DefaultProbKey) -> Double raise @base.QlError
+pub fn ConstantRecoveryModel::update(Self) -> Unit
+pub fn ConstantRecoveryModel::with_recovery(Double, seniority? : Seniority) -> Self raise @base.QlError
+pub impl RecoveryRateModel for ConstantRecoveryModel
+pub impl @observe.Observable for ConstantRecoveryModel
+
 pub struct CorrelationTermStructureBase {
   term_structure : @curvebase.TermStructureBase
   business_day_convention : @time.BusinessDayConvention
@@ -258,6 +269,12 @@ pub impl OneFactorCopula for OneFactorGaussianCopula
 pub impl @observe.LazyObjectBehavior for OneFactorGaussianCopula
 pub impl @observe.Observable for OneFactorGaussianCopula
 
+pub struct RecoveryRateModelBase {
+  node : @observe.Node
+}
+pub fn RecoveryRateModelBase::new() -> Self
+pub fn RecoveryRateModelBase::node(Self) -> @observe.Node
+
 pub struct RecoveryRateQuote {
   // private fields
 }
@@ -349,3 +366,10 @@ pub fn &OneFactorCopula::conditional_probability_vector(Self, ArrayView[Double],
 pub fn &OneFactorCopula::integral(Self, Double) -> Double raise @base.QlError
 pub fn &OneFactorCopula::integral_distribution(Self, (ArrayView[Double], Array[Double]) -> Distribution raise, ArrayView[Double], ArrayView[Double], buckets~ : Int32, maximum~ : Double) -> Distribution raise
 pub fn &OneFactorCopula::integral_with(Self, (Array[Double]) -> Double raise, ArrayView[Double]) -> Double raise
+
+pub(open) trait RecoveryRateModel : @observe.Observable {
+  fn recovery_rate_model_base(Self) -> RecoveryRateModelBase
+  fn applies_to_seniority(Self, Seniority) -> Bool
+  fn recovery_value_impl(Self, @time.Date, DefaultProbKey) -> Double raise @base.QlError
+  fn recovery_value(Self, @time.Date, default_key? : DefaultProbKey) -> Double raise @base.QlError = _
+}

@@ -1,0 +1,143 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/barrieroption"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub const VANNA_VOLGA_REQUIRED_POINTS : Int32 = 3
+
+// Errors
+
+// Types and methods
+pub struct DiscretizedDermanKaniDoubleBarrierOption {
+  // private fields
+}
+pub fn DiscretizedDermanKaniDoubleBarrierOption::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedDermanKaniDoubleBarrierOption::new(@options.DoubleBarrierOptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscretizedDermanKaniDoubleBarrierOption::reset(Self, Int32) -> Unit raise
+pub impl @lattice.DiscretizedAsset for DiscretizedDermanKaniDoubleBarrierOption
+
+pub struct DiscretizedDoubleBarrierOption {
+  // private fields
+}
+pub fn DiscretizedDoubleBarrierOption::arguments(Self) -> @options.DoubleBarrierOptionArguments
+pub fn DiscretizedDoubleBarrierOption::check_barrier(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise
+pub fn DiscretizedDoubleBarrierOption::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedDoubleBarrierOption::new(@options.DoubleBarrierOptionArguments, &@processes.StochasticProcess, grid? : @lattice.TimeGrid) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DiscretizedDoubleBarrierOption::reset(Self, Int32) -> Unit raise
+pub fn DiscretizedDoubleBarrierOption::vanilla(Self) -> @linear_algebra.QlArray
+pub impl @lattice.DiscretizedAsset for DiscretizedDoubleBarrierOption
+
+pub struct DoubleBarrierPathPricer {
+  // private fields
+}
+pub fn DoubleBarrierPathPricer::new(@xunyoyo/moonquant/ql/instruments/base.DoubleBarrier, Double, Double, Double, @valuation.OptionType, Double, Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DoubleBarrierPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct MCDoubleBarrierEngine[S] {
+  // private fields
+}
+pub fn[S] MCDoubleBarrierEngine::calculate(Self[S]) -> Unit raise
+pub fn[S] MCDoubleBarrierEngine::calculate_mc(Self[S], Double, Int32, Int32) -> Unit raise
+pub fn[S] MCDoubleBarrierEngine::error_estimate(Self[S]) -> Double raise
+pub fn MCDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S] MCDoubleBarrierEngine::sample_accumulator(Self[S]) -> S raise
+pub fn[S] MCDoubleBarrierEngine::value(Self[S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[S] MCDoubleBarrierEngine::value_with_samples(Self[S], Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MCDoubleBarrierEngine::with_policies(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.SingleVariate[R, G], () -> S) -> Self[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S] @options.DoubleBarrierOptionEngine for MCDoubleBarrierEngine[S]
+pub impl[S] @observe.Observable for MCDoubleBarrierEngine[S]
+pub impl[S] @valuation.AbstractPricingEngine for MCDoubleBarrierEngine[S]
+
+pub struct MakeMCDoubleBarrierEngine[R, G, S] {
+  // private fields
+}
+pub fn MakeMCDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MakeMCDoubleBarrierEngine::operator(Self[R, G, S]) -> MCDoubleBarrierEngine[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, S] MakeMCDoubleBarrierEngine::with_absolute_tolerance(Self[R, G, S], Double) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_antithetic_variate(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_brownian_bridge(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_max_samples(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_policies(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[R, G], () -> S) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_samples(Self[R, G, S], Int32) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_seed(Self[R, G, S], UInt64) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_steps(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_steps_per_year(Self[R, G, S], Int32) -> Self[R, G, S]
+
+pub struct QuantoDoubleBarrierOption {
+  // private fields
+}
+pub fn QuantoDoubleBarrierOption::delta(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::delta_forward(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::dividend_rho(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::elasticity(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::fetch_results(Self, @options.QuantoOptionResults[@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]) -> Unit
+pub fn QuantoDoubleBarrierOption::gamma(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::itm_cash_probability(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::new(@xunyoyo/moonquant/ql/instruments/base.DoubleBarrier, Double, Double, Double, &@xunyoyo/moonquant/ql/instruments/base.StrikedTypePayoff, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QuantoDoubleBarrierOption::qlambda(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::qrho(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::qvega(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::rho(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::set_pricing_engine(Self, &QuantoDoubleBarrierOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QuantoDoubleBarrierOption::setup_arguments(Self, @options.DoubleBarrierOptionArguments) -> Unit
+pub fn QuantoDoubleBarrierOption::strike_sensitivity(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::theta(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::theta_per_day(Self) -> Double raise
+pub fn QuantoDoubleBarrierOption::vega(Self) -> Double raise
+pub impl @observe.Observable for QuantoDoubleBarrierOption
+pub impl @valuation.Instrument for QuantoDoubleBarrierOption
+pub impl @valuation.OptionInstrument for QuantoDoubleBarrierOption
+
+pub struct SuoWangDoubleBarrierEngine {
+  // private fields
+}
+pub fn SuoWangDoubleBarrierEngine::calculate(Self) -> Unit raise
+pub fn SuoWangDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess, series? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for SuoWangDoubleBarrierEngine
+pub impl @observe.Observable for SuoWangDoubleBarrierEngine
+pub impl @valuation.AbstractPricingEngine for SuoWangDoubleBarrierEngine
+
+pub struct VannaVolga {
+  // private fields
+}
+pub fn VannaVolga::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolga::new(Double, Double, Double, Double) -> Self
+
+pub struct VannaVolgaInterpolation {
+  // private fields
+}
+pub fn VannaVolgaInterpolation::as_interpolation(Self) -> @interpolations.Interpolation
+pub fn VannaVolgaInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolgaInterpolation::new(Array[Double], Array[Double], Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolgaInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolgaInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolgaInterpolation::update(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VannaVolgaInterpolation::value(Self, Double, allow_extrapolation? : Bool) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+// Type aliases
+pub using @montecarlo {type PathGenerator as MCDoubleBarrierEnginePathGeneratorType}
+
+pub type MCDoubleBarrierEnginePathPricerType = @montecarlo.PathPricer[@montecarlo.Path]
+
+pub using @options {type DoubleBarrierOptionArguments as QuantoDoubleBarrierOptionArguments}
+
+pub type QuantoDoubleBarrierOptionResults = @options.QuantoOptionResults[@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+
+// Traits
+pub(open) trait QuantoDoubleBarrierOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[@options.DoubleBarrierOptionArguments, @options.QuantoOptionResults[@xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]]
+}

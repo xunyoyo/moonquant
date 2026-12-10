@@ -64,8 +64,15 @@ pub fn EURLibor::new(
 }
 
 ///|
+/// Returns an IborIndex view retaining TARGET value and maturity date rules.
 pub fn EURLibor::as_ibor_index(self : EURLibor) -> @indexes.IborIndex {
-  self.index
+  self.index.with_overrides(
+    @indexes.IborIndexOverrides::new(
+      value_date=date => self.value_date(date),
+      maturity_date=date => self.maturity_date(date),
+      clone=forwarding => self.clone(forwarding).as_ibor_index(),
+    ),
+  )
 }
 
 ///|

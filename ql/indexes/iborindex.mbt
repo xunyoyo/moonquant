@@ -46,6 +46,27 @@ pub fn IborIndexBase::new(
 pub struct IborIndex {
   ibor_base : IborIndexBase
   clone_as_overnight : Bool
+  priv overrides : IborIndexOverrides?
+}
+
+///|
+/// Optional virtual-method overrides used by concrete IborIndex-derived
+/// implementations. Omitted closures keep the standard Ibor behavior.
+pub struct IborIndexOverrides {
+  value_date : ((@time.Date) -> @time.Date raise @base.QlError)?
+  maturity_date : ((@time.Date) -> @time.Date raise @base.QlError)?
+  forecast_fixing : ((@time.Date) -> Double raise @base.QlError)?
+  clone : ((@observe.Handle[&@yield.YieldTermStructure]) -> IborIndex raise @base.QlError)?
+}
+
+///|
+pub fn IborIndexOverrides::new(
+  value_date? : (@time.Date) -> @time.Date raise @base.QlError,
+  maturity_date? : (@time.Date) -> @time.Date raise @base.QlError,
+  forecast_fixing? : (@time.Date) -> Double raise @base.QlError,
+  clone? : (@observe.Handle[&@yield.YieldTermStructure]) -> IborIndex raise @base.QlError,
+) -> IborIndexOverrides {
+  { value_date, maturity_date, forecast_fixing, clone, }
 }
 
 ///|
@@ -100,6 +121,20 @@ fn make_ibor_index(
       end_of_month, day_counter, forwarding,
     ),
     clone_as_overnight,
+    overrides: None,
+  }
+}
+
+///|
+/// Returns an index view with the supplied C++ virtual-method overrides.
+pub fn IborIndex::with_overrides(
+  self : IborIndex,
+  overrides : IborIndexOverrides,
+) -> IborIndex {
+  {
+    ibor_base: self.ibor_base,
+    clone_as_overnight: self.clone_as_overnight,
+    overrides: Some(overrides),
   }
 }
 
@@ -205,6 +240,10 @@ pub fn IborIndex::maturity_date(
   self : IborIndex,
   value_date : @time.Date,
 ) -> @time.Date raise @base.QlError {
+  if self.overrides is Some(overrides) &&
+    overrides.maturity_date is Some(maturity_date) {
+    return maturity_date(value_date)
+  }
   self.ibor_base.interest_rate_index.fixing_calendar_.advance_period(
     value_date,
     self.ibor_base.interest_rate_index.tenor_,
@@ -214,11 +253,28 @@ pub fn IborIndex::maturity_date(
 }
 
 ///|
+/// Returns the value date using the index's virtual settlement convention.
+pub fn IborIndex::value_date(
+  self : IborIndex,
+  fixing_date : @time.Date,
+) -> @time.Date raise @base.QlError {
+  if self.overrides is Some(overrides) &&
+    overrides.value_date is Some(value_date) {
+    return value_date(fixing_date)
+  }
+  default_index_value_date(self, fixing_date)
+}
+
+///|
 /// Forecasts a fixing by discounting from its value date to maturity.
 pub fn IborIndex::forecast_fixing(
   self : IborIndex,
   fixing_date : @time.Date,
 ) -> Double raise @base.QlError {
+  if self.overrides is Some(overrides) &&
+    overrides.forecast_fixing is Some(forecast_fixing) {
+    return forecast_fixing(fixing_date)
+  }
   let index : &InterestRateIndex = self
   self.ibor_base.forecast_fixing(index, fixing_date)
 }
@@ -229,6 +285,9 @@ pub fn IborIndex::clone(
   self : IborIndex,
   forwarding : @observe.Handle[&@yield.YieldTermStructure],
 ) -> IborIndex raise @base.QlError {
+  if self.overrides is Some(overrides) && overrides.clone is Some(clone) {
+    return clone(forwarding)
+  }
   let index_base = self.ibor_base.interest_rate_index
   if self.clone_as_overnight {
     let overnight = OvernightIndex::new(
@@ -338,6 +397,11 @@ pub impl InterestRateIndex for IborIndex with fn base(self) {
 ///|
 pub impl InterestRateIndex for IborIndex with fn maturity_date(self, value_date) raise @base.QlError {
   self.maturity_date(value_date)
+}
+
+///|
+pub impl InterestRateIndex for IborIndex with fn value_date(self, fixing_date) raise @base.QlError {
+  self.value_date(fixing_date)
 }
 
 ///|

@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/inflation",
@@ -20,6 +21,12 @@ pub fn[T : CrossCurrencySwapSubclass] set_const_notional_cross_currency_swap_pri
 pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, &CrossCurrencySwapEngine) -> Unit raise @base.QlError
 
 pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
+
+pub fn simplifyNotificationGraph(&@valuation.Instrument, Array[&@core.CashFlow], unregister_coupons? : Bool) -> Unit raise @base.QlError
+
+pub fn simplifyNotificationGraphForBond(&@bonds.Bond, unregister_coupons? : Bool) -> Unit raise @base.QlError
+
+pub fn simplifyNotificationGraphForSwap(&@swapbase.Swap, unregister_coupons? : Bool) -> Unit raise @base.QlError
 
 // Errors
 

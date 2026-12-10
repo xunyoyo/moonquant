@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/instruments/rates_options"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -15,6 +16,75 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) enum PriceType {
+  Spot
+  Forward
+}
+
+pub struct Settlement {
+}
+pub fn Settlement::checkTypeAndMethodConsistency(SettlementType, SettlementMethod) -> Unit raise @base.QlError
+
+#derive(Eq)
+pub(all) enum SettlementMethod {
+  PhysicalOTC
+  PhysicalCleared
+  CollateralizedCashPrice
+  ParYieldCurve
+}
+pub impl Show for SettlementMethod
+
+#derive(Eq)
+pub(all) enum SettlementType {
+  Physical
+  Cash
+}
+pub impl Show for SettlementType
+
+pub struct Swaption {
+  instrument : @valuation.InstrumentBase
+  swap : &@swapbase.FixedVsFloatingSwap
+  exercise_value : &@valuation.Exercise
+  settlement_type_value : SettlementType
+  settlement_method_value : SettlementMethod
+}
+pub fn Swaption::deepUpdate(Self) -> Unit
+pub fn Swaption::isExpired(Self) -> Bool raise @base.QlError
+pub fn Swaption::new(&@swapbase.FixedVsFloatingSwap, &@valuation.Exercise, delivery? : SettlementType, settlement_method? : SettlementMethod) -> Self raise @base.QlError
+pub fn Swaption::settlementMethod(Self) -> SettlementMethod
+pub fn Swaption::settlementType(Self) -> SettlementType
+pub fn Swaption::setupArguments(Self, SwaptionArguments) -> Unit raise @base.QlError
+pub fn Swaption::type_(Self) -> @swapbase.SwapType
+pub fn Swaption::underlying(Self) -> &@swapbase.FixedVsFloatingSwap
+pub impl @observe.Observable for Swaption
+pub impl @valuation.Instrument for Swaption
+
+pub(all) struct SwaptionArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut swap_type : @swapbase.SwapType
+  mut nominal : Double
+  mut fixed_nominals : Array[Double]
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut floating_nominals : Array[Double]
+  mut floating_accrual_times : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut floating_spreads : Array[Double]
+  mut floating_coupons : Array[Double]
+  mut payoff : &@valuation.Payoff?
+  mut exercise : &@valuation.Exercise?
+  mut swap : &@swapbase.FixedVsFloatingSwap?
+  mut settlement_type : SettlementType
+  mut settlement_method : SettlementMethod?
+}
+pub fn SwaptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for SwaptionArguments
+
 pub struct YoYInflationCap {
   base : YoYInflationCapFloor
 }
@@ -126,6 +196,7 @@ pub impl @observe.Observable for YoYInflationFloor
 pub impl @valuation.Instrument for YoYInflationFloor
 
 // Type aliases
+pub using @valuation {type InstrumentResults as SwaptionResults}
 
 // Traits
 pub(open) trait YoYInflationCapFloorEngine : @valuation.AbstractPricingEngine {

@@ -9,10 +9,13 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -22,6 +25,16 @@ pub const VANNA_VOLGA_REQUIRED_POINTS : Int32 = 3
 // Errors
 
 // Types and methods
+pub struct BinomialDoubleBarrierEngine {
+  // private fields
+}
+pub fn BinomialDoubleBarrierEngine::calculate(Self) -> Unit raise
+pub fn BinomialDoubleBarrierEngine::crr(@equity.GeneralizedBlackScholesProcess, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BinomialDoubleBarrierEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, (&@processes.StochasticProcess1D, Double, Int32, Double) -> &@lattices.BinomialTree raise, option_factory? : (@options.DoubleBarrierOptionArguments, &@processes.StochasticProcess, @lattice.TimeGrid) -> &@lattice.DiscretizedAsset raise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for BinomialDoubleBarrierEngine
+pub impl @observe.Observable for BinomialDoubleBarrierEngine
+pub impl @valuation.AbstractPricingEngine for BinomialDoubleBarrierEngine
+
 pub struct DiscretizedDermanKaniDoubleBarrierOption {
   // private fields
 }
@@ -116,6 +129,24 @@ pub struct VannaVolga {
 }
 pub fn VannaVolga::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @xunyoyo/moonquant/ql/base.QlError
 pub fn VannaVolga::new(Double, Double, Double, Double) -> Self
+
+pub struct VannaVolgaBarrierEngine {
+  // private fields
+}
+pub fn VannaVolgaBarrierEngine::calculate(Self) -> Unit raise
+pub fn VannaVolgaBarrierEngine::new(@observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], adapt_van_delta? : Bool, bs_price_with_smile? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for VannaVolgaBarrierEngine
+pub impl @observe.Observable for VannaVolgaBarrierEngine
+pub impl @valuation.AbstractPricingEngine for VannaVolgaBarrierEngine
+
+pub struct VannaVolgaDoubleBarrierEngine {
+  // private fields
+}
+pub fn VannaVolgaDoubleBarrierEngine::calculate(Self) -> Unit raise
+pub fn VannaVolgaDoubleBarrierEngine::new(@observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[@quotes.DeltaVolQuote], @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], (@equity.GeneralizedBlackScholesProcess, Int32) -> &@options.DoubleBarrierOptionEngine raise, adapt_van_delta? : Bool, bs_price_with_smile? : Double, series? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DoubleBarrierOptionEngine for VannaVolgaDoubleBarrierEngine
+pub impl @observe.Observable for VannaVolgaDoubleBarrierEngine
+pub impl @valuation.AbstractPricingEngine for VannaVolgaDoubleBarrierEngine
 
 pub struct VannaVolgaInterpolation {
   // private fields

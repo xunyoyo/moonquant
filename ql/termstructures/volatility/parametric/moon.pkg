@@ -15,3 +15,7 @@ import {
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/termstructures/volatility",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

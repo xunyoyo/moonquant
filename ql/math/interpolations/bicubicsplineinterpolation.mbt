@@ -55,6 +55,7 @@ fn bicubic_spline(x : Array[Double], y : Array[Double]) -> Interpolation raise {
   CubicInterpolation::new(
     x,
     y,
+    approximation=Spline,
     left_condition=SecondDerivative,
     left_condition_value=0.0,
     right_condition=SecondDerivative,

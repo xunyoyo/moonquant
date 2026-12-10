@@ -4,6 +4,8 @@ package "xunyoyo/moonquant/ql/experimental/callablebonds"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -13,6 +15,26 @@ import {
 // Errors
 
 // Types and methods
+pub struct CallableBondConstantVolatility {
+  // private fields
+}
+pub fn CallableBondConstantVolatility::day_counter(Self) -> @time.DayCounter
+pub fn CallableBondConstantVolatility::max_bond_length(Self) -> Double
+pub fn CallableBondConstantVolatility::max_bond_tenor(Self) -> @time.Period
+pub fn CallableBondConstantVolatility::max_date(Self) -> @time.Date
+pub fn CallableBondConstantVolatility::max_strike(Self) -> Double
+pub fn CallableBondConstantVolatility::min_strike(Self) -> Double
+pub fn CallableBondConstantVolatility::smile_section_impl(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn CallableBondConstantVolatility::volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn CallableBondConstantVolatility::volatility_impl_date_tenor(Self, @time.Date, @time.Period, Double) -> Double raise @base.QlError
+pub fn CallableBondConstantVolatility::with_reference_date(@time.Date, Double, @time.DayCounter) -> Self raise @base.QlError
+pub fn CallableBondConstantVolatility::with_reference_date_quote(@time.Date, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub fn CallableBondConstantVolatility::with_settlement_days(Int32, @time.Calendar, Double, @time.DayCounter) -> Self raise @base.QlError
+pub fn CallableBondConstantVolatility::with_settlement_days_quote(Int32, @time.Calendar, @observe.Handle[&@quotes.Quote], @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for CallableBondConstantVolatility
+pub impl CallableBondVolatilityStructure for CallableBondConstantVolatility
+pub impl @observe.Observable for CallableBondConstantVolatility
+
 pub struct CallableBondVolatilityStructureBase {
   // private fields
 }

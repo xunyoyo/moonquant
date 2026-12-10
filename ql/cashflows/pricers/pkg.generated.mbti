@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/cashflows/pricers"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
@@ -11,9 +12,12 @@ import {
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
+pub fn as_average_bma_coupon(&@core.CashFlow) -> AverageBMACoupon?
+
 pub fn as_equity_cash_flow(&@core.CashFlow) -> EquityCashFlow?
 
 pub fn publish_equity_cash_flow(EquityCashFlow) -> Unit
@@ -23,6 +27,48 @@ pub fn setCouponPricer(Array[&@core.CashFlow], &EquityCashFlowPricer?) -> Unit r
 // Errors
 
 // Types and methods
+pub struct AverageBMACoupon {
+  floating : @coupons_swaps.FloatingRateCouponBase
+  fixing_schedule : @schedules.Schedule
+}
+pub fn AverageBMACoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn AverageBMACoupon::convexityAdjustment(Self) -> Double raise @base.QlError
+pub fn AverageBMACoupon::fixingDate(Self) -> @time.Date raise @base.QlError
+pub fn AverageBMACoupon::fixingDates(Self) -> Array[@time.Date]
+pub fn AverageBMACoupon::indexFixing(Self) -> Double raise @base.QlError
+pub fn AverageBMACoupon::indexFixings(Self) -> Array[Double] raise @base.QlError
+pub fn AverageBMACoupon::new(@time.Date, Double, @time.Date, @time.Date, @indexes.BMAIndex, gearing? : Double, spread? : Double, reference_period_start? : @time.Date, reference_period_end? : @time.Date, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @core.CashFlow for AverageBMACoupon
+pub impl @core.Coupon for AverageBMACoupon
+pub impl @coupons_swaps.FloatingRateCoupon for AverageBMACoupon
+pub impl @observe.Event for AverageBMACoupon
+pub impl @observe.LazyObjectBehavior for AverageBMACoupon
+pub impl @observe.Observable for AverageBMACoupon
+
+type AverageBMACouponPricer
+pub impl @coupons_swaps.FloatingRateCouponPricer for AverageBMACouponPricer
+pub impl @observe.Observable for AverageBMACouponPricer
+
+pub struct AverageBMALeg {
+  schedule : @schedules.Schedule
+  index : @indexes.BMAIndex
+  mut notionals : Array[Double]
+  mut payment_day_counter : @time.DayCounter
+  mut payment_adjustment : @time.BusinessDayConvention
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+}
+pub fn AverageBMALeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn AverageBMALeg::new(@schedules.Schedule, @indexes.BMAIndex) -> Self
+pub fn AverageBMALeg::withGearings(Self, Double) -> Self
+pub fn AverageBMALeg::withNotionals(Self, Double) -> Self
+pub fn AverageBMALeg::withPaymentAdjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn AverageBMALeg::withPaymentDayCounter(Self, @time.DayCounter) -> Self
+pub fn AverageBMALeg::withSpreads(Self, Double) -> Self
+pub fn AverageBMALeg::with_gearings(Self, Array[Double]) -> Self
+pub fn AverageBMALeg::with_notionals(Self, Array[Double]) -> Self
+pub fn AverageBMALeg::with_spreads(Self, Array[Double]) -> Self
+
 pub struct EquityCashFlow {
   // private fields
 }

@@ -12,6 +12,7 @@ import {
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -75,6 +76,17 @@ pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withMaxSamples
 pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withSamples(Self[Rng, Generator, Statistics], Int32) -> Self[Rng, Generator, Statistics] raise @base.QlError
 pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::withSeed(Self[Rng, Generator, Statistics], UInt64) -> Self[Rng, Generator, Statistics]
 pub fn[Rng, Generator, Statistics] MakeMCHullWhiteCapFloorEngine::with_policy(@onefactormodels.HullWhite, @montecarlo.SingleVariate[Rng, Generator], () -> Statistics) -> Self[Rng, Generator, Statistics]
+
+pub struct TreeCapFloorEngine {
+  // private fields
+}
+pub fn TreeCapFloorEngine::calculate(Self) -> Unit raise
+pub fn TreeCapFloorEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeCapFloorEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl @capfloor.CapFloorEngine for TreeCapFloorEngine
+pub impl @observe.Observable for TreeCapFloorEngine
+pub impl @framework.LatticeShortRateModelEngine for TreeCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for TreeCapFloorEngine
 
 // Type aliases
 

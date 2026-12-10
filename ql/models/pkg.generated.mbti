@@ -118,6 +118,7 @@ pub impl ParameterLike for TermStructureFittingParameter
 
 // Traits
 pub(open) trait AffineModel : @observe.Observable {
+  fn as_term_structure_consistent_model(Self) -> &TermStructureConsistentModel? = _
   fn discount(Self, Double) -> Double raise
   fn discount_bond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise
   fn discount_bond_option(Self, @valuation.OptionType, Double, Double, Double) -> Double raise

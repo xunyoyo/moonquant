@@ -286,6 +286,13 @@ pub impl @shortrate.OneFactorAffineModel for HullWhite with fn b(
 }
 
 ///|
+pub impl @models.AffineModel for HullWhite with fn as_term_structure_consistent_model(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @models.AffineModel for HullWhite with fn discount(self, t) raise {
   @shortrate.OneFactorAffineModel::affine_discount(self, t)
 }

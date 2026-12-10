@@ -2,11 +2,14 @@
 package "xunyoyo/moonquant/ql/experimental/catbonds"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
@@ -36,6 +39,7 @@ pub struct BetaRiskSimulation {
   day_count : Int32
   year_fraction : Double
   rng : @randomnumbers.MersenneTwisterUniformRng
+  // private fields
 }
 pub fn BetaRiskSimulation::generateBeta(Self) -> Double
 pub fn BetaRiskSimulation::new(@time.Date, @time.Date, Double, Double, Double, Double) -> Self raise @base.QlError
@@ -58,6 +62,13 @@ pub struct CatBondBase {
   mut expected_loss : Double
 }
 pub fn CatBondBase::new(@bonds.BondBase, &NotionalRisk?) -> Self
+
+pub struct CatBondDiscountCurve {
+  // private fields
+}
+pub fn CatBondDiscountCurve::empty(Self) -> Bool
+pub fn CatBondDiscountCurve::get(Self) -> &@yield.YieldTermStructure raise @base.QlError
+pub impl @observe.Observable for CatBondDiscountCurve
 
 pub(all) struct CatBondResults {
   bond_results : @bonds.BondResults
@@ -114,6 +125,19 @@ pub impl CatBond for FloatingCatBond
 pub impl @bonds.Bond for FloatingCatBond
 pub impl @observe.Observable for FloatingCatBond
 pub impl @valuation.Instrument for FloatingCatBond
+
+pub struct MonteCarloCatBondEngine {
+  // private fields
+}
+pub fn MonteCarloCatBondEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn MonteCarloCatBondEngine::cashFlowRiskyValue(Self, &@core.CashFlow, NotionalPath) -> Double raise @base.QlError
+pub fn MonteCarloCatBondEngine::discountCurve(Self) -> CatBondDiscountCurve
+pub fn MonteCarloCatBondEngine::new(&CatRisk, discount_curve? : @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool) -> Self raise @base.QlError
+pub fn MonteCarloCatBondEngine::npv(Self, Bool, @time.Date, @time.Date, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double]) -> Double raise @base.QlError
+pub fn MonteCarloCatBondEngine::pathNpv(Self, Bool, @time.Date, NotionalPath) -> Double raise @base.QlError
+pub impl CatBondEngine for MonteCarloCatBondEngine
+pub impl @observe.Observable for MonteCarloCatBondEngine
+pub impl @valuation.AbstractPricingEngine for MonteCarloCatBondEngine
 
 pub struct NoOffset {
 }

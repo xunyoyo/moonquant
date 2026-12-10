@@ -171,6 +171,8 @@ pub struct BetaRiskSimulation {
   day_count : Int32
   year_fraction : Double
   rng : @randomnumbers.MersenneTwisterUniformRng
+  priv alpha_normal : Ref[Double?]
+  priv beta_normal : Ref[Double?]
 }
 
 ///|
@@ -194,6 +196,8 @@ pub fn BetaRiskSimulation::new(
     day_count: counter.day_count(start, end),
     year_fraction: counter.year_fraction(start, end),
     rng: @randomnumbers.MersenneTwisterUniformRng::new(seed=5489UL),
+    alpha_normal: Ref(None),
+    beta_normal: Ref(None),
   }
 }
 
@@ -203,46 +207,83 @@ pub impl CatSimulation for BetaRiskSimulation with fn base(self) {
 }
 
 ///|
+// std::generate_canonical<double> consumes the low MT19937 word first.
+fn BetaRiskSimulation::uniform(self : BetaRiskSimulation) -> Double {
+  let radix = 4294967296.0
+  let low = self.rng.nextInt32().to_double()
+  let high = self.rng.nextInt32().to_double()
+  ((low + high * radix) / (radix * radix)).min(0.9999999999999999)
+}
+
+///|
+fn BetaRiskSimulation::exponential(self : BetaRiskSimulation) -> Double {
+  -@core_math.ln(1.0 - self.uniform()) / self.lambda
+}
+
+///|
+// Each std::gamma_distribution has its own cached polar normal variate.
+fn BetaRiskSimulation::normal(
+  self : BetaRiskSimulation,
+  spare : Ref[Double?],
+) -> Double {
+  if spare.val is Some(value) {
+    spare.val = None
+    return value
+  }
+  for ;; {
+    let x = 2.0 * self.uniform() - 1.0
+    let y = 2.0 * self.uniform() - 1.0
+    let radius = x * x + y * y
+    if radius > 0.0 && radius <= 1.0 {
+      let scale = (-2.0 * @core_math.ln(radius) / radius).sqrt()
+      spare.val = Some(x * scale)
+      break y * scale
+    }
+  }
+}
+
+///|
 fn BetaRiskSimulation::gamma(
   self : BetaRiskSimulation,
   shape : Double,
+  spare : Ref[Double?],
 ) -> Double {
-  if shape < 1.0 {
-    return self.gamma(shape + 1.0) *
-      @core_math.pow(self.rng.nextReal(), 1.0 / shape)
-  }
-  let d = shape - 1.0 / 3.0
+  let d = (if shape < 1.0 { shape + 1.0 } else { shape }) - 1.0 / 3.0
   let c = 1.0 / (9.0 * d).sqrt()
-  while true {
-    let u1 = self.rng.nextReal()
-    let u2 = self.rng.nextReal()
-    let normal = (-2.0 * @core_math.ln(u1)).sqrt() *
-      @core_math.cos(2.0 * @base.M_PI * u2)
-    let v0 = 1.0 + c * normal
-    if v0 > 0.0 {
-      let v = v0 * v0 * v0
-      let u = self.rng.nextReal()
-      if u < 1.0 - 0.0331 * normal * normal * normal * normal ||
-        @core_math.ln(u) <
-        0.5 * normal * normal + d * (1.0 - v + @core_math.ln(v)) {
-        return d * v
+  for ;; {
+    let normal = self.normal(spare)
+    let root = 1.0 + c * normal
+    if root <= 0.0 {
+      continue
+    }
+    let v = root * root * root
+    let u = self.uniform()
+    let square = normal * normal
+    if u < 1.0 - 0.0331 * square * square ||
+      @core_math.ln(u) < 0.5 * square + d * (1.0 - v + @core_math.ln(v)) {
+      if shape < 1.0 {
+        let mut scale = self.uniform()
+        while scale == 0.0 {
+          scale = self.uniform()
+        }
+        break @core_math.pow(scale, 1.0 / shape) * d * v
       }
+      break d * v
     }
   }
-  0.0
 }
 
 ///|
 pub fn BetaRiskSimulation::generateBeta(self : BetaRiskSimulation) -> Double {
-  let x = self.gamma(self.alpha)
-  let y = self.gamma(self.beta)
+  let x = self.gamma(self.alpha, self.alpha_normal)
+  let y = self.gamma(self.beta, self.beta_normal)
   x * self.max_loss / (x + y)
 }
 
 ///|
 pub impl CatSimulation for BetaRiskSimulation with fn nextPath(self, path) raise @base.QlError {
   path.clear()
-  let mut event_fraction = -@core_math.ln(self.rng.nextReal()) / self.lambda
+  let mut event_fraction = self.exponential()
   while event_fraction <= self.year_fraction {
     let days = (event_fraction * self.day_count.to_double() / self.year_fraction +
     0.5).to_int()
@@ -252,7 +293,7 @@ pub impl CatSimulation for BetaRiskSimulation with fn nextPath(self, path) raise
     } else {
       break
     }
-    event_fraction = -@core_math.ln(self.rng.nextReal()) / self.lambda
+    event_fraction = self.exponential()
   }
   true
 }

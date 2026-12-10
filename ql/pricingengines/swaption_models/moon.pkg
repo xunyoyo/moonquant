@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}

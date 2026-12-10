@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/coupons"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ProxyIbor {
+  // private fields
+}
+pub fn ProxyIbor::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn ProxyIbor::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> @indexes.IborIndex raise @base.QlError
+pub fn ProxyIbor::end_of_month(Self) -> Bool
+pub fn ProxyIbor::fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
+pub fn ProxyIbor::forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
+pub fn ProxyIbor::forwarding_term_structure(Self) -> @indexes.ForwardingTermStructure
+pub fn ProxyIbor::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, @observe.Handle[&@quotes.Quote], @indexes.IborIndex, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl @curvebase.Index for ProxyIbor
+pub impl @indexes.InterestRateIndex for ProxyIbor
+pub impl @observe.Observable for ProxyIbor
+
+// Type aliases
+
+// Traits

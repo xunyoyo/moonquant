@@ -1905,3 +1905,109 @@ fn task_check_long_first_coupon(
     )
   }
 }
+
+///|
+test "bonds.cpp::testZspread" {
+  @observe.with_saved_settings(fn() raise {
+    let calendar = bonds_test_calendar()
+    let today = calendar.adjust(@time.Date::todays_date())
+    @observe.Settings::set(evaluation_date=Some(today))
+    let curve = bonds_test_curve(
+      today,
+      0.03,
+      @daycounters.Actual360::new().to_day_counter(),
+    )
+    let day_counter = @daycounters.Thirty360::new(@daycounters.BondBasis).to_day_counter()
+    let tolerance = 1.0e-7
+
+    for issue_month in [-24, -18, -12, -6, 0, 6, 12, 18, 24] {
+      for length in [3, 5, 10, 15, 20] {
+        for coupon in [0.02, 0.05, 0.08] {
+          for frequency in [@time.Semiannual, @time.Annual] {
+            for compounding in [@curvebase.Compounded, @curvebase.Continuous] {
+              let issue = calendar.advance(today, issue_month, @time.Months)
+              let maturity = calendar.advance(issue, length, @time.Years)
+              let schedule = task_bonds_schedule(
+                issue,
+                maturity,
+                @time.Period::from_frequency(frequency),
+                calendar,
+                @time.Backward,
+                false,
+              )
+              let bond : &@bonds.Bond = @bonds.FixedRateBond::new(
+                3,
+                1000000.0,
+                schedule,
+                [coupon],
+                day_counter,
+                payment_convention=@time.ModifiedFollowing,
+                issue_date=issue,
+              )
+
+              for spread in [-0.01, -0.005, 0.0, 0.005, 0.01] {
+                let clean = @bonds.BondFunctions::cleanPrice_z_spread(
+                  bond,
+                  curve.get(),
+                  spread,
+                  compounding,
+                  frequency,
+                )
+                let clean_calculated = @bonds.BondFunctions::zSpread(
+                  bond,
+                  @bonds.BondPrice::new(clean, @bonds.Clean),
+                  curve.get(),
+                  compounding,
+                  frequency,
+                  accuracy=tolerance,
+                  max_iterations=100,
+                )
+                if (spread - clean_calculated).abs() > tolerance {
+                  let clean_repriced = @bonds.BondFunctions::cleanPrice_z_spread(
+                    bond,
+                    curve.get(),
+                    clean_calculated,
+                    compounding,
+                    frequency,
+                  )
+                  @testkit.assert_close_fraction(
+                    clean, clean_repriced, tolerance,
+                  )
+                }
+
+                let dirty = @bonds.BondFunctions::dirtyPrice_z_spread(
+                  bond,
+                  curve.get(),
+                  spread,
+                  compounding,
+                  frequency,
+                )
+                let dirty_calculated = @bonds.BondFunctions::zSpread(
+                  bond,
+                  @bonds.BondPrice::new(dirty, @bonds.Dirty),
+                  curve.get(),
+                  compounding,
+                  frequency,
+                  accuracy=tolerance,
+                  max_iterations=100,
+                )
+                if (spread - dirty_calculated).abs() > tolerance {
+                  let dirty_repriced = @bonds.BondFunctions::dirtyPrice_z_spread(
+                    bond,
+                    curve.get(),
+                    dirty_calculated,
+                    compounding,
+                    frequency,
+                  )
+                  @testkit.assert_close_fraction(
+                    dirty, dirty_repriced, tolerance,
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  })
+}

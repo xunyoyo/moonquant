@@ -1,0 +1,170 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/capfloor"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BachelierCapFloorEngine {
+  // private fields
+}
+pub fn BachelierCapFloorEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn BachelierCapFloorEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@optionlet.OptionletVolatilityStructure]) -> Self raise @base.QlError
+pub fn BachelierCapFloorEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BachelierCapFloorEngine::volatility(Self) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+pub fn BachelierCapFloorEngine::with_quote(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn BachelierCapFloorEngine::with_volatility(@observe.Handle[&@yield.YieldTermStructure], Double, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl CapFloorEngine for BachelierCapFloorEngine
+pub impl @observe.Observable for BachelierCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for BachelierCapFloorEngine
+
+pub struct BlackCapFloorEngine {
+  // private fields
+}
+pub fn BlackCapFloorEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn BlackCapFloorEngine::displacement(Self) -> Double
+pub fn BlackCapFloorEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@optionlet.OptionletVolatilityStructure], displacement? : Double) -> Self raise @base.QlError
+pub fn BlackCapFloorEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackCapFloorEngine::volatility(Self) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+pub fn BlackCapFloorEngine::with_quote(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, displacement? : Double) -> Self raise @base.QlError
+pub fn BlackCapFloorEngine::with_volatility(@observe.Handle[&@yield.YieldTermStructure], Double, day_counter? : @time.DayCounter, displacement? : Double) -> Self raise @base.QlError
+pub impl CapFloorEngine for BlackCapFloorEngine
+pub impl @observe.Observable for BlackCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for BlackCapFloorEngine
+
+pub struct Cap {
+  base : CapFloor
+}
+pub fn Cap::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn Cap::capRates(Self) -> Array[Double]
+pub fn Cap::deepUpdate(Self) -> Unit
+pub fn Cap::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn Cap::floorRates(Self) -> Array[Double]
+pub fn Cap::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double, type_? : @volatility.VolatilityType, displacement? : Double) -> Double raise @base.QlError
+pub fn Cap::instrument(Self) -> CapFloor
+pub fn Cap::isExpired(Self) -> Bool raise @base.QlError
+pub fn Cap::lastFloatingRateCoupon(Self) -> &@coupons_swaps.FloatingRateCoupon?
+pub fn Cap::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn Cap::new(Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub fn Cap::optionlet(Self, Int32) -> CapFloor raise @base.QlError
+pub fn Cap::set_pricing_engine(Self, &CapFloorEngine) -> Unit raise @base.QlError
+pub fn Cap::setupArguments(Self, CapFloorArguments) -> Unit raise @base.QlError
+pub fn Cap::startDate(Self) -> @time.Date raise @base.QlError
+pub fn Cap::type_(Self) -> CapFloorType
+pub impl @observe.Observable for Cap
+pub impl @valuation.Instrument for Cap
+
+pub struct CapFloor {
+  // private fields
+}
+pub fn CapFloor::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn CapFloor::capRates(Self) -> Array[Double]
+pub fn CapFloor::deepUpdate(Self) -> Unit
+pub fn CapFloor::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn CapFloor::floorRates(Self) -> Array[Double]
+pub fn CapFloor::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double, type_? : @volatility.VolatilityType, displacement? : Double) -> Double raise @base.QlError
+pub fn CapFloor::isExpired(Self) -> Bool raise @base.QlError
+pub fn CapFloor::lastFloatingRateCoupon(Self) -> &@coupons_swaps.FloatingRateCoupon?
+pub fn CapFloor::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn CapFloor::new(CapFloorType, Array[&@core.CashFlow], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn CapFloor::optionlet(Self, Int32) -> Self raise @base.QlError
+pub fn CapFloor::set_pricing_engine(Self, &CapFloorEngine) -> Unit raise @base.QlError
+pub fn CapFloor::setupArguments(Self, CapFloorArguments) -> Unit raise @base.QlError
+pub fn CapFloor::startDate(Self) -> @time.Date raise @base.QlError
+pub fn CapFloor::type_(Self) -> CapFloorType
+pub fn CapFloor::with_strikes(CapFloorType, Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub impl @observe.Observable for CapFloor
+pub impl @valuation.Instrument for CapFloor
+
+pub(all) struct CapFloorArguments {
+  mut type_ : CapFloorType?
+  mut start_dates : Array[@time.Date]
+  mut fixing_dates : Array[@time.Date]
+  mut end_dates : Array[@time.Date]
+  mut accrual_times : Array[Double]
+  mut cap_rates : Array[Double]
+  mut floor_rates : Array[Double]
+  mut forwards : Array[Double]
+  mut gearings : Array[Double]
+  mut spreads : Array[Double]
+  mut nominals : Array[Double]
+  mut indexes : Array[&@indexes.InterestRateIndex?]
+}
+pub fn CapFloorArguments::new() -> Self
+pub fn CapFloorArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CapFloorArguments
+
+#alias(Type)
+#derive(Eq)
+pub(all) enum CapFloorType {
+  Cap
+  Floor
+  Collar
+}
+pub impl Show for CapFloorType
+
+pub struct Collar {
+  base : CapFloor
+}
+pub fn Collar::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn Collar::capRates(Self) -> Array[Double]
+pub fn Collar::deepUpdate(Self) -> Unit
+pub fn Collar::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn Collar::floorRates(Self) -> Array[Double]
+pub fn Collar::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double, type_? : @volatility.VolatilityType, displacement? : Double) -> Double raise @base.QlError
+pub fn Collar::instrument(Self) -> CapFloor
+pub fn Collar::isExpired(Self) -> Bool raise @base.QlError
+pub fn Collar::lastFloatingRateCoupon(Self) -> &@coupons_swaps.FloatingRateCoupon?
+pub fn Collar::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn Collar::new(Array[&@core.CashFlow], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn Collar::optionlet(Self, Int32) -> CapFloor raise @base.QlError
+pub fn Collar::set_pricing_engine(Self, &CapFloorEngine) -> Unit raise @base.QlError
+pub fn Collar::setupArguments(Self, CapFloorArguments) -> Unit raise @base.QlError
+pub fn Collar::startDate(Self) -> @time.Date raise @base.QlError
+pub fn Collar::type_(Self) -> CapFloorType
+pub impl @observe.Observable for Collar
+pub impl @valuation.Instrument for Collar
+
+pub struct Floor {
+  base : CapFloor
+}
+pub fn Floor::atmRate(Self, &@yield.YieldTermStructure) -> Double raise @base.QlError
+pub fn Floor::capRates(Self) -> Array[Double]
+pub fn Floor::deepUpdate(Self) -> Unit
+pub fn Floor::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn Floor::floorRates(Self) -> Array[Double]
+pub fn Floor::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double, type_? : @volatility.VolatilityType, displacement? : Double) -> Double raise @base.QlError
+pub fn Floor::instrument(Self) -> CapFloor
+pub fn Floor::isExpired(Self) -> Bool raise @base.QlError
+pub fn Floor::lastFloatingRateCoupon(Self) -> &@coupons_swaps.FloatingRateCoupon?
+pub fn Floor::maturityDate(Self) -> @time.Date raise @base.QlError
+pub fn Floor::new(Array[&@core.CashFlow], Array[Double]) -> Self raise @base.QlError
+pub fn Floor::optionlet(Self, Int32) -> CapFloor raise @base.QlError
+pub fn Floor::set_pricing_engine(Self, &CapFloorEngine) -> Unit raise @base.QlError
+pub fn Floor::setupArguments(Self, CapFloorArguments) -> Unit raise @base.QlError
+pub fn Floor::startDate(Self) -> @time.Date raise @base.QlError
+pub fn Floor::type_(Self) -> CapFloorType
+pub impl @observe.Observable for Floor
+pub impl @valuation.Instrument for Floor
+
+// Type aliases
+
+// Traits
+pub(open) trait CapFloorEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CapFloorArguments, @valuation.InstrumentResults]
+}

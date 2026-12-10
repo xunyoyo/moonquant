@@ -3,11 +3,17 @@ package "xunyoyo/moonquant/ql/experimental/catbonds"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn set_cat_bond_pricing_engine(&CatBond, &CatBondEngine) -> Unit raise @base.QlError
 
 // Errors
 
@@ -34,6 +40,34 @@ pub struct BetaRiskSimulation {
 pub fn BetaRiskSimulation::generateBeta(Self) -> Double
 pub fn BetaRiskSimulation::new(@time.Date, @time.Date, Double, Double, Double, Double) -> Self raise @base.QlError
 pub impl CatSimulation for BetaRiskSimulation
+
+pub(all) struct CatBondArguments {
+  mut bond_arguments : @bonds.BondArguments
+  mut start_date : @time.Date
+  mut notional_risk : &NotionalRisk?
+}
+pub fn CatBondArguments::new() -> Self
+pub fn CatBondArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CatBondArguments
+
+pub struct CatBondBase {
+  mut bond : @bonds.BondBase
+  mut notional_risk : &NotionalRisk?
+  mut loss_probability : Double
+  mut exhaustion_probability : Double
+  mut expected_loss : Double
+}
+pub fn CatBondBase::new(@bonds.BondBase, &NotionalRisk?) -> Self
+
+pub(all) struct CatBondResults {
+  bond_results : @bonds.BondResults
+  mut loss_probability : Double
+  mut exhaustion_probability : Double
+  mut expected_loss : Double
+}
+pub fn CatBondResults::new() -> Self
+pub impl @valuation.InstrumentEngineResults for CatBondResults
+pub impl @valuation.PricingEngineResults for CatBondResults
 
 pub struct CatSimulationBase {
   start_ : @time.Date
@@ -71,6 +105,16 @@ pub struct EventSetSimulation {
 pub fn EventSetSimulation::new(Array[(@time.Date, Double)], @time.Date, @time.Date, @time.Date, @time.Date) -> Self raise @base.QlError
 pub impl CatSimulation for EventSetSimulation
 
+pub struct FloatingCatBond {
+  cat_bond : CatBondBase
+}
+pub fn FloatingCatBond::new(Int32, Double, @schedules.Schedule, @indexes.IborIndex, @time.DayCounter, &NotionalRisk?, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, redemption? : Double, issue_date? : @time.Date) -> Self raise @base.QlError
+pub fn FloatingCatBond::with_dates(Int32, Double, @time.Date, @time.Date, @time.Frequency, @time.Calendar, @indexes.IborIndex, @time.DayCounter, &NotionalRisk?, accrual_convention? : @time.BusinessDayConvention, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, redemption? : Double, issue_date? : @time.Date, stub_date? : @time.Date, rule? : @time.DateGeneration, end_of_month? : Bool) -> Self raise @base.QlError
+pub impl CatBond for FloatingCatBond
+pub impl @bonds.Bond for FloatingCatBond
+pub impl @observe.Observable for FloatingCatBond
+pub impl @valuation.Instrument for FloatingCatBond
+
 pub struct NoOffset {
 }
 pub impl EventPaymentOffset for NoOffset
@@ -101,6 +145,19 @@ pub impl NotionalRisk for ProportionalNotionalRisk
 // Type aliases
 
 // Traits
+pub(open) trait CatBond : @bonds.Bond {
+  fn cat_bond_base(Self) -> CatBondBase
+  fn setupArguments(Self, CatBondArguments) -> Unit raise @base.QlError = _
+  fn fetchResults(Self, CatBondResults) -> Unit raise @base.QlError = _
+  fn lossProbability(Self) -> Double = _
+  fn expectedLoss(Self) -> Double = _
+  fn exhaustionProbability(Self) -> Double = _
+}
+
+pub(open) trait CatBondEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CatBondArguments, CatBondResults]
+}
+
 pub(open) trait CatRisk {
   fn newSimulation(Self, @time.Date, @time.Date) -> &CatSimulation raise @base.QlError
 }

@@ -4,6 +4,25 @@
 // Copyright (C) 2004, 2005, 2006 StatPro Italia srl
 
 ///|
+let capped_floored_coupon_slot : Ref[&CappedFlooredCoupon?] = Ref(None)
+
+///|
+pub fn publish_capped_floored_coupon(coupon : &CappedFlooredCoupon) -> Unit {
+  capped_floored_coupon_slot.val = Some(coupon)
+}
+
+///|
+pub fn as_capped_floored_coupon(
+  cashflow : &@core.CashFlow,
+) -> &CappedFlooredCoupon? {
+  capped_floored_coupon_slot.val = None
+  @core.CashFlow::publish_self(cashflow)
+  let result = capped_floored_coupon_slot.val
+  capped_floored_coupon_slot.val = None
+  result
+}
+
+///|
 pub struct CappedFlooredCouponBase {
   underlying_coupon : &FloatingRateCoupon
   floating : FloatingRateCouponBase
@@ -252,6 +271,7 @@ pub impl @core.CashFlow for CappedFlooredCouponBase with fn as_coupon(self) {
 ///|
 pub impl @core.CashFlow for CappedFlooredCouponBase with fn publish_self(self) {
   publish_floating_rate_coupon(self)
+  publish_capped_floored_coupon(self)
 }
 
 ///|

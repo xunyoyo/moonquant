@@ -20,6 +20,8 @@ import {
 }
 
 // Values
+pub fn as_capped_floored_coupon(&@core.CashFlow) -> &CappedFlooredCoupon?
+
 pub fn as_cms_coupon(&@core.CashFlow) -> CmsCouponBase?
 
 pub fn as_cms_spread_coupon(&@core.CashFlow) -> CmsSpreadCoupon?
@@ -39,6 +41,8 @@ pub fn as_stub_ibor_coupon(&@core.CashFlow) -> StubIborCoupon?
 pub fn createAtParCoupons() -> Unit
 
 pub fn createIndexedCoupons() -> Unit
+
+pub fn publish_capped_floored_coupon(&CappedFlooredCoupon) -> Unit
 
 pub fn publish_floating_rate_coupon(&FloatingRateCoupon) -> Unit
 

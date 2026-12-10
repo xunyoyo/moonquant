@@ -3,11 +3,15 @@ package "xunyoyo/moonquant/ql/experimental/coupons"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
@@ -17,6 +21,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct BlackIborQuantoCouponPricer {
+  // private fields
+}
+pub fn BlackIborQuantoCouponPricer::adjustedFixing(Self, fixing? : Double) -> Double raise @base.QlError
+pub fn BlackIborQuantoCouponPricer::new(@observe.Handle[&@equityfx.BlackVolTermStructure], @observe.Handle[&@quotes.Quote], @observe.Handle[&@optionlet.OptionletVolatilityStructure]) -> Self raise @base.QlError
+pub impl @coupons_swaps.FloatingRateCouponPricer for BlackIborQuantoCouponPricer
+pub impl @coupons_swaps.IborCouponPricer for BlackIborQuantoCouponPricer
+pub impl @observe.Observable for BlackIborQuantoCouponPricer
+
 pub struct ProxyIbor {
   // private fields
 }
@@ -31,6 +44,32 @@ pub impl @curvebase.Index for ProxyIbor
 pub impl @indexes.InterestRateIndex for ProxyIbor
 pub impl @observe.Observable for ProxyIbor
 
+pub struct StrippedCappedFlooredCoupon {
+  // private fields
+}
+pub fn StrippedCappedFlooredCoupon::cap(Self) -> Double
+pub fn StrippedCappedFlooredCoupon::effectiveCap(Self) -> Double
+pub fn StrippedCappedFlooredCoupon::effectiveFloor(Self) -> Double
+pub fn StrippedCappedFlooredCoupon::floor(Self) -> Double
+pub fn StrippedCappedFlooredCoupon::isCap(Self) -> Bool
+pub fn StrippedCappedFlooredCoupon::isCollar(Self) -> Bool
+pub fn StrippedCappedFlooredCoupon::isFloor(Self) -> Bool
+pub fn StrippedCappedFlooredCoupon::new(&@coupons_swaps.CappedFlooredCoupon) -> Self raise @base.QlError
+pub fn StrippedCappedFlooredCoupon::underlying(Self) -> &@coupons_swaps.CappedFlooredCoupon
+pub impl @core.CashFlow for StrippedCappedFlooredCoupon
+pub impl @core.Coupon for StrippedCappedFlooredCoupon
+pub impl @coupons_swaps.FloatingRateCoupon for StrippedCappedFlooredCoupon
+pub impl @observe.Event for StrippedCappedFlooredCoupon
+pub impl @observe.LazyObjectBehavior for StrippedCappedFlooredCoupon
+pub impl @observe.Observable for StrippedCappedFlooredCoupon
+
+pub struct StrippedCappedFlooredCouponLeg {
+  // private fields
+}
+pub fn StrippedCappedFlooredCouponLeg::build(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn StrippedCappedFlooredCouponLeg::new(Array[&@core.CashFlow]) -> Self
+
 // Type aliases
+pub type Leg = Array[&@core.CashFlow]
 
 // Traits

@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/quotes/derived"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -24,6 +25,21 @@ pub fn EurodollarFuturesImpliedStdDevQuote::update(Self) -> Unit
 pub fn EurodollarFuturesImpliedStdDevQuote::value(Self) -> Double raise
 pub impl @observe.Observable for EurodollarFuturesImpliedStdDevQuote
 pub impl @quotes.Quote for EurodollarFuturesImpliedStdDevQuote
+
+pub struct ForwardSwapQuote {
+  // private fields
+}
+pub fn ForwardSwapQuote::fixingDate(Self) -> @time.Date raise @base.QlError
+pub fn ForwardSwapQuote::isValid(Self) -> Bool
+pub fn ForwardSwapQuote::new(&@coupons_swaps.SwapIndex, @observe.Handle[&@quotes.Quote], @time.Period) -> Self raise @base.QlError
+pub fn ForwardSwapQuote::startDate(Self) -> @time.Date raise @base.QlError
+pub fn ForwardSwapQuote::update(Self) -> Unit
+pub fn ForwardSwapQuote::value(Self) -> Double raise
+pub fn ForwardSwapQuote::valueDate(Self) -> @time.Date raise @base.QlError
+pub impl @observe.Observable for ForwardSwapQuote
+pub impl @quotes.Quote for ForwardSwapQuote
+
+type ForwardSwapQuoteState
 
 pub struct FuturesConvAdjustmentQuote {
   // private fields

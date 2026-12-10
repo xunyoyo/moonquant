@@ -1,0 +1,140 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/cashflows/cms_pricers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticHaganPricer {
+  base : HaganPricerBase
+}
+pub fn AnalyticHaganPricer::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], YieldCurveModel, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl HaganPricer for AnalyticHaganPricer
+pub impl @coupons_swaps.CmsCouponPricer for AnalyticHaganPricer
+pub impl @coupons_swaps.FloatingRateCouponPricer for AnalyticHaganPricer
+pub impl @coupons_swaps.MeanRevertingPricer for AnalyticHaganPricer
+pub impl @observe.Observable for AnalyticHaganPricer
+
+pub struct ConundrumIntegrand {
+  vanilla_option_pricer : &VanillaOptionPricer
+  forward_value : Double
+  annuity : Double
+  fixing_date : @time.Date
+  payment_date : @time.Date
+  mut strike : Double
+  option_type : @valuation.OptionType
+  g_function : &GFunction
+}
+pub fn ConundrumIntegrand::annuity(Self) -> Double
+pub fn ConundrumIntegrand::firstDerivativeOfF(Self, Double) -> Double raise @base.QlError
+pub fn ConundrumIntegrand::fixingDate(Self) -> @time.Date
+pub fn ConundrumIntegrand::functionF(Self, Double) -> Double raise @base.QlError
+pub fn ConundrumIntegrand::new(&VanillaOptionPricer, &@yield.YieldTermStructure, &GFunction, @time.Date, @time.Date, Double, Double, Double, @valuation.OptionType) -> Self
+pub fn ConundrumIntegrand::secondDerivativeOfF(Self, Double) -> Double raise @base.QlError
+pub fn ConundrumIntegrand::setStrike(Self, Double) -> Unit
+pub fn ConundrumIntegrand::strike(Self) -> Double
+pub impl Function for ConundrumIntegrand
+
+pub struct GFunctionFactory {
+}
+pub fn GFunctionFactory::newGFunctionExactYield(&@coupons_swaps.CmsCoupon) -> &GFunction raise @base.QlError
+pub fn GFunctionFactory::newGFunctionStandard(Int32, Double, Int32) -> &GFunction
+pub fn GFunctionFactory::newGFunctionWithShifts(&@coupons_swaps.CmsCoupon, @observe.Handle[&@quotes.Quote]) -> &GFunction raise @base.QlError
+
+pub struct HaganPricerBase {
+  mut swaption_volatility : @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+  model_of_yield_curve : YieldCurveModel
+  mut coupon : @coupons_swaps.CmsCouponBase?
+  mut rate_curve : &@yield.YieldTermStructure?
+  mut g_function : &GFunction?
+  mut coupon_date : @time.Date
+  mut fixing_date : @time.Date
+  mut swap_rate_value : Double
+  mut discount : Double
+  mut annuity : Double
+  mut gearing : Double
+  mut spread : Double
+  mut spread_leg_value : Double
+  mut cutoff_for_caplet : Double
+  mut cutoff_for_floorlet : Double
+  mut mean_reversion : @observe.Handle[&@quotes.Quote]
+  mut swap_tenor : @time.Period
+  mut vanilla_option_pricer : &VanillaOptionPricer?
+  node : @observe.Node
+}
+pub fn HaganPricerBase::initialize(Self, &@coupons_swaps.FloatingRateCoupon) -> Unit raise @base.QlError
+pub fn HaganPricerBase::meanReversion_checked(Self) -> Double raise @base.QlError
+pub fn HaganPricerBase::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], YieldCurveModel, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub impl @coupons_swaps.MeanRevertingPricer for HaganPricerBase
+
+pub struct MarketQuotedOptionPricer {
+  // private fields
+}
+pub fn MarketQuotedOptionPricer::new(Double, @time.Date, @time.Period, &@swaption.SwaptionVolatilityStructure) -> Self raise @base.QlError
+pub impl VanillaOptionPricer for MarketQuotedOptionPricer
+
+pub struct NumericHaganPricer {
+  base : HaganPricerBase
+  mut lower_limit : Double
+  mut std_deviations_for_lower_limit : Double
+  mut upper_limit : Double
+  mut std_deviations_for_upper_limit : Double
+  precision : Double
+  hard_upper_limit : Double
+}
+pub fn NumericHaganPricer::integrate(Self, Double, Double, ConundrumIntegrand) -> Double raise @base.QlError
+pub fn NumericHaganPricer::lowerLimit(Self) -> Double
+pub fn NumericHaganPricer::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], YieldCurveModel, @observe.Handle[&@quotes.Quote], lower_limit? : Double, upper_limit? : Double, precision? : Double, hard_upper_limit? : Double) -> Self raise @base.QlError
+pub fn NumericHaganPricer::refineIntegration(Self, Double, ConundrumIntegrand) -> Double raise @base.QlError
+pub fn NumericHaganPricer::resetLowerLimit(Self, Double) -> Double raise @base.QlError
+pub fn NumericHaganPricer::resetUpperLimit(Self, Double) -> Double raise @base.QlError
+pub fn NumericHaganPricer::stdDeviations(Self) -> Double
+pub fn NumericHaganPricer::upperLimit(Self) -> Double
+pub impl HaganPricer for NumericHaganPricer
+pub impl @coupons_swaps.CmsCouponPricer for NumericHaganPricer
+pub impl @coupons_swaps.FloatingRateCouponPricer for NumericHaganPricer
+pub impl @coupons_swaps.MeanRevertingPricer for NumericHaganPricer
+pub impl @observe.Observable for NumericHaganPricer
+
+#derive(Eq)
+pub(all) enum YieldCurveModel {
+  Standard
+  ExactYield
+  ParallelShifts
+  NonParallelShifts
+}
+pub impl Show for YieldCurveModel
+
+// Type aliases
+
+// Traits
+pub(open) trait Function {
+  fn call(Self, Double) -> Double raise @base.QlError
+}
+
+pub(open) trait GFunction {
+  fn value(Self, Double) -> Double raise @base.QlError
+  fn firstDerivative(Self, Double) -> Double raise @base.QlError
+  fn secondDerivative(Self, Double) -> Double raise @base.QlError
+}
+
+pub(open) trait HaganPricer : @coupons_swaps.CmsCouponPricer + @coupons_swaps.MeanRevertingPricer {
+  fn hagan_base(Self) -> HaganPricerBase
+  fn optionletPrice(Self, @valuation.OptionType, Double) -> Double raise @base.QlError
+}
+
+pub(open) trait VanillaOptionPricer {
+  fn call(Self, Double, @valuation.OptionType, Double) -> Double raise @base.QlError
+}

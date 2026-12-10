@@ -18,7 +18,46 @@ pub(open) trait SwapIndex: @indexes.InterestRateIndex {
   fn iborIndex(Self) -> @indexes.IborIndex?
   fn overnightIndex(Self) -> @indexes.OvernightIndex?
   fn underlyingSwap(Self, @time.Date) -> &@swapbase.Swap raise @base.QlError
+  fn underlying_vanilla_swap(Self, @time.Date) -> VanillaSwap raise @base.QlError = _
   fn clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> &SwapIndex raise @base.QlError
+}
+
+///|
+fn build_underlying_vanilla_swap(
+  index : &SwapIndex,
+  fixing : @time.Date,
+) -> VanillaSwap raise @base.QlError {
+  @base.ql_require(!@base.is_null(fixing), "null fixing date")
+  let ibor = match SwapIndex::iborIndex(index) {
+    Some(value) => value
+    None => @base.ql_fail("SwapIndex: Ibor index required for vanilla swap")
+  }
+  let builder = MakeVanillaSwap::new(
+      @indexes.InterestRateIndex::tenor(index),
+      ibor,
+      fixed_rate=0.0,
+    )
+    .with_effective_date(@indexes.InterestRateIndex::value_date(index, fixing))
+    .with_fixed_leg_calendar(@indexes.InterestRateIndex::fixing_calendar(index))
+    .with_fixed_leg_day_count(@indexes.InterestRateIndex::day_counter(index))
+    .with_fixed_leg_tenor(SwapIndex::fixedLegTenor(index))
+    .with_fixed_leg_convention(SwapIndex::fixedLegConvention(index))
+    .with_fixed_leg_termination_date_convention(
+      SwapIndex::fixedLegConvention(index),
+    )
+  if SwapIndex::exogenousDiscount(index) {
+    ignore(
+      builder.with_discounting_term_structure(
+        SwapIndex::discountingTermStructure(index),
+      ),
+    )
+  }
+  @base.ql_wrap(() => builder.build())
+}
+
+///|
+impl SwapIndex with fn underlying_vanilla_swap(self, fixing) raise {
+  build_underlying_vanilla_swap(self, fixing)
 }
 
 ///|
@@ -76,21 +115,7 @@ pub fn SwapIndexBase::underlying_vanilla_swap(
   if self.last_swap is Some((cached_date, swap)) && cached_date == fixing {
     return swap
   }
-  let builder = MakeVanillaSwap::new(
-      self.rate_index.tenor_,
-      self.ibor,
-      fixed_rate=0.0,
-    )
-    .with_effective_date(@indexes.InterestRateIndex::value_date(self, fixing))
-    .with_fixed_leg_calendar(self.rate_index.fixing_calendar_)
-    .with_fixed_leg_day_count(self.rate_index.day_counter_)
-    .with_fixed_leg_tenor(self.fixed_tenor)
-    .with_fixed_leg_convention(self.fixed_convention)
-    .with_fixed_leg_termination_date_convention(self.fixed_convention)
-  if self.exogenous_discount {
-    ignore(builder.with_discounting_term_structure(self.discount))
-  }
-  let swap = builder.build()
+  let swap = build_underlying_vanilla_swap(self, fixing)
   self.last_swap = Some((fixing, swap))
   swap
 }
@@ -186,6 +211,14 @@ pub impl SwapIndex for SwapIndexBase with fn overnightIndex(self) {
 
 ///|
 pub impl SwapIndex for SwapIndexBase with fn underlyingSwap(self, fixing) {
+  @base.ql_wrap(() => self.underlying_vanilla_swap(fixing))
+}
+
+///|
+pub impl SwapIndex for SwapIndexBase with fn underlying_vanilla_swap(
+  self,
+  fixing,
+) {
   @base.ql_wrap(() => self.underlying_vanilla_swap(fixing))
 }
 
@@ -314,6 +347,14 @@ pub impl SwapIndex for OvernightIndexedSwapIndex with fn underlyingSwap(
   fixing,
 ) {
   SwapIndex::underlyingSwap(self.swap_index, fixing)
+}
+
+///|
+pub impl SwapIndex for OvernightIndexedSwapIndex with fn underlying_vanilla_swap(
+  self,
+  fixing,
+) {
+  SwapIndex::underlying_vanilla_swap(self.swap_index, fixing)
 }
 
 ///|

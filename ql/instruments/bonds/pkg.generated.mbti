@@ -1,0 +1,171 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/bonds"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn set_bond_pricing_engine(&Bond, &BondEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub(all) struct BondArguments {
+  mut settlement_date : @time.Date
+  mut cashflows : Array[&@core.CashFlow]
+  mut calendar : @time.Calendar
+}
+pub fn BondArguments::new() -> Self
+pub fn BondArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for BondArguments
+
+pub(all) struct BondBase {
+  mut settlement_days_ : Int32
+  mut calendar_ : @time.Calendar
+  mut notional_schedule_ : Array[@time.Date]
+  mut notionals_ : Array[Double]
+  mut cashflows_ : Array[&@core.CashFlow]
+  mut redemptions_ : Array[&@core.CashFlow]
+  mut maturity_date_ : @time.Date
+  mut issue_date_ : @time.Date
+  mut settlement_value_ : Double?
+  // private fields
+}
+pub fn BondBase::accrued_amount_for(&Bond, date? : @time.Date) -> Double raise @base.QlError
+pub fn BondBase::add_redemptions_to_cashflows(Self, redemption_percentages? : ArrayView[Double]) -> Unit raise @base.QlError
+pub fn BondBase::calculate_notionals_from_cashflows(Self) -> Unit raise @base.QlError
+pub fn BondBase::fetch_base_results(Self, BondResults) -> Unit
+pub fn BondBase::instrument(Self) -> @valuation.InstrumentBase
+pub fn BondBase::new(Int32, @time.Calendar, issue_date? : @time.Date, coupons? : ArrayView[&@core.CashFlow]) -> Self raise @base.QlError
+pub fn BondBase::set_single_redemption(Self, Double, Double, @time.Date) -> Unit raise @base.QlError
+pub fn BondBase::set_single_redemption_cashflow(Self, Double, &@core.CashFlow) -> Unit
+pub fn BondBase::setup_base_arguments(Self, BondArguments, @time.Date) -> Unit
+pub fn BondBase::setup_expired(Self) -> Unit
+pub fn BondBase::with_cashflows(Int32, @time.Calendar, Double, @time.Date, issue_date? : @time.Date, cashflows? : ArrayView[&@core.CashFlow]) -> Self raise @base.QlError
+pub impl Bond for BondBase
+pub impl @observe.Observable for BondBase
+pub impl @valuation.Instrument for BondBase
+
+pub struct BondFunctions {
+}
+pub fn BondFunctions::accrualDays(&Bond, settlement_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn BondFunctions::accrualEndDate(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::accrualPeriod(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::accrualStartDate(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::accruedAmount(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::accruedDays(&Bond, settlement_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn BondFunctions::accruedPeriod(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::atmRate(&Bond, &@yield.YieldTermStructure, settlement_date? : @time.Date, price? : BondPrice) -> Double raise @base.QlError
+pub fn BondFunctions::basisPointValue(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::basisPointValue_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::bps(&Bond, &@yield.YieldTermStructure, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::bps_at_yield(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::bps_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::cleanPrice(&Bond, &@yield.YieldTermStructure, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::cleanPrice_at_yield(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::cleanPrice_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::cleanPrice_z_spread(&Bond, &@yield.YieldTermStructure, Double, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+#deprecated
+pub fn BondFunctions::cleanPrice_z_spread_with_day_counter(&Bond, &@yield.YieldTermStructure, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::convexity(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::convexity_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::dirtyPrice(&Bond, &@yield.YieldTermStructure, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::dirtyPrice_at_yield(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::dirtyPrice_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::dirtyPrice_z_spread(&Bond, &@yield.YieldTermStructure, Double, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+#deprecated
+pub fn BondFunctions::dirtyPrice_z_spread_with_day_counter(&Bond, &@yield.YieldTermStructure, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::duration(&Bond, @curvebase.InterestRate, duration_type? : @core.DurationType, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::duration_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, duration_type? : @core.DurationType, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::isTradable(&Bond, settlement_date? : @time.Date) -> Bool raise @base.QlError
+pub fn BondFunctions::maturityDate(&Bond) -> @time.Date raise @base.QlError
+pub fn BondFunctions::nextCashFlow(&Bond, settlement_date? : @time.Date) -> @core.CashFlowCursor? raise @base.QlError
+pub fn BondFunctions::nextCashFlowAmount(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::nextCashFlowDate(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::nextCouponRate(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::previousCashFlow(&Bond, settlement_date? : @time.Date) -> @core.CashFlowCursor? raise @base.QlError
+pub fn BondFunctions::previousCashFlowAmount(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::previousCashFlowDate(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::previousCouponRate(&Bond, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::referencePeriodEnd(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::referencePeriodStart(&Bond, settlement_date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn BondFunctions::startDate(&Bond) -> @time.Date raise @base.QlError
+pub fn BondFunctions::yieldValueBasisPoint(&Bond, @curvebase.InterestRate, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::yieldValueBasisPoint_with_rate(&Bond, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn BondFunctions::yield_rate(&Bond, BondPrice, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+pub fn BondFunctions::yield_with_solver(&@core.CashFlowYieldSolver, &Bond, BondPrice, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, guess? : Double) -> Double raise @base.QlError
+pub fn BondFunctions::zSpread(&Bond, BondPrice, &@yield.YieldTermStructure, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+#deprecated
+pub fn BondFunctions::zSpread_with_day_counter(&Bond, BondPrice, &@yield.YieldTermStructure, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+
+pub struct BondPrice {
+  // private fields
+}
+pub fn BondPrice::amount(Self) -> Double raise @base.QlError
+pub fn BondPrice::is_valid(Self) -> Bool
+pub fn BondPrice::new(Double, BondPriceType) -> Self
+pub fn BondPrice::type_(Self) -> BondPriceType
+pub impl Default for BondPrice
+
+#derive(Eq)
+pub(all) enum BondPriceType {
+  Dirty
+  Clean
+}
+
+pub(all) struct BondResults {
+  instrument_results : @valuation.InstrumentResults
+  mut settlement_value : Double?
+}
+pub fn BondResults::new() -> Self
+pub fn BondResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for BondResults
+pub impl @valuation.PricingEngineResults for BondResults
+
+// Type aliases
+
+// Traits
+pub(open) trait Bond : @valuation.Instrument {
+  fn bond_base(Self) -> BondBase
+  fn bond_is_expired(Self) -> Bool raise @base.QlError = _
+  fn setup_bond_expired(Self) -> Unit = _
+  fn deep_update_bond(Self) -> Unit = _
+  fn notional(Self, date? : @time.Date) -> Double raise @base.QlError = _
+  fn accrued_amount(Self, date? : @time.Date) -> Double raise @base.QlError = _
+  fn next_coupon_rate(Self, date? : @time.Date) -> Double raise @base.QlError = _
+  fn setup_arguments(Self, BondArguments) -> Unit raise = _
+  fn fetch_results(Self, BondResults) -> Unit raise = _
+}
+pub fn &Bond::calendar(Self) -> @time.Calendar
+pub fn &Bond::cashflows(Self) -> Array[&@core.CashFlow]
+pub fn &Bond::clean_price(Self) -> Double raise
+pub fn &Bond::clean_price_with_rate(Self, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn &Bond::dirty_price(Self) -> Double raise
+pub fn &Bond::dirty_price_with_rate(Self, Double, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn &Bond::is_tradable(Self, date? : @time.Date) -> Bool raise @base.QlError
+pub fn &Bond::issue_date(Self) -> @time.Date
+pub fn &Bond::maturity_date(Self) -> @time.Date raise @base.QlError
+pub fn &Bond::next_cash_flow_date(Self, date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn &Bond::notionals(Self) -> Array[Double]
+pub fn &Bond::previous_cash_flow_date(Self, date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn &Bond::previous_coupon_rate(Self, date? : @time.Date) -> Double raise @base.QlError
+pub fn &Bond::redemption(Self) -> &@core.CashFlow raise @base.QlError
+pub fn &Bond::redemptions(Self) -> Array[&@core.CashFlow]
+pub fn &Bond::settlement_date(Self, date? : @time.Date) -> @time.Date raise @base.QlError
+pub fn &Bond::settlement_days(Self) -> Int32
+pub fn &Bond::settlement_value(Self) -> Double raise
+pub fn &Bond::settlement_value_from_clean_price(Self, Double) -> Double raise @base.QlError
+pub fn &Bond::start_date(Self) -> @time.Date raise @base.QlError
+pub fn &Bond::yield_from_price(Self, BondPrice, @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, max_evaluations? : Int32, guess? : Double) -> Double raise @base.QlError
+pub fn &Bond::yield_rate(Self, @time.DayCounter, @curvebase.Compounding, @time.Frequency, accuracy? : Double, max_evaluations? : Int32, guess? : Double, price_type? : BondPriceType) -> Double raise
+
+pub(open) trait BondEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[BondArguments, BondResults]
+}

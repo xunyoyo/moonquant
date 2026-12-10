@@ -2,14 +2,75 @@
 package "xunyoyo/moonquant/ql/experimental/commodities"
 
 import {
+  "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/money",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn[T : Commodity] add_pricing_error(T, Level, String, detail? : String) -> Unit
+
+pub fn format_commodity_cash_flows(@sorted_map.SortedMap[@time.Date, CommodityCashFlow]) -> String
+
+pub fn format_pricing_errors(Array[PricingError]) -> String
+
+pub fn format_secondary_cost_amounts(@sorted_map.SortedMap[String, @money.Money]) -> String raise @base.QlError
+
+pub fn[T : Commodity] pricing_errors(T) -> Array[PricingError]
+
+pub fn[T : Commodity] secondary_cost_amounts(T) -> @sorted_map.SortedMap[String, @money.Money]
+
+pub fn[T : Commodity] secondary_costs(T) -> Map[String, SecondaryCost]?
 
 // Errors
 
 // Types and methods
+pub struct CommodityBase {
+  // private fields
+}
+pub fn CommodityBase::add_pricing_error(Self, Level, String, detail? : String) -> Unit
+pub fn CommodityBase::append_pricing_error(Self, PricingError) -> Unit
+pub fn CommodityBase::clear_pricing_errors(Self) -> Unit
+pub fn CommodityBase::clear_secondary_cost_amounts(Self) -> Unit
+pub fn CommodityBase::instrument_base(Self) -> @valuation.InstrumentBase
+pub fn CommodityBase::new(Map[String, SecondaryCost]?) -> Self raise @base.QlError
+pub fn CommodityBase::pricing_errors(Self) -> Array[PricingError]
+pub fn CommodityBase::secondary_cost_amounts(Self) -> @sorted_map.SortedMap[String, @money.Money]
+pub fn CommodityBase::secondary_costs(Self) -> Map[String, SecondaryCost]?
+pub fn CommodityBase::set_secondary_cost_amount(Self, String, @money.Money) -> Unit
+pub fn CommodityBase::set_secondary_costs(Self, Map[String, SecondaryCost]?) -> Unit
+
+pub struct CommodityCashFlow {
+  cashflow : @core.CashFlowBase
+  date_ : @time.Date
+  discount_factor : Double
+  payment_discount_factor : Double
+  finalized_ : Bool
+  // private fields
+}
+pub fn CommodityCashFlow::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CommodityCashFlow::amount(Self) -> Double
+pub fn CommodityCashFlow::currency(Self) -> @currency.Currency
+pub fn CommodityCashFlow::date(Self) -> @time.Date
+pub fn CommodityCashFlow::discount_factor(Self) -> Double
+pub fn CommodityCashFlow::discounted_amount(Self) -> @money.Money
+pub fn CommodityCashFlow::discounted_payment_amount(Self) -> @money.Money
+pub fn CommodityCashFlow::finalized(Self) -> Bool
+pub fn CommodityCashFlow::new(@time.Date, @money.Money, @money.Money, @money.Money, @money.Money, Double, Double, Bool) -> Self
+pub fn CommodityCashFlow::payment_discount_factor(Self) -> Double
+pub fn CommodityCashFlow::undiscounted_amount(Self) -> @money.Money
+pub fn CommodityCashFlow::undiscounted_payment_amount(Self) -> @money.Money
+pub impl @core.CashFlow for CommodityCashFlow
+pub impl @observe.Event for CommodityCashFlow
+pub impl @observe.LazyObjectBehavior for CommodityCashFlow
+pub impl @observe.Observable for CommodityCashFlow
+
 type CommodityType
 pub fn CommodityType::code(Self) -> String raise @base.QlError
 pub fn CommodityType::empty(Self) -> Bool
@@ -17,6 +78,57 @@ pub fn CommodityType::name(Self) -> String raise @base.QlError
 pub fn CommodityType::new(name? : String, code? : String) -> Self raise @base.QlError
 pub impl Eq for CommodityType
 pub impl Show for CommodityType
+
+pub struct DateInterval {
+  start_date : @time.Date
+  end_date : @time.Date
+}
+pub fn DateInterval::empty() -> Self
+pub fn DateInterval::end_date(Self) -> @time.Date
+pub fn DateInterval::intersection(Self, Self) -> Self
+pub fn DateInterval::is_date_between(Self, @time.Date, include_first? : Bool, include_last? : Bool) -> Bool
+pub fn DateInterval::new(start_date? : @time.Date, end_date? : @time.Date) -> Self raise @base.QlError
+pub fn DateInterval::start_date(Self) -> @time.Date
+pub impl Eq for DateInterval
+pub impl Show for DateInterval
+
+#derive(Eq)
+pub(all) enum EventType {
+  TradeDate
+  PricingDate
+}
+
+pub struct ExchangeContract {
+  code_ : String
+  expiration_date : @time.Date
+  underlying_start_date : @time.Date
+  underlying_end_date : @time.Date
+}
+pub fn ExchangeContract::code(Self) -> String
+pub fn ExchangeContract::expiration_date(Self) -> @time.Date
+pub fn ExchangeContract::new(code? : String, expiration_date? : @time.Date, underlying_start_date? : @time.Date, underlying_end_date? : @time.Date) -> Self raise @base.QlError
+pub fn ExchangeContract::underlying_end_date(Self) -> @time.Date
+pub fn ExchangeContract::underlying_start_date(Self) -> @time.Date
+
+#derive(Eq)
+pub(all) enum Level {
+  Info
+  Warning
+  Error
+  Fatal
+}
+
+pub struct LotUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn LotUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn LotUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn LotUnitOfMeasure::empty(Self) -> Bool
+pub fn LotUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn LotUnitOfMeasure::new() -> Self
+pub fn LotUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn LotUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn LotUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
 
 type NullCommodityType
 pub fn NullCommodityType::as_commodity_type(Self) -> CommodityType
@@ -27,6 +139,73 @@ pub fn NullCommodityType::new() -> Self raise @base.QlError
 pub impl Eq for NullCommodityType
 pub impl Show for NullCommodityType
 
+pub struct PaymentTerm {
+  // private fields
+}
+pub fn PaymentTerm::calendar(Self) -> @time.Calendar raise @base.QlError
+pub fn PaymentTerm::empty(Self) -> Bool
+pub fn PaymentTerm::event_type(Self) -> EventType raise @base.QlError
+pub fn PaymentTerm::get_payment_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn PaymentTerm::name(Self) -> String raise @base.QlError
+pub fn PaymentTerm::new(name? : String, event_type? : EventType, offset_days? : Int32, calendar? : @time.Calendar) -> Self raise @base.QlError
+pub fn PaymentTerm::offset_days(Self) -> Int32 raise @base.QlError
+pub impl Eq for PaymentTerm
+pub impl Show for PaymentTerm
+
+pub struct PaymentTermData {
+  name : String
+  event_type : EventType
+  offset_days : Int32
+  calendar_ : @time.Calendar
+}
+
+pub(all) struct PricingError {
+  error_level : Level
+  trade_id : String
+  error : String
+  detail : String
+}
+pub fn PricingError::new(Level, String, detail? : String) -> Self
+pub impl Show for PricingError
+
+pub(all) enum SecondaryCost {
+  Amount(@money.Money)
+  Other(String)
+}
+
+#derive(Eq)
+pub(all) enum Type {
+  Mass
+  Volume
+  Energy
+  Quantity
+}
+
+pub struct UnitOfMeasure {
+  // private fields
+}
+pub fn UnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn UnitOfMeasure::empty(Self) -> Bool
+pub fn UnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn UnitOfMeasure::new(name? : String, code? : String, unit_type? : Type) -> Self raise @base.QlError
+pub fn UnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn UnitOfMeasure::triangulation_unit_of_measure(Self) -> Self raise @base.QlError
+pub fn UnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+pub impl Eq for UnitOfMeasure
+pub impl Show for UnitOfMeasure
+
 // Type aliases
+pub type CommodityCashFlows = @sorted_map.SortedMap[@time.Date, CommodityCashFlow]
+
+pub type ExchangeContracts = @sorted_map.SortedMap[@time.Date, ExchangeContract]
+
+pub type PricingErrors = Array[PricingError]
+
+pub type SecondaryCostAmounts = @sorted_map.SortedMap[String, @money.Money]
+
+pub type SecondaryCosts = Map[String, SecondaryCost]
 
 // Traits
+pub(open) trait Commodity : @valuation.Instrument {
+  fn commodity_base(Self) -> CommodityBase
+}

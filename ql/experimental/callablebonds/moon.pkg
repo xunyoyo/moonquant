@@ -1,6 +1,8 @@
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/termstructures/volatility",
 }

@@ -52,6 +52,7 @@ pub struct Swaption {
 pub fn Swaption::deepUpdate(Self) -> Unit
 pub fn Swaption::isExpired(Self) -> Bool raise @base.QlError
 pub fn Swaption::new(&@swapbase.FixedVsFloatingSwap, &@valuation.Exercise, delivery? : SettlementType, settlement_method? : SettlementMethod) -> Self raise @base.QlError
+pub fn Swaption::set_pricing_engine(Self, &SwaptionEngine) -> Unit raise @base.QlError
 pub fn Swaption::settlementMethod(Self) -> SettlementMethod
 pub fn Swaption::settlementType(Self) -> SettlementType
 pub fn Swaption::setupArguments(Self, SwaptionArguments) -> Unit raise @base.QlError
@@ -199,6 +200,10 @@ pub impl @valuation.Instrument for YoYInflationFloor
 pub using @valuation {type InstrumentResults as SwaptionResults}
 
 // Traits
+pub(open) trait SwaptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[SwaptionArguments, @valuation.InstrumentResults]
+}
+
 pub(open) trait YoYInflationCapFloorEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[YoYInflationCapFloorArguments, @valuation.InstrumentResults]
 }

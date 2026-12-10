@@ -287,3 +287,28 @@ pub impl @valuation.Instrument for Swaption with fn is_expired(self) raise {
 pub impl @valuation.Instrument for Swaption with fn deep_update(self) {
   self.deepUpdate()
 }
+
+///|
+/// The typed engine family corresponding to C++ Swaption::engine.
+pub(open) trait SwaptionEngine: @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[
+    SwaptionArguments,
+    @valuation.InstrumentResults,
+  ]
+}
+
+///|
+/// Binds a swaption engine using SwaptionArguments and standard instrument
+/// results.
+pub fn Swaption::set_pricing_engine(
+  self : Self,
+  engine : &SwaptionEngine,
+) -> Unit raise @base.QlError {
+  let binding = @valuation.EngineBinding::new(
+    engine,
+    SwaptionEngine::core(engine),
+    fn(arguments) { self.setupArguments(arguments) },
+    fn(_results) {  },
+  )
+  @valuation.Instrument::set_pricing_engine(self, Some(binding))
+}

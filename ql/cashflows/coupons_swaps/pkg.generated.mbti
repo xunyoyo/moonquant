@@ -1154,6 +1154,7 @@ pub(open) trait SwapIndex : @indexes.InterestRateIndex {
   fn forwardingTermStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
   fn iborIndex(Self) -> @indexes.IborIndex?
   fn overnightIndex(Self) -> @indexes.OvernightIndex?
+  fn as_overnight_indexed_swap_index(Self) -> OvernightIndexedSwapIndex? = _
   fn underlyingSwap(Self, @time.Date) -> &@swapbase.Swap raise @base.QlError
   fn underlying_vanilla_swap(Self, @time.Date) -> VanillaSwap raise @base.QlError = _
   fn clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> &SwapIndex raise @base.QlError

@@ -1,13 +1,182 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/experimental/math"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+}
+
 // Values
+pub fn moore_penrose_inverse(@linear_algebra.Matrix, tol? : Double) -> @linear_algebra.Matrix raise @base.QlError
+
 pub fn[Key : Compare, Value] piecewise_function(ArrayView[Key], ArrayView[Value], Key) -> Value
 
 // Errors
 
 // Types and methods
+pub struct ClaytonCopulaRng[R] {
+  // private fields
+}
+pub fn[R] ClaytonCopulaRng::new(R, Double) -> Self[R] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRng] ClaytonCopulaRng::next(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
+pub struct CumulativeBehrensFisher {
+  // private fields
+}
+pub fn CumulativeBehrensFisher::call(Self, Double) -> Double raise @base.QlError
+pub fn CumulativeBehrensFisher::degree_freedom(Self) -> Array[Int32]
+pub fn CumulativeBehrensFisher::density(Self, Double) -> Double raise @base.QlError
+pub fn CumulativeBehrensFisher::factors(Self) -> Array[Double]
+pub fn CumulativeBehrensFisher::new(degrees_freedom? : ArrayView[Int32], factors? : ArrayView[Double]) -> Self raise @base.QlError
+
+pub struct FarlieGumbelMorgensternCopulaRng[R] {
+  // private fields
+}
+pub fn[R] FarlieGumbelMorgensternCopulaRng::new(R, Double) -> Self[R] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRng] FarlieGumbelMorgensternCopulaRng::next(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
+pub struct FrankCopulaRng[R] {
+  // private fields
+}
+pub fn[R] FrankCopulaRng::new(R, Double) -> Self[R] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRng] FrankCopulaRng::next(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
+pub struct GaussNonCentralChiSquaredPolynomial {
+  // private fields
+}
+pub fn GaussNonCentralChiSquaredPolynomial::moment(Self, Int32) -> Double raise @base.QlError
+pub fn GaussNonCentralChiSquaredPolynomial::new(Double, Double) -> Self
+pub fn GaussNonCentralChiSquaredPolynomial::w(Self, Double) -> Double raise @base.QlError
+pub impl @integrals.GaussianOrthogonalPolynomial for GaussNonCentralChiSquaredPolynomial
+
+pub struct GaussianCopulaPolicy {
+  // private fields
+}
+pub fn GaussianCopulaPolicy::all_factor_cumul_inverter(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn GaussianCopulaPolicy::cumulative_y(Self, Double, Int32) -> Double
+pub fn GaussianCopulaPolicy::cumulative_z(Self, Double) -> Double
+pub fn GaussianCopulaPolicy::density(Self, ArrayView[Double]) -> Double
+pub fn GaussianCopulaPolicy::get_init_traits(Self) -> Int32
+pub fn GaussianCopulaPolicy::inverse_cumulative_density(Self, Double, Int32) -> Double raise @base.QlError
+pub fn GaussianCopulaPolicy::inverse_cumulative_y(Self, Double, Int32) -> Double raise @base.QlError
+pub fn GaussianCopulaPolicy::inverse_cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn GaussianCopulaPolicy::new(factor_weights? : ArrayView[Array[Double]], init_traits? : Int32) -> Self raise @base.QlError
+pub fn GaussianCopulaPolicy::num_factors(Self) -> Int32
+
+pub struct InverseCumulativeBehrensFisher {
+  // private fields
+}
+pub fn InverseCumulativeBehrensFisher::call(Self, Double) -> Double raise
+pub fn InverseCumulativeBehrensFisher::new(degrees_freedom? : ArrayView[Int32], factors? : ArrayView[Double], accuracy? : Double) -> Self raise @base.QlError
+
+pub struct IsotropicRandomWalk[Engine] {
+  // private fields
+}
+pub fn[Engine] IsotropicRandomWalk::new(Engine, (Engine) -> Double raise, Int32, weights? : @linear_algebra.QlArray, seed? : UInt64) -> Self[Engine] raise @base.QlError
+pub fn[Engine] IsotropicRandomWalk::next_real(Self[Engine], @linear_algebra.QlArray, offset? : Int32) -> Unit raise
+pub fn[Engine] IsotropicRandomWalk::next_real_into(Self[Engine], (Int32, Double) -> Unit raise) -> Unit raise
+pub fn[Engine] IsotropicRandomWalk::set_dimension(Self[Engine], Int32) -> Unit raise @base.QlError
+pub fn[Engine] IsotropicRandomWalk::set_dimension_with_bounds(Self[Engine], Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn[Engine] IsotropicRandomWalk::set_dimension_with_weights(Self[Engine], Int32, @linear_algebra.QlArray) -> Unit raise @base.QlError
+
+pub struct ProbabilityAlwaysDownhill(Unit)
+pub fn ProbabilityAlwaysDownhill::call(Self, Double, Double, @linear_algebra.QlArray) -> Bool
+pub fn ProbabilityAlwaysDownhill::new() -> Self
+
+pub struct ProbabilityBoltzmann {
+  // private fields
+}
+pub fn ProbabilityBoltzmann::call(Self, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError
+pub fn ProbabilityBoltzmann::new(seed? : UInt64) -> Self
+
+pub struct ProbabilityBoltzmannDownhill {
+  // private fields
+}
+pub fn ProbabilityBoltzmannDownhill::call(Self, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError
+pub fn ProbabilityBoltzmannDownhill::new(seed? : UInt64) -> Self
+
+pub struct ReannealingFiniteDifferences {
+  // private fields
+}
+pub fn ReannealingFiniteDifferences::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit raise
+pub fn ReannealingFiniteDifferences::new(Double, Int32, lower? : @linear_algebra.QlArray, upper? : @linear_algebra.QlArray, step_size? : Double, min_size? : Double, function_tolerance? : Double) -> Self raise @base.QlError
+pub fn ReannealingFiniteDifferences::set_problem(Self, @optimization.Problem) -> Unit
+
+pub struct ReannealingTrivial(Unit)
+pub fn ReannealingTrivial::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit
+pub fn ReannealingTrivial::new() -> Self
+pub fn ReannealingTrivial::set_problem(Self, @optimization.Problem) -> Unit
+
+pub struct SamplerCauchy {
+  // private fields
+}
+pub fn SamplerCauchy::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerCauchy::new(seed? : UInt64) -> Self
+
+pub struct SamplerGaussian {
+  // private fields
+}
+pub fn SamplerGaussian::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerGaussian::new(seed? : UInt64) -> Self
+
+pub struct SamplerLogNormal {
+  // private fields
+}
+pub fn SamplerLogNormal::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerLogNormal::new(seed? : UInt64) -> Self
+
+pub struct SamplerMirrorGaussian {
+  // private fields
+}
+pub fn SamplerMirrorGaussian::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerMirrorGaussian::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self
+
+pub struct SamplerRingGaussian {
+  // private fields
+}
+pub fn SamplerRingGaussian::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerRingGaussian::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self
+
+pub struct SamplerVeryFastAnnealing {
+  // private fields
+}
+pub fn SamplerVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn SamplerVeryFastAnnealing::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self raise @base.QlError
+
+pub struct TemperatureBoltzmann {
+  // private fields
+}
+pub fn TemperatureBoltzmann::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TemperatureBoltzmann::new(Double, Int32) -> Self
+
+pub struct TemperatureCauchy {
+  // private fields
+}
+pub fn TemperatureCauchy::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TemperatureCauchy::new(Double, Int32) -> Self
+
+pub struct TemperatureCauchy1D {
+  // private fields
+}
+pub fn TemperatureCauchy1D::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TemperatureCauchy1D::new(Double, Int32) -> Self
+
+pub struct TemperatureExponential {
+  // private fields
+}
+pub fn TemperatureExponential::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TemperatureExponential::new(Double, Int32, power? : Double) -> Self
+
+pub struct TemperatureVeryFastAnnealing {
+  // private fields
+}
+pub fn TemperatureVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TemperatureVeryFastAnnealing::new(Double, Double, Double, Int32) -> Self
 
 // Type aliases
+pub type GaussianCopulaInitTraits = Int32
 
 // Traits

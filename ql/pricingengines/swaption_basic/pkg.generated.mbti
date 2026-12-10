@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/swaption_basic"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscretizedSwaption {
+  // private fields
+}
+pub fn DiscretizedSwaption::new(@rates_options.SwaptionArguments, @time.Date, @time.DayCounter) -> Self raise @base.QlError
+pub impl @lattice.DiscretizedAsset for DiscretizedSwaption
+
+// Type aliases
+
+// Traits

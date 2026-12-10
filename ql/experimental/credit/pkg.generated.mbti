@@ -2,19 +2,35 @@
 package "xunyoyo/moonquant/ql/experimental/credit"
 
 import {
+  "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/time",
 }
 
 // Values
+pub fn make_isda_conv_map() -> @sorted_map.SortedMap[Seniority, Double]
 
 // Errors
 
 // Types and methods
+pub struct AffineHazardRate {
+}
+pub fn AffineHazardRate::curve(Array[@time.Date], Array[Double], @time.DayCounter, &@shortrate.OneFactorAffineModel, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> InterpolatedAffineHazardRateCurve raise @base.QlError
+pub fn AffineHazardRate::guess(Int32, &@xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve, Bool, Int32) -> Double raise @base.QlError
+pub fn AffineHazardRate::initial_date(&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure) -> @time.Date raise @base.QlError
+pub fn AffineHazardRate::initial_value(&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure) -> Double
+pub fn AffineHazardRate::max_iterations() -> Int32
+pub fn AffineHazardRate::max_value_after(Int32, &@xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn AffineHazardRate::min_value_after(Int32, &@xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve, Bool, Int32) -> Double
+pub fn AffineHazardRate::update_guess(Array[Double], Double, Int32) -> Unit
+
 #derive(Eq)
 pub(all) enum AtomicDefault {
   Restructuring
@@ -30,6 +46,32 @@ pub fn AtomicDefault::cross_default() -> Self
 pub fn AtomicDefault::obligation_acceleration() -> Self
 pub fn AtomicDefault::obligation_default() -> Self
 
+#derive(Eq)
+pub(all) enum BaseCorrelationInterpolation {
+  Bilinear
+  BicubicSpline
+}
+
+pub struct BaseCorrelationTermStructure {
+  // private fields
+}
+pub fn BaseCorrelationTermStructure::check_inputs(Self, Int32, Int32) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::check_losses(Self) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::check_tranche_tenors(Self) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::correlation(Self, @time.Date, Double, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn BaseCorrelationTermStructure::correlation_size(Self) -> Int32
+pub fn BaseCorrelationTermStructure::correlation_time(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn BaseCorrelationTermStructure::implicit_correlation(Self, Double, Double) -> Double raise @base.QlError
+pub fn BaseCorrelationTermStructure::initialize_tranche_times(Self) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::max_date(Self) -> @time.Date
+pub fn BaseCorrelationTermStructure::new(Int32, @time.Calendar, @time.BusinessDayConvention, Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], day_counter? : @time.DayCounter, interpolation? : BaseCorrelationInterpolation) -> Self raise @base.QlError
+pub fn BaseCorrelationTermStructure::register_with_market_data(Self) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::update(Self) -> Unit raise @base.QlError
+pub fn BaseCorrelationTermStructure::update_matrix(Self) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for BaseCorrelationTermStructure
+pub impl CorrelationTermStructure for BaseCorrelationTermStructure
+pub impl @observe.Observable for BaseCorrelationTermStructure
+
 pub struct CorrelationTermStructureBase {
   term_structure : @curvebase.TermStructureBase
   business_day_convention : @time.BusinessDayConvention
@@ -39,6 +81,17 @@ pub fn CorrelationTermStructureBase::new(@time.Calendar, @time.BusinessDayConven
 pub fn CorrelationTermStructureBase::term_structure(Self) -> @curvebase.TermStructureBase
 pub fn CorrelationTermStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn CorrelationTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
+pub struct DefaultProbKey {
+  // private fields
+}
+pub fn DefaultProbKey::currency(Self) -> @currency.Currency
+pub fn DefaultProbKey::empty() -> Self
+pub fn DefaultProbKey::event_types(Self) -> Array[DefaultType]
+pub fn DefaultProbKey::new(Array[DefaultType], @currency.Currency, Seniority) -> Self raise @base.QlError
+pub fn DefaultProbKey::seniority(Self) -> Seniority
+pub fn DefaultProbKey::size(Self) -> Int32
+pub impl Eq for DefaultProbKey
 
 pub struct DefaultType {
   // private fields
@@ -109,6 +162,31 @@ pub fn FailureToPay::new(@time.Period, amount_required? : Double) -> Self
 pub fn FailureToPay::restructuring_type(Self) -> Restructuring
 pub impl Eq for FailureToPay
 
+#alias(AffineHazardRateCurve)
+pub struct InterpolatedAffineHazardRateCurve {
+  // private fields
+}
+pub fn InterpolatedAffineHazardRateCurve::curve_base(Self) -> @termstructures.InterpolatedCurveBase
+pub fn InterpolatedAffineHazardRateCurve::data(Self) -> Array[Double]
+pub fn InterpolatedAffineHazardRateCurve::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedAffineHazardRateCurve::empty(@time.DayCounter, &@shortrate.OneFactorAffineModel, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedAffineHazardRateCurve::hazard_rates(Self) -> Array[Double]
+pub fn InterpolatedAffineHazardRateCurve::max_date(Self) -> @time.Date
+pub fn InterpolatedAffineHazardRateCurve::new(Array[@time.Date], Array[Double], @time.DayCounter, &@shortrate.OneFactorAffineModel, calendar? : @time.Calendar, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedAffineHazardRateCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedAffineHazardRateCurve::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedAffineHazardRateCurve::times(Self) -> Array[Double]
+pub fn InterpolatedAffineHazardRateCurve::with_calendar_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, &@shortrate.OneFactorAffineModel, @time.Calendar, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedAffineHazardRateCurve::with_interpolator(Array[@time.Date], Array[Double], @time.DayCounter, &@shortrate.OneFactorAffineModel, @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedAffineHazardRateCurve::with_reference_date(@time.Date, @time.DayCounter, &@shortrate.OneFactorAffineModel, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedAffineHazardRateCurve::with_settlement_days(Int32, @time.Calendar, @time.DayCounter, &@shortrate.OneFactorAffineModel, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for InterpolatedAffineHazardRateCurve
+pub impl OneFactorAffineSurvival for InterpolatedAffineHazardRateCurve
+pub impl @observe.Observable for InterpolatedAffineHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure for InterpolatedAffineHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for InterpolatedAffineHazardRateCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve for InterpolatedAffineHazardRateCurve
+
 pub(all) struct Loss {
   mut time : Double
   mut amount : Double
@@ -122,6 +200,16 @@ pub impl Eq for Loss
 pub struct ManipulateDistribution {
 }
 pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribution raise @base.QlError
+
+pub struct NorthAmericaCorpDefaultKey {
+  // private fields
+}
+pub fn NorthAmericaCorpDefaultKey::currency(Self) -> @currency.Currency
+pub fn NorthAmericaCorpDefaultKey::event_types(Self) -> Array[DefaultType]
+pub fn NorthAmericaCorpDefaultKey::new(@currency.Currency, Seniority, grace_failure_to_pay? : @time.Period, amount_failure? : Double, restructuring_type? : Restructuring) -> Self raise @base.QlError
+pub fn NorthAmericaCorpDefaultKey::seniority(Self) -> Seniority
+pub fn NorthAmericaCorpDefaultKey::size(Self) -> Int32
+pub impl Eq for NorthAmericaCorpDefaultKey
 
 pub struct OneFactorAffineSurvivalStructure {
   // private fields
@@ -156,6 +244,34 @@ pub fn OneFactorCopulaBase::set_integration_grid(Self, Double, Double, Int32) ->
 pub fn OneFactorCopulaBase::steps(Self) -> Int32
 pub impl @observe.Observable for OneFactorCopulaBase
 
+pub struct OneFactorGaussianCopula {
+  // private fields
+}
+pub fn OneFactorGaussianCopula::copula_base(Self) -> OneFactorCopulaBase
+pub fn OneFactorGaussianCopula::cumulative_y(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorGaussianCopula::cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorGaussianCopula::density(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorGaussianCopula::inverse_cumulative_y(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorGaussianCopula::new(@observe.Handle[&@quotes.Quote], maximum? : Double, integration_steps? : Int32) -> Self raise @base.QlError
+pub fn OneFactorGaussianCopula::test_cumulative_y(Self, Double) -> Double raise @base.QlError
+pub impl OneFactorCopula for OneFactorGaussianCopula
+pub impl @observe.LazyObjectBehavior for OneFactorGaussianCopula
+pub impl @observe.Observable for OneFactorGaussianCopula
+
+pub struct RecoveryRateQuote {
+  // private fields
+}
+pub fn RecoveryRateQuote::conventional_recovery(Seniority) -> Double raise @base.QlError
+pub fn RecoveryRateQuote::is_valid(Self) -> Bool
+pub fn RecoveryRateQuote::make_isda_map(ArrayView[Double]) -> @sorted_map.SortedMap[Seniority, Double]
+pub fn RecoveryRateQuote::new(value? : Double, seniority? : Seniority) -> Self raise @base.QlError
+pub fn RecoveryRateQuote::reset(Self) -> Unit
+pub fn RecoveryRateQuote::seniority(Self) -> Seniority
+pub fn RecoveryRateQuote::set_value(Self, value? : Double) -> Double
+pub fn RecoveryRateQuote::value(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for RecoveryRateQuote
+pub impl @quotes.Quote for RecoveryRateQuote
+
 #derive(Eq)
 pub(all) enum Restructuring {
   NoRestructuring
@@ -183,6 +299,7 @@ pub fn Seniority::senior_un_sec() -> Self
 pub fn Seniority::sub_lowe_tier2() -> Self
 pub fn Seniority::sub_tier1() -> Self
 pub fn Seniority::sub_upper_tier2() -> Self
+pub impl Compare for Seniority
 
 pub struct SpreadedHazardRateCurve {
   // private fields

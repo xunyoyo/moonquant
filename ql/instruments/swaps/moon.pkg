@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/pricers",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/swapbase" @swap,
   "moonbitlang/core/math" @core_math,
@@ -15,3 +16,11 @@ import {
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+} for "test"

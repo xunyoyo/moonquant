@@ -1,0 +1,120 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/catbonds"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BetaRisk {
+  max_loss : Double
+  lambda : Double
+  alpha : Double
+  beta : Double
+}
+pub fn BetaRisk::new(Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl CatRisk for BetaRisk
+
+pub struct BetaRiskSimulation {
+  simulation : CatSimulationBase
+  max_loss : Double
+  lambda : Double
+  alpha : Double
+  beta : Double
+  day_count : Int32
+  year_fraction : Double
+  rng : @randomnumbers.MersenneTwisterUniformRng
+}
+pub fn BetaRiskSimulation::generateBeta(Self) -> Double
+pub fn BetaRiskSimulation::new(@time.Date, @time.Date, Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl CatSimulation for BetaRiskSimulation
+
+pub struct CatSimulationBase {
+  start_ : @time.Date
+  end_ : @time.Date
+}
+pub fn CatSimulationBase::end(Self) -> @time.Date
+pub fn CatSimulationBase::new(@time.Date, @time.Date) -> Self
+pub fn CatSimulationBase::start(Self) -> @time.Date
+
+pub struct DigitalNotionalRisk {
+  risk : NotionalRiskBase
+  threshold : Double
+}
+pub fn DigitalNotionalRisk::new(&EventPaymentOffset, Double) -> Self
+pub impl NotionalRisk for DigitalNotionalRisk
+
+pub struct EventSet {
+  events : Array[(@time.Date, Double)]
+  events_start : @time.Date
+  events_end : @time.Date
+}
+pub fn EventSet::new(Array[(@time.Date, Double)], @time.Date, @time.Date) -> Self
+pub impl CatRisk for EventSet
+
+pub struct EventSetSimulation {
+  simulation : CatSimulationBase
+  events : Array[(@time.Date, Double)]
+  events_start : @time.Date
+  events_end : @time.Date
+  years : Int32
+  mut period_start : @time.Date
+  mut period_end : @time.Date
+  mut i : Int32
+}
+pub fn EventSetSimulation::new(Array[(@time.Date, Double)], @time.Date, @time.Date, @time.Date, @time.Date) -> Self raise @base.QlError
+pub impl CatSimulation for EventSetSimulation
+
+pub struct NoOffset {
+}
+pub impl EventPaymentOffset for NoOffset
+
+pub struct NotionalPath {
+  mut notional_rate : Array[(@time.Date, Double)]
+}
+pub fn NotionalPath::addReduction(Self, @time.Date, Double) -> Unit
+pub fn NotionalPath::loss(Self) -> Double
+pub fn NotionalPath::new() -> Self
+pub fn NotionalPath::notionalRate(Self, @time.Date) -> Double
+pub fn NotionalPath::reset(Self) -> Unit
+
+pub struct NotionalRiskBase {
+  payment_offset : &EventPaymentOffset
+}
+pub fn NotionalRiskBase::new(&EventPaymentOffset) -> Self
+pub fn NotionalRiskBase::paymentOffset(Self) -> &EventPaymentOffset
+
+pub struct ProportionalNotionalRisk {
+  risk : NotionalRiskBase
+  attachement : Double
+  exhaustion : Double
+}
+pub fn ProportionalNotionalRisk::new(&EventPaymentOffset, Double, Double) -> Self raise @base.QlError
+pub impl NotionalRisk for ProportionalNotionalRisk
+
+// Type aliases
+
+// Traits
+pub(open) trait CatRisk {
+  fn newSimulation(Self, @time.Date, @time.Date) -> &CatSimulation raise @base.QlError
+}
+
+pub(open) trait CatSimulation {
+  fn base(Self) -> CatSimulationBase
+  fn nextPath(Self, Array[(@time.Date, Double)]) -> Bool raise @base.QlError
+}
+
+pub(open) trait EventPaymentOffset {
+  fn paymentDate(Self, @time.Date) -> @time.Date raise @base.QlError
+}
+
+pub(open) trait NotionalRisk {
+  fn base(Self) -> NotionalRiskBase
+  fn updatePath(Self, Array[(@time.Date, Double)], NotionalPath) -> Unit raise @base.QlError
+}

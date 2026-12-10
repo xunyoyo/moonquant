@@ -5,9 +5,12 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -128,6 +131,65 @@ pub fn BondResults::new() -> Self
 pub fn BondResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for BondResults
 pub impl @valuation.PricingEngineResults for BondResults
+
+pub struct CPIBond {
+  // private fields
+}
+pub fn CPIBond::baseCPI(Self) -> Double
+pub fn CPIBond::cpiIndex(Self) -> @inflation.ZeroInflationIndex
+pub fn CPIBond::dayCounter(Self) -> @time.DayCounter
+pub fn CPIBond::frequency(Self) -> @time.Frequency
+pub fn CPIBond::growthOnly(Self) -> Bool
+pub fn CPIBond::new(Int32, Double, Double, @time.Period, @inflation.ZeroInflationIndex, @inflation.InterpolationType, @schedules.Schedule, Array[Double], @time.DayCounter, growth_only? : Bool, payment_convention? : @time.BusinessDayConvention, issue_date? : @time.Date, payment_calendar? : @time.Calendar, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool) -> Self raise @base.QlError
+pub fn CPIBond::observationInterpolation(Self) -> @inflation.InterpolationType
+pub fn CPIBond::observationLag(Self) -> @time.Period
+pub impl Bond for CPIBond
+pub impl @observe.Observable for CPIBond
+pub impl @valuation.Instrument for CPIBond
+
+pub struct DiscountCurve {
+  // private fields
+}
+pub fn DiscountCurve::empty(Self) -> Bool
+pub fn DiscountCurve::get(Self) -> &@yield.YieldTermStructure raise @base.QlError
+pub impl @observe.Observable for DiscountCurve
+
+pub struct DiscountingBondEngine {
+  // private fields
+}
+pub fn DiscountingBondEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn DiscountingBondEngine::discountCurve(Self) -> DiscountCurve
+pub fn DiscountingBondEngine::new(discount_curve? : @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool) -> Self raise @base.QlError
+pub impl BondEngine for DiscountingBondEngine
+pub impl @observe.Observable for DiscountingBondEngine
+pub impl @valuation.AbstractPricingEngine for DiscountingBondEngine
+
+pub struct FixedRateBond {
+  // private fields
+}
+pub fn FixedRateBond::dayCounter(Self) -> @time.DayCounter
+pub fn FixedRateBond::firstPeriodDayCounter(Self) -> @time.DayCounter
+pub fn FixedRateBond::frequency(Self) -> @time.Frequency
+pub fn FixedRateBond::new(Int32, Double, @schedules.Schedule, Array[Double], @time.DayCounter, payment_convention? : @time.BusinessDayConvention, redemption? : Double, issue_date? : @time.Date, payment_calendar? : @time.Calendar, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, first_period_day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl Bond for FixedRateBond
+pub impl @observe.Observable for FixedRateBond
+pub impl @valuation.Instrument for FixedRateBond
+
+pub struct FloatingRateBond {
+  // private fields
+}
+pub fn FloatingRateBond::new(Int32, Double, @schedules.Schedule, @indexes.IborIndex, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, redemption? : Double, issue_date? : @time.Date, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, fixing_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl Bond for FloatingRateBond
+pub impl @observe.Observable for FloatingRateBond
+pub impl @valuation.Instrument for FloatingRateBond
+
+pub struct ZeroCouponBond {
+  bond : BondBase
+}
+pub fn ZeroCouponBond::new(Int32, @time.Calendar, Double, @time.Date, payment_convention? : @time.BusinessDayConvention, redemption? : Double, issue_date? : @time.Date) -> Self raise @base.QlError
+pub impl Bond for ZeroCouponBond
+pub impl @observe.Observable for ZeroCouponBond
+pub impl @valuation.Instrument for ZeroCouponBond
 
 // Type aliases
 

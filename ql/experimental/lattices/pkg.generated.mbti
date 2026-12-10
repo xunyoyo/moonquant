@@ -19,6 +19,13 @@ pub fn ExtendedAdditiveEQPBinomialTree::new(&@processes.StochasticProcess1D, Dou
 pub impl ExtendedBinomialTree for ExtendedAdditiveEQPBinomialTree
 pub impl ExtendedEqualProbabilitiesBinomialTree for ExtendedAdditiveEQPBinomialTree
 
+pub struct ExtendedBinomialTreeAdapter {
+  // private fields
+}
+pub fn ExtendedBinomialTreeAdapter::new(&ExtendedBinomialTree, &@processes.StochasticProcess1D, Double, Int32) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/methods/lattices.BinomialTree for ExtendedBinomialTreeAdapter
+pub impl @xunyoyo/moonquant/ql/methods/lattices.Tree for ExtendedBinomialTreeAdapter
+
 pub struct ExtendedBinomialTreeBase {
   process : &@processes.StochasticProcess1D
   x0 : Double

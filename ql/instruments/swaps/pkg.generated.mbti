@@ -18,7 +18,11 @@ import {
 // Values
 pub fn[T : CrossCurrencySwapSubclass] set_const_notional_cross_currency_swap_pricing_engine(T, &ConstNotionalCrossCurrencySwapEngine) -> Unit raise @base.QlError
 
+pub fn set_cpi_swap_pricing_engine(CPISwap, &CPISwapEngine) -> Unit raise @base.QlError
+
 pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, &CrossCurrencySwapEngine) -> Unit raise @base.QlError
+
+pub fn set_year_on_year_inflation_swap_pricing_engine(YearOnYearInflationSwap, &YearOnYearInflationSwapEngine) -> Unit raise @base.QlError
 
 pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
 
@@ -50,6 +54,59 @@ pub fn BMASwap::type_(Self) -> @swapbase.SwapType
 pub impl @swapbase.Swap for BMASwap
 pub impl @observe.Observable for BMASwap
 pub impl @valuation.Instrument for BMASwap
+
+pub struct CPISwap {
+  // private fields
+}
+pub fn CPISwap::baseCPI(Self) -> Double
+pub fn CPISwap::cpiLeg(Self) -> Array[&@core.CashFlow]
+pub fn CPISwap::fairRate(Self) -> Double raise @base.QlError
+pub fn CPISwap::fairSpread(Self) -> Double raise @base.QlError
+pub fn CPISwap::fetch_results(Self, CPISwapResults) -> Unit raise
+pub fn CPISwap::fixedDayCount(Self) -> @time.DayCounter
+pub fn CPISwap::fixedIndex(Self) -> @inflation.ZeroInflationIndex
+pub fn CPISwap::fixedLegNPV(Self) -> Double raise @base.QlError
+pub fn CPISwap::fixedPaymentRoll(Self) -> @time.BusinessDayConvention
+pub fn CPISwap::fixedRate(Self) -> Double
+pub fn CPISwap::fixedSchedule(Self) -> @schedules.Schedule
+pub fn CPISwap::fixingDays(Self) -> Int32
+pub fn CPISwap::floatDayCount(Self) -> @time.DayCounter
+pub fn CPISwap::floatIndex(Self) -> @indexes.IborIndex
+pub fn CPISwap::floatLeg(Self) -> Array[&@core.CashFlow]
+pub fn CPISwap::floatLegNPV(Self) -> Double raise @base.QlError
+pub fn CPISwap::floatPaymentRoll(Self) -> @time.BusinessDayConvention
+pub fn CPISwap::floatSchedule(Self) -> @schedules.Schedule
+pub fn CPISwap::inflationNominal(Self) -> Double
+pub fn CPISwap::new(@swapbase.SwapType, Double, Bool, Double, @time.DayCounter, @schedules.Schedule, @time.BusinessDayConvention, Int32, @indexes.IborIndex, Double, Double, @time.DayCounter, @schedules.Schedule, @time.BusinessDayConvention, @time.Period, @inflation.ZeroInflationIndex, observation_interpolation? : @inflation.InterpolationType, inflation_nominal? : Double) -> Self raise @base.QlError
+pub fn CPISwap::nominal(Self) -> Double
+pub fn CPISwap::observationInterpolation(Self) -> @inflation.InterpolationType
+pub fn CPISwap::observationLag(Self) -> @time.Period
+pub fn CPISwap::setup_arguments(Self, CPISwapArguments) -> Unit
+pub fn CPISwap::spread(Self) -> Double
+pub fn CPISwap::subtractInflationNominal(Self) -> Bool
+pub fn CPISwap::type_(Self) -> @swapbase.SwapType
+pub impl @swapbase.Swap for CPISwap
+pub impl @observe.Observable for CPISwap
+pub impl @valuation.Instrument for CPISwap
+
+pub(all) struct CPISwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut type_ : @swapbase.SwapType
+  mut nominal : Double
+}
+pub fn CPISwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for CPISwapArguments
+
+pub(all) struct CPISwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut fair_rate : Double
+  mut fair_spread : Double
+}
+pub fn CPISwapResults::new() -> Self
+pub fn CPISwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for CPISwapResults
+pub impl @valuation.PricingEngineResults for CPISwapResults
 
 pub struct ConstNotionalCrossCurrencySwap {
   // private fields
@@ -110,6 +167,74 @@ pub fn CrossCurrencySwapResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for CrossCurrencySwapResults
 pub impl @valuation.PricingEngineResults for CrossCurrencySwapResults
 
+pub struct MultipleResetsSwap {
+  // private fields
+}
+pub fn MultipleResetsSwap::averagingMethod(Self) -> @core.RateAveraging
+pub fn MultipleResetsSwap::fullResetSchedule(Self) -> @schedules.Schedule
+pub fn MultipleResetsSwap::new(@swapbase.SwapType, Double, @schedules.Schedule, Double, @time.DayCounter, @schedules.Schedule, @indexes.IborIndex, Int32, spread? : Double, averaging_method? : @core.RateAveraging, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub fn MultipleResetsSwap::resetsPerCoupon(Self) -> Int32
+pub impl @swapbase.FixedVsFloatingSwap for MultipleResetsSwap
+pub impl @swapbase.Swap for MultipleResetsSwap
+pub impl @observe.Observable for MultipleResetsSwap
+pub impl @valuation.Instrument for MultipleResetsSwap
+
+pub struct YearOnYearInflationSwap {
+  // private fields
+}
+pub fn YearOnYearInflationSwap::fairRate(Self) -> Double raise @base.QlError
+pub fn YearOnYearInflationSwap::fairSpread(Self) -> Double raise @base.QlError
+pub fn YearOnYearInflationSwap::fetch_results(Self, YearOnYearInflationSwapResults) -> Unit raise
+pub fn YearOnYearInflationSwap::fixedDayCount(Self) -> @time.DayCounter
+pub fn YearOnYearInflationSwap::fixedLeg(Self) -> Array[&@core.CashFlow]
+pub fn YearOnYearInflationSwap::fixedLegNPV(Self) -> Double raise @base.QlError
+pub fn YearOnYearInflationSwap::fixedRate(Self) -> Double
+pub fn YearOnYearInflationSwap::fixedSchedule(Self) -> @schedules.Schedule
+pub fn YearOnYearInflationSwap::new(@swapbase.SwapType, Double, @schedules.Schedule, Double, @time.DayCounter, @schedules.Schedule, @inflation.YoYInflationIndex, @time.Period, @inflation.InterpolationType, Double, @time.DayCounter, @time.Calendar, payment_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub fn YearOnYearInflationSwap::nominal(Self) -> Double
+pub fn YearOnYearInflationSwap::observationLag(Self) -> @time.Period
+pub fn YearOnYearInflationSwap::paymentCalendar(Self) -> @time.Calendar
+pub fn YearOnYearInflationSwap::paymentConvention(Self) -> @time.BusinessDayConvention
+pub fn YearOnYearInflationSwap::setup_arguments(Self, YearOnYearInflationSwapArguments) -> Unit raise @base.QlError
+pub fn YearOnYearInflationSwap::spread(Self) -> Double
+pub fn YearOnYearInflationSwap::type_(Self) -> @swapbase.SwapType
+pub fn YearOnYearInflationSwap::yoyDayCount(Self) -> @time.DayCounter
+pub fn YearOnYearInflationSwap::yoyInflationIndex(Self) -> @inflation.YoYInflationIndex
+pub fn YearOnYearInflationSwap::yoyLeg(Self) -> Array[&@core.CashFlow]
+pub fn YearOnYearInflationSwap::yoyLegNPV(Self) -> Double raise @base.QlError
+pub fn YearOnYearInflationSwap::yoySchedule(Self) -> @schedules.Schedule
+pub impl @swapbase.Swap for YearOnYearInflationSwap
+pub impl @observe.Observable for YearOnYearInflationSwap
+pub impl @valuation.Instrument for YearOnYearInflationSwap
+
+pub(all) struct YearOnYearInflationSwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut type_ : @swapbase.SwapType
+  mut nominal : Double
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut yoy_reset_dates : Array[@time.Date]
+  mut yoy_pay_dates : Array[@time.Date]
+  mut yoy_fixing_dates : Array[@time.Date]
+  mut yoy_accrual_times : Array[Double]
+  mut yoy_spreads : Array[Double]
+  mut yoy_coupons : Array[Double]
+}
+pub fn YearOnYearInflationSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for YearOnYearInflationSwapArguments
+
+pub(all) struct YearOnYearInflationSwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut fair_rate : Double
+  mut fair_spread : Double
+}
+pub fn YearOnYearInflationSwapResults::new() -> Self
+pub fn YearOnYearInflationSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for YearOnYearInflationSwapResults
+pub impl @valuation.PricingEngineResults for YearOnYearInflationSwapResults
+
 pub struct ZeroCouponInflationSwap {
   // private fields
 }
@@ -147,9 +272,34 @@ pub(all) struct ZeroCouponInflationSwapArguments {
 pub fn ZeroCouponInflationSwapArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for ZeroCouponInflationSwapArguments
 
+pub struct ZeroCouponSwap {
+  // private fields
+}
+pub fn ZeroCouponSwap::baseNominal(Self) -> Double
+pub fn ZeroCouponSwap::fairFixedPayment(Self) -> Double raise @base.QlError
+pub fn ZeroCouponSwap::fairFixedRate(Self, @time.DayCounter) -> Double raise @base.QlError
+pub fn ZeroCouponSwap::fixedLeg(Self) -> Array[&@core.CashFlow]
+pub fn ZeroCouponSwap::fixedLegNPV(Self) -> Double raise @base.QlError
+pub fn ZeroCouponSwap::fixedPayment(Self) -> Double raise @base.QlError
+pub fn ZeroCouponSwap::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn ZeroCouponSwap::floatingLegNPV(Self) -> Double raise @base.QlError
+pub fn ZeroCouponSwap::iborIndex(Self) -> @indexes.IborIndex
+pub fn ZeroCouponSwap::maturityDate(Self) -> @time.Date
+pub fn ZeroCouponSwap::new(@swapbase.SwapType, Double, @time.Date, @time.Date, Double, @indexes.IborIndex, @time.Calendar, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32) -> Self raise @base.QlError
+pub fn ZeroCouponSwap::startDate(Self) -> @time.Date
+pub fn ZeroCouponSwap::type_(Self) -> @swapbase.SwapType
+pub fn ZeroCouponSwap::with_fixed_rate(@swapbase.SwapType, Double, @time.Date, @time.Date, Double, @time.DayCounter, @indexes.IborIndex, @time.Calendar, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32) -> Self raise @base.QlError
+pub impl @swapbase.Swap for ZeroCouponSwap
+pub impl @observe.Observable for ZeroCouponSwap
+pub impl @valuation.Instrument for ZeroCouponSwap
+
 // Type aliases
 
 // Traits
+pub(open) trait CPISwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CPISwapArguments, CPISwapResults]
+}
+
 pub(open) trait ConstNotionalCrossCurrencySwapEngine : CrossCurrencySwapEngine {
 }
 
@@ -169,6 +319,10 @@ pub(open) trait CrossCurrencySwapSubclass : @swapbase.Swap {
   fn subclass_in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError = _
   fn subclass_in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError = _
   fn subclass_npv_date_discounts(Self, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait YearOnYearInflationSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[YearOnYearInflationSwapArguments, YearOnYearInflationSwapResults]
 }
 
 pub(open) trait ZeroCouponInflationSwapEngine : @valuation.AbstractPricingEngine {

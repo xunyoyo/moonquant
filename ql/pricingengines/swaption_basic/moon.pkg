@@ -1,0 +1,11 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/pricingengines/swap_lattice_ccy" @swap_lattice,
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+}

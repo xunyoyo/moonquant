@@ -22,6 +22,7 @@ import {
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels" @onefactor,
+  "xunyoyo/moonquant/ql/models/equity" @equity_model,
 }
 
 import {

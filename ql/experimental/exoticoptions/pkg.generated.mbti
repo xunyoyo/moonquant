@@ -1,0 +1,119 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/exoticoptions"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ContinuousArithmeticAsianVecerEngine {
+  // private fields
+}
+pub fn ContinuousArithmeticAsianVecerEngine::calculate(Self) -> Unit raise
+pub fn ContinuousArithmeticAsianVecerEngine::cont_strategy(Self, Double, Double, Double, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ContinuousArithmeticAsianVecerEngine::new(@equity.GeneralizedBlackScholesProcess, @observe.Handle[&@quotes.Quote], @time.Date, time_steps? : Int32, asset_steps? : Int32, z_min? : Double, z_max? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ContinuousAveragingAsianOptionEngine for ContinuousArithmeticAsianVecerEngine
+pub impl @observe.Observable for ContinuousArithmeticAsianVecerEngine
+pub impl @valuation.AbstractPricingEngine for ContinuousArithmeticAsianVecerEngine
+
+pub struct EverestOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
+  // private fields
+}
+pub fn EverestOption::fetch_results(Self, EverestOptionResults) -> Unit
+pub fn EverestOption::new(Double, Double, &@valuation.Exercise) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EverestOption::set_pricing_engine(Self, &EverestOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EverestOption::setup_arguments(Self, EverestOptionArguments) -> Unit
+pub fn EverestOption::yield(Self) -> Double raise
+pub impl @observe.Observable for EverestOption
+pub impl @valuation.Instrument for EverestOption
+pub impl @valuation.OptionInstrument for EverestOption
+
+pub(all) struct EverestOptionArguments {
+  base_arguments : @valuation.OptionArguments
+  mut notional : Double?
+  mut guarantee : Double?
+}
+pub fn EverestOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for EverestOptionArguments
+
+pub(all) struct EverestOptionResults {
+  base_results : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults
+  mut yield : Double?
+}
+pub fn EverestOptionResults::new() -> Self
+pub fn EverestOptionResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for EverestOptionResults
+pub impl @valuation.PricingEngineResults for EverestOptionResults
+
+pub struct HimalayaOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
+  // private fields
+}
+pub fn HimalayaOption::new(Array[@time.Date], Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn HimalayaOption::set_pricing_engine(Self, &HimalayaOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn HimalayaOption::setup_arguments(Self, HimalayaOptionArguments) -> Unit
+pub impl @observe.Observable for HimalayaOption
+pub impl @valuation.Instrument for HimalayaOption
+pub impl @valuation.OptionInstrument for HimalayaOption
+
+pub(all) struct HimalayaOptionArguments {
+  base_arguments : @valuation.OptionArguments
+  mut fixing_dates : Array[@time.Date]
+}
+pub fn HimalayaOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for HimalayaOptionArguments
+
+pub struct HimalayaOptionResults {
+  base_results : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults
+}
+pub fn HimalayaOptionResults::new() -> Self
+pub impl @valuation.InstrumentEngineResults for HimalayaOptionResults
+pub impl @valuation.PricingEngineResults for HimalayaOptionResults
+
+pub struct PagodaOption {
+  option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
+  roof : Double
+  fraction : Double
+  // private fields
+}
+pub fn PagodaOption::fixing_dates(Self) -> Array[@time.Date]
+pub fn PagodaOption::new(Array[@time.Date], Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn PagodaOption::set_pricing_engine(Self, &PagodaOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn PagodaOption::setup_arguments(Self, PagodaOptionArguments) -> Unit
+pub impl @observe.Observable for PagodaOption
+pub impl @valuation.Instrument for PagodaOption
+pub impl @valuation.OptionInstrument for PagodaOption
+
+pub(all) struct PagodaOptionArguments {
+  base_arguments : @valuation.OptionArguments
+  mut fixing_dates : Array[@time.Date]
+  mut roof : Double?
+  mut fraction : Double?
+}
+pub fn PagodaOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for PagodaOptionArguments
+
+// Type aliases
+
+// Traits
+pub(open) trait EverestOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[EverestOptionArguments, EverestOptionResults]
+}
+
+pub(open) trait HimalayaOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[HimalayaOptionArguments, HimalayaOptionResults]
+}
+
+pub(open) trait PagodaOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[PagodaOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+}

@@ -164,3 +164,10 @@ pub impl ZeroYieldStructure for ForwardSpreadedTermStructure with fn zero_base(
 ) {
   self.zero_base_
 }
+
+///|
+pub impl @curvebase.TermStructure for ForwardSpreadedTermStructure with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

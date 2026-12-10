@@ -223,3 +223,10 @@ pub impl DerivedYieldTermStructure for UltimateForwardTermStructure with fn max_
 ) {
   @curvebase.TermStructure::max_date(self)
 }
+
+///|
+pub impl @curvebase.TermStructure for UltimateForwardTermStructure with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

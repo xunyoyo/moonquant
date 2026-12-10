@@ -219,6 +219,11 @@ pub impl YieldTermStructure for FlatForward with fn update(self) {
 }
 
 ///|
+pub impl @curvebase.TermStructure for FlatForward with fn publish_self(self) {
+  publish_yield_term_structure(self)
+}
+
+///|
 pub impl @observe.LazyObjectBehavior for FlatForward with fn base(self) {
   @observe.LazyObjectBehavior::base(self.rate)
 }

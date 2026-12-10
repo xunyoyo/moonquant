@@ -232,3 +232,10 @@ pub impl YieldTermStructure for CompositeZeroYieldStructure with fn zero_yield_i
 ) raise {
   self.zero_yield_impl(time)
 }
+
+///|
+pub impl @curvebase.TermStructure for CompositeZeroYieldStructure with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

@@ -358,3 +358,10 @@ pub impl DerivedYieldTermStructure for InterpolatedSpreadDiscountCurve with fn m
 ) {
   @curvebase.TermStructure::max_date(self)
 }
+
+///|
+pub impl @curvebase.TermStructure for InterpolatedSpreadDiscountCurve with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

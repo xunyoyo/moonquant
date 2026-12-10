@@ -5,10 +5,12 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -22,6 +24,26 @@ pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &Z
 // Errors
 
 // Types and methods
+pub struct BMASwap {
+  // private fields
+}
+pub fn BMASwap::bmaLeg(Self) -> Array[&@core.CashFlow]
+pub fn BMASwap::bmaLegBPS(Self) -> Double raise @base.QlError
+pub fn BMASwap::bmaLegNPV(Self) -> Double raise @base.QlError
+pub fn BMASwap::fairLiborFraction(Self) -> Double raise @base.QlError
+pub fn BMASwap::fairLiborSpread(Self) -> Double raise @base.QlError
+pub fn BMASwap::liborFraction(Self) -> Double
+pub fn BMASwap::liborLeg(Self) -> Array[&@core.CashFlow]
+pub fn BMASwap::liborLegBPS(Self) -> Double raise @base.QlError
+pub fn BMASwap::liborLegNPV(Self) -> Double raise @base.QlError
+pub fn BMASwap::liborSpread(Self) -> Double
+pub fn BMASwap::new(@swapbase.SwapType, Double, @schedules.Schedule, Double, Double, @indexes.IborIndex, @time.DayCounter, @schedules.Schedule, @indexes.BMAIndex, @time.DayCounter) -> Self raise @base.QlError
+pub fn BMASwap::nominal(Self) -> Double
+pub fn BMASwap::type_(Self) -> @swapbase.SwapType
+pub impl @swapbase.Swap for BMASwap
+pub impl @observe.Observable for BMASwap
+pub impl @valuation.Instrument for BMASwap
+
 pub struct ConstNotionalCrossCurrencySwap {
   // private fields
 }

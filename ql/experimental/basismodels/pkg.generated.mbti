@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/basismodels"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct TenorOptionletSmileSection {
+  smile_base_ : @volatility.SmileSectionBase
+  correlation_ : &CorrelationStructure
+  base_smiles_ : Array[&@volatility.SmileSection]
+  base_start_times_ : FixedArray[Double]
+  base_fra_rates_ : FixedArray[Double]
+  target_fra_rate_ : Double
+  weights_ : FixedArray[Double]
+}
+pub fn TenorOptionletSmileSection::atm_level(Self) -> Double
+pub fn TenorOptionletSmileSection::max_strike(Self) -> Double
+pub fn TenorOptionletSmileSection::min_strike(Self) -> Double
+pub fn TenorOptionletSmileSection::new(TenorOptionletVTS, Double) -> Self raise @base.QlError
+pub fn TenorOptionletSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub impl @observe.Observable for TenorOptionletSmileSection
+pub impl @volatility.SmileSection for TenorOptionletSmileSection
+
+pub struct TenorOptionletVTS {
+  optionlet_base_ : @optionlet.OptionletVolatilityStructureBase
+  base_vts_ : @observe.Handle[&@optionlet.OptionletVolatilityStructure]
+  base_index_ : @indexes.IborIndex
+  target_index_ : @indexes.IborIndex
+  correlation_ : &CorrelationStructure
+  // private fields
+}
+pub fn TenorOptionletVTS::max_date(Self) -> @time.Date
+pub fn TenorOptionletVTS::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn TenorOptionletVTS::max_strike(Self) -> Double
+pub fn TenorOptionletVTS::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn TenorOptionletVTS::min_strike(Self) -> Double
+pub fn TenorOptionletVTS::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn TenorOptionletVTS::new(@observe.Handle[&@optionlet.OptionletVolatilityStructure], @indexes.IborIndex, @indexes.IborIndex, &CorrelationStructure) -> Self raise @base.QlError
+pub fn TenorOptionletVTS::smile_section_impl_time(Self, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn TenorOptionletVTS::volatility_impl_time(Self, Double, Double) -> Double raise @base.QlError
+pub fn TenorOptionletVTS::volatility_type(Self) -> @volatility.VolatilityType
+pub impl @curvebase.TermStructure for TenorOptionletVTS
+pub impl @observe.Observable for TenorOptionletVTS
+pub impl @volatility.VolatilityTermStructure for TenorOptionletVTS
+pub impl @optionlet.OptionletVolatilityStructure for TenorOptionletVTS
+
+pub struct TwoParameterCorrelation {
+  rho_inf_ : @interpolations.Interpolation
+  beta_ : @interpolations.Interpolation
+}
+pub fn TwoParameterCorrelation::call(Self, Double, Double) -> Double raise @base.QlError
+pub fn TwoParameterCorrelation::new(@interpolations.Interpolation, @interpolations.Interpolation) -> Self
+pub impl CorrelationStructure for TwoParameterCorrelation
+
+// Type aliases
+pub type TenorOptionletVTSCorrelationStructure = &CorrelationStructure
+
+// Traits
+pub(open) trait CorrelationStructure {
+  fn call(Self, Double, Double) -> Double raise @base.QlError
+}

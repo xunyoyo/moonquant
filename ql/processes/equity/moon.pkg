@@ -21,6 +21,8 @@ import {
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/core",
+  "xunyoyo/moonquant/ql/processes/multi",
 } for "test"
 
 import {

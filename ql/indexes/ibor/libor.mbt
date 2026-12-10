@@ -69,9 +69,15 @@ pub fn Libor::joint_calendar(self : Libor) -> @time.Calendar {
 }
 
 ///|
-/// Returns the underlying IborIndex.
+/// Returns an IborIndex view retaining the joint calendar's date rules.
 pub fn Libor::as_ibor_index(self : Libor) -> @indexes.IborIndex {
-  self.index
+  self.index.with_overrides(
+    @indexes.IborIndexOverrides::new(
+      value_date=date => self.value_date(date),
+      maturity_date=date => self.maturity_date(date),
+      clone=forwarding => self.clone(forwarding).as_ibor_index(),
+    ),
+  )
 }
 
 ///|

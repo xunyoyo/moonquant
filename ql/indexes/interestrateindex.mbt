@@ -182,13 +182,21 @@ impl InterestRateIndex with fn fixing_date(self, value_date) raise @base.QlError
 
 ///|
 impl InterestRateIndex with fn value_date(self, fixing_date) raise @base.QlError {
+  default_index_value_date(self, fixing_date)
+}
+
+///|
+fn[I : InterestRateIndex] default_index_value_date(
+  index : I,
+  fixing_date : @time.Date,
+) -> @time.Date raise @base.QlError {
   @base.ql_require(
-    @curvebase.Index::is_valid_fixing_date(self, fixing_date),
+    @curvebase.Index::is_valid_fixing_date(index, fixing_date),
     Show::to_string(fixing_date) + " is not a valid fixing date",
   )
-  @curvebase.Index::fixing_calendar(self).advance(
+  @curvebase.Index::fixing_calendar(index).advance(
     fixing_date,
-    self.fixing_days(),
+    InterestRateIndex::fixing_days(index),
     @time.Days,
   )
 }

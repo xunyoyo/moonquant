@@ -1,0 +1,166 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/indexes/swap"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ChfLiborSwapIsdaFix {
+  // private fields
+}
+pub fn ChfLiborSwapIsdaFix::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn ChfLiborSwapIsdaFix::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn ChfLiborSwapIsdaFix::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn ChfLiborSwapIsdaFix::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for ChfLiborSwapIsdaFix
+pub impl @curvebase.Index for ChfLiborSwapIsdaFix
+pub impl @indexes.InterestRateIndex for ChfLiborSwapIsdaFix
+pub impl @observe.Observable for ChfLiborSwapIsdaFix
+
+pub struct EurLiborSwapIfrFix {
+  // private fields
+}
+pub fn EurLiborSwapIfrFix::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIfrFix::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIfrFix::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EurLiborSwapIfrFix::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EurLiborSwapIfrFix
+pub impl @curvebase.Index for EurLiborSwapIfrFix
+pub impl @indexes.InterestRateIndex for EurLiborSwapIfrFix
+pub impl @observe.Observable for EurLiborSwapIfrFix
+
+pub struct EurLiborSwapIsdaFixA {
+  // private fields
+}
+pub fn EurLiborSwapIsdaFixA::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIsdaFixA::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIsdaFixA::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EurLiborSwapIsdaFixA::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EurLiborSwapIsdaFixA
+pub impl @curvebase.Index for EurLiborSwapIsdaFixA
+pub impl @indexes.InterestRateIndex for EurLiborSwapIsdaFixA
+pub impl @observe.Observable for EurLiborSwapIsdaFixA
+
+pub struct EurLiborSwapIsdaFixB {
+  // private fields
+}
+pub fn EurLiborSwapIsdaFixB::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIsdaFixB::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EurLiborSwapIsdaFixB::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EurLiborSwapIsdaFixB::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EurLiborSwapIsdaFixB
+pub impl @curvebase.Index for EurLiborSwapIsdaFixB
+pub impl @indexes.InterestRateIndex for EurLiborSwapIsdaFixB
+pub impl @observe.Observable for EurLiborSwapIsdaFixB
+
+pub struct EuriborSwapIfrFix {
+  // private fields
+}
+pub fn EuriborSwapIfrFix::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIfrFix::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIfrFix::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EuriborSwapIfrFix::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EuriborSwapIfrFix
+pub impl @curvebase.Index for EuriborSwapIfrFix
+pub impl @indexes.InterestRateIndex for EuriborSwapIfrFix
+pub impl @observe.Observable for EuriborSwapIfrFix
+
+pub struct EuriborSwapIsdaFixA {
+  // private fields
+}
+pub fn EuriborSwapIsdaFixA::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIsdaFixA::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIsdaFixA::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EuriborSwapIsdaFixA::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EuriborSwapIsdaFixA
+pub impl @curvebase.Index for EuriborSwapIsdaFixA
+pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixA
+pub impl @observe.Observable for EuriborSwapIsdaFixA
+
+pub struct EuriborSwapIsdaFixB {
+  // private fields
+}
+pub fn EuriborSwapIsdaFixB::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIsdaFixB::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn EuriborSwapIsdaFixB::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EuriborSwapIsdaFixB::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for EuriborSwapIsdaFixB
+pub impl @curvebase.Index for EuriborSwapIsdaFixB
+pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixB
+pub impl @observe.Observable for EuriborSwapIsdaFixB
+
+pub struct GbpLiborSwapIsdaFix {
+  // private fields
+}
+pub fn GbpLiborSwapIsdaFix::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn GbpLiborSwapIsdaFix::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn GbpLiborSwapIsdaFix::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn GbpLiborSwapIsdaFix::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for GbpLiborSwapIsdaFix
+pub impl @curvebase.Index for GbpLiborSwapIsdaFix
+pub impl @indexes.InterestRateIndex for GbpLiborSwapIsdaFix
+pub impl @observe.Observable for GbpLiborSwapIsdaFix
+
+pub struct JpyLiborSwapIsdaFixAm {
+  // private fields
+}
+pub fn JpyLiborSwapIsdaFixAm::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn JpyLiborSwapIsdaFixAm::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn JpyLiborSwapIsdaFixAm::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn JpyLiborSwapIsdaFixAm::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for JpyLiborSwapIsdaFixAm
+pub impl @curvebase.Index for JpyLiborSwapIsdaFixAm
+pub impl @indexes.InterestRateIndex for JpyLiborSwapIsdaFixAm
+pub impl @observe.Observable for JpyLiborSwapIsdaFixAm
+
+pub struct JpyLiborSwapIsdaFixPm {
+  // private fields
+}
+pub fn JpyLiborSwapIsdaFixPm::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn JpyLiborSwapIsdaFixPm::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn JpyLiborSwapIsdaFixPm::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn JpyLiborSwapIsdaFixPm::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for JpyLiborSwapIsdaFixPm
+pub impl @curvebase.Index for JpyLiborSwapIsdaFixPm
+pub impl @indexes.InterestRateIndex for JpyLiborSwapIsdaFixPm
+pub impl @observe.Observable for JpyLiborSwapIsdaFixPm
+
+pub struct UsdLiborSwapIsdaFixAm {
+  // private fields
+}
+pub fn UsdLiborSwapIsdaFixAm::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn UsdLiborSwapIsdaFixAm::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn UsdLiborSwapIsdaFixAm::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn UsdLiborSwapIsdaFixAm::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for UsdLiborSwapIsdaFixAm
+pub impl @curvebase.Index for UsdLiborSwapIsdaFixAm
+pub impl @indexes.InterestRateIndex for UsdLiborSwapIsdaFixAm
+pub impl @observe.Observable for UsdLiborSwapIsdaFixAm
+
+pub struct UsdLiborSwapIsdaFixPm {
+  // private fields
+}
+pub fn UsdLiborSwapIsdaFixPm::clone_with_curves(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn UsdLiborSwapIsdaFixPm::clone_with_tenor(Self, @time.Period) -> @coupons_swaps.SwapIndexBase raise @base.QlError
+pub fn UsdLiborSwapIsdaFixPm::new(@time.Period, forwarding? : @observe.Handle[&@yield.YieldTermStructure], discounting? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn UsdLiborSwapIsdaFixPm::underlying_vanilla_swap(Self, @time.Date) -> @coupons_swaps.VanillaSwap raise
+pub impl @coupons_swaps.SwapIndex for UsdLiborSwapIsdaFixPm
+pub impl @curvebase.Index for UsdLiborSwapIsdaFixPm
+pub impl @indexes.InterestRateIndex for UsdLiborSwapIsdaFixPm
+pub impl @observe.Observable for UsdLiborSwapIsdaFixPm
+
+// Type aliases
+
+// Traits

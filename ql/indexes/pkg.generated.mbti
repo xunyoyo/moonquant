@@ -66,6 +66,7 @@ pub impl @observe.Observable for ForwardingTermStructure
 pub struct IborIndex {
   ibor_base : IborIndexBase
   clone_as_overnight : Bool
+  // private fields
 }
 pub fn IborIndex::business_day_convention(Self) -> @time.BusinessDayConvention
 pub fn IborIndex::clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
@@ -76,6 +77,8 @@ pub fn IborIndex::ibor_base(Self) -> IborIndexBase
 pub fn IborIndex::is_overnight(Self) -> Bool
 pub fn IborIndex::maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
 pub fn IborIndex::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, forwarding? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn IborIndex::value_date(Self, @time.Date) -> @time.Date raise @base.QlError
+pub fn IborIndex::with_overrides(Self, IborIndexOverrides) -> Self
 pub impl @curvebase.Index for IborIndex
 pub impl InterestRateIndex for IborIndex
 pub impl @observe.Observable for IborIndex
@@ -88,6 +91,14 @@ pub struct IborIndexBase {
 }
 pub fn IborIndexBase::forecast_fixing(Self, &InterestRateIndex, @time.Date) -> Double raise @base.QlError
 pub fn IborIndexBase::new(String, @time.Period, Int32, @currency.Currency, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+
+pub struct IborIndexOverrides {
+  value_date : ((@time.Date) -> @time.Date raise @base.QlError)?
+  maturity_date : ((@time.Date) -> @time.Date raise @base.QlError)?
+  forecast_fixing : ((@time.Date) -> Double raise @base.QlError)?
+  clone : ((@observe.Handle[&@yield.YieldTermStructure]) -> IborIndex raise @base.QlError)?
+}
+pub fn IborIndexOverrides::new(value_date? : (@time.Date) -> @time.Date raise @base.QlError, maturity_date? : (@time.Date) -> @time.Date raise @base.QlError, forecast_fixing? : (@time.Date) -> Double raise @base.QlError, clone? : (@observe.Handle[&@yield.YieldTermStructure]) -> IborIndex raise @base.QlError) -> Self
 
 pub struct InterestRateIndexBase {
   node : @observe.Node

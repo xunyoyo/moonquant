@@ -1,0 +1,229 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/finitedifferences"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FdOrnsteinUhlenbeckVanillaEngine {
+  engine_ : @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process_ : @xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess
+  r_ts_ : &@yield.YieldTermStructure
+  t_grid_ : Int32
+  x_grid_ : Int32
+  damping_steps_ : Int32
+  epsilon_ : Double
+  scheme_desc_ : @solvers.FdmSchemeDesc
+  // private fields
+}
+pub fn FdOrnsteinUhlenbeckVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdOrnsteinUhlenbeckVanillaEngine::dividends(Self) -> Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend]
+pub fn FdOrnsteinUhlenbeckVanillaEngine::new(@xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess, &@yield.YieldTermStructure, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, epsilon? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdOrnsteinUhlenbeckVanillaEngine::with_dividends(@xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess, &@yield.YieldTermStructure, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, epsilon? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdOrnsteinUhlenbeckVanillaEngine
+pub impl @observe.Observable for FdOrnsteinUhlenbeckVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdOrnsteinUhlenbeckVanillaEngine
+
+pub struct FdmDupire1dOp {
+  // private fields
+}
+pub fn FdmDupire1dOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDupire1dOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDupire1dOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray
+pub fn FdmDupire1dOp::new(&@grid.FdmMesher, @linear_algebra.QlArray) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDupire1dOp::preconditioner(Self, @linear_algebra.QlArray, Double, receiver? : &@grid.FdmLinearOpComposite) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDupire1dOp::set_time(Self, Double, Double) -> Unit
+pub fn FdmDupire1dOp::size(Self) -> Int32
+pub fn FdmDupire1dOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmDupire1dOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmDupire1dOp
+pub impl @grid.FdmLinearOpComposite for FdmDupire1dOp
+
+pub struct FdmExpExtOUInnerValueCalculator {
+  direction_ : Int32
+  payoff_ : &@valuation.Payoff
+  mesher_ : &@grid.FdmMesher
+  // private fields
+}
+pub fn FdmExpExtOUInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &@models.FdmInnerValueCalculator) -> Double raise
+pub fn FdmExpExtOUInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmExpExtOUInnerValueCalculator::new(&@valuation.Payoff, &@grid.FdmMesher, shape? : Array[(Double, Double)], direction? : Int32) -> Self
+pub impl @models.FdmInnerValueCalculator for FdmExpExtOUInnerValueCalculator
+
+pub struct FdmExtOUJumpModelInnerValue {
+  payoff_ : &@valuation.Payoff
+  mesher_ : &@grid.FdmMesher
+  // private fields
+}
+pub fn FdmExtOUJumpModelInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &@models.FdmInnerValueCalculator) -> Double raise
+pub fn FdmExtOUJumpModelInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmExtOUJumpModelInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, shape? : Array[(Double, Double)]) -> Self
+pub impl @models.FdmInnerValueCalculator for FdmExtOUJumpModelInnerValue
+
+pub struct FdmSpreadPayoffInnerValue {
+  payoff_ : &@options.BasketPayoff
+  calc1_ : &@models.FdmInnerValueCalculator
+  calc2_ : &@models.FdmInnerValueCalculator
+}
+pub fn FdmSpreadPayoffInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double, receiver? : &@models.FdmInnerValueCalculator) -> Double raise
+pub fn FdmSpreadPayoffInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmSpreadPayoffInnerValue::new(&@options.BasketPayoff, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> Self
+pub impl @models.FdmInnerValueCalculator for FdmSpreadPayoffInnerValue
+
+pub struct FdmVPPStepConditionBase {
+  heat_rate_ : Double
+  p_min_ : Double
+  p_max_ : Double
+  t_min_up_ : Int32
+  t_min_down_ : Int32
+  start_up_fuel_ : Double
+  start_up_fix_cost_ : Double
+  fuel_cost_addon_ : Double
+  state_direction_ : Int32
+  n_states_ : Int32
+  mesher_ : &@grid.FdmMesher
+  gas_price_ : &@models.FdmInnerValueCalculator
+  spark_spread_price_ : &@models.FdmInnerValueCalculator
+  state_evolve_fcts_ : Array[((Double) -> Double raise)?]
+}
+pub fn FdmVPPStepConditionBase::evolve(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
+pub fn FdmVPPStepConditionBase::evolve_at_p_max(Self, Double) -> Double
+pub fn FdmVPPStepConditionBase::evolve_at_p_min(Self, Double) -> Double
+pub fn FdmVPPStepConditionBase::n_states(Self) -> Int32
+pub fn FdmVPPStepConditionBase::new(FdmVPPStepConditionParams, Int32, FdmVPPStepConditionMesher, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub(all) struct FdmVPPStepConditionMesher {
+  mut stateDirection : Int32
+  mut mesher : &@grid.FdmMesher
+}
+
+pub(all) struct FdmVPPStepConditionParams {
+  mut heatRate : Double
+  mut pMin : Double
+  mut pMax : Double
+  mut tMinUp : Int32
+  mut tMinDown : Int32
+  mut startUpFuel : Double
+  mut startUpFixCost : Double
+  mut fuelCostAddon : Double
+}
+
+pub struct FdmZabrOp {
+  // private fields
+}
+pub fn FdmZabrOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::new(&@grid.FdmMesher, Double, Double, Double, gamma? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::preconditioner(Self, @linear_algebra.QlArray, Double, receiver? : &@grid.FdmLinearOpComposite) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::set_time(Self, Double, Double) -> Unit
+pub fn FdmZabrOp::size(Self) -> Int32
+pub fn FdmZabrOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmZabrOp
+pub impl @grid.FdmLinearOpComposite for FdmZabrOp
+
+pub struct FdmZabrPartBase {
+  // private fields
+}
+pub fn FdmZabrPartBase::set_map(Self, @grid.TripleBandLinearOp) -> Unit
+
+pub struct FdmZabrUnderlyingPart {
+  base : FdmZabrPartBase
+  mesher_ : &@grid.FdmMesher
+}
+pub fn FdmZabrUnderlyingPart::forward_values(Self) -> @linear_algebra.QlArray
+pub fn FdmZabrUnderlyingPart::getMap(Self) -> @grid.TripleBandLinearOp
+pub fn FdmZabrUnderlyingPart::new(&@grid.FdmMesher, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrUnderlyingPart::set_time(Self, Double, Double) -> Unit
+pub fn FdmZabrUnderlyingPart::volatility_values(Self) -> @linear_algebra.QlArray
+
+pub struct FdmZabrVolatilityPart {
+  base : FdmZabrPartBase
+  mesher_ : &@grid.FdmMesher
+}
+pub fn FdmZabrVolatilityPart::forward_values(Self) -> @linear_algebra.QlArray
+pub fn FdmZabrVolatilityPart::getMap(Self) -> @grid.TripleBandLinearOp
+pub fn FdmZabrVolatilityPart::new(&@grid.FdmMesher, Double, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmZabrVolatilityPart::set_time(Self, Double, Double) -> Unit
+pub fn FdmZabrVolatilityPart::volatility_values(Self) -> @linear_algebra.QlArray
+
+pub struct Glued1dMesher {
+  base_ : @grid.Fdm1dMesherBase
+  common_point_ : Bool
+}
+pub fn Glued1dMesher::new(&@grid.Fdm1dMesher, &@grid.Fdm1dMesher) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.Fdm1dMesher for Glued1dMesher
+
+pub struct VanillaVPPOption {
+  heat_rate_ : Double
+  p_min_ : Double
+  p_max_ : Double
+  t_min_up_ : Int32
+  t_min_down_ : Int32
+  start_up_fuel_ : Double
+  start_up_fix_cost_ : Double
+  n_starts_ : Int32
+  n_running_hours_ : Int32
+  // private fields
+}
+pub fn VanillaVPPOption::delta(Self) -> Double raise
+pub fn VanillaVPPOption::dividend_rho(Self) -> Double raise
+pub fn VanillaVPPOption::fetch_results(Self, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults) -> Unit
+pub fn VanillaVPPOption::gamma(Self) -> Double raise
+pub fn VanillaVPPOption::isExpired(Self) -> Bool raise
+pub fn VanillaVPPOption::new(Double, Double, Double, Int32, Int32, Double, Double, @options.SwingExercise, n_starts? : Int32, n_running_hours? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VanillaVPPOption::npv(Self) -> Double raise
+pub fn VanillaVPPOption::rho(Self) -> Double raise
+pub fn VanillaVPPOption::set_pricing_engine(Self, &VanillaVPPOptionEngine) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VanillaVPPOption::setupArguments(Self, VanillaVPPOptionArguments) -> Unit
+pub fn VanillaVPPOption::theta(Self) -> Double raise
+pub fn VanillaVPPOption::vega(Self) -> Double raise
+pub impl @observe.Observable for VanillaVPPOption
+pub impl @valuation.Instrument for VanillaVPPOption
+pub impl @valuation.OptionInstrument for VanillaVPPOption
+
+pub(all) struct VanillaVPPOptionArguments {
+  base_arguments_ : @valuation.OptionArguments
+  mut heatRate : Double?
+  mut pMin : Double?
+  mut pMax : Double?
+  mut tMinUp : Int32?
+  mut tMinDown : Int32?
+  mut startUpFuel : Double?
+  mut startUpFixCost : Double?
+  mut nStarts : Int32?
+  mut nRunningHours : Int32?
+}
+pub fn VanillaVPPOptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for VanillaVPPOptionArguments
+
+// Type aliases
+pub type Shape = Array[(Double, Double)]
+
+// Traits
+pub(open) trait FdmVPPStepCondition {
+  fn base(Self) -> FdmVPPStepConditionBase
+  fn nStates(Self) -> Int32 = _
+  fn applyTo(Self, @linear_algebra.QlArray, Double) -> Unit raise = _
+  fn as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray] = _
+  fn maxValue(Self, @linear_algebra.QlArray) -> Double raise
+  fn changeState(Self, Double, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise
+}
+
+pub(open) trait VanillaVPPOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[VanillaVPPOptionArguments, @xunyoyo/moonquant/ql/instruments/base.MultiAssetOptionResults]
+}

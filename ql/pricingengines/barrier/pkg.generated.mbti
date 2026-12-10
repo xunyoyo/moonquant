@@ -6,9 +6,13 @@ import {
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/methods/lattices",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
@@ -83,6 +87,18 @@ pub impl @options.TwoAssetBarrierOptionEngine for AnalyticTwoAssetBarrierEngine
 pub impl @observe.Observable for AnalyticTwoAssetBarrierEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticTwoAssetBarrierEngine
 
+pub struct BarrierPathPricer {
+  // private fields
+}
+pub fn BarrierPathPricer::new(@xunyoyo/moonquant/ql/instruments/base.Barrier, Double, Double, @valuation.OptionType, Double, Array[Double], &@processes.StochasticProcess1D, @randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BarrierPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct BiasedBarrierPathPricer {
+  // private fields
+}
+pub fn BiasedBarrierPathPricer::new(@xunyoyo/moonquant/ql/instruments/base.Barrier, Double, Double, @valuation.OptionType, Double, Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BiasedBarrierPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct BinomialBarrierEngine {
   // private fields
 }
@@ -150,6 +166,45 @@ pub fn FdHestonRebateEngine::with_dividends(@xunyoyo/moonquant/ql/models/equity.
 pub impl @options.BarrierOptionEngine for FdHestonRebateEngine
 pub impl @observe.Observable for FdHestonRebateEngine
 pub impl @valuation.AbstractPricingEngine for FdHestonRebateEngine
+
+pub struct MCBarrierEngine {
+  core : @valuation.GenericEngine[@options.BarrierOptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  antithetic_variate : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  biased : Bool
+  seed : UInt64
+  mut simulation : @framework.McSimulationBase[@montecarlo.Path, Double, @statistics.GeneralStatistics]?
+}
+pub fn MCBarrierEngine::calculate(Self) -> Unit raise
+pub fn MCBarrierEngine::error_estimate(Self) -> Double raise
+pub fn MCBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, Bool, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MCBarrierEngine::sample_accumulator(Self) -> @statistics.GeneralStatistics raise
+pub fn MCBarrierEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCBarrierEngine::value_with_samples(Self, Int32) -> Double raise
+pub impl @options.BarrierOptionEngine for MCBarrierEngine
+pub impl @observe.Observable for MCBarrierEngine
+pub impl @valuation.AbstractPricingEngine for MCBarrierEngine
+
+pub struct MakeMCBarrierEngine {
+  // private fields
+}
+pub fn MakeMCBarrierEngine::build(Self) -> MCBarrierEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess) -> Self
+pub fn MakeMCBarrierEngine::withAbsoluteTolerance(Self, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCBarrierEngine::withAntitheticVariate(Self, enabled? : Bool) -> Self
+pub fn MakeMCBarrierEngine::withBias(Self, enabled? : Bool) -> Self
+pub fn MakeMCBarrierEngine::withBrownianBridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCBarrierEngine::withMaxSamples(Self, Int32) -> Self
+pub fn MakeMCBarrierEngine::withSamples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCBarrierEngine::withSeed(Self, UInt64) -> Self
+pub fn MakeMCBarrierEngine::withSteps(Self, Int32) -> Self
+pub fn MakeMCBarrierEngine::withStepsPerYear(Self, Int32) -> Self
 
 // Type aliases
 

@@ -4,6 +4,9 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/swaption_cube"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
@@ -16,6 +19,24 @@ import {
 // Errors
 
 // Types and methods
+pub struct InterpolatedSwaptionVolatilityCube {
+  cube_ : SwaptionVolatilityCubeBase
+  vol_spreads_interpolator_ : Array[@interpolations.Interpolation2D]
+  vol_spreads_matrix_ : Array[@linear_algebra.Matrix]
+}
+pub fn InterpolatedSwaptionVolatilityCube::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], Array[@time.Period], Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], &@coupons_swaps.SwapIndex, &@coupons_swaps.SwapIndex, Bool) -> Self raise @base.QlError
+pub fn InterpolatedSwaptionVolatilityCube::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn InterpolatedSwaptionVolatilityCube::smile_section_impl_date_tenor(Self, @time.Date, @time.Period) -> &@volatility.SmileSection raise @base.QlError
+pub fn InterpolatedSwaptionVolatilityCube::smile_section_impl_time_length(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn InterpolatedSwaptionVolatilityCube::vol_spreads_at(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub impl @curvebase.TermStructure for InterpolatedSwaptionVolatilityCube
+pub impl @observe.LazyObjectBehavior for InterpolatedSwaptionVolatilityCube
+pub impl @observe.Observable for InterpolatedSwaptionVolatilityCube
+pub impl @volatility.VolatilityTermStructure for InterpolatedSwaptionVolatilityCube
+pub impl @swaption.SwaptionVolatilityDiscrete for InterpolatedSwaptionVolatilityCube
+pub impl @swaption.SwaptionVolatilityStructure for InterpolatedSwaptionVolatilityCube
+pub impl SwaptionVolatilityCube for InterpolatedSwaptionVolatilityCube
+
 pub struct SwaptionVolatilityCubeBase {
   discrete_ : @swaption.SwaptionVolatilityDiscreteBase
   atm_vol_ : @observe.Handle[&@swaption.SwaptionVolatilityStructure]

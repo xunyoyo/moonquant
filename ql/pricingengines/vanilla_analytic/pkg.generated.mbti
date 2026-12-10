@@ -81,6 +81,20 @@ pub fn CEVCalculator::f0(Self) -> Double
 pub fn CEVCalculator::new(Double, Double, Double) -> Self
 pub fn CEVCalculator::value(Self, @valuation.OptionType, Double, Double) -> Double raise
 
+pub struct CashDividendEuropeanEngine {
+  // private fields
+}
+pub fn CashDividendEuropeanEngine::calculate(Self) -> Unit raise
+pub fn CashDividendEuropeanEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for CashDividendEuropeanEngine
+pub impl @observe.Observable for CashDividendEuropeanEngine
+pub impl @valuation.AbstractPricingEngine for CashDividendEuropeanEngine
+
+pub(all) enum CashDividendModel {
+  Spot
+  Escrowed
+}
+
 pub struct IntegralEngine {
   // private fields
 }

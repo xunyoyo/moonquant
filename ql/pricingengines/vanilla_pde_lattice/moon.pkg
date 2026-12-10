@@ -24,4 +24,5 @@ import {
 import {
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
 } for "test"

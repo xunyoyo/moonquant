@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/shortrate/twofactormodels"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn bond_loading(Double, Double) -> Double
+
+// Errors
+
+// Types and methods
+pub struct G2 {
+  // private fields
+}
+pub fn G2::a(Self) -> Double raise
+pub fn G2::b(Self) -> Double raise
+pub fn G2::bond_coefficient(Self, Double, Double) -> Double raise
+pub fn G2::discount(Self, Double) -> Double raise
+pub fn G2::discount_bond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise
+pub fn G2::discount_bond_option(Self, @valuation.OptionType, Double, Double, Double) -> Double raise
+pub fn G2::discount_bond_xy(Self, Double, Double, Double, Double) -> Double raise
+pub fn G2::dynamics(Self) -> &@shortrate.TwoFactorShortRateDynamics raise
+pub fn G2::eta(Self) -> Double raise
+pub fn G2::new(@observe.Handle[&@yield.YieldTermStructure], a? : Double, sigma? : Double, b? : Double, eta? : Double, rho? : Double) -> Self raise
+pub fn G2::rho(Self) -> Double raise
+pub fn G2::sigma(Self) -> Double raise
+pub fn G2::swaption(Self, @rates_options.SwaptionArguments, Double, Double, Int32) -> Double raise
+pub fn G2::term_structure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub impl @models.AffineModel for G2
+pub impl @models.CalibratedModel for G2
+pub impl @models.ShortRateModel for G2
+pub impl @models.TermStructureConsistentModel for G2
+pub impl @shortrate.TwoFactorModel for G2
+pub impl @observe.Observable for G2
+
+// Type aliases
+
+// Traits

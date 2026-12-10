@@ -192,6 +192,13 @@ pub impl @models.TermStructureConsistentModel for HullWhite with fn node(self) {
 }
 
 ///|
+pub impl @models.ShortRateModel for HullWhite with fn as_term_structure_consistent_model(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @models.ShortRateModel for HullWhite with fn tree(self, grid) raise {
   let term_structure = @models.TermStructureConsistentModelBase::term_structure(
     self.term_structure_base,

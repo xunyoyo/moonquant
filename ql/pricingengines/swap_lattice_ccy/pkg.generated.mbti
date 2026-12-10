@@ -7,7 +7,9 @@ import {
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -40,6 +42,17 @@ pub struct DiscretizedSwap {
 pub fn DiscretizedSwap::mandatory_times(Self) -> Array[Double]
 pub fn DiscretizedSwap::new(@swapbase.FixedVsFloatingSwapArguments, @time.Date, @time.DayCounter, fixed_coupon_adjustments? : Array[@lattice.CouponAdjustment], floating_coupon_adjustments? : Array[@lattice.CouponAdjustment]) -> Self raise @base.QlError
 pub impl @lattice.DiscretizedAsset for DiscretizedSwap
+
+pub struct TreeVanillaSwapEngine {
+  // private fields
+}
+pub fn TreeVanillaSwapEngine::calculate(Self) -> Unit raise
+pub fn TreeVanillaSwapEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeVanillaSwapEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl @swapbase.FixedVsFloatingSwapEngine for TreeVanillaSwapEngine
+pub impl @observe.Observable for TreeVanillaSwapEngine
+pub impl @framework.LatticeShortRateModelEngine for TreeVanillaSwapEngine
+pub impl @valuation.AbstractPricingEngine for TreeVanillaSwapEngine
 
 // Type aliases
 

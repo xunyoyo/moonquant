@@ -169,6 +169,13 @@ pub impl @models.TermStructureConsistentModel for ExtendedCoxIngersollRoss with 
 }
 
 ///|
+pub impl @models.ShortRateModel for ExtendedCoxIngersollRoss with fn as_term_structure_consistent_model(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @models.ShortRateModel for ExtendedCoxIngersollRoss with fn tree(
   self,
   grid,

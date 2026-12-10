@@ -22,8 +22,21 @@ import {
 }
 
 import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models" @fdm,
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
+  "xunyoyo/moonquant/ql/pricingengines/basket",
+  "xunyoyo/moonquant/ql/pricingengines/quanto",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_heston" @heston_engine,
+  "xunyoyo/moonquant/ql/models/equity" @equity_models,
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/processes/multi",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/termstructures/quanto" @quanto_ts,
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/internal/testkit",
-  "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
   "xunyoyo/moonquant/ql/experimental/lattices" @extended_lattices,
 } for "test"

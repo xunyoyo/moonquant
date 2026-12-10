@@ -19,4 +19,6 @@ import {
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/quotes",
 } for "test"

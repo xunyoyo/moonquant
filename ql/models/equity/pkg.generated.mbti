@@ -25,6 +25,7 @@ pub struct BatesDetJumpModel {
   // private fields
 }
 pub fn BatesDetJumpModel::delta(Self) -> Double raise
+pub fn BatesDetJumpModel::heston_model(Self) -> HestonModel
 pub fn BatesDetJumpModel::kappa(Self) -> Double raise
 pub fn BatesDetJumpModel::kappa_lambda(Self) -> Double raise
 pub fn BatesDetJumpModel::lambda(Self) -> Double raise
@@ -42,6 +43,7 @@ pub impl @observe.Observable for BatesDetJumpModel
 pub struct BatesDoubleExpDetJumpModel {
   // private fields
 }
+pub fn BatesDoubleExpDetJumpModel::heston_model(Self) -> HestonModel
 pub fn BatesDoubleExpDetJumpModel::kappa(Self) -> Double raise
 pub fn BatesDoubleExpDetJumpModel::kappa_lambda(Self) -> Double raise
 pub fn BatesDoubleExpDetJumpModel::lambda(Self) -> Double raise
@@ -61,6 +63,7 @@ pub impl @observe.Observable for BatesDoubleExpDetJumpModel
 pub struct BatesDoubleExpModel {
   // private fields
 }
+pub fn BatesDoubleExpModel::heston_model(Self) -> HestonModel
 pub fn BatesDoubleExpModel::kappa(Self) -> Double raise
 pub fn BatesDoubleExpModel::lambda(Self) -> Double raise
 pub fn BatesDoubleExpModel::new(@heston_hybrid.HestonProcess, lambda? : Double, nu_up? : Double, nu_down? : Double, p? : Double) -> Self raise @base.QlError
@@ -79,6 +82,7 @@ pub struct BatesModel {
   // private fields
 }
 pub fn BatesModel::delta(Self) -> Double raise
+pub fn BatesModel::heston_model(Self) -> HestonModel
 pub fn BatesModel::kappa(Self) -> Double raise
 pub fn BatesModel::lambda(Self) -> Double raise
 pub fn BatesModel::new(@heston_hybrid.BatesProcess) -> Self raise @base.QlError

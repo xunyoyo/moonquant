@@ -2,6 +2,7 @@ import {
   "moonbitlang/core/math" @core_math,
   "moonbitlang/core/string",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/cashflows/core" @cashflows,
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math" @special,
@@ -46,6 +47,7 @@ import {
 import {
   "moonbitlang/core/math" @core_math,
   "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/math/complex",
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/interpolations",

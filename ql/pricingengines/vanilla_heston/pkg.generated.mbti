@@ -39,6 +39,24 @@ pub fn APHelper::control_variate_value(Self) -> Double raise
 pub fn APHelper::evaluate(Self, Double) -> Double raise
 pub fn APHelper::new(Double, Double, Double, ComplexLogFormula, AnalyticHestonEngine, alpha? : Double) -> Self raise
 
+pub struct AnalyticH1HWEngine {
+  // private fields
+}
+pub fn AnalyticH1HWEngine::calculate(Self) -> Unit raise
+pub fn AnalyticH1HWEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticH1HWEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticH1HWEngine::new(@equity.HestonModel, @onefactormodels.HullWhite, Double, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticH1HWEngine::number_of_evaluations(Self) -> Int32
+pub fn AnalyticH1HWEngine::operator(Self, Double) -> Double raise
+pub fn AnalyticH1HWEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn AnalyticH1HWEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn AnalyticH1HWEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn AnalyticH1HWEngine::update(Self) -> Unit
+pub fn AnalyticH1HWEngine::with_tolerance(@equity.HestonModel, @onefactormodels.HullWhite, Double, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticH1HWEngine
+pub impl @observe.Observable for AnalyticH1HWEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticH1HWEngine
+
 pub struct AnalyticHestonEngine {
   // private fields
 }
@@ -73,6 +91,70 @@ pub fn AnalyticHestonHullWhiteEngine::with_tolerance(@equity.HestonModel, @onefa
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticHestonHullWhiteEngine
 pub impl @observe.Observable for AnalyticHestonHullWhiteEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticHestonHullWhiteEngine
+
+pub struct BatesDetJumpEngine {
+  // private fields
+}
+pub fn BatesDetJumpEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDetJumpEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDetJumpEngine::new(@equity.BatesDetJumpModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BatesDetJumpEngine::number_of_evaluations(Self) -> Int32
+pub fn BatesDetJumpEngine::operator(Self, Double) -> Double raise
+pub fn BatesDetJumpEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn BatesDetJumpEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn BatesDetJumpEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn BatesDetJumpEngine::with_tolerance(@equity.BatesDetJumpModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BatesDetJumpEngine
+pub impl @observe.Observable for BatesDetJumpEngine
+pub impl @valuation.AbstractPricingEngine for BatesDetJumpEngine
+
+pub struct BatesDoubleExpDetJumpEngine {
+  // private fields
+}
+pub fn BatesDoubleExpDetJumpEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDoubleExpDetJumpEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDoubleExpDetJumpEngine::new(@equity.BatesDoubleExpDetJumpModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BatesDoubleExpDetJumpEngine::number_of_evaluations(Self) -> Int32
+pub fn BatesDoubleExpDetJumpEngine::operator(Self, Double) -> Double raise
+pub fn BatesDoubleExpDetJumpEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn BatesDoubleExpDetJumpEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn BatesDoubleExpDetJumpEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn BatesDoubleExpDetJumpEngine::with_tolerance(@equity.BatesDoubleExpDetJumpModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BatesDoubleExpDetJumpEngine
+pub impl @observe.Observable for BatesDoubleExpDetJumpEngine
+pub impl @valuation.AbstractPricingEngine for BatesDoubleExpDetJumpEngine
+
+pub struct BatesDoubleExpEngine {
+  // private fields
+}
+pub fn BatesDoubleExpEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDoubleExpEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesDoubleExpEngine::new(@equity.BatesDoubleExpModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BatesDoubleExpEngine::number_of_evaluations(Self) -> Int32
+pub fn BatesDoubleExpEngine::operator(Self, Double) -> Double raise
+pub fn BatesDoubleExpEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn BatesDoubleExpEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn BatesDoubleExpEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn BatesDoubleExpEngine::with_tolerance(@equity.BatesDoubleExpModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BatesDoubleExpEngine
+pub impl @observe.Observable for BatesDoubleExpEngine
+pub impl @valuation.AbstractPricingEngine for BatesDoubleExpEngine
+
+pub struct BatesEngine {
+  // private fields
+}
+pub fn BatesEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn BatesEngine::new(@equity.BatesModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BatesEngine::number_of_evaluations(Self) -> Int32
+pub fn BatesEngine::operator(Self, Double) -> Double raise
+pub fn BatesEngine::optimal_control_variate(Double, Double, Double, Double, Double, Double) -> ComplexLogFormula
+pub fn BatesEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn BatesEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+pub fn BatesEngine::with_tolerance(@equity.BatesModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BatesEngine
+pub impl @observe.Observable for BatesEngine
+pub impl @valuation.AbstractPricingEngine for BatesEngine
 
 pub struct COSHestonEngine {
   // private fields

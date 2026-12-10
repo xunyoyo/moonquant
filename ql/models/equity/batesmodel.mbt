@@ -56,6 +56,17 @@ pub fn BatesModel::new(
 }
 
 ///|
+/// Returns a Heston view sharing this model's calibrated parameters and node.
+pub fn BatesModel::heston_model(self : BatesModel) -> HestonModel {
+  let process = self.process().heston
+  {
+    calibrated_model: self.calibrated_model,
+    process_: process,
+    market_revision: heston_market_revision(process),
+  }
+}
+
+///|
 pub fn BatesModel::theta(self : BatesModel) -> Double raise {
   self.calibrated_model.arguments()[0].value(0.0)
 }
@@ -186,6 +197,12 @@ pub fn BatesDetJumpModel::new(
 }
 
 ///|
+/// Returns the shared Heston parameter view used by the Fourier engine.
+pub fn BatesDetJumpModel::heston_model(self : BatesDetJumpModel) -> HestonModel {
+  self.bates.heston_model()
+}
+
+///|
 pub fn BatesDetJumpModel::theta(self : BatesDetJumpModel) -> Double raise {
   self.bates.theta()
 }
@@ -299,6 +316,14 @@ pub fn BatesDoubleExpModel::new(
 }
 
 ///|
+/// Returns the Heston base model sharing this model's calibrated parameters.
+pub fn BatesDoubleExpModel::heston_model(
+  self : BatesDoubleExpModel,
+) -> HestonModel {
+  self.heston
+}
+
+///|
 pub fn BatesDoubleExpModel::theta(self : BatesDoubleExpModel) -> Double raise {
   self.heston.theta()
 }
@@ -402,6 +427,14 @@ pub fn BatesDoubleExpDetJumpModel::new(
   )
   calibrated_model.set_arguments(arguments)
   { bates, }
+}
+
+///|
+/// Returns the shared Heston parameter view used by the Fourier engine.
+pub fn BatesDoubleExpDetJumpModel::heston_model(
+  self : BatesDoubleExpDetJumpModel,
+) -> HestonModel {
+  self.bates.heston_model()
 }
 
 ///|

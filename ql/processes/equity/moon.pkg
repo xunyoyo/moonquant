@@ -13,8 +13,14 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/observe",
 } for "test"
 
 import {

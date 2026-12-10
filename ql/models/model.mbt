@@ -477,4 +477,12 @@ impl CalibratedModel with fn calibrate(
 /// Short-rate models provide a tree for the requested time grid.
 pub(open) trait ShortRateModel: CalibratedModel {
   fn tree(Self, @lattice.TimeGrid) -> &@lattice.Lattice raise
+  // Mirrors the dynamic_pointer_cast in treeswapengine.cpp:50-58 (K0053).
+  fn as_term_structure_consistent_model(Self) -> &TermStructureConsistentModel? = _
+}
+
+///|
+/// Short-rate models are not necessarily term-structure-consistent.
+impl ShortRateModel with fn as_term_structure_consistent_model(_) {
+  None
 }

@@ -141,6 +141,13 @@ pub impl @models.TermStructureConsistentModel for BlackKarasinski with fn node(
 }
 
 ///|
+pub impl @models.ShortRateModel for BlackKarasinski with fn as_term_structure_consistent_model(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @models.ShortRateModel for BlackKarasinski with fn tree(self, grid) raise {
   let dynamics = black_karasinski_dynamics(
     self.fitting_parameter,

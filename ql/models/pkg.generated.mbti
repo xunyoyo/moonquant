@@ -180,6 +180,7 @@ pub(open) trait ParameterLike {
 
 pub(open) trait ShortRateModel : CalibratedModel {
   fn tree(Self, @lattice.TimeGrid) -> &@lattice.Lattice raise
+  fn as_term_structure_consistent_model(Self) -> &TermStructureConsistentModel? = _
 }
 
 pub(open) trait TermStructureConsistentModel : @observe.Observable {

@@ -121,6 +121,58 @@ test "bonds.cpp::testAtmRate" {
 }
 
 ///|
+test "bonds.cpp::testRiskyBondWithGivenDates" {
+  @observe.with_saved_settings(() => {
+    let today = @time.Date::new(2005, 11, 22)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let actual360 = @daycounters.Actual360::new().to_day_counter()
+    let default_curve : &@credit.DefaultProbabilityTermStructure = @credit.FlatHazardRate::with_reference_date(
+      today,
+      @quotes.Value(0.1),
+      actual360,
+    )
+    let default_handle = @observe.Handle::new(fn(
+      curve : &@credit.DefaultProbabilityTermStructure,
+    ) {
+      @observe.Observable::node(curve)
+    })
+    default_handle.link_to(Some(default_curve))
+    let risk_free = bonds_test_curve(today, 0.02, actual360)
+    let calendar_impl : &@time.CalendarImpl = @calendars.UnitedStates::new(
+      market=@calendars.GovernmentBond,
+    )
+    let calendar = @time.Calendar::new(implementation=Some(calendar_impl))
+    let schedule = task_bonds_schedule(
+      @time.Date::new(2004, 11, 30),
+      @time.Date::new(2008, 11, 30),
+      @time.Period::new(6, @time.Months),
+      calendar,
+      @time.Backward,
+      false,
+    )
+    let bond : &@bonds.Bond = @bonds.FixedRateBond::new(
+      1,
+      1000000.0,
+      schedule,
+      [0.02875, 0.03, 0.03125, 0.0325],
+      @daycounters.ActualActual::new(@daycounters.ISMA).to_day_counter(),
+      payment_convention=@time.ModifiedFollowing,
+      redemption=100.0,
+      issue_date=@time.Date::new(2004, 11, 20),
+    )
+    let engine = @bonds.RiskyBondEngine::new(default_handle, 0.4, risk_free)
+    @bonds.set_bond_pricing_engine(bond, engine)
+    @testkit.assert_golden(
+      @valuation.Instrument::npv(bond),
+      888458.819055,
+      atol=1.0e-6,
+      rtol=0.0,
+    )
+    @testkit.assert_golden(bond.clean_price(), 87.407883, atol=1.0e-6, rtol=0.0)
+  })
+}
+
+///|
 test "bonds.cpp::testBasisPointValue" {
   @observe.with_saved_settings(fn() raise {
     let today = @time.Date::new(2024, 1, 29)

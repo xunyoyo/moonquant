@@ -4,9 +4,11 @@ package "xunyoyo/moonquant/ql/instruments/bonds"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/credit",
   "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -17,9 +19,39 @@ import {
 // Values
 pub fn set_bond_pricing_engine(&Bond, &BondEngine) -> Unit raise @base.QlError
 
+pub fn sinkingNotionals(@time.Period, @time.Frequency, Double, Double) -> Array[Double] raise @base.QlError
+
+pub fn sinkingSchedule(@time.Date, @time.Period, @time.Frequency, @time.Calendar) -> @schedules.Schedule raise @base.QlError
+
 // Errors
 
 // Types and methods
+pub struct AmortizingCmsRateBond {
+  // private fields
+}
+pub fn AmortizingCmsRateBond::new(Int32, Array[Double], @schedules.Schedule, &@coupons_swaps.SwapIndex, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, issue_date? : @time.Date, redemptions? : Array[Double]) -> Self raise @base.QlError
+pub impl Bond for AmortizingCmsRateBond
+pub impl @observe.Observable for AmortizingCmsRateBond
+pub impl @valuation.Instrument for AmortizingCmsRateBond
+
+pub struct AmortizingFixedRateBond {
+  // private fields
+}
+pub fn AmortizingFixedRateBond::dayCounter(Self) -> @time.DayCounter
+pub fn AmortizingFixedRateBond::frequency(Self) -> @time.Frequency
+pub fn AmortizingFixedRateBond::new(Int32, Array[Double], @schedules.Schedule, Array[Double], @time.DayCounter, payment_convention? : @time.BusinessDayConvention, issue_date? : @time.Date, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, redemptions? : Array[Double], payment_lag? : Int32) -> Self raise @base.QlError
+pub impl Bond for AmortizingFixedRateBond
+pub impl @observe.Observable for AmortizingFixedRateBond
+pub impl @valuation.Instrument for AmortizingFixedRateBond
+
+pub struct AmortizingFloatingRateBond {
+  // private fields
+}
+pub fn AmortizingFloatingRateBond::new(Int32, Array[Double], @schedules.Schedule, @indexes.IborIndex, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, issue_date? : @time.Date, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, redemptions? : Array[Double], payment_lag? : Int32) -> Self raise @base.QlError
+pub impl Bond for AmortizingFloatingRateBond
+pub impl @observe.Observable for AmortizingFloatingRateBond
+pub impl @valuation.Instrument for AmortizingFloatingRateBond
+
 pub(all) struct BondArguments {
   mut settlement_date : @time.Date
   mut cashflows : Array[&@core.CashFlow]
@@ -147,6 +179,14 @@ pub impl Bond for CPIBond
 pub impl @observe.Observable for CPIBond
 pub impl @valuation.Instrument for CPIBond
 
+pub struct CmsRateBond {
+  // private fields
+}
+pub fn CmsRateBond::new(Int32, Double, @schedules.Schedule, &@coupons_swaps.SwapIndex, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, fixing_days? : Int32, gearings? : Array[Double], spreads? : Array[Double], caps? : Array[Double], floors? : Array[Double], in_arrears? : Bool, redemption? : Double, issue_date? : @time.Date) -> Self raise @base.QlError
+pub impl Bond for CmsRateBond
+pub impl @observe.Observable for CmsRateBond
+pub impl @valuation.Instrument for CmsRateBond
+
 pub struct DiscountCurve {
   // private fields
 }
@@ -182,6 +222,18 @@ pub fn FloatingRateBond::new(Int32, Double, @schedules.Schedule, @indexes.IborIn
 pub impl Bond for FloatingRateBond
 pub impl @observe.Observable for FloatingRateBond
 pub impl @valuation.Instrument for FloatingRateBond
+
+pub struct RiskyBondEngine {
+  // private fields
+}
+pub fn RiskyBondEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn RiskyBondEngine::defaultTS(Self) -> @observe.Handle[&@credit.DefaultProbabilityTermStructure]
+pub fn RiskyBondEngine::new(@observe.Handle[&@credit.DefaultProbabilityTermStructure], Double, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn RiskyBondEngine::recoveryRate(Self) -> Double
+pub fn RiskyBondEngine::yieldTS(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub impl BondEngine for RiskyBondEngine
+pub impl @observe.Observable for RiskyBondEngine
+pub impl @valuation.AbstractPricingEngine for RiskyBondEngine
 
 pub struct ZeroCouponBond {
   bond : BondBase

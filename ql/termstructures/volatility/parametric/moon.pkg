@@ -18,4 +18,6 @@ import {
 
 import {
   "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/solvers1d",
 } for "test"

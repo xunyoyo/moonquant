@@ -64,10 +64,10 @@ pub fn format_pricing_errors(errors : PricingErrors) -> String {
 
 ///|
 /// QuantLib's commodity.hpp uses std::map<std::string, ext::any> for
-/// SecondaryCosts (std::any in v1.44). D0281 defers UnitCost until
-/// CommodityUnitCost is ported. Other describes a value skipped by calculation.
+/// SecondaryCosts (std::any in v1.44). Other describes a value skipped by calculation.
 pub(all) enum SecondaryCost {
   Amount(@money.Money)
+  UnitCost(CommodityUnitCost)
   Other(String)
 }
 

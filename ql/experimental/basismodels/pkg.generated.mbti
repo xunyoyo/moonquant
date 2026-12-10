@@ -3,12 +3,16 @@ package "xunyoyo/moonquant/ql/experimental/basismodels"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -17,6 +21,46 @@ import {
 // Errors
 
 // Types and methods
+pub struct IborLegCashFlows {
+  // private fields
+}
+pub fn IborLegCashFlows::floatLeg(Self) -> Array[&@core.CashFlow]
+pub fn IborLegCashFlows::floatTimes(Self) -> Array[Double]
+pub fn IborLegCashFlows::floatWeights(Self) -> Array[Double]
+pub fn IborLegCashFlows::new(Array[&@core.CashFlow], @observe.Handle[&@yield.YieldTermStructure], cont_tenor_spread? : Bool) -> Self raise @base.QlError
+pub fn IborLegCashFlows::new_empty() -> Self
+
+pub struct SwapCashFlows {
+  // private fields
+}
+pub fn SwapCashFlows::annuityWeights(Self) -> Array[Double]
+pub fn SwapCashFlows::as_ibor_leg_cash_flows(Self) -> IborLegCashFlows
+pub fn SwapCashFlows::fixedLeg(Self) -> Array[&@core.CashFlow]
+pub fn SwapCashFlows::fixedTimes(Self) -> Array[Double]
+pub fn SwapCashFlows::fixedWeights(Self) -> Array[Double]
+pub fn SwapCashFlows::floatLeg(Self) -> Array[&@core.CashFlow]
+pub fn SwapCashFlows::floatTimes(Self) -> Array[Double]
+pub fn SwapCashFlows::floatWeights(Self) -> Array[Double]
+pub fn SwapCashFlows::new(&@swapbase.FixedVsFloatingSwap, @observe.Handle[&@yield.YieldTermStructure], cont_tenor_spread? : Bool) -> Self raise @base.QlError
+pub fn SwapCashFlows::new_empty() -> Self
+
+pub struct SwaptionCashFlows {
+  // private fields
+}
+pub fn SwaptionCashFlows::annuityWeights(Self) -> Array[Double]
+pub fn SwaptionCashFlows::as_ibor_leg_cash_flows(Self) -> IborLegCashFlows
+pub fn SwaptionCashFlows::as_swap_cash_flows(Self) -> SwapCashFlows
+pub fn SwaptionCashFlows::exerciseTimes(Self) -> Array[Double]
+pub fn SwaptionCashFlows::fixedLeg(Self) -> Array[&@core.CashFlow]
+pub fn SwaptionCashFlows::fixedTimes(Self) -> Array[Double]
+pub fn SwaptionCashFlows::fixedWeights(Self) -> Array[Double]
+pub fn SwaptionCashFlows::floatLeg(Self) -> Array[&@core.CashFlow]
+pub fn SwaptionCashFlows::floatTimes(Self) -> Array[Double]
+pub fn SwaptionCashFlows::floatWeights(Self) -> Array[Double]
+pub fn SwaptionCashFlows::new(@rates_options.Swaption, @observe.Handle[&@yield.YieldTermStructure], cont_tenor_spread? : Bool) -> Self raise @base.QlError
+pub fn SwaptionCashFlows::new_empty() -> Self
+pub fn SwaptionCashFlows::swaption(Self) -> @rates_options.Swaption?
+
 pub struct TenorOptionletSmileSection {
   smile_base_ : @volatility.SmileSectionBase
   correlation_ : &CorrelationStructure

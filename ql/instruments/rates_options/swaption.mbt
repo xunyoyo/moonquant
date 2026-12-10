@@ -226,6 +226,11 @@ pub fn Swaption::settlementMethod(self : Self) -> SettlementMethod {
 }
 
 ///|
+pub fn Swaption::exercise(self : Self) -> &@valuation.Exercise {
+  self.exercise_value
+}
+
+///|
 pub fn Swaption::type_(self : Self) -> @swapbase.SwapType {
   @swapbase.FixedVsFloatingSwap::type_(self.swap)
 }

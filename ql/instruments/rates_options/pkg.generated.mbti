@@ -50,6 +50,7 @@ pub struct Swaption {
   settlement_method_value : SettlementMethod
 }
 pub fn Swaption::deepUpdate(Self) -> Unit
+pub fn Swaption::exercise(Self) -> &@valuation.Exercise
 pub fn Swaption::isExpired(Self) -> Bool raise @base.QlError
 pub fn Swaption::new(&@swapbase.FixedVsFloatingSwap, &@valuation.Exercise, delivery? : SettlementType, settlement_method? : SettlementMethod) -> Self raise @base.QlError
 pub fn Swaption::set_pricing_engine(Self, &SwaptionEngine) -> Unit raise @base.QlError

@@ -5,7 +5,12 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -19,6 +24,21 @@ pub struct DiscretizedSwaption {
 pub fn DiscretizedSwaption::new(@rates_options.SwaptionArguments, @time.Date, @time.DayCounter) -> Self raise @base.QlError
 pub impl @lattice.DiscretizedAsset for DiscretizedSwaption
 
+pub struct TreeSwaptionEngine {
+  // private fields
+}
+pub fn TreeSwaptionEngine::calculate(Self) -> Unit raise
+pub fn TreeSwaptionEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeSwaptionEngine::with_handle_and_steps(@observe.Handle[&@models.ShortRateModel], Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeSwaptionEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl @observe.Observable for TreeSwaptionEngine
+pub impl @framework.LatticeShortRateModelEngine for TreeSwaptionEngine
+pub impl SwaptionEngine for TreeSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for TreeSwaptionEngine
+
 // Type aliases
 
 // Traits
+pub(open) trait SwaptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[@rates_options.SwaptionArguments, @valuation.InstrumentResults]
+}

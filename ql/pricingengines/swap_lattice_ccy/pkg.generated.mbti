@@ -4,7 +4,9 @@ package "xunyoyo/moonquant/ql/pricingengines/swap_lattice_ccy"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/instruments/swaps",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -31,6 +33,13 @@ pub impl @swaps.ConstNotionalCrossCurrencySwapEngine for DiscountingConstNotiona
 pub impl @swaps.CrossCurrencySwapEngine for DiscountingConstNotionalCrossCurrencySwapEngine
 pub impl @observe.Observable for DiscountingConstNotionalCrossCurrencySwapEngine
 pub impl @valuation.AbstractPricingEngine for DiscountingConstNotionalCrossCurrencySwapEngine
+
+pub struct DiscretizedSwap {
+  // private fields
+}
+pub fn DiscretizedSwap::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedSwap::new(@swapbase.FixedVsFloatingSwapArguments, @time.Date, @time.DayCounter, fixed_coupon_adjustments? : Array[@lattice.CouponAdjustment], floating_coupon_adjustments? : Array[@lattice.CouponAdjustment]) -> Self raise @base.QlError
+pub impl @lattice.DiscretizedAsset for DiscretizedSwap
 
 // Type aliases
 

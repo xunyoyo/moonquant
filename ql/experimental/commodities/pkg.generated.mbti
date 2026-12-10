@@ -31,6 +31,18 @@ pub fn[T : Commodity] secondary_costs(T) -> Map[String, SecondaryCost]?
 // Errors
 
 // Types and methods
+pub struct BarrelUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn BarrelUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn BarrelUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn BarrelUnitOfMeasure::empty(Self) -> Bool
+pub fn BarrelUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn BarrelUnitOfMeasure::new() -> Self
+pub fn BarrelUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn BarrelUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn BarrelUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+
 pub struct CommodityBase {
   // private fields
 }
@@ -79,6 +91,14 @@ pub fn CommodityType::new(name? : String, code? : String) -> Self raise @base.Ql
 pub impl Eq for CommodityType
 pub impl Show for CommodityType
 
+pub struct CommodityUnitCost {
+  // private fields
+}
+pub fn CommodityUnitCost::amount(Self) -> @money.Money
+pub fn CommodityUnitCost::format(Self) -> String raise @base.QlError
+pub fn CommodityUnitCost::new(amount? : @money.Money, unit_of_measure? : UnitOfMeasure) -> Self raise @base.QlError
+pub fn CommodityUnitCost::unitOfMeasure(Self) -> UnitOfMeasure
+
 pub struct DateInterval {
   start_date : @time.Date
   end_date : @time.Date
@@ -110,6 +130,30 @@ pub fn ExchangeContract::new(code? : String, expiration_date? : @time.Date, unde
 pub fn ExchangeContract::underlying_end_date(Self) -> @time.Date
 pub fn ExchangeContract::underlying_start_date(Self) -> @time.Date
 
+pub struct GallonUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn GallonUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn GallonUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn GallonUnitOfMeasure::empty(Self) -> Bool
+pub fn GallonUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn GallonUnitOfMeasure::new() -> Self
+pub fn GallonUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn GallonUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn GallonUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+
+pub struct KilolitreUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn KilolitreUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn KilolitreUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn KilolitreUnitOfMeasure::empty(Self) -> Bool
+pub fn KilolitreUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn KilolitreUnitOfMeasure::new() -> Self
+pub fn KilolitreUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn KilolitreUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn KilolitreUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+
 #derive(Eq)
 pub(all) enum Level {
   Info
@@ -117,6 +161,18 @@ pub(all) enum Level {
   Error
   Fatal
 }
+
+pub struct LitreUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn LitreUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn LitreUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn LitreUnitOfMeasure::empty(Self) -> Bool
+pub fn LitreUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn LitreUnitOfMeasure::new() -> Self
+pub fn LitreUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn LitreUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn LitreUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
 
 pub struct LotUnitOfMeasure {
   unit : UnitOfMeasure
@@ -129,6 +185,30 @@ pub fn LotUnitOfMeasure::new() -> Self
 pub fn LotUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
 pub fn LotUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
 pub fn LotUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+
+pub struct MBUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn MBUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn MBUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn MBUnitOfMeasure::empty(Self) -> Bool
+pub fn MBUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn MBUnitOfMeasure::new() -> Self
+pub fn MBUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn MBUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn MBUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
+
+pub struct MTUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn MTUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn MTUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn MTUnitOfMeasure::empty(Self) -> Bool
+pub fn MTUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn MTUnitOfMeasure::new() -> Self
+pub fn MTUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn MTUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn MTUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
 
 type NullCommodityType
 pub fn NullCommodityType::as_commodity_type(Self) -> CommodityType
@@ -170,8 +250,21 @@ pub impl Show for PricingError
 
 pub(all) enum SecondaryCost {
   Amount(@money.Money)
+  UnitCost(CommodityUnitCost)
   Other(String)
 }
+
+pub struct TokyoKilolitreUnitOfMeasure {
+  unit : UnitOfMeasure
+}
+pub fn TokyoKilolitreUnitOfMeasure::as_unit_of_measure(Self) -> UnitOfMeasure
+pub fn TokyoKilolitreUnitOfMeasure::code(Self) -> String raise @base.QlError
+pub fn TokyoKilolitreUnitOfMeasure::empty(Self) -> Bool
+pub fn TokyoKilolitreUnitOfMeasure::name(Self) -> String raise @base.QlError
+pub fn TokyoKilolitreUnitOfMeasure::new() -> Self
+pub fn TokyoKilolitreUnitOfMeasure::rounding(Self) -> @math.Rounding raise @base.QlError
+pub fn TokyoKilolitreUnitOfMeasure::triangulation_unit_of_measure(Self) -> UnitOfMeasure raise @base.QlError
+pub fn TokyoKilolitreUnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
 
 #derive(Eq)
 pub(all) enum Type {

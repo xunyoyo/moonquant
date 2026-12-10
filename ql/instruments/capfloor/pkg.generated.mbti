@@ -167,4 +167,5 @@ pub impl @valuation.Instrument for Floor
 // Traits
 pub(open) trait CapFloorEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[CapFloorArguments, @valuation.InstrumentResults]
+  fn atm_discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]? = _
 }

@@ -98,6 +98,13 @@ pub fn BachelierCapFloorEngine::termStructure(
 }
 
 ///|
+pub impl CapFloorEngine for BachelierCapFloorEngine with fn atm_discount_curve(
+  self,
+) {
+  Some(self.termStructure())
+}
+
+///|
 pub fn BachelierCapFloorEngine::volatility(
   self : Self,
 ) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure] {

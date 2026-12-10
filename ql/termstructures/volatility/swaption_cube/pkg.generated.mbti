@@ -1,0 +1,77 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/swaption_cube"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SwaptionVolatilityCubeBase {
+  discrete_ : @swaption.SwaptionVolatilityDiscreteBase
+  atm_vol_ : @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+  day_counter_fallback_ : @time.DayCounter
+  calendar_fallback_ : @time.Calendar
+  max_date_fallback_ : @time.Date
+  max_swap_tenor_fallback_ : @time.Period
+  volatility_type_fallback_ : @volatility.VolatilityType
+  n_strikes_ : Int32
+  strike_spreads_ : Array[Double]
+  mut local_strikes_ : Array[Double]
+  mut local_smile_ : Array[Double]
+  vol_spreads_ : Array[Array[@observe.Handle[&@quotes.Quote]]]
+  swap_index_base_ : &@coupons_swaps.SwapIndex
+  short_swap_index_base_ : &@coupons_swaps.SwapIndex
+  vega_weighted_smile_fit_ : Bool
+}
+pub fn SwaptionVolatilityCubeBase::atm_strike(Self, @time.Date, @time.Period) -> Double raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::atm_strike_from_tenors(Self, @time.Period, @time.Period) -> Double raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::calendar(Self) -> @time.Calendar
+pub fn SwaptionVolatilityCubeBase::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::day_counter(Self) -> @time.DayCounter
+pub fn SwaptionVolatilityCubeBase::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::max_date(Self) -> @time.Date
+pub fn SwaptionVolatilityCubeBase::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::max_strike(Self) -> Double
+pub fn SwaptionVolatilityCubeBase::max_swap_tenor(Self) -> @time.Period
+pub fn SwaptionVolatilityCubeBase::max_swap_tenor_checked(Self) -> @time.Period raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::max_time(Self) -> Double raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::min_strike(Self) -> Double
+pub fn SwaptionVolatilityCubeBase::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], Array[@time.Period], Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], &@coupons_swaps.SwapIndex, &@coupons_swaps.SwapIndex, Bool) -> Self raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::perform_calculations(Self, Int32) -> Unit raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::register_with_volatility_spread(Self) -> Unit raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::required_number_of_strikes(Self) -> Int32
+pub fn SwaptionVolatilityCubeBase::settlement_days(Self) -> Int32 raise @base.QlError
+pub fn SwaptionVolatilityCubeBase::volatility_type(Self) -> @volatility.VolatilityType
+pub fn SwaptionVolatilityCubeBase::volatility_type_checked(Self) -> @volatility.VolatilityType raise @base.QlError
+
+// Type aliases
+
+// Traits
+pub(open) trait SwaptionVolatilityCube : @swaption.SwaptionVolatilityDiscrete {
+  fn cube_base(Self) -> SwaptionVolatilityCubeBase
+  fn required_number_of_strikes(Self) -> Int32 = _
+  fn atm_strike(Self, @time.Date, @time.Period) -> Double raise @base.QlError = _
+  fn atm_strike_from_tenors(Self, @time.Period, @time.Period) -> Double raise @base.QlError = _
+  fn atm_vol(Self) -> @observe.Handle[&@swaption.SwaptionVolatilityStructure] = _
+  fn strike_spreads(Self) -> Array[Double] = _
+  fn vol_spreads(Self) -> Array[Array[@observe.Handle[&@quotes.Quote]]] = _
+  fn swap_index_base(Self) -> &@coupons_swaps.SwapIndex = _
+  fn short_swap_index_base(Self) -> &@coupons_swaps.SwapIndex = _
+  fn vega_weighted_smile_fit(Self) -> Bool = _
+  fn perform_cube_calculations(Self) -> Unit raise @base.QlError = _
+  fn cube_volatility_time_length(Self, Double, Double, Double) -> Double raise @base.QlError = _
+  fn cube_volatility_date_tenor(Self, @time.Date, @time.Period, Double) -> Double raise @base.QlError = _
+  fn cube_shift_time_length(Self, Double, Double) -> Double raise @base.QlError = _
+  fn cube_volatility_type(Self) -> @volatility.VolatilityType = _
+}

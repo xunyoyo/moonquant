@@ -3,8 +3,13 @@ package "xunyoyo/moonquant/ql/experimental/exoticoptions"
 
 import {
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/processes/multi",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -24,6 +29,12 @@ pub fn ContinuousArithmeticAsianVecerEngine::new(@equity.GeneralizedBlackScholes
 pub impl @options.ContinuousAveragingAsianOptionEngine for ContinuousArithmeticAsianVecerEngine
 pub impl @observe.Observable for ContinuousArithmeticAsianVecerEngine
 pub impl @valuation.AbstractPricingEngine for ContinuousArithmeticAsianVecerEngine
+
+pub struct EverestMultiPathPricer {
+  // private fields
+}
+pub fn EverestMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EverestMultiPathPricer::new(Double, Double, Double) -> Self
 
 pub struct EverestOption {
   option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
@@ -55,6 +66,12 @@ pub fn EverestOptionResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for EverestOptionResults
 pub impl @valuation.PricingEngineResults for EverestOptionResults
 
+pub struct HimalayaMultiPathPricer {
+  // private fields
+}
+pub fn HimalayaMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Double raise
+pub fn HimalayaMultiPathPricer::new(&@valuation.Payoff, Double) -> Self
+
 pub struct HimalayaOption {
   option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
   // private fields
@@ -80,6 +97,98 @@ pub fn HimalayaOptionResults::new() -> Self
 pub impl @valuation.InstrumentEngineResults for HimalayaOptionResults
 pub impl @valuation.PricingEngineResults for HimalayaOptionResults
 
+pub struct MCEverestEngine[S] {
+  // private fields
+}
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCEverestEngine::calculate(Self[S]) -> Unit raise
+pub fn[S] MCEverestEngine::calculate_mc(Self[S], Double, Int32, Int32) -> Unit raise
+pub fn[S] MCEverestEngine::error_estimate(Self[S]) -> Double raise
+pub fn MCEverestEngine::new(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S] MCEverestEngine::sample_accumulator(Self[S]) -> S raise
+pub fn[S] MCEverestEngine::value(Self[S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[S] MCEverestEngine::value_with_samples(Self[S], Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MCEverestEngine::with_policies(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], () -> S) -> Self[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S : @statistics.ConvergenceStatisticsBase] EverestOptionEngine for MCEverestEngine[S]
+pub impl[S] @observe.Observable for MCEverestEngine[S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCEverestEngine[S]
+
+pub struct MCHimalayaEngine[S] {
+  // private fields
+}
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCHimalayaEngine::calculate(Self[S]) -> Unit raise
+pub fn[S] MCHimalayaEngine::calculate_mc(Self[S], Double, Int32, Int32) -> Unit raise
+pub fn[S] MCHimalayaEngine::error_estimate(Self[S]) -> Double raise
+pub fn MCHimalayaEngine::new(@multi.StochasticProcessArray, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S] MCHimalayaEngine::sample_accumulator(Self[S]) -> S raise
+pub fn[S] MCHimalayaEngine::value(Self[S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[S] MCHimalayaEngine::value_with_samples(Self[S], Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MCHimalayaEngine::with_policies(@multi.StochasticProcessArray, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], () -> S) -> Self[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S : @statistics.ConvergenceStatisticsBase] HimalayaOptionEngine for MCHimalayaEngine[S]
+pub impl[S] @observe.Observable for MCHimalayaEngine[S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCHimalayaEngine[S]
+
+pub struct MCPagodaEngine[S] {
+  // private fields
+}
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCPagodaEngine::calculate(Self[S]) -> Unit raise
+pub fn[S] MCPagodaEngine::calculate_mc(Self[S], Double, Int32, Int32) -> Unit raise
+pub fn[S] MCPagodaEngine::error_estimate(Self[S]) -> Double raise
+pub fn MCPagodaEngine::new(@multi.StochasticProcessArray, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S] MCPagodaEngine::sample_accumulator(Self[S]) -> S raise
+pub fn[S] MCPagodaEngine::value(Self[S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[S] MCPagodaEngine::value_with_samples(Self[S], Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MCPagodaEngine::with_policies(@multi.StochasticProcessArray, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], () -> S) -> Self[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S : @statistics.ConvergenceStatisticsBase] PagodaOptionEngine for MCPagodaEngine[S]
+pub impl[S] @observe.Observable for MCPagodaEngine[S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCPagodaEngine[S]
+
+pub struct MakeMCEverestEngine[R, G, S] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MakeMCEverestEngine::build(Self[R, G, S]) -> MCEverestEngine[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCEverestEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, S] MakeMCEverestEngine::withAbsoluteTolerance(Self[R, G, S], Double) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCEverestEngine::withAntitheticVariate(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::withBrownianBridge(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::withMaxSamples(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::withSamples(Self[R, G, S], Int32) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCEverestEngine::withSeed(Self[R, G, S], UInt64) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::withSteps(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::withStepsPerYear(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCEverestEngine::with_policies(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G], () -> S) -> Self[R, G, S]
+
+pub struct MakeMCHimalayaEngine[R, G, S] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MakeMCHimalayaEngine::build(Self[R, G, S]) -> MCHimalayaEngine[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCHimalayaEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, S] MakeMCHimalayaEngine::withAbsoluteTolerance(Self[R, G, S], Double) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCHimalayaEngine::withAntitheticVariate(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCHimalayaEngine::withBrownianBridge(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCHimalayaEngine::withMaxSamples(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCHimalayaEngine::withSamples(Self[R, G, S], Int32) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCHimalayaEngine::withSeed(Self[R, G, S], UInt64) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCHimalayaEngine::with_policies(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G], () -> S) -> Self[R, G, S]
+
+pub struct MakeMCPagodaEngine[R, G, S] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, S : @statistics.ConvergenceStatisticsBase] MakeMCPagodaEngine::build(Self[R, G, S]) -> MCPagodaEngine[S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCPagodaEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, S] MakeMCPagodaEngine::withAbsoluteTolerance(Self[R, G, S], Double) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCPagodaEngine::withAntitheticVariate(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCPagodaEngine::withBrownianBridge(Self[R, G, S], enabled? : Bool) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCPagodaEngine::withMaxSamples(Self[R, G, S], Int32) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCPagodaEngine::withSamples(Self[R, G, S], Int32) -> Self[R, G, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, S] MakeMCPagodaEngine::withSeed(Self[R, G, S], UInt64) -> Self[R, G, S]
+pub fn[R, G, S] MakeMCPagodaEngine::with_policies(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G], () -> S) -> Self[R, G, S]
+
+pub struct PagodaMultiPathPricer {
+  // private fields
+}
+pub fn PagodaMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Double
+pub fn PagodaMultiPathPricer::new(Double, Double, Double) -> Self
+
 pub struct PagodaOption {
   option : @xunyoyo/moonquant/ql/instruments/base.MultiAssetOption
   roof : Double
@@ -104,6 +213,23 @@ pub fn PagodaOptionArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for PagodaOptionArguments
 
 // Type aliases
+pub using @montecarlo {type MultiPathGenerator as MCEverestEnginePathGeneratorType}
+
+pub type MCEverestEnginePathPricerType = @montecarlo.PathPricer[@montecarlo.MultiPath]
+
+pub type MCEverestEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
+
+pub using @montecarlo {type MultiPathGenerator as MCHimalayaEnginePathGeneratorType}
+
+pub type MCHimalayaEnginePathPricerType = @montecarlo.PathPricer[@montecarlo.MultiPath]
+
+pub type MCHimalayaEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
+
+pub using @montecarlo {type MultiPathGenerator as MCPagodaEnginePathGeneratorType}
+
+pub type MCPagodaEnginePathPricerType = @montecarlo.PathPricer[@montecarlo.MultiPath]
+
+pub type MCPagodaEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
 
 // Traits
 pub(open) trait EverestOptionEngine : @valuation.AbstractPricingEngine {

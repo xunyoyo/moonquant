@@ -161,3 +161,10 @@ pub impl DerivedYieldTermStructure for ImpliedTermStructure with fn derived_base
 ) {
   self.derived_base_
 }
+
+///|
+pub impl @curvebase.TermStructure for ImpliedTermStructure with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

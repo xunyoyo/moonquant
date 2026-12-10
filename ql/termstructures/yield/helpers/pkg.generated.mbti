@@ -1,0 +1,173 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/yield/helpers"
+
+import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/swaps",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct BMASwapRateHelper {
+  // private fields
+}
+pub fn BMASwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BMASwapRateHelper::bma_swap_rate_helper_base(Self) -> BMASwapRateHelperBase
+pub fn BMASwapRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BMASwapRateHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.Period, @time.BusinessDayConvention, @time.DayCounter, @indexes.BMAIndex, @indexes.IborIndex) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BMASwapRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BMASwapRateHelper::swap(Self) -> @swaps.BMASwap raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for BMASwapRateHelper
+pub impl @termstructures.BootstrapHelper for BMASwapRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for BMASwapRateHelper
+pub impl BMASwapRateHelperBehavior for BMASwapRateHelper
+
+pub(all) struct BMASwapRateHelperBase {
+  base_ : @termstructures.BootstrapHelperBase
+  term_structure_handle_ : @observe.Handle[&@yield.YieldTermStructure]
+  mut tenor_ : @time.Period
+  mut settlement_days_ : Int32
+  mut calendar_ : @time.Calendar
+  mut bma_period_ : @time.Period
+  mut bma_convention_ : @time.BusinessDayConvention
+  mut bma_day_counter_ : @time.DayCounter
+  mut bma_index_ : @indexes.BMAIndex
+  mut ibor_index_ : @indexes.IborIndex
+  swap_ : @ref.Ref[@swaps.BMASwap?]
+}
+pub fn BMASwapRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct DepositRateHelper {
+  // private fields
+}
+pub fn DepositRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn DepositRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DepositRateHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DepositRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DepositRateHelper::with_fixing_date(@quotes.QuoteHandleInput, @time.Date, @indexes.IborIndex) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DepositRateHelper::with_index(@quotes.QuoteHandleInput, @indexes.IborIndex) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for DepositRateHelper
+pub impl @termstructures.BootstrapHelper for DepositRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for DepositRateHelper
+
+pub struct FraRateHelper {
+  // private fields
+}
+pub fn FraRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FraRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::new_months(@quotes.QuoteHandleInput, Int32, Int32, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::new_months_with_index(@quotes.QuoteHandleInput, Int32, @indexes.IborIndex, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::new_period(@quotes.QuoteHandleInput, @time.Period, Int32, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::with_dates(@quotes.QuoteHandleInput, @time.Date, @time.Date, @indexes.IborIndex, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::with_imm_offsets(@quotes.QuoteHandleInput, Int32, Int32, @indexes.IborIndex, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FraRateHelper::with_period_start(@quotes.QuoteHandleInput, @time.Period, @indexes.IborIndex, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, use_indexed_coupon? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for FraRateHelper
+pub impl @termstructures.BootstrapHelper for FraRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for FraRateHelper
+
+pub struct FuturesRateHelper {
+  // private fields
+}
+pub fn FuturesRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FuturesRateHelper::convexityAdjustment(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FuturesRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FuturesRateHelper::new(@quotes.QuoteHandleInput, @time.Date, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @time.DayCounter, convexity_adjustment? : @quotes.QuoteHandleInput, futures_type? : @xunyoyo/moonquant/ql/instruments/base.Futures) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FuturesRateHelper::set_curve(Self, &@yield.YieldTermStructure) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FuturesRateHelper::with_dates(@quotes.QuoteHandleInput, @time.Date, @time.Date, @time.DayCounter, convexity_adjustment? : @quotes.QuoteHandleInput, futures_type? : @xunyoyo/moonquant/ql/instruments/base.Futures) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FuturesRateHelper::with_index(@quotes.QuoteHandleInput, @time.Date, @indexes.IborIndex, convexity_adjustment? : @quotes.QuoteHandleInput, futures_type? : @xunyoyo/moonquant/ql/instruments/base.Futures) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for FuturesRateHelper
+pub impl @termstructures.BootstrapHelper for FuturesRateHelper
+
+pub struct FxSwapRateHelper {
+  // private fields
+}
+pub fn FxSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FxSwapRateHelper::adjustmentCalendar(Self) -> @time.Calendar
+pub fn FxSwapRateHelper::businessDayConvention(Self) -> @time.BusinessDayConvention
+pub fn FxSwapRateHelper::calendar(Self) -> @time.Calendar
+pub fn FxSwapRateHelper::endOfMonth(Self) -> Bool
+pub fn FxSwapRateHelper::fixingDays(Self) -> Int32
+pub fn FxSwapRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FxSwapRateHelper::isFxBaseCurrencyCollateralCurrency(Self) -> Bool
+pub fn FxSwapRateHelper::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, Bool, @observe.Handle[&@yield.YieldTermStructure], trading_calendar? : @time.Calendar) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FxSwapRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FxSwapRateHelper::spot(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FxSwapRateHelper::tenor(Self) -> @time.Period
+pub fn FxSwapRateHelper::tradingCalendar(Self) -> @time.Calendar
+pub fn FxSwapRateHelper::with_dates(@observe.Handle[&@quotes.Quote], @observe.Handle[&@quotes.Quote], @time.Date, @time.Date, Bool, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for FxSwapRateHelper
+pub impl @termstructures.BootstrapHelper for FxSwapRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for FxSwapRateHelper
+
+pub struct SwapRateHelper {
+  // private fields
+}
+pub fn SwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn SwapRateHelper::forwardStart(Self) -> @time.Period
+pub fn SwapRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::spread(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::swap(Self) -> @coupons_swaps.VanillaSwap raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::swap_rate_helper_base(Self) -> SwapRateHelperBase
+pub fn SwapRateHelper::with_dates(@quotes.QuoteHandleInput, @time.Date, @time.Date, @time.Calendar, @time.Frequency, @time.BusinessDayConvention, @time.DayCounter, @indexes.IborIndex, spread? : @observe.Handle[&@quotes.Quote], discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, end_of_month? : Bool, use_indexed_coupons? : Bool?, floating_convention? : @time.BusinessDayConvention?, coupon_pricer? : &@coupons_swaps.FloatingRateCouponPricer?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::with_index(@quotes.QuoteHandleInput, @time.Period, @time.Calendar, @time.Frequency, @time.BusinessDayConvention, @time.DayCounter, @indexes.IborIndex, spread? : @observe.Handle[&@quotes.Quote], forward_start? : @time.Period, discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], settlement_days? : Int32, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, end_of_month? : Bool, use_indexed_coupons? : Bool?, floating_convention? : @time.BusinessDayConvention?, coupon_pricer? : &@coupons_swaps.FloatingRateCouponPricer?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelper::with_swap_index(@quotes.QuoteHandleInput, &@coupons_swaps.SwapIndex, spread? : @observe.Handle[&@quotes.Quote], forward_start? : @time.Period, discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, end_of_month? : Bool, use_indexed_coupons? : Bool?, coupon_pricer? : &@coupons_swaps.FloatingRateCouponPricer?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for SwapRateHelper
+pub impl @termstructures.BootstrapHelper for SwapRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for SwapRateHelper
+pub impl SwapRateHelperBehavior for SwapRateHelper
+
+pub(all) struct SwapRateHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  term_structure_handle : @observe.Handle[&@yield.YieldTermStructure]
+  swap : @ref.Ref[@coupons_swaps.VanillaSwap?]
+  mut ibor_index : @indexes.IborIndex
+  mut tenor : @time.Period
+  mut start_date : @time.Date
+  mut end_date : @time.Date
+  mut settlement_days : Int32
+  mut calendar : @time.Calendar
+  mut fixed_frequency : @time.Frequency
+  mut fixed_convention : @time.BusinessDayConvention
+  mut fixed_day_counter : @time.DayCounter
+  mut spread_handle : @observe.Handle[&@quotes.Quote]
+  mut forward_start : @time.Period
+  mut discount_handle : @observe.Handle[&@yield.YieldTermStructure]
+  discount_relinkable_handle : @observe.Handle[&@yield.YieldTermStructure]
+  mut pillar : @termstructures.Choice
+  mut custom_pillar_date : @time.Date
+  mut end_of_month : Bool
+  mut use_indexed_coupons : Bool?
+  mut floating_convention : @time.BusinessDayConvention?
+  mut coupon_pricer : &@coupons_swaps.FloatingRateCouponPricer?
+}
+pub fn SwapRateHelperBase::initialize(Self, @indexes.IborIndex, @time.Date) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SwapRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+// Type aliases
+pub type RateHelper = &@termstructures.BootstrapHelper
+
+pub type RelativeDateRateHelper = &@termstructures.RelativeDateBootstrapHelper
+
+// Traits
+pub(open) trait BMASwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn bma_swap_rate_helper_base(Self) -> BMASwapRateHelperBase
+  fn initialize_bma_swap_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError = _
+}
+
+pub(open) trait SwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn swap_rate_helper_base(Self) -> SwapRateHelperBase
+  fn initialize_swap_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError = _
+}

@@ -217,3 +217,10 @@ pub impl ZeroYieldStructure for InterpolatedPiecewiseZeroSpreadedTermStructure w
 ) {
   self.zero_base_
 }
+
+///|
+pub impl @curvebase.TermStructure for InterpolatedPiecewiseZeroSpreadedTermStructure with fn publish_self(
+  self,
+) {
+  publish_yield_term_structure(self)
+}

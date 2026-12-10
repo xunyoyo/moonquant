@@ -50,6 +50,23 @@ pub fn MakeCms::with_forward_start(Self, @time.Period) -> Self
 pub fn MakeCms::with_ibor_spread(Self, Double) -> Self
 pub fn MakeCms::with_nominal(Self, Double) -> Self
 
+pub struct MakeSwaption {
+  // private fields
+}
+pub fn MakeSwaption::build(Self) -> @rates_options.Swaption raise @base.QlError
+pub fn MakeSwaption::new(&@coupons_swaps.SwapIndex, @time.Period, strike? : Double) -> Self
+pub fn MakeSwaption::new_with_fixing_date(&@coupons_swaps.SwapIndex, @time.Date, strike? : Double) -> Self
+pub fn MakeSwaption::with_at_par_coupons(Self, at_par? : Bool) -> Self
+pub fn MakeSwaption::with_exercise_calendar(Self, @time.Calendar) -> Self
+pub fn MakeSwaption::with_exercise_date(Self, @time.Date) -> Self
+pub fn MakeSwaption::with_indexed_coupons(Self, indexed? : Bool?) -> Self
+pub fn MakeSwaption::with_nominal(Self, Double) -> Self
+pub fn MakeSwaption::with_option_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeSwaption::with_pricing_engine(Self, &@rates_options.SwaptionEngine?) -> Self
+pub fn MakeSwaption::with_settlement_method(Self, @rates_options.SettlementMethod) -> Self
+pub fn MakeSwaption::with_settlement_type(Self, @rates_options.SettlementType) -> Self
+pub fn MakeSwaption::with_underlying_type(Self, @swapbase.SwapType) -> Self
+
 pub struct MakeYoYInflationCapFloor {
   // private fields
 }
@@ -69,6 +86,8 @@ pub fn MakeYoYInflationCapFloor::with_strike(Self, Double) -> Self raise @base.Q
 
 // Type aliases
 pub using @swapbase {type SwapBase as Swap}
+
+pub using @rates_options {type Swaption}
 
 pub using @rates_options {type YoYInflationCapFloor}
 

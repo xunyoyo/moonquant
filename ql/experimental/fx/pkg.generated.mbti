@@ -1,0 +1,121 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/fx"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+pub fn as_fx_reset_coupon(&@core.CashFlow) -> FxResetCoupon?
+
+pub fn as_fx_reset_notional_exchange(&@core.CashFlow) -> FxResetNotionalExchange?
+
+pub fn setFxResetPricer(Array[&@core.CashFlow], &FxResetPricer?) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct DiscountingFxResetPricer {
+  constant_leg_currency_ : @currency.Currency
+  resettable_leg_currency_ : @currency.Currency
+  constant_leg_curve_ : @observe.Handle[&@yield.YieldTermStructure]
+  resettable_leg_curve_ : @observe.Handle[&@yield.YieldTermStructure]
+  spot_fx_ : @observe.Handle[&@quotes.Quote]
+  spot_is_resettable_per_constant_ : Bool
+  spot_fx_settle_date_ : @time.Date
+  node : @observe.Node
+}
+pub fn DiscountingFxResetPricer::constantLegCurrency(Self) -> @currency.Currency
+pub fn DiscountingFxResetPricer::fxRate(Self, FxReset) -> Double raise @base.QlError
+pub fn DiscountingFxResetPricer::new(@currency.Currency, @currency.Currency, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Bool, spot_fx_settle_date? : @time.Date) -> Self raise @base.QlError
+pub fn DiscountingFxResetPricer::resettableLegCurrency(Self) -> @currency.Currency
+pub impl @observe.Observable for DiscountingFxResetPricer
+
+pub struct FxReset {
+  fixing_date_ : @time.Date
+  value_date_ : @time.Date
+}
+pub fn FxReset::fixingDate(Self) -> @time.Date
+pub fn FxReset::new(@time.Date, @time.Date) -> Self raise @base.QlError
+pub fn FxReset::valueDate(Self) -> @time.Date
+
+pub struct FxResetConvention {
+  fixing_days_ : Int32
+  fixing_calendar_ : @time.Calendar
+}
+pub fn FxResetConvention::fixingCalendar(Self) -> @time.Calendar
+pub fn FxResetConvention::fixingDays(Self) -> Int32
+pub fn FxResetConvention::new(fixing_days? : Int32, fixing_calendar? : @time.Calendar) -> Self
+pub fn FxResetConvention::reset(Self, @time.Date) -> FxReset raise @base.QlError
+pub fn FxResetConvention::valueDate(Self, @time.Date) -> @time.Date raise @base.QlError
+
+pub struct FxResetCoupon {
+  floating : @coupons_swaps.FloatingRateCouponBase
+  underlying_ : &@coupons_swaps.FloatingRateCoupon
+  constant_leg_notional_ : Double
+  fx_reset_ : FxReset
+  mut rate_ : Double
+  mut fx_reset_pricer_ : &FxResetPricer?
+}
+pub fn FxResetCoupon::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FxResetCoupon::accruedAmount(Self, @time.Date) -> Double raise @base.QlError
+pub fn FxResetCoupon::amount(Self) -> Double raise @base.QlError
+pub fn FxResetCoupon::constantLegNotional(Self) -> Double
+pub fn FxResetCoupon::deepUpdate(Self) -> Unit raise
+pub fn FxResetCoupon::fixingDate(Self) -> @time.Date raise @base.QlError
+pub fn FxResetCoupon::fxReset(Self) -> FxReset
+pub fn FxResetCoupon::fxResetDate(Self) -> @time.Date
+pub fn FxResetCoupon::fxResetPricer(Self) -> &FxResetPricer?
+pub fn FxResetCoupon::fxResetValueDate(Self) -> @time.Date
+pub fn FxResetCoupon::indexFixing(Self) -> Double raise @base.QlError
+pub fn FxResetCoupon::new(&@coupons_swaps.FloatingRateCoupon, Double, FxReset) -> Self raise @base.QlError
+pub fn FxResetCoupon::nominal(Self) -> Double
+pub fn FxResetCoupon::nominal_checked(Self) -> Double raise @base.QlError
+pub fn FxResetCoupon::performCalculations(Self) -> Unit raise @base.QlError
+pub fn FxResetCoupon::rate(Self) -> Double raise @base.QlError
+pub fn FxResetCoupon::setFxResetPricer(Self, &FxResetPricer?) -> Unit raise @base.QlError
+pub fn FxResetCoupon::setPricer(Self, &@coupons_swaps.FloatingRateCouponPricer) -> Unit raise @base.QlError
+pub fn FxResetCoupon::underlying(Self) -> &@coupons_swaps.FloatingRateCoupon
+pub impl @core.CashFlow for FxResetCoupon
+pub impl @core.Coupon for FxResetCoupon
+pub impl @coupons_swaps.FloatingRateCoupon for FxResetCoupon
+pub impl @observe.Event for FxResetCoupon
+pub impl @observe.LazyObjectBehavior for FxResetCoupon
+pub impl @observe.Observable for FxResetCoupon
+
+pub struct FxResetNotionalExchange {
+  cashflow : @core.CashFlowBase
+  payment_date_ : @time.Date
+  constant_leg_notional_ : Double
+  previous_reset_ : FxReset?
+  current_reset_ : FxReset?
+  mut fx_reset_pricer_ : &FxResetPricer?
+}
+pub fn FxResetNotionalExchange::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FxResetNotionalExchange::amount(Self) -> Double raise @base.QlError
+pub fn FxResetNotionalExchange::constantLegNotional(Self) -> Double
+pub fn FxResetNotionalExchange::currentReset(Self) -> FxReset?
+pub fn FxResetNotionalExchange::date(Self) -> @time.Date
+pub fn FxResetNotionalExchange::fxResetPricer(Self) -> &FxResetPricer?
+pub fn FxResetNotionalExchange::new(@time.Date, Double, FxReset?, FxReset?) -> Self raise @base.QlError
+pub fn FxResetNotionalExchange::previousReset(Self) -> FxReset?
+pub fn FxResetNotionalExchange::setFxResetPricer(Self, &FxResetPricer?) -> Unit raise @base.QlError
+pub impl @core.CashFlow for FxResetNotionalExchange
+pub impl @observe.Event for FxResetNotionalExchange
+pub impl @observe.LazyObjectBehavior for FxResetNotionalExchange
+pub impl @observe.Observable for FxResetNotionalExchange
+
+// Type aliases
+
+// Traits
+pub(open) trait FxResetPricer : @observe.Observable {
+  fn fxRate(Self, FxReset) -> Double raise @base.QlError
+  fn update(Self) -> Unit = _
+}

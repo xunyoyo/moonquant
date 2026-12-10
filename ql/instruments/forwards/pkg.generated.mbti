@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -19,6 +20,18 @@ import {
 // Errors
 
 // Types and methods
+pub struct BondForward {
+  // private fields
+}
+pub fn BondForward::clean_forward_price(Self) -> Double raise
+pub fn BondForward::forward_price(Self) -> Double raise
+pub fn BondForward::new(@time.Date, @time.Date, @valuation.Position, Double, Int32, @time.DayCounter, @time.Calendar, @time.BusinessDayConvention, &@bonds.Bond, discount_curve? : @observe.Handle[&@yield.YieldTermStructure], income_discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn BondForward::spot_income(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn BondForward::spot_value(Self) -> Double raise
+pub impl Forward for BondForward
+pub impl @observe.Observable for BondForward
+pub impl @valuation.Instrument for BondForward
+
 pub struct ForwardBase {
   instrument : @valuation.InstrumentBase
   mut underlying_income : Double

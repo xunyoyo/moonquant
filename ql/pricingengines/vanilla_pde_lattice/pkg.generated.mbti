@@ -5,11 +5,13 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -26,6 +28,11 @@ pub fn BinomialVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, Int32,
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for BinomialVanillaEngine
 pub impl @observe.Observable for BinomialVanillaEngine
 pub impl @valuation.AbstractPricingEngine for BinomialVanillaEngine
+
+pub(all) enum CashDividendModel {
+  Spot
+  Escrowed
+}
 
 pub struct DiscretizedVanillaOption {
   // private fields
@@ -45,6 +52,18 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlack
 pub impl @observe.Observable for FdBlackScholesShoutEngine
 pub impl @valuation.AbstractPricingEngine for FdBlackScholesShoutEngine
 
+pub struct FdBlackScholesVanillaEngine {
+  // private fields
+}
+pub fn FdBlackScholesVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdBlackScholesVanillaEngine::new(@equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesVanillaEngine::with_dividends(@equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesVanillaEngine::with_dividends_and_quanto(@equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesVanillaEngine::with_quanto_helper(@equity.GeneralizedBlackScholesProcess, @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlackScholesVanillaEngine
+pub impl @observe.Observable for FdBlackScholesVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdBlackScholesVanillaEngine
+
 pub struct FdSimpleBSSwingEngine {
   // private fields
 }
@@ -53,6 +72,21 @@ pub fn FdSimpleBSSwingEngine::new(@equity.GeneralizedBlackScholesProcess, t_grid
 pub impl @options.VanillaSwingOptionEngine for FdSimpleBSSwingEngine
 pub impl @observe.Observable for FdSimpleBSSwingEngine
 pub impl @valuation.AbstractPricingEngine for FdSimpleBSSwingEngine
+
+pub struct MakeFdBlackScholesVanillaEngine {
+  // private fields
+}
+pub fn MakeFdBlackScholesVanillaEngine::build(Self) -> FdBlackScholesVanillaEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdBlackScholesVanillaEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withCashDividendModel(Self, CashDividendModel) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withCashDividends(Self, Array[@time.Date], Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdBlackScholesVanillaEngine::withDampingSteps(Self, Int32) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withFdmSchemeDesc(Self, @solvers.FdmSchemeDesc) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withIllegalLocalVolOverwrite(Self, Double) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withLocalVol(Self, Bool) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withQuantoHelper(Self, @models.FdmQuantoHelper?) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withTGrid(Self, Int32) -> Self
+pub fn MakeFdBlackScholesVanillaEngine::withXGrid(Self, Int32) -> Self
 
 // Type aliases
 

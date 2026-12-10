@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/builders"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/inflation",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MakeCms {
+  // private fields
+}
+pub fn MakeCms::build(Self) -> @swapbase.SwapBase raise @base.QlError
+pub fn MakeCms::new(@time.Period, &@coupons_swaps.SwapIndex, ibor_index? : @indexes.IborIndex, ibor_spread? : Double, forward_start? : @time.Period) -> Self raise @base.QlError
+pub fn MakeCms::receive_cms(Self, flag? : Bool) -> Self
+pub fn MakeCms::with_atm_spread(Self, value? : Bool) -> Self
+pub fn MakeCms::with_cms_coupon_pricer(Self, &@coupons_swaps.CmsCouponPricer?) -> Self
+pub fn MakeCms::with_cms_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeCms::with_cms_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCms::with_cms_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeCms::with_cms_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeCms::with_cms_leg_first_date(Self, @time.Date) -> Self
+pub fn MakeCms::with_cms_leg_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeCms::with_cms_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeCms::with_cms_leg_tenor(Self, @time.Period) -> Self
+pub fn MakeCms::with_cms_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCms::with_discounting_term_structure(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn MakeCms::with_effective_date(Self, @time.Date) -> Self
+pub fn MakeCms::with_floating_leg_calendar(Self, @time.Calendar) -> Self
+pub fn MakeCms::with_floating_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCms::with_floating_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeCms::with_floating_leg_end_of_month(Self, value? : Bool) -> Self
+pub fn MakeCms::with_floating_leg_first_date(Self, @time.Date) -> Self
+pub fn MakeCms::with_floating_leg_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeCms::with_floating_leg_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeCms::with_floating_leg_tenor(Self, @time.Period) -> Self
+pub fn MakeCms::with_floating_leg_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCms::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeCms::with_ibor_spread(Self, Double) -> Self
+pub fn MakeCms::with_nominal(Self, Double) -> Self
+
+pub struct MakeYoYInflationCapFloor {
+  // private fields
+}
+pub fn MakeYoYInflationCapFloor::as_optionlet(Self, value? : Bool) -> Self
+pub fn MakeYoYInflationCapFloor::build(Self) -> @rates_options.YoYInflationCapFloor raise @base.QlError
+pub fn MakeYoYInflationCapFloor::new(@rates_options.YoYInflationCapFloorType, @inflation.YoYInflationIndex, Int32, @time.Calendar, @time.Period, @inflation.InterpolationType) -> Self
+pub fn MakeYoYInflationCapFloor::with_atm_strike(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn MakeYoYInflationCapFloor::with_effective_date(Self, @time.Date) -> Self
+pub fn MakeYoYInflationCapFloor::with_first_caplet_excluded(Self) -> Self
+pub fn MakeYoYInflationCapFloor::with_fixing_days(Self, UInt32) -> Self
+pub fn MakeYoYInflationCapFloor::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeYoYInflationCapFloor::with_nominal(Self, Double) -> Self
+pub fn MakeYoYInflationCapFloor::with_payment_adjustment(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeYoYInflationCapFloor::with_payment_day_counter(Self, @time.DayCounter) -> Self
+pub fn MakeYoYInflationCapFloor::with_pricing_engine(Self, &@rates_options.YoYInflationCapFloorEngine?) -> Self
+pub fn MakeYoYInflationCapFloor::with_strike(Self, Double) -> Self raise @base.QlError
+
+// Type aliases
+pub using @swapbase {type SwapBase as Swap}
+
+pub using @rates_options {type YoYInflationCapFloor}
+
+// Traits

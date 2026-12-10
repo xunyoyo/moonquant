@@ -29,5 +29,6 @@ import {
   "xunyoyo/moonquant/ql/indexes/ibor",
   // Digital payoff types used by the BlackCalculator reference assertions.
   "xunyoyo/moonquant/ql/instruments/base" @payoffs,
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/time/schedules",
 } for "test"

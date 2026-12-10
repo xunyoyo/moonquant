@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/credit"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ClaimBase {
+  // private fields
+}
+pub fn ClaimBase::new() -> Self
+pub fn ClaimBase::node(Self) -> @observe.Node
+
+pub struct FaceValueAccrualClaim {
+  // private fields
+}
+pub fn FaceValueAccrualClaim::new(&@bonds.Bond) -> Self raise @base.QlError
+pub impl Claim for FaceValueAccrualClaim
+pub impl @observe.Observable for FaceValueAccrualClaim
+
+pub struct FaceValueClaim {
+  // private fields
+}
+pub fn FaceValueClaim::new() -> Self
+pub impl Claim for FaceValueClaim
+pub impl @observe.Observable for FaceValueClaim
+
+// Type aliases
+
+// Traits
+pub(open) trait Claim : @observe.Observable {
+  fn claim_base(Self) -> ClaimBase
+  fn amount(Self, @time.Date, Double, Double) -> Double raise @base.QlError
+  fn update(Self) -> Unit = _
+}

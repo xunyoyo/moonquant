@@ -1,0 +1,22 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/densities"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct InvCDFHelper {
+  // private fields
+}
+pub fn InvCDFHelper::inverse_cdf(Self, Double, Double) -> Double raise
+pub fn InvCDFHelper::new(&RiskNeutralDensityCalculator, Double, Double, Int32, step_size? : Double) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait RiskNeutralDensityCalculator {
+  fn pdf(Self, Double, Double) -> Double raise
+  fn cdf(Self, Double, Double) -> Double raise
+  fn invcdf(Self, Double, Double) -> Double raise
+}

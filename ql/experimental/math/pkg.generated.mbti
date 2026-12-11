@@ -232,6 +232,25 @@ pub struct SamplerVeryFastAnnealing {
 pub fn SamplerVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn SamplerVeryFastAnnealing::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self raise @base.QlError
 
+pub(all) struct TCopulaInitTraits {
+  mut t_orders : Array[Int32]
+}
+
+pub struct TCopulaPolicy {
+  // private fields
+}
+pub fn TCopulaPolicy::all_factor_cumul_inverter(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn TCopulaPolicy::cumulative_y(Self, Double, Int32) -> Double raise @base.QlError
+pub fn TCopulaPolicy::cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn TCopulaPolicy::density(Self, ArrayView[Double]) -> Double raise @base.QlError
+pub fn TCopulaPolicy::get_init_traits(Self) -> TCopulaInitTraits
+pub fn TCopulaPolicy::inverse_cumulative_density(Self, Double, Int32) -> Double raise @base.QlError
+pub fn TCopulaPolicy::inverse_cumulative_y(Self, Double, Int32) -> Double raise
+pub fn TCopulaPolicy::inverse_cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn TCopulaPolicy::new(factor_weights? : ArrayView[Array[Double]], init_traits? : TCopulaInitTraits) -> Self raise @base.QlError
+pub fn TCopulaPolicy::num_factors(Self) -> Int32
+pub fn TCopulaPolicy::variance_factors(Self) -> Array[Double]
+
 pub struct TemperatureBoltzmann {
   // private fields
 }
@@ -261,6 +280,17 @@ pub struct TemperatureVeryFastAnnealing {
 }
 pub fn TemperatureVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn TemperatureVeryFastAnnealing::new(Double, Double, Double, Int32) -> Self
+
+pub struct Ziggurat(Unit)
+pub fn Ziggurat::allows_error_estimate() -> Bool
+pub fn Ziggurat::make_sequence_generator(Int32, seed? : UInt64) -> @randomnumbers.RandomSequenceGenerator[ZigguratRng] raise @base.QlError
+
+pub struct ZigguratRng {
+  // private fields
+}
+pub fn ZigguratRng::new(seed? : UInt64) -> Self
+pub fn ZigguratRng::next(Self) -> @randomnumbers.Sample[Double]
+pub impl @randomnumbers.UniformRng for ZigguratRng
 
 // Type aliases
 pub type GaussianCopulaInitTraits = Int32

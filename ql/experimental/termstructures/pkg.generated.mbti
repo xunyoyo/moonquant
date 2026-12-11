@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/termstructures"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct OvernightIndexedFundingRateHelper {
+  // private fields
+}
+pub fn OvernightIndexedFundingRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OvernightIndexedFundingRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn OvernightIndexedFundingRateHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.OvernightIndex, @time.Period, @time.DayCounter, payment_lag? : Int32, telescopic_value_dates? : Bool, rule? : @time.DateGeneration, pillar? : @xunyoyo/moonquant/ql/termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub fn OvernightIndexedFundingRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @base.QlError
+pub fn OvernightIndexedFundingRateHelper::swap(Self) -> &@swapbase.Swap raise @base.QlError
+pub fn OvernightIndexedFundingRateHelper::with_dates(@quotes.QuoteHandleInput, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.OvernightIndex, @time.Period, @time.DayCounter, payment_lag? : Int32, telescopic_value_dates? : Bool, rule? : @time.DateGeneration, pillar? : @xunyoyo/moonquant/ql/termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub impl @observe.Observable for OvernightIndexedFundingRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for OvernightIndexedFundingRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for OvernightIndexedFundingRateHelper
+
+// Type aliases
+
+// Traits

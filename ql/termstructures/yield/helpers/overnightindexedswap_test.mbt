@@ -995,3 +995,185 @@ test "overnightindexedswap.cpp::testRoundingPrecision" {
     }
   })
 }
+
+///|
+test "overnightindexedswap.cpp::testSeasonedSwaps" {
+  @observe.with_saved_settings(() => {
+    let vars = OisFixture::new()
+    let lengths : Array[(Int32, @time.TimeUnit)] = [
+      (1, Years),
+      (2, Years),
+      (5, Years),
+      (10, Years),
+      (20, Years),
+    ]
+    let spreads = [-0.001, -0.01, 0.0, 0.01, 0.001]
+    let effective_date = @time.Date::new(2009, 2, 2)
+
+    let manager = @curvebase.IndexManager::instance()
+    let index_name = @curvebase.Index::name(vars.index)
+    let original_history = if manager.has_history(index_name) {
+      Some(@curvebase.Index::time_series(vars.index))
+    } else {
+      None
+    }
+    defer (match original_history {
+      Some(history) => manager.set_history(index_name, history)
+      None => @curvebase.Index::clear_fixings(vars.index)
+    })
+
+    @curvebase.Index::clear_fixings(vars.index)
+    @curvebase.Index::add_fixings_from_arrays(
+      vars.index,
+      [
+        @time.Date::new(2009, 2, 2),
+        @time.Date::new(2009, 2, 3),
+        @time.Date::new(2009, 2, 4),
+        @time.Date::new(2009, 2, 5),
+      ],
+      [0.0010, 0.0011, 0.0012, 0.0013],
+    )
+
+    for (length, unit) in lengths {
+      for spread in spreads {
+        let period = @time.Period::new(length, unit)
+        let swap = vars
+          .swap_builder(period, 0.0, spread, false)
+          .with_effective_date(effective_date)
+          .build()
+        let telescopic = vars
+          .swap_builder(period, 0.0, spread, true)
+          .with_effective_date(effective_date)
+          .build()
+        @testkit.assert_golden(
+          @valuation.Instrument::npv(swap),
+          @valuation.Instrument::npv(telescopic),
+          atol=1.0e-10,
+          rtol=0.0,
+        )
+      }
+    }
+  })
+}
+
+///|
+test "overnightindexedswap.cpp::testSettlementDaysEffectiveDateConflict" {
+  @observe.with_saved_settings(() => {
+    let today = @time.Date::new(2009, 2, 5)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let curve = ois_yield_handle()
+    curve.link_to(
+      Some(@yield.FlatForward::with_rate(today, 0.05, ois_actual_365())),
+    )
+    let index = @ibor.Estr::new(forwarding=curve).as_overnight_index()
+    let effective_date = @time.Date::new(2009, 2, 9)
+    let null_date : @time.Date = @base.null()
+
+    let settlement_then_effective = (@coupons_swaps.MakeOIS::new(
+      @time.Period::new(5, Years),
+      index,
+      fixed_rate=0.03,
+    )
+    .with_settlement_days(2)
+    .with_effective_date(effective_date)
+    .build()
+    |> swap => { Ok(swap) }) catch {
+      error => Err(error)
+    }
+    assert_ois_error(settlement_then_effective, "cannot set both")
+
+    let effective_then_settlement = (@coupons_swaps.MakeOIS::new(
+      @time.Period::new(5, Years),
+      index,
+      fixed_rate=0.03,
+    )
+    .with_effective_date(effective_date)
+    .with_settlement_days(2)
+    .build()
+    |> swap => { Ok(swap) }) catch {
+      error => Err(error)
+    }
+    assert_ois_error(effective_then_settlement, "cannot set both")
+
+    let settlement_only = @coupons_swaps.MakeOIS::new(
+        @time.Period::new(5, Years),
+        index,
+        fixed_rate=0.03,
+      )
+      .with_settlement_days(2)
+      .build()
+    assert_true(@swapbase.Swap::start_date(settlement_only) != null_date)
+
+    let effective_only = @coupons_swaps.MakeOIS::new(
+        @time.Period::new(5, Years),
+        index,
+        fixed_rate=0.03,
+      )
+      .with_effective_date(effective_date)
+      .build()
+    assert_eq(@swapbase.Swap::start_date(effective_only), effective_date)
+
+    let defaults = @coupons_swaps.MakeOIS::new(
+      @time.Period::new(5, Years),
+      index,
+      fixed_rate=0.03,
+    ).build()
+    assert_true(@swapbase.Swap::start_date(defaults) != null_date)
+  })
+}
+
+///|
+test "overnightindexedswap.cpp::testSpotDateFromNonBusinessEvaluationDate" {
+  @observe.with_saved_settings(() => {
+    let today = @time.Date::new(2026, 6, 20)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let index = @ibor.Estr::new().as_overnight_index()
+    let calendar = @curvebase.Index::fixing_calendar(index)
+    let expected_start = calendar.advance(today, 2, Days)
+    let swap = @coupons_swaps.MakeOIS::new(
+        @time.Period::new(1, Years),
+        index,
+        fixed_rate=0.03,
+      )
+      .with_settlement_days(2)
+      .build()
+    assert_eq(@swapbase.Swap::start_date(swap), expected_start)
+  })
+}
+
+///|
+test "overnightindexedswap.cpp::testSettlementCalendar" {
+  @observe.with_saved_settings(() => {
+    let today = @time.Date::new(2026, 7, 2)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let index = @ibor.Estr::new().as_overnight_index()
+    let settlement_calendar = @time.Calendar::new(
+      implementation=Some(
+        @calendars.JointCalendar::from_two(
+          @time.Calendar::new(implementation=Some(@calendars.TARGET::new())),
+          @time.Calendar::new(
+            implementation=Some(
+              @calendars.UnitedStates::new(
+                market=@calendars.UnitedStatesMarket::Settlement,
+              ),
+            ),
+          ),
+        ),
+      ),
+    )
+    let expected_start = settlement_calendar.advance(today, 2, Days)
+    let swap = @coupons_swaps.MakeOIS::new(
+        @time.Period::new(1, Years),
+        index,
+        fixed_rate=0.03,
+      )
+      .with_settlement_days(2)
+      .with_settlement_calendar(settlement_calendar)
+      .build()
+    assert_eq(@swapbase.Swap::start_date(swap), expected_start)
+    assert_true(
+      expected_start !=
+      @curvebase.Index::fixing_calendar(index).advance(today, 2, Days),
+    )
+  })
+}

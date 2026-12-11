@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
 }
 
 // Values
@@ -56,6 +57,17 @@ pub fn FdmDirichletBoundary::apply_before_solving(Self, &FdmLinearOp, @linear_al
 pub fn FdmDirichletBoundary::new(&FdmMesher, Double, Int32, @legacy.Side) -> Self raise @base.QlError
 pub fn FdmDirichletBoundary::set_time(Self, Double) -> Unit
 pub impl FdmBoundaryCondition for FdmDirichletBoundary
+
+pub struct FdmDiscountDirichletBoundary {
+  // private fields
+}
+pub fn FdmDiscountDirichletBoundary::apply_after_applying(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FdmDiscountDirichletBoundary::apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FdmDiscountDirichletBoundary::apply_before_applying(Self, &FdmLinearOp) -> Unit
+pub fn FdmDiscountDirichletBoundary::apply_before_solving(Self, &FdmLinearOp, @linear_algebra.QlArray) -> Unit
+pub fn FdmDiscountDirichletBoundary::new(&FdmMesher, &@yield.YieldTermStructure, Double, Double, Int32, @legacy.Side) -> Self raise @base.QlError
+pub fn FdmDiscountDirichletBoundary::set_time(Self, Double) -> Unit raise
+pub impl FdmBoundaryCondition for FdmDiscountDirichletBoundary
 
 pub struct FdmIndicesOnBoundary {
   // private fields

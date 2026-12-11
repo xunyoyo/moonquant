@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
 }
 
 import {

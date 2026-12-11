@@ -71,6 +71,7 @@ pub fn InterestRateIndexBase::new(
 /// forecasting rules and share the state created by `InterestRateIndexBase`.
 pub(open) trait InterestRateIndex: @curvebase.Index {
   fn base(Self) -> InterestRateIndexBase
+  fn as_ibor_index(Self) -> IborIndex? = _
   fn maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
   fn forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
   fn node(Self) -> @observe.Node = _
@@ -85,6 +86,11 @@ pub(open) trait InterestRateIndex: @curvebase.Index {
   fn day_counter(Self) -> @time.DayCounter = _
   fn fixing_date(Self, @time.Date) -> @time.Date raise @base.QlError = _
   fn value_date(Self, @time.Date) -> @time.Date raise @base.QlError = _
+}
+
+///|
+impl InterestRateIndex with fn as_ibor_index(_) {
+  None
 }
 
 ///|

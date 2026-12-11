@@ -395,6 +395,11 @@ pub impl InterestRateIndex for IborIndex with fn base(self) {
 }
 
 ///|
+pub impl InterestRateIndex for IborIndex with fn as_ibor_index(self) {
+  Some(self)
+}
+
+///|
 pub impl InterestRateIndex for IborIndex with fn maturity_date(self, value_date) raise @base.QlError {
   self.maturity_date(value_date)
 }
@@ -494,4 +499,37 @@ pub impl InterestRateIndex for OvernightIndex with fn forecast_fixing(
   fixing_date,
 ) raise @base.QlError {
   self.index.forecast_fixing(fixing_date)
+}
+
+///|
+test "InterestRateIndex exposes the original IborIndex through its optional view" {
+  let calendar = @time.Calendar::new(
+    implementation=Some(@time.NullCalendar::new()),
+  )
+  let day_counter = @daycounters.Actual360::new().to_day_counter()
+  let forwarding : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+      @observe.Observable::node(curve)
+    },
+  )
+  let original = IborIndex::new(
+    "TestIborView",
+    @time.Period::new(3, @time.Months),
+    2,
+    @currencies.eur_currency(),
+    calendar,
+    @time.ModifiedFollowing,
+    false,
+    day_counter,
+    forwarding~,
+  ).with_overrides(IborIndexOverrides::new(forecast_fixing=_ => 0.037))
+  let index : &InterestRateIndex = original
+  guard InterestRateIndex::as_ibor_index(index) is Some(ibor) else {
+    fail("expected an IborIndex view")
+  }
+  assert_true(physical_equal(ibor, original))
+  assert_true(physical_equal(ibor.ibor_base().term_structure_, forwarding))
+  assert_eq(ibor.forecast_fixing(@time.Date::new(2024, 7, 2)), 0.037)
+
+  let other : &InterestRateIndex = BMAIndex::new()
+  assert_true(InterestRateIndex::as_ibor_index(other) is None)
 }

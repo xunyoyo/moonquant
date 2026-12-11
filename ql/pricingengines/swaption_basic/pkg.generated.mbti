@@ -4,11 +4,13 @@ package "xunyoyo/moonquant/ql/pricingengines/swaption_basic"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/credit",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -84,6 +86,17 @@ pub(all) enum CashAnnuityModel {
   SwapRate
   DiscountCurve
 }
+
+pub struct CounterpartyAdjSwapEngine {
+  // private fields
+}
+pub fn CounterpartyAdjSwapEngine::calculate(Self) -> Unit raise
+pub fn CounterpartyAdjSwapEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@valuation.AbstractPricingEngine], @observe.Handle[&@credit.DefaultProbabilityTermStructure], Double, investor_curve? : @observe.Handle[&@credit.DefaultProbabilityTermStructure], investor_recovery_rate? : Double) -> Self raise @base.QlError
+pub fn CounterpartyAdjSwapEngine::with_constant_vol(@observe.Handle[&@yield.YieldTermStructure], Double, @observe.Handle[&@credit.DefaultProbabilityTermStructure], Double, investor_curve? : @observe.Handle[&@credit.DefaultProbabilityTermStructure], investor_recovery_rate? : Double) -> Self raise @base.QlError
+pub fn CounterpartyAdjSwapEngine::with_quote(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], @observe.Handle[&@credit.DefaultProbabilityTermStructure], Double, investor_curve? : @observe.Handle[&@credit.DefaultProbabilityTermStructure], investor_recovery_rate? : Double) -> Self raise @base.QlError
+pub impl @swapbase.FixedVsFloatingSwapEngine for CounterpartyAdjSwapEngine
+pub impl @observe.Observable for CounterpartyAdjSwapEngine
+pub impl @valuation.AbstractPricingEngine for CounterpartyAdjSwapEngine
 
 pub struct DiscretizedSwaption {
   // private fields

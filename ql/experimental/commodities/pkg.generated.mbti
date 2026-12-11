@@ -88,6 +88,14 @@ pub impl @observe.Event for CommodityCashFlow
 pub impl @observe.LazyObjectBehavior for CommodityCashFlow
 pub impl @observe.Observable for CommodityCashFlow
 
+pub struct CommodityPricingHelper {
+}
+pub fn CommodityPricingHelper::calculateFxConversionFactor(@currency.Currency, @currency.Currency, @time.Date) -> Double raise @base.QlError
+pub fn CommodityPricingHelper::calculateUnitCost(CommodityType, CommodityUnitCost, @currency.Currency, UnitOfMeasure, @time.Date) -> Double raise @base.QlError
+pub fn CommodityPricingHelper::calculateUomConversionFactor(CommodityType, UnitOfMeasure, UnitOfMeasure) -> Double raise @base.QlError
+pub fn CommodityPricingHelper::createPricingPeriods(@time.Date, @time.Date, Quantity, DeliverySchedule, QuantityPeriodicity, PaymentTerm, Array[PricingPeriod]) -> Unit raise @base.QlError
+pub fn CommodityPricingHelper::new() -> Self
+
 pub struct CommoditySettings {
   mut currency_ : @currency.Currency
   mut unit_of_measure_ : UnitOfMeasure
@@ -185,6 +193,28 @@ pub fn EnergyDailyPosition::set_quantity_amount(Self, Double) -> Unit
 pub fn EnergyDailyPosition::set_receive_leg_price(Self, Double) -> Unit
 pub fn EnergyDailyPosition::set_risk_delta(Self, Double) -> Unit
 pub fn EnergyDailyPosition::set_unrealized(Self, Bool) -> Unit
+
+pub struct EnergySwap {
+  // private fields
+}
+pub fn EnergySwap::calendar(Self) -> @time.Calendar
+pub fn EnergySwap::clear_daily_positions(Self) -> Unit
+pub fn EnergySwap::clear_payment_cash_flows(Self) -> Unit
+pub fn EnergySwap::commodityType(Self) -> CommodityType raise @base.QlError
+pub fn EnergySwap::dailyPositions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergySwap::isExpired(Self) -> Bool raise @base.QlError
+pub fn EnergySwap::new(@time.Calendar, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityType, Map[String, SecondaryCost]?) -> Self raise @base.QlError
+pub fn EnergySwap::payCurrency(Self) -> @currency.Currency
+pub fn EnergySwap::paymentCashFlows(Self) -> @sorted_map.SortedMap[@time.Date, CommodityCashFlow]
+pub fn EnergySwap::pricingPeriods(Self) -> Array[PricingPeriod]
+pub fn EnergySwap::quantity(Self) -> Quantity raise @base.QlError
+pub fn EnergySwap::receiveCurrency(Self) -> @currency.Currency
+pub fn EnergySwap::set_daily_position(Self, @time.Date, EnergyDailyPosition) -> Unit
+pub fn EnergySwap::set_payment_cash_flow(Self, @time.Date, CommodityCashFlow) -> Unit
+pub impl Commodity for EnergySwap
+pub impl EnergyCommodity for EnergySwap
+pub impl @observe.Observable for EnergySwap
+pub impl @valuation.Instrument for EnergySwap
 
 #derive(Eq)
 pub(all) enum EventType {

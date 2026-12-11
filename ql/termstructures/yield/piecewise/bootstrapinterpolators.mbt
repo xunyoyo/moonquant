@@ -8,12 +8,13 @@
 ///|
 /// Selects a standard bootstrap interpolator from another package (D0239).
 /// The interpolation factory types themselves have read-only constructors.
-/// Parameterized Cubic, LogCubic, and ConvexMonotone factories are deferred.
+/// Parameterized Cubic and LogCubic factories are deferred.
 pub(all) enum StandardBootstrapInterpolator {
   Linear
   LogLinear
   BackwardFlat
   ForwardFlat
+  ConvexMonotone(@interpolations.ConvexMonotone)
 }
 
 ///|
@@ -25,6 +26,7 @@ pub impl BootstrapInterpolator for StandardBootstrapInterpolator with fn global(
     LogLinear => @interpolations.LOG_LINEAR_GLOBAL
     BackwardFlat => @interpolations.BACKWARD_FLAT_GLOBAL
     ForwardFlat => @interpolations.FORWARD_FLAT_GLOBAL
+    ConvexMonotone(_) => @interpolations.CONVEX_MONOTONE_GLOBAL
   }
 }
 
@@ -37,6 +39,7 @@ pub impl BootstrapInterpolator for StandardBootstrapInterpolator with fn require
     LogLinear => @interpolations.LOG_LINEAR_REQUIRED_POINTS
     BackwardFlat => @interpolations.BACKWARD_FLAT_REQUIRED_POINTS
     ForwardFlat => @interpolations.FORWARD_FLAT_REQUIRED_POINTS
+    ConvexMonotone(_) => @interpolations.CONVEX_MONOTONE_REQUIRED_POINTS
   }
 }
 
@@ -50,9 +53,12 @@ pub impl BootstrapInterpolator for StandardBootstrapInterpolator with fn factory
       LogLinear => @interpolations.LogLinear::interpolate(x, y, update~)
       BackwardFlat => @interpolations.BackwardFlat::interpolate(x, y, update~)
       ForwardFlat => @interpolations.ForwardFlat::interpolate(x, y, update~)
+      ConvexMonotone(interpolator) => interpolator.interpolate(x, y, update~)
     }
   })
 }
+
+///|
 
 ///|
 // QuantLib linearinterpolation.hpp:65.

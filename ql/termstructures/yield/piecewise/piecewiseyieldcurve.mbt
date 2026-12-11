@@ -11,6 +11,7 @@ pub(all) enum PiecewiseYieldCurveTraits {
   Discount
   ZeroYield
   ForwardRate
+  SimpleZeroYield
 }
 
 ///|
@@ -18,6 +19,7 @@ priv enum PiecewiseYieldCurveBase {
   DiscountCurve(@yield.InterpolatedDiscountCurveBase)
   ZeroCurve(@yield.InterpolatedZeroCurveBase)
   ForwardCurve(@yield.InterpolatedForwardCurveBase)
+  SimpleZeroCurve(@yield.InterpolatedSimpleZeroCurveBase)
   SpreadCurve(@yield.InterpolatedSpreadDiscountCurveBase)
 }
 
@@ -25,16 +27,21 @@ priv enum PiecewiseYieldCurveBase {
 priv enum PiecewiseYieldCurveBootstrap {
   Iterative(IterativeBootstrap)
   Global(GlobalBootstrap)
+  Local(
+    @termstructures.LocalBootstrap,
+    &@termstructures.LocalBootstrapInterpolator,
+  )
 }
 
 ///|
 fn PiecewiseYieldCurveBootstrap::setup(
   self : PiecewiseYieldCurveBootstrap,
-  curve : &BootstrapCurve,
+  curve : PiecewiseYieldCurve,
 ) -> Unit raise @base.QlError {
   match self {
     Iterative(bootstrap) => bootstrap.setup(curve)
     Global(bootstrap) => bootstrap.setup(curve)
+    Local(bootstrap, _) => bootstrap.setup(curve)
   }
 }
 
@@ -45,6 +52,7 @@ fn PiecewiseYieldCurveBootstrap::calculate(
   match self {
     Iterative(bootstrap) => bootstrap.calculate()
     Global(bootstrap) => bootstrap.calculate()
+    Local(bootstrap, _) => bootstrap.calculate()
   }
 }
 
@@ -58,6 +66,7 @@ fn PiecewiseYieldCurveBootstrap::contributor(
       let contributor : &MultiCurveBootstrapContributor = bootstrap
       Some(contributor)
     }
+    Local(_, _) => None
   }
 }
 
@@ -69,6 +78,7 @@ fn PiecewiseYieldCurveBase::interpolated(
     DiscountCurve(curve) => curve.curve_base()
     ZeroCurve(curve) => curve.curve_base()
     ForwardCurve(curve) => curve.curve_base()
+    SimpleZeroCurve(curve) => curve.curve_base()
     SpreadCurve(curve) => curve.curve_base()
   }
 }
@@ -88,6 +98,7 @@ fn PiecewiseYieldCurveBase::yield_base(
     DiscountCurve(curve) => curve.yield_base()
     ZeroCurve(curve) => curve.zero_base().yield_base()
     ForwardCurve(curve) => curve.zero_base().yield_base()
+    SimpleZeroCurve(curve) => curve.yield_base()
     SpreadCurve(curve) => curve.yield_base()
   }
 }
@@ -100,6 +111,7 @@ fn PiecewiseYieldCurveBase::dates(
     DiscountCurve(curve) => curve.dates()
     ZeroCurve(curve) => curve.dates()
     ForwardCurve(curve) => curve.dates()
+    SimpleZeroCurve(curve) => curve.dates()
     SpreadCurve(curve) => curve.dates()
   }
 }
@@ -113,6 +125,7 @@ fn PiecewiseYieldCurveBase::set_dates(
     DiscountCurve(curve) => curve.set_dates(dates)
     ZeroCurve(curve) => curve.set_dates(dates)
     ForwardCurve(curve) => curve.set_dates(dates)
+    SimpleZeroCurve(curve) => curve.set_dates(dates)
     SpreadCurve(curve) => curve.set_dates(dates)
   }
 }
@@ -136,6 +149,12 @@ fn PiecewiseYieldCurveBase::discount_impl(
         1.0
       } else {
         @math.exp(-curve.zero_yield_impl(time) * time)
+      }
+    SimpleZeroCurve(curve) =>
+      if time == 0.0 {
+        1.0
+      } else {
+        curve.discount_impl(time)
       }
   }
 }
@@ -173,6 +192,16 @@ fn PiecewiseYieldCurveBase::with_reference_date(
     ForwardRate =>
       ForwardCurve(
         @yield.InterpolatedForwardCurveBase::with_reference_date(
+          reference_date,
+          day_counter,
+          jumps?,
+          jump_dates?,
+          interpolator=factory,
+        ),
+      )
+    SimpleZeroYield =>
+      SimpleZeroCurve(
+        @yield.InterpolatedSimpleZeroCurveBase::with_reference_date(
           reference_date,
           day_counter,
           jumps?,
@@ -219,6 +248,17 @@ fn PiecewiseYieldCurveBase::with_settlement_days(
     ForwardRate =>
       ForwardCurve(
         @yield.InterpolatedForwardCurveBase::with_settlement_days(
+          settlement_days,
+          calendar,
+          day_counter,
+          jumps?,
+          jump_dates?,
+          interpolator=factory,
+        ),
+      )
+    SimpleZeroYield =>
+      SimpleZeroCurve(
+        @yield.InterpolatedSimpleZeroCurveBase::with_settlement_days(
           settlement_days,
           calendar,
           day_counter,
@@ -294,6 +334,39 @@ pub fn PiecewiseYieldCurve::new_with_global_bootstrap(
     instruments,
     interpolator,
     Global(bootstrap.copy_configuration()),
+  )
+}
+
+///|
+/// Constructs a fixed-reference-date curve using a local bootstrap.
+pub fn PiecewiseYieldCurve::new_with_local_bootstrap(
+  reference_date : @time.Date,
+  instruments : Array[&@termstructures.BootstrapHelper],
+  day_counter : @time.DayCounter,
+  traits~ : PiecewiseYieldCurveTraits,
+  interpolator~ : @interpolations.ConvexMonotone,
+  bootstrap~ : @termstructures.LocalBootstrap,
+  jumps? : Array[@observe.Handle[&@quotes.Quote]],
+  jump_dates? : Array[@time.Date],
+) -> PiecewiseYieldCurve raise @base.QlError {
+  let bootstrap_interpolator = StandardBootstrapInterpolator::ConvexMonotone(
+    interpolator,
+  )
+  let bootstrap_interpolator_ref : &BootstrapInterpolator = bootstrap_interpolator
+  let local_interpolator : &@termstructures.LocalBootstrapInterpolator = interpolator
+  let curve = PiecewiseYieldCurveBase::with_reference_date(
+    reference_date,
+    day_counter,
+    traits,
+    BootstrapInterpolator::factory(bootstrap_interpolator_ref),
+    jumps?,
+    jump_dates?,
+  )
+  PiecewiseYieldCurve::attach(
+    curve,
+    instruments,
+    bootstrap_interpolator_ref,
+    Local(bootstrap, local_interpolator),
   )
 }
 
@@ -675,6 +748,10 @@ pub impl BootstrapCurve for PiecewiseYieldCurve with fn traits(self) {
     }
     ForwardCurve(_) => {
       let traits : &BootstrapTraits = ForwardRate::ForwardRate(())
+      traits
+    }
+    SimpleZeroCurve(_) => {
+      let traits : &BootstrapTraits = SimpleZeroYield::SimpleZeroYield(())
       traits
     }
   }

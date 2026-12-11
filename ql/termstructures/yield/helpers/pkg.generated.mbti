@@ -6,12 +6,15 @@ import {
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
@@ -48,6 +51,45 @@ pub(all) struct BMASwapRateHelperBase {
 }
 pub fn BMASwapRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct BondHelper {
+  // private fields
+}
+pub fn BondHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BondHelper::bond(Self) -> &@bonds.Bond
+pub fn BondHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BondHelper::new(@observe.Handle[&@quotes.Quote], &@bonds.Bond, price_type? : @bonds.BondPriceType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BondHelper::priceType(Self) -> @bonds.BondPriceType
+pub fn BondHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for BondHelper
+pub impl @termstructures.BootstrapHelper for BondHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for BondHelper
+pub impl BondHelperBehavior for BondHelper
+
+pub(all) struct BondHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  mut bond_ : &@bonds.Bond
+  mut term_structure_handle_ : @observe.Handle[&@yield.YieldTermStructure]
+  mut price_type_ : @bonds.BondPriceType
+}
+pub fn BondHelperBase::implied_quote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BondHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BondHelperBase::new(@observe.Handle[&@quotes.Quote], &@bonds.Bond, price_type? : @bonds.BondPriceType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BondHelperBase::set_term_structure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct CPIBondHelper {
+  // private fields
+}
+pub fn CPIBondHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn CPIBondHelper::bond(Self) -> &@bonds.Bond
+pub fn CPIBondHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CPIBondHelper::new(@observe.Handle[&@quotes.Quote], Int32, Double, Double, @time.Period, @inflation.ZeroInflationIndex, @inflation.InterpolationType, @schedules.Schedule, Array[Double], @time.DayCounter, growth_only? : Bool, payment_convention? : @time.BusinessDayConvention, issue_date? : @time.Date, payment_calendar? : @time.Calendar, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, price_type? : @bonds.BondPriceType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CPIBondHelper::priceType(Self) -> @bonds.BondPriceType
+pub fn CPIBondHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for CPIBondHelper
+pub impl @termstructures.BootstrapHelper for CPIBondHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for CPIBondHelper
+pub impl BondHelperBehavior for CPIBondHelper
+
 pub struct DepositRateHelper {
   // private fields
 }
@@ -60,6 +102,20 @@ pub fn DepositRateHelper::with_index(@quotes.QuoteHandleInput, @indexes.IborInde
 pub impl @observe.Observable for DepositRateHelper
 pub impl @termstructures.BootstrapHelper for DepositRateHelper
 pub impl @termstructures.RelativeDateBootstrapHelper for DepositRateHelper
+
+pub struct FixedRateBondHelper {
+  // private fields
+}
+pub fn FixedRateBondHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FixedRateBondHelper::bond(Self) -> &@bonds.Bond
+pub fn FixedRateBondHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FixedRateBondHelper::new(@observe.Handle[&@quotes.Quote], Int32, Double, @schedules.Schedule, Array[Double], @time.DayCounter, payment_convention? : @time.BusinessDayConvention, redemption? : Double, issue_date? : @time.Date, payment_calendar? : @time.Calendar, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool, price_type? : @bonds.BondPriceType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FixedRateBondHelper::priceType(Self) -> @bonds.BondPriceType
+pub fn FixedRateBondHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for FixedRateBondHelper
+pub impl @termstructures.BootstrapHelper for FixedRateBondHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for FixedRateBondHelper
+pub impl BondHelperBehavior for FixedRateBondHelper
 
 pub struct FraRateHelper {
   // private fields
@@ -165,6 +221,10 @@ pub type RelativeDateRateHelper = &@termstructures.RelativeDateBootstrapHelper
 pub(open) trait BMASwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
   fn bma_swap_rate_helper_base(Self) -> BMASwapRateHelperBase
   fn initialize_bma_swap_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError = _
+}
+
+pub(open) trait BondHelperBehavior : @termstructures.BootstrapHelper {
+  fn bond_helper_base(Self) -> BondHelperBase
 }
 
 pub(open) trait SwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {

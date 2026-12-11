@@ -1,0 +1,32 @@
+import {
+  "moonbitlang/core/math",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/processes/core",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/rates",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/valuation",
+} for "test"

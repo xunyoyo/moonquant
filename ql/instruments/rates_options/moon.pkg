@@ -2,6 +2,7 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/inflation",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/instruments/swapbase",

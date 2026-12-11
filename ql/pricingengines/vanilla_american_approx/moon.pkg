@@ -3,8 +3,12 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/curvebase",
@@ -13,3 +17,8 @@ import {
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/time",
+} for "test"

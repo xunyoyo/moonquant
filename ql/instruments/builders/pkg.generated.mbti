@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/capfloor",
+  "xunyoyo/moonquant/ql/instruments/credit",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/instruments/swaps",
@@ -14,6 +15,7 @@ import {
   "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
@@ -75,6 +77,31 @@ pub fn MakeCms::with_floating_leg_termination_date_convention(Self, @time.Busine
 pub fn MakeCms::with_forward_start(Self, @time.Period) -> Self
 pub fn MakeCms::with_ibor_spread(Self, Double) -> Self
 pub fn MakeCms::with_nominal(Self, Double) -> Self
+
+pub struct MakeCreditDefaultSwap {
+  // private fields
+}
+pub fn MakeCreditDefaultSwap::build(Self) -> @credit.CreditDefaultSwap raise @base.QlError
+pub fn MakeCreditDefaultSwap::new(@time.Period, Double) -> Self
+pub fn MakeCreditDefaultSwap::new_with_schedule(@schedules.Schedule, Double) -> Self
+pub fn MakeCreditDefaultSwap::new_with_term_date(@time.Date, Double) -> Self
+pub fn MakeCreditDefaultSwap::pay_at_default_time(Self, value? : Bool) -> Self
+pub fn MakeCreditDefaultSwap::rebate_accrual(Self, value? : Bool) -> Self
+pub fn MakeCreditDefaultSwap::settle_accrual(Self, value? : Bool) -> Self
+pub fn MakeCreditDefaultSwap::with_cash_settlement_days(Self, UInt32) -> Self
+pub fn MakeCreditDefaultSwap::with_claim(Self, &@credit.Claim?) -> Self
+pub fn MakeCreditDefaultSwap::with_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCreditDefaultSwap::with_coupon_tenor(Self, @time.Period) -> Self
+pub fn MakeCreditDefaultSwap::with_date_generation_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeCreditDefaultSwap::with_day_counter(Self, @time.DayCounter) -> Self
+pub fn MakeCreditDefaultSwap::with_last_period_day_counter(Self, @time.DayCounter) -> Self
+pub fn MakeCreditDefaultSwap::with_nominal(Self, Double) -> Self
+pub fn MakeCreditDefaultSwap::with_pricing_engine(Self, &@credit.CreditDefaultSwapEngine?) -> Self
+pub fn MakeCreditDefaultSwap::with_protection_start(Self, @time.Date) -> Self
+pub fn MakeCreditDefaultSwap::with_side(Self, @base.Side) -> Self
+pub fn MakeCreditDefaultSwap::with_trade_date(Self, @time.Date) -> Self
+pub fn MakeCreditDefaultSwap::with_upfront_date(Self, @time.Date) -> Self
+pub fn MakeCreditDefaultSwap::with_upfront_rate(Self, Double) -> Self
 
 pub struct MakeMultipleResetsSwap {
   // private fields

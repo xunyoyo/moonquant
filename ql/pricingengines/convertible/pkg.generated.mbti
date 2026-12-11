@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/convertible"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscretizedConvertible {
+  // private fields
+}
+#alias(conversionProbability)
+pub fn DiscretizedConvertible::conversion_probability(Self) -> @linear_algebra.QlArray
+pub fn DiscretizedConvertible::conversion_probability_mut(Self) -> @linear_algebra.QlArray
+#alias(dividendValues)
+pub fn DiscretizedConvertible::dividend_values(Self) -> @linear_algebra.QlArray
+pub fn DiscretizedConvertible::dividend_values_mut(Self) -> @linear_algebra.QlArray
+#alias(mandatoryTimes)
+pub fn DiscretizedConvertible::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedConvertible::new(@xunyoyo/moonquant/ql/instruments/convertible.ConvertibleBondArguments, @equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], @observe.Handle[&@quotes.Quote], grid? : @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn DiscretizedConvertible::post_adjust_values_impl(Self) -> Unit raise
+pub fn DiscretizedConvertible::reset(Self, Int32) -> Unit raise
+#alias(spreadAdjustedRate)
+pub fn DiscretizedConvertible::spread_adjusted_rate(Self) -> @linear_algebra.QlArray
+pub fn DiscretizedConvertible::spread_adjusted_rate_mut(Self) -> @linear_algebra.QlArray
+pub impl @lattice.DiscretizedAsset for DiscretizedConvertible
+
+// Type aliases
+
+// Traits

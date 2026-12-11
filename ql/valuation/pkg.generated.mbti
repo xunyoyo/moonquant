@@ -120,6 +120,7 @@ pub struct InstrumentBase {
 pub fn InstrumentBase::new() -> Self raise @base.QlError
 pub fn InstrumentBase::node(Self) -> @observe.Node
 pub fn InstrumentBase::perform_calculations(Self) -> Unit raise
+pub fn InstrumentBase::set_npv(Self, Double) -> Unit
 pub fn InstrumentBase::set_results(Self, InstrumentResults) -> Unit
 
 pub struct InstrumentResults {

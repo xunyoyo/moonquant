@@ -25,6 +25,12 @@ pub fn InstrumentBase::node(self : InstrumentBase) -> @observe.Node {
 }
 
 ///|
+/// 对应 C++ 派生类对 protected NPV_ 的直接赋值（如 pathmultiassetoption.cpp:38-40）。
+pub fn InstrumentBase::set_npv(self : InstrumentBase, value : Double) -> Unit {
+  self.results.value = Some(value)
+}
+
+///|
 /// Stores the C++ protected pricing results for direct calculations and expiry
 /// overrides. The instrument takes a snapshot of the map and vector values.
 pub fn InstrumentBase::set_results(

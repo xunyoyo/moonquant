@@ -1,5 +1,11 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/rates_options",
@@ -14,3 +20,15 @@ import {
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/math" @ql_math,
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/indexes/ibor" @test_ibor,
+  "xunyoyo/moonquant/ql/indexes/swap" @test_swap_indexes,
+  "xunyoyo/moonquant/ql/instruments/builders" @test_builders,
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/time/calendars" @test_calendars,
+} for "test"

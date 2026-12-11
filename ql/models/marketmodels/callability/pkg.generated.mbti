@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/callability"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct SwapRateTrigger {
+  rate_times : Array[Double]
+  swap_triggers : Array[Double]
+  exercise_times : Array[Double]
+  mut current_index : Int32
+  rate_index : Array[Int32]
+}
+pub fn SwapRateTrigger::as_exercise_strategy(Self) -> @montecarlo.ExerciseStrategy[&@marketmodels.CurveState]
+pub fn SwapRateTrigger::clone(Self) -> Self
+pub fn SwapRateTrigger::exercise(Self, &@marketmodels.CurveState) -> Bool raise @base.QlError
+pub fn SwapRateTrigger::exercise_times(Self) -> Array[Double]
+pub fn SwapRateTrigger::new(ArrayView[Double], Array[Double], ArrayView[Double]) -> Self raise @base.QlError
+pub fn SwapRateTrigger::next_step(Self, &@marketmodels.CurveState) -> Unit
+pub fn SwapRateTrigger::relevant_times(Self) -> Array[Double]
+pub fn SwapRateTrigger::reset(Self) -> Unit
+
+// Type aliases
+
+// Traits
+pub(open) trait MarketModelExerciseValue {
+  fn number_of_exercises(Self) -> Int32
+  fn evolution(Self) -> @marketmodels.EvolutionDescription
+  fn possible_cash_flow_times(Self) -> Array[Double]
+  fn next_step(Self, &@marketmodels.CurveState) -> Unit raise @base.QlError
+  fn reset(Self) -> Unit
+  fn is_exercise_time(Self) -> Array[Bool]
+  fn value(Self, &@marketmodels.CurveState) -> @marketmodels.CashFlow raise @base.QlError
+  fn clone(Self) -> &MarketModelExerciseValue
+}
+
+pub(open) trait MarketModelNodeDataProvider {
+  fn number_of_exercises(Self) -> Int32
+  fn number_of_data(Self) -> Array[Int32]
+  fn evolution(Self) -> @marketmodels.EvolutionDescription
+  fn next_step(Self, &@marketmodels.CurveState) -> Unit raise @base.QlError
+  fn reset(Self) -> Unit
+  fn is_exercise_time(Self) -> Array[Bool]
+  fn values(Self, &@marketmodels.CurveState, Array[Double]) -> Unit raise @base.QlError
+}

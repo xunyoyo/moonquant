@@ -1,10 +1,19 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {

@@ -4,17 +4,78 @@ package "xunyoyo/moonquant/ql/experimental/callablebonds"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn set_callable_bond_pricing_engine(&CallableBond, &CallableBondEngine) -> Unit raise @base.QlError
+
+pub fn setupArguments(&CallableBond, CallableBondArguments) -> Unit raise @base.QlError
+
+pub fn setup_arguments(&CallableBond, CallableBondArguments) -> Unit raise @base.QlError
+
+pub fn setup_callable_bond_arguments(&CallableBond, CallableBondArguments) -> Unit raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct BlackCallableFixedRateBondEngine {
+  // private fields
+}
+pub fn BlackCallableFixedRateBondEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn BlackCallableFixedRateBondEngine::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn BlackCallableFixedRateBondEngine::with_volatility(@observe.Handle[&CallableBondVolatilityStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl CallableBondEngine for BlackCallableFixedRateBondEngine
+pub impl @observe.Observable for BlackCallableFixedRateBondEngine
+pub impl @valuation.AbstractPricingEngine for BlackCallableFixedRateBondEngine
+
+pub struct BlackCallableZeroCouponBondEngine {
+  // private fields
+}
+pub fn BlackCallableZeroCouponBondEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn BlackCallableZeroCouponBondEngine::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn BlackCallableZeroCouponBondEngine::with_volatility(@observe.Handle[&CallableBondVolatilityStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl CallableBondEngine for BlackCallableZeroCouponBondEngine
+pub impl @observe.Observable for BlackCallableZeroCouponBondEngine
+pub impl @valuation.AbstractPricingEngine for BlackCallableZeroCouponBondEngine
+
+pub(all) struct CallableBondArguments {
+  mut bond_arguments : @bonds.BondArguments
+  mut coupon_dates : Array[@time.Date]
+  mut coupon_amounts : Array[Double]
+  mut face_amount : Double
+  mut redemption : Double
+  mut redemption_date : @time.Date
+  mut payment_day_counter : @time.DayCounter
+  mut frequency : @time.Frequency
+  mut put_call_schedule : Array[&@rates_options.CallabilityEvent]
+  mut callability_prices : Array[Double]
+  mut callability_dates : Array[@time.Date]
+  mut spread : Double
+}
+pub fn CallableBondArguments::new() -> Self
+pub fn CallableBondArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CallableBondArguments
+
+pub(all) struct CallableBondBase {
+  mut bond : @bonds.BondBase
+  payment_day_counter : @time.DayCounter
+  frequency : @time.Frequency
+  put_call_schedule : Array[&@rates_options.CallabilityEvent]
+  face_amount : Double
+  mut pricing_engine : &CallableBondEngine?
+}
+pub fn CallableBondBase::new(@bonds.BondBase, @time.DayCounter, @time.Frequency, Array[&@rates_options.CallabilityEvent], Double) -> Self
+
 pub struct CallableBondConstantVolatility {
   // private fields
 }
@@ -35,6 +96,19 @@ pub impl @curvebase.TermStructure for CallableBondConstantVolatility
 pub impl CallableBondVolatilityStructure for CallableBondConstantVolatility
 pub impl @observe.Observable for CallableBondConstantVolatility
 
+type CallableBondImpliedVolatilityHelper
+pub impl @solvers1d.SolverFunction for CallableBondImpliedVolatilityHelper
+
+type CallableBondOasHelper
+pub impl @solvers1d.SolverFunction for CallableBondOasHelper
+
+pub struct CallableBondResults {
+  mut bond_results : @bonds.BondResults
+}
+pub fn CallableBondResults::new() -> Self
+pub impl @valuation.InstrumentEngineResults for CallableBondResults
+pub impl @valuation.PricingEngineResults for CallableBondResults
+
 pub struct CallableBondVolatilityStructureBase {
   // private fields
 }
@@ -45,9 +119,43 @@ pub fn CallableBondVolatilityStructureBase::term_structure(Self) -> @curvebase.T
 pub fn CallableBondVolatilityStructureBase::with_reference_date(@time.Date, calendar? : @time.Calendar, day_counter? : @time.DayCounter, business_day_convention? : @time.BusinessDayConvention) -> Self
 pub fn CallableBondVolatilityStructureBase::with_settlement_days(Int32, @time.Calendar, day_counter? : @time.DayCounter, business_day_convention? : @time.BusinessDayConvention) -> Self raise @base.QlError
 
+pub struct CallableFixedRateBond {
+  base : CallableBondBase
+}
+pub fn CallableFixedRateBond::new(Int32, Double, @schedules.Schedule, Array[Double], @time.DayCounter, payment_convention? : @time.BusinessDayConvention, redemption? : Double, issue_date? : @time.Date, put_call_schedule? : Array[&@rates_options.CallabilityEvent], ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool) -> Self raise @base.QlError
+pub impl CallableBond for CallableFixedRateBond
+pub impl @bonds.Bond for CallableFixedRateBond
+pub impl @observe.Observable for CallableFixedRateBond
+pub impl @valuation.Instrument for CallableFixedRateBond
+
+pub struct CallableZeroCouponBond {
+  base : CallableBondBase
+}
+pub fn CallableZeroCouponBond::new(Int32, Double, @time.Calendar, @time.Date, @time.DayCounter, payment_convention? : @time.BusinessDayConvention, redemption? : Double, issue_date? : @time.Date, put_call_schedule? : Array[&@rates_options.CallabilityEvent]) -> Self raise @base.QlError
+pub impl CallableBond for CallableZeroCouponBond
+pub impl @bonds.Bond for CallableZeroCouponBond
+pub impl @observe.Observable for CallableZeroCouponBond
+pub impl @valuation.Instrument for CallableZeroCouponBond
+
 // Type aliases
 
 // Traits
+pub(open) trait CallableBond : @bonds.Bond {
+  fn callable_bond_base(Self) -> CallableBondBase
+  fn set_callable_engine(Self, &CallableBondEngine) -> Unit
+  fn callable_engine(Self) -> &CallableBondEngine?
+}
+pub fn &CallableBond::callability(Self) -> Array[&@rates_options.CallabilityEvent]
+pub fn &CallableBond::cleanPriceOAS(Self, Double, @observe.Handle[&@yield.YieldTermStructure], @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date) -> Double raise @base.QlError
+pub fn &CallableBond::effectiveConvexity(Self, Double, @observe.Handle[&@yield.YieldTermStructure], @time.DayCounter, @curvebase.Compounding, @time.Frequency, bump? : Double) -> Double raise @base.QlError
+pub fn &CallableBond::effectiveDuration(Self, Double, @observe.Handle[&@yield.YieldTermStructure], @time.DayCounter, @curvebase.Compounding, @time.Frequency, bump? : Double) -> Double raise @base.QlError
+pub fn &CallableBond::impliedVolatility(Self, @bonds.BondPrice, @observe.Handle[&@yield.YieldTermStructure], Double, Int32, Double, Double) -> Double raise @base.QlError
+pub fn &CallableBond::oas(Self, Double, @observe.Handle[&@yield.YieldTermStructure], @time.DayCounter, @curvebase.Compounding, @time.Frequency, settlement_date? : @time.Date, accuracy? : Double, max_iterations? : Int32, guess? : Double) -> Double raise @base.QlError
+
+pub(open) trait CallableBondEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CallableBondArguments, CallableBondResults]
+}
+
 pub(open) trait CallableBondVolatilityStructure : @curvebase.TermStructure {
   fn callable_bond_base(Self) -> CallableBondVolatilityStructureBase
   fn max_bond_tenor_parts(Self) -> (Int32, @time.TimeUnit)

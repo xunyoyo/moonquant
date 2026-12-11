@@ -23,4 +23,6 @@ import {
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/indexes/ibor",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/quotes",
 } for "test"

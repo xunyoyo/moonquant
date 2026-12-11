@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/cashflows/cms_pricers"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
@@ -79,6 +80,16 @@ pub fn HaganPricerBase::meanReversion_checked(Self) -> Double raise @base.QlErro
 pub fn HaganPricerBase::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], YieldCurveModel, @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
 pub impl @coupons_swaps.MeanRevertingPricer for HaganPricerBase
 
+pub struct LinearTsrPricer {
+  // private fields
+}
+pub fn LinearTsrPricer::meanReversion_checked(Self) -> Double raise @base.QlError
+pub fn LinearTsrPricer::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], @observe.Handle[&@quotes.Quote], coupon_discount_curve? : @observe.Handle[&@yield.YieldTermStructure], settings? : Settings, integrator? : &@integrals.Integrator) -> Self raise @base.QlError
+pub impl @coupons_swaps.CmsCouponPricer for LinearTsrPricer
+pub impl @coupons_swaps.FloatingRateCouponPricer for LinearTsrPricer
+pub impl @coupons_swaps.MeanRevertingPricer for LinearTsrPricer
+pub impl @observe.Observable for LinearTsrPricer
+
 pub struct MarketQuotedOptionPricer {
   // private fields
 }
@@ -107,6 +118,32 @@ pub impl @coupons_swaps.CmsCouponPricer for NumericHaganPricer
 pub impl @coupons_swaps.FloatingRateCouponPricer for NumericHaganPricer
 pub impl @coupons_swaps.MeanRevertingPricer for NumericHaganPricer
 pub impl @observe.Observable for NumericHaganPricer
+
+pub(all) struct Settings {
+  mut strategy : Strategy
+  mut vega_ratio : Double
+  mut price_threshold : Double
+  mut std_devs : Double
+  mut lower_rate_bound : Double
+  mut upper_rate_bound : Double
+  mut default_bounds : Bool
+}
+pub fn Settings::new() -> Self
+pub fn Settings::withBSStdDevs(Self, std_devs? : Double) -> Self
+pub fn Settings::withBSStdDevsAndBounds(Self, Double, Double, Double) -> Self
+pub fn Settings::withPriceThreshold(Self, price_threshold? : Double) -> Self
+pub fn Settings::withPriceThresholdAndBounds(Self, Double, Double, Double) -> Self
+pub fn Settings::withRateBound(Self, lower_rate_bound? : Double, upper_rate_bound? : Double) -> Self
+pub fn Settings::withVegaRatio(Self, vega_ratio? : Double) -> Self
+pub fn Settings::withVegaRatioAndBounds(Self, Double, Double, Double) -> Self
+
+#derive(Eq)
+pub(all) enum Strategy {
+  RateBound
+  VegaRatio
+  PriceThreshold
+  BSStdDevs
+}
 
 #derive(Eq)
 pub(all) enum YieldCurveModel {

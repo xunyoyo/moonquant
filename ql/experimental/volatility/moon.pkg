@@ -29,4 +29,5 @@ import {
   "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice",
   "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
 } for "test"

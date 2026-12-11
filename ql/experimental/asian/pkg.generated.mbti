@@ -24,6 +24,16 @@ pub impl @options.ContinuousAveragingAsianOptionEngine for AnalyticContinuousGeo
 pub impl @observe.Observable for AnalyticContinuousGeometricAveragePriceAsianHestonEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticContinuousGeometricAveragePriceAsianHestonEngine
 
+pub struct AnalyticDiscreteGeometricAveragePriceAsianHestonEngine {
+  // private fields
+}
+pub fn AnalyticDiscreteGeometricAveragePriceAsianHestonEngine::calculate(Self) -> Unit raise
+pub fn AnalyticDiscreteGeometricAveragePriceAsianHestonEngine::new(@heston_hybrid.HestonProcess, xi_right_limit? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticDiscreteGeometricAveragePriceAsianHestonEngine::phi(Self, @complex.Complex, @complex.Complex, Double, Double, Int32, ArrayView[Double], ArrayView[Double]) -> @complex.Complex raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.DiscreteAveragingAsianOptionEngine for AnalyticDiscreteGeometricAveragePriceAsianHestonEngine
+pub impl @observe.Observable for AnalyticDiscreteGeometricAveragePriceAsianHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticDiscreteGeometricAveragePriceAsianHestonEngine
+
 // Type aliases
 
 // Traits

@@ -1,10 +1,12 @@
 import {
   "moonbitlang/core/bigint",
+  "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/currencies",
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/money",
   "xunyoyo/moonquant/ql/observe",

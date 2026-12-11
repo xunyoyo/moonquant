@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/experimental/commodities"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
@@ -15,6 +16,10 @@ import {
 
 // Values
 pub fn[T : Commodity] add_pricing_error(T, Level, String, detail? : String) -> Unit
+
+pub fn close(Quantity, Quantity, n? : Int32) -> Bool raise @base.QlError
+
+pub fn close_enough(Quantity, Quantity, n? : Int32) -> Bool raise @base.QlError
 
 pub fn format_commodity_cash_flows(@sorted_map.SortedMap[@time.Date, CommodityCashFlow]) -> String
 
@@ -82,6 +87,16 @@ pub impl @core.CashFlow for CommodityCashFlow
 pub impl @observe.Event for CommodityCashFlow
 pub impl @observe.LazyObjectBehavior for CommodityCashFlow
 pub impl @observe.Observable for CommodityCashFlow
+
+pub struct CommoditySettings {
+  mut currency_ : @currency.Currency
+  mut unit_of_measure_ : UnitOfMeasure
+}
+pub fn CommoditySettings::currency(Self) -> @currency.Currency
+pub fn CommoditySettings::instance() -> Self
+pub fn CommoditySettings::set_currency(Self, @currency.Currency) -> Unit
+pub fn CommoditySettings::set_unit_of_measure(Self, UnitOfMeasure) -> Unit
+pub fn CommoditySettings::unitOfMeasure(Self) -> UnitOfMeasure
 
 type CommodityType
 pub fn CommodityType::code(Self) -> String raise @base.QlError
@@ -248,6 +263,56 @@ pub(all) struct PricingError {
 pub fn PricingError::new(Level, String, detail? : String) -> Self
 pub impl Show for PricingError
 
+pub struct Quantity {
+  commodity_type_ : CommodityType
+  mut unit_of_measure_ : UnitOfMeasure
+  mut amount_ : Double
+}
+pub fn Quantity::add_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Quantity::add_checked(Self, Self) -> Self raise @base.QlError
+pub fn Quantity::amount(Self) -> Double
+pub fn Quantity::base_unit_of_measure() -> UnitOfMeasure
+pub fn Quantity::close(Self, Self, n? : Int32) -> Bool raise @base.QlError
+pub fn Quantity::close_enough(Self, Self, n? : Int32) -> Bool raise @base.QlError
+pub fn Quantity::commodityType(Self) -> CommodityType
+pub fn Quantity::conversion_type() -> QuantityConversionType
+pub fn Quantity::div_assign(Self, Double) -> Unit
+pub fn Quantity::div_checked(Self, Self) -> Double raise @base.QlError
+pub fn Quantity::div_scalar(Self, Double) -> Self
+pub fn Quantity::divide(Self, Double) -> Self
+pub fn Quantity::divide_quantity(Self, Self) -> Double raise @base.QlError
+pub fn Quantity::equal(Self, Self) -> Bool raise @base.QlError
+pub fn Quantity::format(Self) -> String raise @base.QlError
+pub fn Quantity::greater_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Quantity::greater_than(Self, Self) -> Bool raise @base.QlError
+pub fn Quantity::less_equal(Self, Self) -> Bool raise @base.QlError
+pub fn Quantity::less_than(Self, Self) -> Bool raise @base.QlError
+pub fn Quantity::mul_assign(Self, Double) -> Unit
+pub fn Quantity::mul_scalar(Self, Double) -> Self
+pub fn Quantity::multiply(Self, Double) -> Self
+pub fn Quantity::negate(Self) -> Self
+pub fn Quantity::new(CommodityType, UnitOfMeasure, Double) -> Self
+pub fn Quantity::positive(Self) -> Self
+pub fn Quantity::rounded(Self) -> Self raise @base.QlError
+pub fn Quantity::set_base_unit_of_measure(UnitOfMeasure) -> Unit
+pub fn Quantity::set_conversion_type(QuantityConversionType) -> Unit
+pub fn Quantity::sub_assign(Self, Self) -> Unit raise @base.QlError
+pub fn Quantity::sub_checked(Self, Self) -> Self raise @base.QlError
+pub fn Quantity::unitOfMeasure(Self) -> UnitOfMeasure
+pub impl Add for Quantity
+pub impl Default for Quantity
+pub impl Neg for Quantity
+pub impl Show for Quantity
+pub impl Sub for Quantity
+
+#alias(ConversionType)
+#derive(Eq, @debug.Debug)
+pub(all) enum QuantityConversionType {
+  NoConversion
+  BaseUnitOfMeasureConversion
+  AutomatedConversion
+}
+
 pub(all) enum SecondaryCost {
   Amount(@money.Money)
   UnitCost(CommodityUnitCost)
@@ -286,6 +351,40 @@ pub fn UnitOfMeasure::triangulation_unit_of_measure(Self) -> Self raise @base.Ql
 pub fn UnitOfMeasure::unit_type(Self) -> Type raise @base.QlError
 pub impl Eq for UnitOfMeasure
 pub impl Show for UnitOfMeasure
+
+pub struct UnitOfMeasureConversion {
+  commodity_type_ : CommodityType
+  source_ : UnitOfMeasure
+  target_ : UnitOfMeasure
+  conversion_factor_ : Double
+  type_ : UnitOfMeasureConversionType
+  code_ : String
+  chain_ : (UnitOfMeasureConversion, UnitOfMeasureConversion)?
+}
+pub fn UnitOfMeasureConversion::chain(Self, Self) -> Self raise @base.QlError
+pub fn UnitOfMeasureConversion::code(Self) -> String
+pub fn UnitOfMeasureConversion::commodityType(Self) -> CommodityType
+pub fn UnitOfMeasureConversion::conversionFactor(Self) -> Double
+pub fn UnitOfMeasureConversion::convert(Self, Quantity) -> Quantity raise @base.QlError
+pub fn UnitOfMeasureConversion::new(CommodityType, UnitOfMeasure, UnitOfMeasure, Double) -> Self raise @base.QlError
+pub fn UnitOfMeasureConversion::source(Self) -> UnitOfMeasure
+pub fn UnitOfMeasureConversion::target(Self) -> UnitOfMeasure
+pub fn UnitOfMeasureConversion::type_(Self) -> UnitOfMeasureConversionType
+pub impl Default for UnitOfMeasureConversion
+
+pub struct UnitOfMeasureConversionManager {
+  // private fields
+}
+pub fn UnitOfMeasureConversionManager::add(Self, UnitOfMeasureConversion) -> Unit
+pub fn UnitOfMeasureConversionManager::clear(Self) -> Unit raise @base.QlError
+pub fn UnitOfMeasureConversionManager::instance() -> Self raise @base.QlError
+pub fn UnitOfMeasureConversionManager::lookup(Self, CommodityType, UnitOfMeasure, UnitOfMeasure, type_? : UnitOfMeasureConversionType) -> UnitOfMeasureConversion raise @base.QlError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnitOfMeasureConversionType {
+  Direct
+  Derived
+}
 
 // Type aliases
 pub type CommodityCashFlows = @sorted_map.SortedMap[@time.Date, CommodityCashFlow]

@@ -3,16 +3,23 @@ package "xunyoyo/moonquant/ql/models/shortrate/onefactormodels"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn gaussian_polynomial_integral(Double, Double, Double, Double, Double, Double, Double) -> Double
+
+pub fn gaussian_shifted_polynomial_integral(Double, Double, Double, Double, Double, Double, Double, Double) -> Double
 
 // Errors
 
@@ -60,6 +67,19 @@ pub impl @shortrate.OneFactorAffineModel for ExtendedCoxIngersollRoss
 pub impl @shortrate.OneFactorModel for ExtendedCoxIngersollRoss
 pub impl @observe.Observable for ExtendedCoxIngersollRoss
 
+pub struct Gaussian1dModelBase {
+  // private fields
+}
+pub fn Gaussian1dModelBase::enforces_todays_historic_fixings(Self) -> Bool
+pub fn Gaussian1dModelBase::evaluation_date(Self) -> @time.Date
+pub fn Gaussian1dModelBase::generate_arguments(Self, &Gaussian1dModel) -> Unit raise
+pub fn Gaussian1dModelBase::lazy_object_base(Self) -> @observe.LazyObjectBase
+pub fn Gaussian1dModelBase::new(@observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn Gaussian1dModelBase::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn Gaussian1dModelBase::set_state_process(Self, &@processes.StochasticProcess1D?) -> Unit
+pub fn Gaussian1dModelBase::term_structure_base(Self) -> @models.TermStructureConsistentModelBase
+pub fn Gaussian1dModelBase::underlying_swap(Self, &@coupons_swaps.SwapIndex, @time.Date, @time.Period) -> @coupons_swaps.VanillaSwap raise @base.QlError
+
 pub struct HullWhite {
   // private fields
 }
@@ -100,3 +120,19 @@ pub impl @observe.Observable for Vasicek
 // Type aliases
 
 // Traits
+pub(open) trait Gaussian1dModel : @models.TermStructureConsistentModel + @observe.LazyObjectBehavior {
+  fn gaussian1d_base(Self) -> Gaussian1dModelBase
+  fn numeraire_impl(Self, Double, Double, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+  fn zerobond_impl(Self, Double, Double, Double, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+}
+pub fn &Gaussian1dModel::compounded_rate(Self, @coupons_swaps.OvernightIndexedCoupon, reference_date? : @time.Date, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn &Gaussian1dModel::forward_rate(Self, @time.Date, reference_date? : @time.Date, y? : Double, ibor_index? : @indexes.IborIndex) -> Double raise
+pub fn &Gaussian1dModel::numeraire(Self, Double, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn &Gaussian1dModel::numeraire_date(Self, @time.Date, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn &Gaussian1dModel::state_process(Self) -> &@processes.StochasticProcess1D raise @base.QlError
+pub fn &Gaussian1dModel::swap_annuity(Self, @time.Date, @time.Period, reference_date? : @time.Date, y? : Double, swap_index? : &@coupons_swaps.SwapIndex) -> Double raise
+pub fn &Gaussian1dModel::swap_rate(Self, @time.Date, @time.Period, reference_date? : @time.Date, y? : Double, swap_index? : &@coupons_swaps.SwapIndex) -> Double raise
+pub fn &Gaussian1dModel::y_grid(Self, Double, Int32, maturity? : Double, time? : Double, y? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn &Gaussian1dModel::zerobond(Self, Double, time? : Double, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn &Gaussian1dModel::zerobond_date(Self, @time.Date, reference_date? : @time.Date, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure]) -> Double raise
+pub fn &Gaussian1dModel::zerobond_option(Self, @valuation.OptionType, @time.Date, @time.Date, @time.Date, Double, reference_date? : @time.Date, y? : Double, yts? : @observe.Handle[&@yield.YieldTermStructure], y_std_devs? : Double, y_grid_points? : Int32, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool) -> Double raise

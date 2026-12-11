@@ -6,16 +6,19 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/instruments/capfloor",
   "xunyoyo/moonquant/ql/instruments/credit",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -23,6 +26,29 @@ import {
 // Errors
 
 // Types and methods
+pub struct BTP {
+  // private fields
+}
+pub fn BTP::accruedAmount(Self, date? : @time.Date) -> Double raise @base.QlError
+pub fn BTP::dayCounter(Self) -> @time.DayCounter
+pub fn BTP::firstPeriodDayCounter(Self) -> @time.DayCounter
+pub fn BTP::frequency(Self) -> @time.Frequency
+pub fn BTP::new(@time.Date, Double, start_date? : @time.Date, issue_date? : @time.Date) -> Self raise @base.QlError
+pub fn BTP::with_redemption(@time.Date, Double, Double, start_date? : @time.Date, issue_date? : @time.Date) -> Self raise @base.QlError
+pub fn BTP::yield(Self, Double, settlement_date? : @time.Date, accuracy? : Double, max_evaluations? : Int32) -> Double raise @base.QlError
+pub impl @bonds.Bond for BTP
+pub impl @observe.Observable for BTP
+pub impl @valuation.Instrument for BTP
+
+pub struct CCTEU {
+  // private fields
+}
+pub fn CCTEU::accruedAmount(Self, date? : @time.Date) -> Double raise @base.QlError
+pub fn CCTEU::new(@time.Date, Double, forwarding? : @observe.Handle[&@yield.YieldTermStructure], start_date? : @time.Date, issue_date? : @time.Date) -> Self raise @base.QlError
+pub impl @bonds.Bond for CCTEU
+pub impl @observe.Observable for CCTEU
+pub impl @valuation.Instrument for CCTEU
+
 pub struct MakeCapFloor {
   // private fields
 }
@@ -158,6 +184,59 @@ pub fn MakeYoYInflationCapFloor::with_payment_adjustment(Self, @time.BusinessDay
 pub fn MakeYoYInflationCapFloor::with_payment_day_counter(Self, @time.DayCounter) -> Self
 pub fn MakeYoYInflationCapFloor::with_pricing_engine(Self, &@rates_options.YoYInflationCapFloorEngine?) -> Self
 pub fn MakeYoYInflationCapFloor::with_strike(Self, Double) -> Self raise @base.QlError
+
+pub struct RendistatoBasket {
+  // private fields
+}
+pub fn RendistatoBasket::btps(Self) -> Array[BTP]
+pub fn RendistatoBasket::cleanPriceQuotes(Self) -> Array[@observe.Handle[&@quotes.Quote]]
+pub fn RendistatoBasket::new(ArrayView[BTP], ArrayView[Double], ArrayView[@observe.Handle[&@quotes.Quote]]) -> Self raise @base.QlError
+pub fn RendistatoBasket::outstanding(Self) -> Double
+pub fn RendistatoBasket::outstandings(Self) -> Array[Double]
+pub fn RendistatoBasket::size(Self) -> Int32
+pub fn RendistatoBasket::update(Self) -> Unit
+pub fn RendistatoBasket::weights(Self) -> Array[Double]
+pub impl @observe.Observable for RendistatoBasket
+
+pub struct RendistatoCalculator {
+  // private fields
+}
+pub fn RendistatoCalculator::duration(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::durations(Self) -> Array[Double] raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwap(Self) -> @coupons_swaps.VanillaSwap raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwapDuration(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwapLength(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwapRate(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwapSpread(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::equivalentSwapYield(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::new(RendistatoBasket, @indexes.IborIndex, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn RendistatoCalculator::swapDurations(Self) -> Array[Double] raise @base.QlError
+pub fn RendistatoCalculator::swapLengths(Self) -> Array[Double]
+pub fn RendistatoCalculator::swapRates(Self) -> Array[Double] raise @base.QlError
+pub fn RendistatoCalculator::swapYields(Self) -> Array[Double] raise @base.QlError
+pub fn RendistatoCalculator::update(Self) -> Unit
+pub fn RendistatoCalculator::yield(Self) -> Double raise @base.QlError
+pub fn RendistatoCalculator::yields(Self) -> Array[Double] raise @base.QlError
+pub impl @observe.LazyObjectBehavior for RendistatoCalculator
+pub impl @observe.Observable for RendistatoCalculator
+
+pub struct RendistatoEquivalentSwapLengthQuote {
+  // private fields
+}
+pub fn RendistatoEquivalentSwapLengthQuote::is_valid(Self) -> Bool
+pub fn RendistatoEquivalentSwapLengthQuote::new(RendistatoCalculator) -> Self
+pub fn RendistatoEquivalentSwapLengthQuote::value(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for RendistatoEquivalentSwapLengthQuote
+pub impl @quotes.Quote for RendistatoEquivalentSwapLengthQuote
+
+pub struct RendistatoEquivalentSwapSpreadQuote {
+  // private fields
+}
+pub fn RendistatoEquivalentSwapSpreadQuote::is_valid(Self) -> Bool
+pub fn RendistatoEquivalentSwapSpreadQuote::new(RendistatoCalculator) -> Self
+pub fn RendistatoEquivalentSwapSpreadQuote::value(Self) -> Double raise @base.QlError
+pub impl @observe.Observable for RendistatoEquivalentSwapSpreadQuote
+pub impl @quotes.Quote for RendistatoEquivalentSwapSpreadQuote
 
 // Type aliases
 pub using @capfloor {type CapFloor}

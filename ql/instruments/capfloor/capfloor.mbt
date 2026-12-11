@@ -118,6 +118,27 @@ impl CapFloorEngine with fn atm_discount_curve(_) {
 }
 
 ///|
+let cap_floor_engine_slot : Ref[&CapFloorEngine?] = Ref(None)
+
+///|
+/// Publishes a cap/floor engine for the approved cross-package C++ dynamic cast (D0302, K0056).
+pub fn publish_cap_floor_engine(engine : &CapFloorEngine) -> Unit {
+  cap_floor_engine_slot.val = Some(engine)
+}
+
+///|
+/// Converts an erased pricing engine to the cap/floor engine family.
+pub fn as_cap_floor_engine(
+  engine : &@valuation.AbstractPricingEngine,
+) -> &CapFloorEngine? {
+  cap_floor_engine_slot.val = None
+  @valuation.AbstractPricingEngine::publish_self(engine)
+  let result = cap_floor_engine_slot.val
+  cap_floor_engine_slot.val = None
+  result
+}
+
+///|
 fn extend_rates(rates : Array[Double], size : Int32) -> Array[Double] {
   let result = rates.copy()
   while result.length() < size {

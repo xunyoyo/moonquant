@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/shortrate/calibrationhelpers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CapHelper {
+  // private fields
+}
+pub fn CapHelper::add_times_to(Self, Array[Double]) -> Unit raise
+pub fn CapHelper::black_price(Self, Double) -> Double raise
+pub fn CapHelper::model_value(Self) -> Double raise
+pub fn CapHelper::new(@time.Period, @observe.Handle[&@quotes.Quote], @indexes.IborIndex, @time.Frequency, @time.DayCounter, Bool, @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType, volatility_type? : @volatility.VolatilityType, shift? : Double) -> Self raise @base.QlError
+pub impl @models.BlackCalibrationHelper for CapHelper
+pub impl @models.CalibrationHelper for CapHelper
+pub impl @observe.LazyObjectBehavior for CapHelper
+pub impl @observe.Observable for CapHelper
+
+// Type aliases
+
+// Traits

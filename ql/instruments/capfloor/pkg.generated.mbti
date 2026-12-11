@@ -16,6 +16,9 @@ import {
 }
 
 // Values
+pub fn as_cap_floor_engine(&@valuation.AbstractPricingEngine) -> &CapFloorEngine?
+
+pub fn publish_cap_floor_engine(&CapFloorEngine) -> Unit
 
 // Errors
 

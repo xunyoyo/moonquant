@@ -124,6 +124,13 @@ pub impl @valuation.AbstractPricingEngine for BachelierCapFloorEngine with fn re
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for BachelierCapFloorEngine with fn publish_self(
+  self,
+) {
+  publish_cap_floor_engine(self)
+}
+
+///|
 pub fn BachelierCapFloorEngine::calculate(
   self : Self,
 ) -> Unit raise @base.QlError {

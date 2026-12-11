@@ -401,6 +401,13 @@ pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.Abstract
 ///|
 pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCHullWhiteCapFloorEngine[
   Statistics,
+] with fn publish_self(self) {
+  @capfloor.publish_cap_floor_engine(self)
+}
+
+///|
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCHullWhiteCapFloorEngine[
+  Statistics,
 ] with fn calculate(self) raise {
   self.calculate()
 }

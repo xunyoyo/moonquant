@@ -82,6 +82,13 @@ pub impl @valuation.AbstractPricingEngine for TreeCapFloorEngine with fn reset(
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for TreeCapFloorEngine with fn publish_self(
+  self,
+) {
+  @capfloor.publish_cap_floor_engine(self)
+}
+
+///|
 pub impl @valuation.AbstractPricingEngine for TreeCapFloorEngine with fn calculate(
   self,
 ) raise {

@@ -1,18 +1,27 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/inflation" @inflation_cashflows,
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/builders",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/inflation" @inflation_engine,
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/inflation" @inflation_term,
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/inflation" @inflation_volatility,
+  "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
+  "xunyoyo/moonquant/ql/termstructures/inflation/curves",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

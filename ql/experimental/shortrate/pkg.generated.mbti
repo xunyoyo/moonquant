@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/shortrate"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GeneralizedOrnsteinUhlenbeckProcess {
+  // private fields
+}
+pub fn GeneralizedOrnsteinUhlenbeckProcess::diffusion(Self, Double, Double) -> Double raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::drift(Self, Double, Double) -> Double raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::expectation(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::level(Self) -> Double
+pub fn GeneralizedOrnsteinUhlenbeckProcess::new((Double) -> Double raise, (Double) -> Double raise, x0? : Double, level? : Double) -> Self raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::speed(Self, Double) -> Double raise
+pub fn GeneralizedOrnsteinUhlenbeckProcess::std_deviation(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::variance(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn GeneralizedOrnsteinUhlenbeckProcess::volatility(Self, Double) -> Double raise
+pub fn GeneralizedOrnsteinUhlenbeckProcess::x0(Self) -> Double
+pub impl @observe.Observable for GeneralizedOrnsteinUhlenbeckProcess
+pub impl @processes.StochasticProcess1D for GeneralizedOrnsteinUhlenbeckProcess
+
+// Type aliases
+
+// Traits

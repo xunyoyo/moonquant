@@ -1,10 +1,24 @@
 import {
+  "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/math/complex",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

@@ -207,6 +207,23 @@ pub impl CashFlow for FixedRateCoupon with fn as_coupon(self) {
 }
 
 ///|
+let fixed_rate_coupon_slot : Ref[FixedRateCoupon?] = Ref(None)
+
+///|
+pub fn as_fixed_rate_coupon(cashflow : &CashFlow) -> FixedRateCoupon? {
+  fixed_rate_coupon_slot.val = None
+  CashFlow::publish_self(cashflow)
+  let result = fixed_rate_coupon_slot.val
+  fixed_rate_coupon_slot.val = None
+  result
+}
+
+///|
+pub impl CashFlow for FixedRateCoupon with fn publish_self(self) {
+  fixed_rate_coupon_slot.val = Some(self)
+}
+
+///|
 pub impl Coupon for FixedRateCoupon with fn coupon_base(self) {
   self.coupon
 }

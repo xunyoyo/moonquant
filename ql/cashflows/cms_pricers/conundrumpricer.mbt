@@ -1281,18 +1281,19 @@ pub impl @coupons_swaps.FloatingRateCouponPricer for AnalyticHaganPricer with fn
     }
     let derivative = GFunction::firstDerivative(g, self.base.swap_rate_value)
     let vol = @coupons_swaps.CmsCouponPricer::swaptionVolatility(self).get()
-    let price = if @swaption.SwaptionVolatilityStructure::volatility_type(vol) ==
+    let convexity = if @swaption.SwaptionVolatilityStructure::volatility_type(
+        vol,
+      ) ==
       @volatility.ShiftedLognormal {
-      self.base.discount +
       derivative *
       self.base.annuity *
       self.base.swap_rate_value *
       self.base.swap_rate_value *
       (@math.exp(variance) - 1.0)
     } else {
-      self.base.discount * self.base.swap_rate_value +
       derivative * self.base.annuity * variance
     }
+    let price = self.base.discount * self.base.swap_rate_value + convexity
     (self.base.gearing * price + self.base.spread * self.base.discount) *
     @core.Coupon::accrual_period(coupon)
   }

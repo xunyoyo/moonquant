@@ -6,10 +6,14 @@ import {
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -56,6 +60,25 @@ pub impl @observe.Observable for InterpolatedYoYOptionletVolatilityCurveBase
 pub impl @volatility.VolatilityTermStructure for InterpolatedYoYOptionletVolatilityCurveBase
 pub impl @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface for InterpolatedYoYOptionletVolatilityCurveBase
 
+pub struct PiecewiseYoYOptionletVolatilityCurve {
+  // private fields
+}
+pub fn PiecewiseYoYOptionletVolatilityCurve::baseDate(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::data(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::dates(Self) -> Array[@time.Date] raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::maxDate(Self) -> @time.Date raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, Double, Double, Double, Array[&@termstructures.BootstrapHelper], accuracy? : Double, interpolator? : &@piecewise.BootstrapInterpolator, bootstrap? : &YoYOptionletBootstrap, traits? : &@piecewise.BootstrapTraits) -> Self raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::times(Self) -> Array[Double] raise @base.QlError
+pub fn PiecewiseYoYOptionletVolatilityCurve::update(Self) -> Unit
+pub impl @curvebase.TermStructure for PiecewiseYoYOptionletVolatilityCurve
+pub impl InterpolatedYoYOptionletVolatilityCurve for PiecewiseYoYOptionletVolatilityCurve
+pub impl @observe.LazyObjectBehavior for PiecewiseYoYOptionletVolatilityCurve
+pub impl @observe.Observable for PiecewiseYoYOptionletVolatilityCurve
+pub impl @volatility.VolatilityTermStructure for PiecewiseYoYOptionletVolatilityCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface for PiecewiseYoYOptionletVolatilityCurve
+pub impl @piecewise.BootstrapCurve for PiecewiseYoYOptionletVolatilityCurve
+
 pub struct Polynomial(Unit)
 pub fn Polynomial::interpolate(Self, Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise
 pub fn Polynomial::new() -> Self
@@ -82,6 +105,38 @@ pub impl @curvebase.Index for YYGenericCPI
 pub impl @observe.Observable for YYGenericCPI
 pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYGenericCPI
 
+pub struct YoYInflationVolatilityTraits(Unit)
+pub fn YoYInflationVolatilityTraits::initial_date(Self, &@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface) -> @time.Date raise @base.QlError
+pub fn YoYInflationVolatilityTraits::initial_value(Self, &@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface) -> Double raise @base.QlError
+pub fn YoYInflationVolatilityTraits::new() -> Self
+pub impl @piecewise.BootstrapTraits for YoYInflationVolatilityTraits
+
+pub struct YoYOptionletHelper {
+  helper_base : YoYOptionletHelperBase
+}
+pub fn YoYOptionletHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn YoYOptionletHelper::new(@quotes.QuoteHandleInput, Double, @rates_options.YoYInflationCapFloorType, @time.Period, @time.DayCounter, @time.Calendar, UInt32, @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, Double, Int32, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine) -> Self raise @base.QlError
+pub fn YoYOptionletHelper::protected_state(Self) -> YoYOptionletHelperBase
+pub fn YoYOptionletHelper::setTermStructure(Self, &@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface?) -> Unit raise @base.QlError
+pub impl @observe.Observable for YoYOptionletHelper
+pub impl @termstructures.BootstrapHelper for YoYOptionletHelper
+
+pub(all) struct YoYOptionletHelperBase {
+  bootstrap_base : @termstructures.BootstrapHelperBase
+  mut notional_ : Double
+  mut cap_floor_type_ : @rates_options.YoYInflationCapFloorType
+  mut lag_ : @time.Period
+  mut fixing_days_ : UInt32
+  mut index_ : @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+  mut strike_ : Double
+  mut n_ : Int32
+  mut yoy_day_counter_ : @time.DayCounter
+  mut calendar_ : @time.Calendar
+  mut pricer_ : &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine
+  mut yoy_cap_floor_ : @rates_options.YoYInflationCapFloor
+  mut volatility_handle_ : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]
+}
+
 // Type aliases
 
 // Traits
@@ -92,3 +147,10 @@ pub(open) trait InterpolatedYoYOptionletVolatilityCurve : @xunyoyo/moonquant/ql/
   fn data(Self) -> Array[Double] raise @base.QlError = _
   fn nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError = _
 }
+
+pub(open) trait YoYOptionletBootstrap {
+  fn copy_configuration(Self) -> &YoYOptionletBootstrap raise @base.QlError
+  fn setup(Self, &@piecewise.BootstrapCurve) -> Unit raise @base.QlError
+  fn calculate(Self) -> Unit raise
+}
+pub impl YoYOptionletBootstrap for @piecewise.IterativeBootstrap

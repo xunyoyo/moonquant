@@ -144,6 +144,29 @@ pub(open) trait YoYOptionletVolatilitySurface: @volatility.VolatilityTermStructu
 }
 
 ///|
+let yoy_optionlet_volatility_surface_slot : Ref[&YoYOptionletVolatilitySurface?] = Ref(
+  None,
+)
+
+///|
+pub fn publish_yoy_optionlet_volatility_surface(
+  surface : &YoYOptionletVolatilitySurface,
+) -> Unit {
+  yoy_optionlet_volatility_surface_slot.val = Some(surface)
+}
+
+///|
+pub fn as_yoy_optionlet_volatility_surface(
+  structure : &@curvebase.TermStructure,
+) -> &YoYOptionletVolatilitySurface? {
+  yoy_optionlet_volatility_surface_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = yoy_optionlet_volatility_surface_slot.val
+  yoy_optionlet_volatility_surface_slot.val = None
+  result
+}
+
+///|
 
 ///|
 impl YoYOptionletVolatilitySurface with fn check_range_date(
@@ -426,6 +449,13 @@ pub impl @curvebase.TermStructure for ConstantYoYOptionletVolatility with fn max
   _,
 ) {
   @time.Date::max_date()
+}
+
+///|
+pub impl @curvebase.TermStructure for ConstantYoYOptionletVolatility with fn publish_self(
+  self,
+) {
+  publish_yoy_optionlet_volatility_surface(self)
 }
 
 ///|

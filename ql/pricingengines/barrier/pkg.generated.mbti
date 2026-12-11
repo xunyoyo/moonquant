@@ -128,6 +128,16 @@ pub fn DiscretizedDermanKaniBarrierOption::new(@options.BarrierOptionArguments, 
 pub fn DiscretizedDermanKaniBarrierOption::reset(Self, Int32) -> Unit raise
 pub impl @lattice.DiscretizedAsset for DiscretizedDermanKaniBarrierOption
 
+pub struct FdBlackScholesBarrierEngine {
+  // private fields
+}
+pub fn FdBlackScholesBarrierEngine::calculate(Self) -> Unit raise
+pub fn FdBlackScholesBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesBarrierEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for FdBlackScholesBarrierEngine
+pub impl @observe.Observable for FdBlackScholesBarrierEngine
+pub impl @valuation.AbstractPricingEngine for FdBlackScholesBarrierEngine
+
 pub struct FdBlackScholesRebateEngine {
   // private fields
 }

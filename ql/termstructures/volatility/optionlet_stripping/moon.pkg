@@ -1,8 +1,22 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core" @cashflows,
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps" @coupons,
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/capfloor" @capfloor_engine,
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/capfloor" @capfloor_vol,
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
+
+import {
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/valuation",
+} for "test"

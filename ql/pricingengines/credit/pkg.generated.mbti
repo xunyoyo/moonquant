@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/credit"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IntegralCdsEngine {
+  // private fields
+}
+pub fn IntegralCdsEngine::new(@time.Period, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double, @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapEngine for IntegralCdsEngine
+pub impl @observe.Observable for IntegralCdsEngine
+pub impl @valuation.AbstractPricingEngine for IntegralCdsEngine
+
+pub struct MidPointCdsEngine {
+  // private fields
+}
+pub fn MidPointCdsEngine::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double, @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapEngine for MidPointCdsEngine
+pub impl @observe.Observable for MidPointCdsEngine
+pub impl @valuation.AbstractPricingEngine for MidPointCdsEngine
+
+// Type aliases
+
+// Traits

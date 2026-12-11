@@ -226,6 +226,7 @@ pub(open) trait Exercise {
 pub(open) trait Instrument : @observe.Observable {
   fn base(Self) -> InstrumentBase
   fn is_expired(Self) -> Bool raise
+  fn publish_self(Self) -> Unit = _
   fn calculate(Self) -> Unit raise = _
   fn setup_expired(Self) -> Unit raise = _
   fn perform_calculations(Self) -> Unit raise = _

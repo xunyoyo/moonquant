@@ -22,6 +22,14 @@ type AcfConstraint
 type AcfFit
 pub impl @optimization.LeastSquareProblem for AcfFit
 
+pub struct ConstantEstimator {
+  size_ : Int32
+}
+pub fn ConstantEstimator::calculate(Self, @fixings.TimeSeries[Double]) -> @fixings.TimeSeries[Double]
+pub fn ConstantEstimator::calibrate(Self, @fixings.TimeSeries[Double]) -> Unit
+pub fn ConstantEstimator::new(Int32) -> Self
+pub impl @fixings.VolatilityCompositor for ConstantEstimator
+
 pub struct Garch11 {
   // private fields
 }
@@ -59,6 +67,64 @@ type GarchConstraint
 type GarchCost
 pub impl @optimization.CostFunction for GarchCost
 
+pub struct GarmanKlassAbstractBase {
+  year_fraction_ : Double
+}
+pub fn GarmanKlassAbstractBase::new(Double) -> Self
+pub fn GarmanKlassAbstractBase::year_fraction(Self) -> Double
+
+pub struct GarmanKlassOpenClose {
+  year_fraction_ : Double
+  market_open_fraction_ : Double
+  a_ : Double
+  calculate_point_ : (@fixings.IntervalPrice) -> Double
+}
+pub fn GarmanKlassOpenClose::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double]
+pub fn GarmanKlassOpenClose::new(Double, Double, Double, (@fixings.IntervalPrice) -> Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassOpenClose
+
+pub struct GarmanKlassSigma1 {
+  estimator_ : GarmanKlassOpenClose
+}
+pub fn GarmanKlassSigma1::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double]
+pub fn GarmanKlassSigma1::new(Double, Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSigma1
+
+pub struct GarmanKlassSigma3 {
+  estimator_ : GarmanKlassOpenClose
+}
+pub fn GarmanKlassSigma3::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double]
+pub fn GarmanKlassSigma3::new(Double, Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSigma3
+
+pub struct GarmanKlassSigma4 {
+  base_ : GarmanKlassAbstractBase
+}
+pub fn GarmanKlassSigma4::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double] raise
+pub fn GarmanKlassSigma4::new(Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSigma4
+
+pub struct GarmanKlassSigma5 {
+  base_ : GarmanKlassAbstractBase
+}
+pub fn GarmanKlassSigma5::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double] raise
+pub fn GarmanKlassSigma5::new(Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSigma5
+
+pub struct GarmanKlassSigma6 {
+  estimator_ : GarmanKlassOpenClose
+}
+pub fn GarmanKlassSigma6::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double]
+pub fn GarmanKlassSigma6::new(Double, Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSigma6
+
+pub struct GarmanKlassSimpleSigma {
+  base_ : GarmanKlassAbstractBase
+}
+pub fn GarmanKlassSimpleSigma::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double] raise
+pub fn GarmanKlassSimpleSigma::new(Double) -> Self
+pub impl GarmanKlassAbstract for GarmanKlassSimpleSigma
+
 #derive(Eq)
 pub(all) enum Mode {
   MomentMatchingGuess
@@ -67,6 +133,24 @@ pub(all) enum Mode {
   DoubleOptimization
 }
 
+pub struct ParkinsonSigma {
+  base_ : GarmanKlassAbstractBase
+}
+pub fn ParkinsonSigma::calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double] raise
+pub fn ParkinsonSigma::new(Double) -> Self
+pub impl GarmanKlassAbstract for ParkinsonSigma
+
+pub struct SimpleLocalEstimator {
+  year_fraction_ : Double
+}
+pub fn SimpleLocalEstimator::calculate(Self, @fixings.TimeSeries[Double]) -> @fixings.TimeSeries[Double]
+pub fn SimpleLocalEstimator::new(Double) -> Self
+
 // Type aliases
 
 // Traits
+pub(open) trait GarmanKlassAbstract {
+  fn base(Self) -> GarmanKlassAbstractBase
+  fn calculate_point(Self, @fixings.IntervalPrice) -> Double
+  fn calculate(Self, @fixings.TimeSeries[@fixings.IntervalPrice]) -> @fixings.TimeSeries[Double] raise = _
+}

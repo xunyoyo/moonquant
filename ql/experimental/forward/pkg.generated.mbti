@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/forward"
+
+import {
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_heston",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct AnalyticHestonForwardEuropeanEngine {
+  // private fields
+}
+pub fn AnalyticHestonForwardEuropeanEngine::calculate(Self) -> Unit raise
+pub fn AnalyticHestonForwardEuropeanEngine::forward_chf(Self, @observe.Handle[&@quotes.Quote], Double) -> @vanilla_heston.AnalyticHestonEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticHestonForwardEuropeanEngine::new(@heston_hybrid.HestonProcess, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticHestonForwardEuropeanEngine::propagator(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.ForwardVanillaOptionEngine for AnalyticHestonForwardEuropeanEngine
+pub impl @observe.Observable for AnalyticHestonForwardEuropeanEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticHestonForwardEuropeanEngine
+
+// Type aliases
+
+// Traits

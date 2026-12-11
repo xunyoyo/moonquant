@@ -4,7 +4,9 @@ package "xunyoyo/moonquant/ql/pricingengines/swaption_models"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -16,6 +18,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct FdHullWhiteSwaptionEngine {
+  // private fields
+}
+pub fn FdHullWhiteSwaptionEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn FdHullWhiteSwaptionEngine::new(@onefactormodels.HullWhite, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, inv_eps? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for FdHullWhiteSwaptionEngine
+pub impl @observe.Observable for FdHullWhiteSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for FdHullWhiteSwaptionEngine
+
 pub struct G2SwaptionEngine {
   // private fields
 }

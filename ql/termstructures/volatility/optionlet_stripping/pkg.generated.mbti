@@ -2,7 +2,10 @@
 package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet_stripping"
 
 import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/time",
 }
@@ -12,6 +15,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct StrippedOptionlet {
+  // private fields
+}
+pub fn StrippedOptionlet::atm_optionlet_rates(Self) -> ArrayView[Double] raise @base.QlError
+pub fn StrippedOptionlet::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn StrippedOptionlet::calendar(Self) -> @time.Calendar
+pub fn StrippedOptionlet::day_counter(Self) -> @time.DayCounter
+pub fn StrippedOptionlet::displacement(Self) -> Double
+pub fn StrippedOptionlet::new(UInt32, @time.Calendar, @time.BusinessDayConvention, @indexes.IborIndex, Array[@time.Date], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub fn StrippedOptionlet::optionlet_fixing_dates(Self) -> ArrayView[@time.Date] raise @base.QlError
+pub fn StrippedOptionlet::optionlet_fixing_times(Self) -> ArrayView[Double] raise @base.QlError
+pub fn StrippedOptionlet::optionlet_maturities(Self) -> Int32
+pub fn StrippedOptionlet::optionlet_strikes(Self, Int32) -> ArrayView[Double]
+pub fn StrippedOptionlet::optionlet_strikes_checked(Self, Int32) -> ArrayView[Double] raise @base.QlError
+pub fn StrippedOptionlet::optionlet_volatilities(Self, Int32) -> ArrayView[Double] raise @base.QlError
+pub fn StrippedOptionlet::settlement_days(Self) -> UInt32
+pub fn StrippedOptionlet::volatility_type(Self) -> @volatility.VolatilityType
+pub fn StrippedOptionlet::with_strikes(UInt32, @time.Calendar, @time.BusinessDayConvention, @indexes.IborIndex, Array[@time.Date], Array[Array[Double]], Array[Array[@observe.Handle[&@quotes.Quote]]], @time.DayCounter, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for StrippedOptionlet
+pub impl @observe.Observable for StrippedOptionlet
+pub impl StrippedOptionletBase for StrippedOptionlet
+
 pub struct StrippedOptionletBaseBase {
   lazy_base : @observe.LazyObjectBase
 }
@@ -24,11 +49,11 @@ pub(open) trait StrippedOptionletBase : @observe.LazyObjectBehavior {
   fn stripped_optionlet_base(Self) -> StrippedOptionletBaseBase
   fn base(Self) -> @observe.LazyObjectBase = _
   fn optionlet_strikes(Self, Int32) -> ArrayView[Double]
-  fn optionlet_volatilities(Self, Int32) -> ArrayView[Double]
-  fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date]
-  fn optionlet_fixing_times(Self) -> ArrayView[Double]
+  fn optionlet_volatilities(Self, Int32) -> ArrayView[Double] raise @base.QlError
+  fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date] raise @base.QlError
+  fn optionlet_fixing_times(Self) -> ArrayView[Double] raise @base.QlError
   fn optionlet_maturities(Self) -> Int32
-  fn atm_optionlet_rates(Self) -> ArrayView[Double]
+  fn atm_optionlet_rates(Self) -> ArrayView[Double] raise @base.QlError
   fn day_counter(Self) -> @time.DayCounter
   fn calendar(Self) -> @time.Calendar
   fn settlement_days(Self) -> UInt32

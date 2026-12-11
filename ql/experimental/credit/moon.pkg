@@ -7,16 +7,24 @@ import {
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/instruments/credit" @instruments_credit,
+  "xunyoyo/moonquant/ql/instruments/base" @instruments_base,
+  "xunyoyo/moonquant/ql/cashflows/core" @cashflows_core,
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/credit" @credit_ts,
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/time/schedules",
 } for "test"

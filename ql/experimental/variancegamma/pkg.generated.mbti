@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/experimental/variancegamma"
 
 import {
   "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/quotes",
@@ -24,7 +25,47 @@ pub struct FFTEngineBase {
 }
 pub fn FFTEngineBase::new(&@processes.StochasticProcess1D, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct FFTVanillaEngine {
+  // private fields
+}
+pub fn FFTVanillaEngine::clone(Self) -> &FFTEngine raise
+pub fn FFTVanillaEngine::new(&@processes.StochasticProcess1D, log_strike_spacing? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl FFTEngine for FFTVanillaEngine
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FFTVanillaEngine
+pub impl @observe.Observable for FFTVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FFTVanillaEngine
+
+pub struct FFTVarianceGammaEngine {
+  // private fields
+}
+pub fn FFTVarianceGammaEngine::clone(Self) -> &FFTEngine raise
+pub fn FFTVarianceGammaEngine::new(VarianceGammaProcess, log_strike_spacing? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl FFTEngine for FFTVarianceGammaEngine
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FFTVarianceGammaEngine
+pub impl @observe.Observable for FFTVarianceGammaEngine
+pub impl @valuation.AbstractPricingEngine for FFTVarianceGammaEngine
+
 type FftCachedResult
+
+pub struct VarianceGammaEngine {
+  // private fields
+}
+pub fn VarianceGammaEngine::calculate(Self) -> Unit raise
+pub fn VarianceGammaEngine::new(VarianceGammaProcess, absolute_error? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for VarianceGammaEngine
+pub impl @observe.Observable for VarianceGammaEngine
+pub impl @valuation.AbstractPricingEngine for VarianceGammaEngine
+
+pub struct VarianceGammaModel {
+  // private fields
+}
+pub fn VarianceGammaModel::new(VarianceGammaProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VarianceGammaModel::nu(Self) -> Double raise
+pub fn VarianceGammaModel::process(Self) -> VarianceGammaProcess
+pub fn VarianceGammaModel::sigma(Self) -> Double raise
+pub fn VarianceGammaModel::theta(Self) -> Double raise
+pub impl @models.CalibratedModel for VarianceGammaModel
+pub impl @observe.Observable for VarianceGammaModel
 
 pub struct VarianceGammaProcess {
   // private fields

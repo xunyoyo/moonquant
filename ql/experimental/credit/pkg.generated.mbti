@@ -11,7 +11,9 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -71,6 +73,60 @@ pub fn BaseCorrelationTermStructure::update_matrix(Self) -> Unit raise @base.QlE
 pub impl @curvebase.TermStructure for BaseCorrelationTermStructure
 pub impl CorrelationTermStructure for BaseCorrelationTermStructure
 pub impl @observe.Observable for BaseCorrelationTermStructure
+
+pub struct BlackCdsOptionEngine {
+  core : @valuation.GenericEngine[CdsOptionArguments, CdsOptionResults]
+  probability : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
+  recovery_rate : Double
+  term_structure : @observe.Handle[&@yield.YieldTermStructure]
+  volatility : @observe.Handle[&@quotes.Quote]
+}
+pub fn BlackCdsOptionEngine::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote]) -> Self raise @base.QlError
+pub fn BlackCdsOptionEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackCdsOptionEngine::volatility(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl CdsOptionEngine for BlackCdsOptionEngine
+pub impl @observe.Observable for BlackCdsOptionEngine
+pub impl @valuation.AbstractPricingEngine for BlackCdsOptionEngine
+
+pub struct CdsOption {
+  option : @valuation.OptionBase
+  swap : @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap
+  knocks_out : Bool
+  mut risky_annuity : Double?
+}
+pub fn CdsOption::atmRate(Self) -> Double raise @base.QlError
+pub fn CdsOption::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double, accuracy? : Double, max_evaluations? : Int32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn CdsOption::isExpired(Self) -> Bool raise @base.QlError
+pub fn CdsOption::new(@xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap, &@valuation.Exercise, knocks_out? : Bool) -> Self raise @base.QlError
+pub fn CdsOption::riskyAnnuity(Self) -> Double raise @base.QlError
+pub fn CdsOption::set_pricing_engine(Self, &CdsOptionEngine) -> Unit raise @base.QlError
+pub fn CdsOption::setupArguments(Self, CdsOptionArguments) -> Unit
+pub fn CdsOption::underlyingSwap(Self) -> @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap
+pub impl @observe.Observable for CdsOption
+pub impl @valuation.Instrument for CdsOption
+pub impl @valuation.OptionInstrument for CdsOption
+
+pub(all) struct CdsOptionArguments {
+  mut cds : @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapArguments
+  mut payoff : &@valuation.Payoff?
+  mut exercise : &@valuation.Exercise?
+  mut swap : @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap?
+  mut knocks_out : Bool
+}
+pub fn CdsOptionArguments::new() -> Self
+pub fn CdsOptionArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CdsOptionArguments
+
+type CdsOptionImpliedVolatility
+
+pub(all) struct CdsOptionResults {
+  mut instrument_results : @valuation.InstrumentResults
+  mut risky_annuity : Double?
+}
+pub fn CdsOptionResults::new() -> Self
+pub fn CdsOptionResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for CdsOptionResults
+pub impl @valuation.PricingEngineResults for CdsOptionResults
 
 pub struct ConstantRecoveryModel {
   // private fields
@@ -335,6 +391,10 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for Spr
 // Type aliases
 
 // Traits
+pub(open) trait CdsOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CdsOptionArguments, CdsOptionResults]
+}
+
 pub(open) trait CorrelationTermStructure : @curvebase.TermStructure {
   fn correlation_base(Self) -> CorrelationTermStructureBase
   fn correlation_size(Self) -> Int32

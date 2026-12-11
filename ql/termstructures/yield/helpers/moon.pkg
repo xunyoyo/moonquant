@@ -25,6 +25,7 @@ import {
   "moonbitlang/core/math",
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/fixings",
   "xunyoyo/moonquant/ql/indexes/ibor",
   "xunyoyo/moonquant/ql/instruments/forwards",
   "xunyoyo/moonquant/ql/math/interpolations",

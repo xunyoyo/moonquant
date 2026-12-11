@@ -91,6 +91,7 @@ pub fn PiecewiseYieldCurve::max_date(Self) -> @time.Date raise @base.QlError
 pub fn PiecewiseYieldCurve::multi_curve_bootstrap_contributor(Self) -> &MultiCurveBootstrapContributor?
 pub fn PiecewiseYieldCurve::new(@time.Date, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], bootstrap? : IterativeBootstrap) -> Self raise @base.QlError
 pub fn PiecewiseYieldCurve::new_with_global_bootstrap(@time.Date, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, bootstrap~ : GlobalBootstrap, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
+pub fn PiecewiseYieldCurve::new_with_local_bootstrap(@time.Date, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : @interpolations.ConvexMonotone, bootstrap~ : @termstructures.LocalBootstrap, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn PiecewiseYieldCurve::new_with_settlement_days(Int32, @time.Calendar, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date], bootstrap? : IterativeBootstrap) -> Self raise @base.QlError
 pub fn PiecewiseYieldCurve::new_with_settlement_days_global_bootstrap(Int32, @time.Calendar, Array[&@termstructures.BootstrapHelper], @time.DayCounter, traits~ : PiecewiseYieldCurveTraits, interpolator~ : &BootstrapInterpolator, bootstrap~ : GlobalBootstrap, jumps? : Array[@observe.Handle[&@quotes.Quote]], jump_dates? : Array[@time.Date]) -> Self raise @base.QlError
 pub fn PiecewiseYieldCurve::nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError
@@ -99,6 +100,8 @@ pub fn PiecewiseYieldCurve::update(Self) -> Unit
 pub impl @curvebase.TermStructure for PiecewiseYieldCurve
 pub impl @observe.LazyObjectBehavior for PiecewiseYieldCurve
 pub impl @observe.Observable for PiecewiseYieldCurve
+pub impl @termstructures.LocalBootstrapCurve for PiecewiseYieldCurve
+pub impl @termstructures.LocalBootstrapTraits for PiecewiseYieldCurve
 pub impl @yield.YieldTermStructure for PiecewiseYieldCurve
 pub impl BootstrapCurve for PiecewiseYieldCurve
 pub impl MultiCurveBootstrapProvider for PiecewiseYieldCurve
@@ -107,6 +110,7 @@ pub(all) enum PiecewiseYieldCurveTraits {
   Discount
   ZeroYield
   ForwardRate
+  SimpleZeroYield
 }
 
 pub struct SimpleQuoteVariables {
@@ -124,6 +128,7 @@ pub(all) enum StandardBootstrapInterpolator {
   LogLinear
   BackwardFlat
   ForwardFlat
+  ConvexMonotone(@interpolations.ConvexMonotone)
 }
 pub impl BootstrapInterpolator for StandardBootstrapInterpolator
 

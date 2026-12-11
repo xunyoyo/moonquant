@@ -8,6 +8,9 @@ import {
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/pricingengines/framework",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -18,6 +21,70 @@ import {
 // Errors
 
 // Types and methods
+pub struct BachelierSpec(Unit)
+pub fn BachelierSpec::delta(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
+pub fn BachelierSpec::new() -> Self
+pub fn BachelierSpec::value(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
+pub fn BachelierSpec::vega(Self, Double, Double, Double, Double, Double, Double) -> Double raise
+pub fn BachelierSpec::volatility_type(Self) -> @volatility.VolatilityType
+pub impl SwaptionFormula for BachelierSpec
+
+pub struct BachelierSwaptionEngine {
+  // private fields
+}
+pub fn BachelierSwaptionEngine::calculate(Self) -> Unit raise
+pub fn BachelierSwaptionEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@swaption.SwaptionVolatilityStructure], annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BachelierSwaptionEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BachelierSwaptionEngine::volatility(Self) -> @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+pub fn BachelierSwaptionEngine::with_constant_vol(@observe.Handle[&@yield.YieldTermStructure], Double, day_counter? : @time.DayCounter, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BachelierSwaptionEngine::with_quote(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for BachelierSwaptionEngine
+pub impl @observe.Observable for BachelierSwaptionEngine
+pub impl SwaptionEngine for BachelierSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for BachelierSwaptionEngine
+
+pub struct Black76Spec(Unit)
+pub fn Black76Spec::delta(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
+pub fn Black76Spec::new() -> Self
+pub fn Black76Spec::value(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
+pub fn Black76Spec::vega(Self, Double, Double, Double, Double, Double, Double) -> Double raise
+pub fn Black76Spec::volatility_type(Self) -> @volatility.VolatilityType
+pub impl SwaptionFormula for Black76Spec
+
+pub struct BlackStyleSwaptionEngine {
+  // private fields
+}
+pub fn BlackStyleSwaptionEngine::calculate(Self) -> Unit raise
+pub fn BlackStyleSwaptionEngine::new(&SwaptionFormula, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@swaption.SwaptionVolatilityStructure], annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BlackStyleSwaptionEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackStyleSwaptionEngine::volatility(Self) -> @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+pub fn BlackStyleSwaptionEngine::with_constant_vol(&SwaptionFormula, @observe.Handle[&@yield.YieldTermStructure], Double, day_counter? : @time.DayCounter, displacement? : Double, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BlackStyleSwaptionEngine::with_quote(&SwaptionFormula, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, displacement? : Double, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for BlackStyleSwaptionEngine
+pub impl @observe.Observable for BlackStyleSwaptionEngine
+pub impl SwaptionEngine for BlackStyleSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for BlackStyleSwaptionEngine
+
+pub struct BlackSwaptionEngine {
+  // private fields
+}
+pub fn BlackSwaptionEngine::calculate(Self) -> Unit raise
+pub fn BlackSwaptionEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@swaption.SwaptionVolatilityStructure], annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BlackSwaptionEngine::termStructure(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn BlackSwaptionEngine::volatility(Self) -> @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+pub fn BlackSwaptionEngine::with_constant_vol(@observe.Handle[&@yield.YieldTermStructure], Double, day_counter? : @time.DayCounter, displacement? : Double, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub fn BlackSwaptionEngine::with_quote(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], day_counter? : @time.DayCounter, displacement? : Double, annuity_model? : CashAnnuityModel) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for BlackSwaptionEngine
+pub impl @observe.Observable for BlackSwaptionEngine
+pub impl SwaptionEngine for BlackSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for BlackSwaptionEngine
+
+#derive(Eq)
+pub(all) enum CashAnnuityModel {
+  SwapRate
+  DiscountCurve
+}
+
 pub struct DiscretizedSwaption {
   // private fields
 }
@@ -41,4 +108,11 @@ pub impl @valuation.AbstractPricingEngine for TreeSwaptionEngine
 // Traits
 pub(open) trait SwaptionEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[@rates_options.SwaptionArguments, @valuation.InstrumentResults]
+}
+
+pub(open) trait SwaptionFormula {
+  fn volatility_type(Self) -> @volatility.VolatilityType
+  fn value(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
+  fn vega(Self, Double, Double, Double, Double, Double, Double) -> Double raise
+  fn delta(Self, @valuation.OptionType, Double, Double, Double, Double, Double) -> Double raise
 }

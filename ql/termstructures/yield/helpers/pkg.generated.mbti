@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/termstructures/yield/helpers"
 
 import {
   "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
@@ -167,6 +168,56 @@ pub impl @observe.Observable for FxSwapRateHelper
 pub impl @termstructures.BootstrapHelper for FxSwapRateHelper
 pub impl @termstructures.RelativeDateBootstrapHelper for FxSwapRateHelper
 
+pub struct OISRateHelper {
+  // private fields
+}
+pub fn OISRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OISRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OISRateHelper::new(@quotes.QuoteHandleInput, Int32, @time.Period, @indexes.OvernightIndex, discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], telescopic_value_dates? : Bool, payment_lag? : Int32, payment_convention? : @time.BusinessDayConvention, payment_frequency? : @time.Frequency, payment_calendar? : @time.Calendar, forward_start? : @time.Period, overnight_spread? : @quotes.QuoteHandleInput, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, averaging_method? : @core.RateAveraging, end_of_month? : Bool?, fixed_payment_frequency? : @time.Frequency?, fixed_calendar? : @time.Calendar, lookback_days? : Int32, lockout_days? : Int32, apply_observation_shift? : Bool, pricer? : &@coupons_swaps.FloatingRateCouponPricer?, rule? : @time.DateGeneration, overnight_calendar? : @time.Calendar, convention? : @time.BusinessDayConvention, fixed_day_count? : @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OISRateHelper::ois_rate_helper_base(Self) -> OISRateHelperBase
+pub fn OISRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OISRateHelper::swap(Self) -> @coupons_swaps.OvernightIndexedSwap raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OISRateHelper::with_dates(@quotes.QuoteHandleInput, @time.Date, @time.Date, @indexes.OvernightIndex, discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], telescopic_value_dates? : Bool, payment_lag? : Int32, payment_convention? : @time.BusinessDayConvention, payment_frequency? : @time.Frequency, payment_calendar? : @time.Calendar, overnight_spread? : @quotes.QuoteHandleInput, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date, averaging_method? : @core.RateAveraging, end_of_month? : Bool?, fixed_payment_frequency? : @time.Frequency?, fixed_calendar? : @time.Calendar, lookback_days? : Int32, lockout_days? : Int32, apply_observation_shift? : Bool, pricer? : &@coupons_swaps.FloatingRateCouponPricer?, rule? : @time.DateGeneration, overnight_calendar? : @time.Calendar, convention? : @time.BusinessDayConvention, fixed_day_count? : @time.DayCounter) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for OISRateHelper
+pub impl @termstructures.BootstrapHelper for OISRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for OISRateHelper
+pub impl OISRateHelperBehavior for OISRateHelper
+
+pub(all) struct OISRateHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  term_structure_handle : @observe.Handle[&@yield.YieldTermStructure]
+  mut settlement_days : Int32
+  mut tenor : @time.Period
+  mut start_date : @time.Date
+  mut end_date : @time.Date
+  mut overnight_index : @indexes.OvernightIndex
+  swap : @ref.Ref[@coupons_swaps.OvernightIndexedSwap?]
+  discount_handle : @observe.Handle[&@yield.YieldTermStructure]
+  telescopic_value_dates : Bool
+  discount_relinkable_handle : @observe.Handle[&@yield.YieldTermStructure]
+  payment_lag : Int32
+  payment_convention : @time.BusinessDayConvention
+  payment_frequency : @time.Frequency
+  payment_calendar : @time.Calendar
+  forward_start : @time.Period
+  overnight_spread : @observe.Handle[&@quotes.Quote]
+  pillar_choice : @termstructures.Choice
+  averaging_method : @core.RateAveraging
+  end_of_month : Bool?
+  fixed_payment_frequency : @time.Frequency?
+  fixed_calendar : @time.Calendar
+  overnight_calendar : @time.Calendar
+  convention : @time.BusinessDayConvention
+  fixed_day_count : @time.DayCounter
+  lookback_days : Int32
+  lockout_days : Int32
+  apply_observation_shift : Bool
+  pricer : &@coupons_swaps.FloatingRateCouponPricer?
+  rule : @time.DateGeneration
+}
+pub fn OISRateHelperBase::initialize(Self, @indexes.OvernightIndex, @time.Date) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OISRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct SwapRateHelper {
   // private fields
 }
@@ -225,6 +276,11 @@ pub(open) trait BMASwapRateHelperBehavior : @termstructures.RelativeDateBootstra
 
 pub(open) trait BondHelperBehavior : @termstructures.BootstrapHelper {
   fn bond_helper_base(Self) -> BondHelperBase
+}
+
+pub(open) trait OISRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn ois_rate_helper_base(Self) -> OISRateHelperBase
+  fn initialize_ois_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError = _
 }
 
 pub(open) trait SwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {

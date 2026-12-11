@@ -10,6 +10,10 @@ import {
 }
 
 // Values
+pub fn laplaceInterpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? : ArrayView[Double], rel_tol? : Double, max_iter_multiplier? : Int32) -> Unit raise @base.QlError
+
+pub fn laplace_interpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? : ArrayView[Double], rel_tol? : Double, max_iter_multiplier? : Int32) -> Unit raise @base.QlError
+
 pub fn moore_penrose_inverse(@linear_algebra.Matrix, tol? : Double) -> @linear_algebra.Matrix raise @base.QlError
 
 pub fn[Key : Compare, Value] piecewise_function(ArrayView[Key], ArrayView[Value], Key) -> Value
@@ -66,6 +70,23 @@ pub fn GaussianCopulaPolicy::inverse_cumulative_z(Self, Double) -> Double raise 
 pub fn GaussianCopulaPolicy::new(factor_weights? : ArrayView[Array[Double]], init_traits? : Int32) -> Self raise @base.QlError
 pub fn GaussianCopulaPolicy::num_factors(Self) -> Int32
 
+pub struct GaussianQuadMultidimIntegrator {
+  // private fields
+}
+pub fn GaussianQuadMultidimIntegrator::call(Self, (Array[Double]) -> Double raise) -> Double raise
+pub fn GaussianQuadMultidimIntegrator::call_vector(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise
+pub fn GaussianQuadMultidimIntegrator::integrate(Self, (Array[Double]) -> Double raise) -> Double raise
+pub fn GaussianQuadMultidimIntegrator::integrate_vector(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise
+pub fn GaussianQuadMultidimIntegrator::new(Int32, Int32, mu? : Double) -> Self raise @base.QlError
+pub fn GaussianQuadMultidimIntegrator::order(Self) -> Int32
+
+pub struct HybridSimulatedAnnealing[S, P, T, R] {
+  // private fields
+}
+pub fn[S, P, T, R] HybridSimulatedAnnealing::minimize(Self[S, P, T, R], @optimization.Problem, @optimization.EndCriteria) -> @optimization.Type raise
+pub fn[S, P, T, R] HybridSimulatedAnnealing::new(S, (S, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, P, (P, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError, T, (T, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, R, (R, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError, (R, @optimization.Problem) -> Unit, start_temperature? : Double, end_temperature? : Double, reanneal_steps? : Int32, reset_scheme? : ResetScheme, reset_steps? : Int32, local_optimizer? : &@optimization.OptimizationMethod?, optimize_scheme? : LocalOptimizeScheme) -> Self[S, P, T, R]
+pub impl[S, P, T, R] @optimization.OptimizationMethod for HybridSimulatedAnnealing[S, P, T, R]
+
 pub struct InverseCumulativeBehrensFisher {
   // private fields
 }
@@ -81,6 +102,64 @@ pub fn[Engine] IsotropicRandomWalk::next_real_into(Self[Engine], (Int32, Double)
 pub fn[Engine] IsotropicRandomWalk::set_dimension(Self[Engine], Int32) -> Unit raise @base.QlError
 pub fn[Engine] IsotropicRandomWalk::set_dimension_with_bounds(Self[Engine], Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn[Engine] IsotropicRandomWalk::set_dimension_with_weights(Self[Engine], Int32, @linear_algebra.QlArray) -> Unit raise @base.QlError
+
+pub struct LaplaceInterpolation {
+  // private fields
+}
+pub fn LaplaceInterpolation::call(Self, ArrayView[Int32]) -> Double raise @base.QlError
+pub fn LaplaceInterpolation::new((Array[Int32]) -> Double raise @base.QlError, ArrayView[Array[Double]], rel_tol? : Double, max_iter_multiplier? : Int32) -> Self raise @base.QlError
+
+pub struct LevyFlightDistribution {
+  // private fields
+}
+pub fn LevyFlightDistribution::alpha(Self) -> Double
+pub fn LevyFlightDistribution::call(Self, Double) -> Double
+pub fn LevyFlightDistribution::from_param(LevyFlightParam) -> Self
+pub fn LevyFlightDistribution::max(Self) -> Double
+pub fn LevyFlightDistribution::min(Self) -> Double
+pub fn LevyFlightDistribution::new(xm? : Double, alpha? : Double) -> Self raise @base.QlError
+pub fn LevyFlightDistribution::param(Self) -> LevyFlightParam
+pub fn LevyFlightDistribution::reset(Self) -> Unit
+pub fn[R : @randomnumbers.UniformRng] LevyFlightDistribution::sample(Self, R) -> Double
+pub fn[R : @randomnumbers.UniformRng] LevyFlightDistribution::sample_with_param(Self, R, LevyFlightParam) -> Double
+pub fn LevyFlightDistribution::set_param(Self, LevyFlightParam) -> Unit
+pub fn LevyFlightDistribution::xm(Self) -> Double
+
+#alias(ParamType)
+pub struct LevyFlightParam {
+  // private fields
+}
+pub fn LevyFlightParam::alpha(Self) -> Double
+pub fn LevyFlightParam::new(xm? : Double, alpha? : Double) -> Self raise @base.QlError
+pub fn LevyFlightParam::xm(Self) -> Double
+
+pub(all) enum LocalOptimizeScheme {
+  NoLocalOptimize
+  EveryNewPoint
+  EveryBestPoint
+}
+pub impl Eq for LocalOptimizeScheme
+
+pub struct MultidimIntegral {
+  // private fields
+}
+pub fn MultidimIntegral::call(Self, (Array[Double]) -> Double raise, ArrayView[Double], ArrayView[Double]) -> Double raise
+pub fn MultidimIntegral::integrate(Self, (Array[Double]) -> Double raise, ArrayView[Double], ArrayView[Double]) -> Double raise
+pub fn MultidimIntegral::new(ArrayView[&@integrals.Integrator]) -> Self raise @base.QlError
+
+pub struct PiecewiseIntegral {
+  // private fields
+}
+pub fn PiecewiseIntegral::new(&@integrals.Integrator, ArrayView[Double], avoid_critical_points? : Bool) -> Self raise @base.QlError
+pub impl @integrals.Integrator for PiecewiseIntegral
+
+pub struct PolarStudentTRng[R] {
+  // private fields
+}
+pub fn[R] PolarStudentTRng::degree_freedom(Self[R]) -> Double
+pub fn[R] PolarStudentTRng::from_seed(Double, (UInt64) -> R, seed? : UInt64) -> Self[R] raise @base.QlError
+pub fn[R] PolarStudentTRng::new(Double, R) -> Self[R] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRng] PolarStudentTRng::next(Self[R]) -> @randomnumbers.Sample[Double]
 
 pub struct ProbabilityAlwaysDownhill(Unit)
 pub fn ProbabilityAlwaysDownhill::call(Self, Double, Double, @linear_algebra.QlArray) -> Bool
@@ -109,6 +188,13 @@ pub struct ReannealingTrivial(Unit)
 pub fn ReannealingTrivial::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit
 pub fn ReannealingTrivial::new() -> Self
 pub fn ReannealingTrivial::set_problem(Self, @optimization.Problem) -> Unit
+
+pub(all) enum ResetScheme {
+  NoResetScheme
+  ResetToBestPoint
+  ResetToOrigin
+}
+pub impl Eq for ResetScheme
 
 pub struct SamplerCauchy {
   // private fields
@@ -178,5 +264,17 @@ pub fn TemperatureVeryFastAnnealing::new(Double, Double, Double, Int32) -> Self
 
 // Type aliases
 pub type GaussianCopulaInitTraits = Int32
+
+pub type GaussianSimulatedAnnealing = HybridSimulatedAnnealing[SamplerGaussian, ProbabilityBoltzmannDownhill, TemperatureExponential, ReannealingTrivial]
+
+pub type GaussianSimulatedReAnnealing = HybridSimulatedAnnealing[SamplerGaussian, ProbabilityBoltzmannDownhill, TemperatureExponential, ReannealingFiniteDifferences]
+
+pub type LogNormalSimulatedAnnealing = HybridSimulatedAnnealing[SamplerLogNormal, ProbabilityBoltzmannDownhill, TemperatureExponential, ReannealingTrivial]
+
+pub type MirrorGaussianSimulatedAnnealing = HybridSimulatedAnnealing[SamplerMirrorGaussian, ProbabilityBoltzmannDownhill, TemperatureExponential, ReannealingTrivial]
+
+pub type VeryFastSimulatedAnnealing = HybridSimulatedAnnealing[SamplerVeryFastAnnealing, ProbabilityBoltzmannDownhill, TemperatureVeryFastAnnealing, ReannealingTrivial]
+
+pub type VeryFastSimulatedReAnnealing = HybridSimulatedAnnealing[SamplerVeryFastAnnealing, ProbabilityBoltzmannDownhill, TemperatureVeryFastAnnealing, ReannealingFiniteDifferences]
 
 // Traits

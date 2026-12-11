@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/linear_algebra",
@@ -12,4 +13,5 @@ import {
 import {
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/math/copulas",
+  "xunyoyo/moonquant/ql/math/complex",
 } for "test"

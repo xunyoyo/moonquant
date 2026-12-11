@@ -83,6 +83,14 @@ pub fn FdmSpreadPayoffInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Do
 pub fn FdmSpreadPayoffInnerValue::new(&@options.BasketPayoff, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> Self
 pub impl @models.FdmInnerValueCalculator for FdmSpreadPayoffInnerValue
 
+pub struct FdmVPPStartLimitStepCondition {
+  base_ : FdmVPPStepConditionBase
+  n_starts_ : Int32
+}
+pub fn FdmVPPStartLimitStepCondition::nStates(Int32, Int32, Int32) -> Int32
+pub fn FdmVPPStartLimitStepCondition::new(FdmVPPStepConditionParams, Int32, FdmVPPStepConditionMesher, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl FdmVPPStepCondition for FdmVPPStartLimitStepCondition
+
 pub struct FdmVPPStepConditionBase {
   heat_rate_ : Double
   p_min_ : Double

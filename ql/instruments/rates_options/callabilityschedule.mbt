@@ -65,4 +65,34 @@ pub impl @observe.Event for Callability with fn date(self) {
 }
 
 ///|
-pub type CallabilitySchedule = Array[Callability]
+/// A callability clause backed by the common C++ Callability state (K0016).
+pub(open) trait CallabilityEvent: @observe.Event {
+  fn callability_base(Self) -> Callability
+  fn publish_self(Self) -> Unit = _
+}
+
+///|
+pub fn &CallabilityEvent::price(
+  self : &CallabilityEvent,
+) -> @bonds.BondPrice raise @base.QlError {
+  self.callability_base().price()
+}
+
+///|
+pub fn &CallabilityEvent::type_(self : &CallabilityEvent) -> CallabilityType {
+  self.callability_base().type_()
+}
+
+///|
+/// Derived clauses can publish their dynamic type in a downstream package (K0056).
+impl CallabilityEvent with fn publish_self(_self) {
+  ()
+}
+
+///|
+pub impl CallabilityEvent for Callability with fn callability_base(self) {
+  self
+}
+
+///|
+pub type CallabilitySchedule = Array[&CallabilityEvent]

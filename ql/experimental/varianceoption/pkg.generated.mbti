@@ -1,0 +1,65 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/varianceoption"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn set_variance_option_pricing_engine(&VarianceOptionInstrument, &VarianceOptionEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct VarianceOption {
+  // private fields
+}
+pub fn VarianceOption::is_expired(Self) -> Bool raise @base.QlError
+pub fn VarianceOption::maturity_date(Self) -> @time.Date
+pub fn VarianceOption::new(&@valuation.Payoff?, Double, @time.Date, @time.Date) -> Self raise @base.QlError
+pub fn VarianceOption::notional(Self) -> Double
+pub fn VarianceOption::payoff(Self) -> &@valuation.Payoff?
+pub fn VarianceOption::set_pricing_engine(Self, &VarianceOptionEngine) -> Unit raise @base.QlError
+pub fn VarianceOption::setup_arguments(Self, VarianceOptionArguments) -> Unit
+pub fn VarianceOption::start_date(Self) -> @time.Date
+pub impl VarianceOptionInstrument for VarianceOption
+pub impl @observe.Observable for VarianceOption
+pub impl @valuation.Instrument for VarianceOption
+
+pub(all) struct VarianceOptionArguments {
+  mut payoff : &@valuation.Payoff?
+  mut notional : Double
+  mut start_date : @time.Date
+  mut maturity_date : @time.Date
+}
+pub fn VarianceOptionArguments::new() -> Self
+pub fn VarianceOptionArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for VarianceOptionArguments
+
+pub(all) struct VarianceOptionBase {
+  mut payoff : &@valuation.Payoff?
+  mut notional : Double
+  mut start_date : @time.Date
+  mut maturity_date : @time.Date
+  // private fields
+}
+pub fn VarianceOptionBase::instrument(Self) -> @valuation.InstrumentBase
+pub fn VarianceOptionBase::is_expired(Self) -> Bool raise @base.QlError
+pub fn VarianceOptionBase::new(&@valuation.Payoff?, Double, @time.Date, @time.Date) -> Self raise @base.QlError
+pub fn VarianceOptionBase::setup_arguments(Self, VarianceOptionArguments) -> Unit
+
+// Type aliases
+pub using @valuation {type InstrumentResults as VarianceOptionResults}
+
+// Traits
+pub(open) trait VarianceOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[VarianceOptionArguments, @valuation.InstrumentResults]
+}
+
+pub(open) trait VarianceOptionInstrument : @valuation.Instrument {
+  fn variance_option_base(Self) -> VarianceOptionBase
+  fn setup_arguments(Self, VarianceOptionArguments) -> Unit raise = _
+}

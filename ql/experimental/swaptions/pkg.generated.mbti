@@ -1,0 +1,75 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/swaptions"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct IrregularSwap {
+  swap_base : @swapbase.SwapBase
+  type_ : @swapbase.SwapType
+  mut fair_rate : Double
+  mut fair_spread : Double
+}
+pub fn IrregularSwap::fair_rate(Self) -> Double raise
+pub fn IrregularSwap::fair_spread(Self) -> Double raise
+pub fn IrregularSwap::fetch_results(Self, IrregularSwapResults) -> Unit raise
+pub fn IrregularSwap::fixed_leg(Self) -> Array[&@core.CashFlow]
+pub fn IrregularSwap::fixed_leg_bps(Self) -> Double raise
+pub fn IrregularSwap::fixed_leg_npv(Self) -> Double raise
+pub fn IrregularSwap::floating_leg(Self) -> Array[&@core.CashFlow]
+pub fn IrregularSwap::floating_leg_bps(Self) -> Double raise
+pub fn IrregularSwap::floating_leg_npv(Self) -> Double raise
+pub fn IrregularSwap::new(@swapbase.SwapType, Array[&@core.CashFlow], Array[&@core.CashFlow]) -> Self raise @base.QlError
+pub fn IrregularSwap::set_pricing_engine(Self, &IrregularSwapEngine) -> Unit raise @base.QlError
+pub fn IrregularSwap::setup_arguments(Self, IrregularSwapArguments) -> Unit raise
+pub fn IrregularSwap::type_(Self) -> @swapbase.SwapType
+pub impl @swapbase.Swap for IrregularSwap
+pub impl @observe.Observable for IrregularSwap
+pub impl @valuation.Instrument for IrregularSwap
+
+pub(all) struct IrregularSwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut type_ : @swapbase.SwapType
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut fixed_nominals : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut floating_accrual_times : Array[Double]
+  mut floating_nominals : Array[Double]
+  mut floating_spreads : Array[Double]
+  mut floating_coupons : Array[Double]
+}
+pub fn IrregularSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for IrregularSwapArguments
+
+pub(all) struct IrregularSwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut fair_rate : Double
+  mut fair_spread : Double
+}
+pub fn IrregularSwapResults::new() -> Self
+pub fn IrregularSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for IrregularSwapResults
+pub impl @valuation.PricingEngineResults for IrregularSwapResults
+
+// Type aliases
+
+// Traits
+pub(open) trait IrregularSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[IrregularSwapArguments, IrregularSwapResults]
+}

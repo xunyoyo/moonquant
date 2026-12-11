@@ -70,6 +70,16 @@ pub fn GemanRoncoroniProcess::x0(Self) -> Double
 pub impl @observe.Observable for GemanRoncoroniProcess
 pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess1D for GemanRoncoroniProcess
 
+pub struct KlugeExtOUProcess {
+  // private fields
+}
+pub fn KlugeExtOUProcess::get_ext_ou_process(Self) -> ExtendedOrnsteinUhlenbeckProcess
+pub fn KlugeExtOUProcess::get_kluge_process(Self) -> ExtOUWithJumpsProcess
+pub fn KlugeExtOUProcess::new(Double, ExtOUWithJumpsProcess, ExtendedOrnsteinUhlenbeckProcess) -> Self raise @base.QlError
+pub fn KlugeExtOUProcess::rho(Self) -> Double
+pub impl @observe.Observable for KlugeExtOUProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess for KlugeExtOUProcess
+
 pub struct VegaStressedBlackScholesProcess {
   // private fields
 }

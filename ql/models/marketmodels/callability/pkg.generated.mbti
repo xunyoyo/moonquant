@@ -5,13 +5,53 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn collectNodeData(&@marketmodels.MarketModelEvolver, &@marketmodels.MarketModelMultiProduct, &MarketModelNodeDataProvider, &MarketModelExerciseValue, &MarketModelExerciseValue, Int32, Array[Array[@montecarlo.NodeData]]) -> Unit raise
 
 // Errors
 
 // Types and methods
+pub struct BermudanSwaptionExerciseValue {
+  number_of_exercises_ : Int32
+  rate_times_ : Array[Double]
+  payoffs_ : Array[&@valuation.Payoff]
+  evolution_ : @marketmodels.EvolutionDescription
+  mut current_index_ : Int32
+  mut cash_flow_ : @marketmodels.CashFlow
+}
+pub fn BermudanSwaptionExerciseValue::clone(Self) -> Self
+pub fn BermudanSwaptionExerciseValue::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn BermudanSwaptionExerciseValue::is_exercise_time(Self) -> Array[Bool]
+pub fn BermudanSwaptionExerciseValue::new(ArrayView[Double], Array[&@valuation.Payoff]) -> Self raise @base.QlError
+pub fn BermudanSwaptionExerciseValue::next_step(Self, &@marketmodels.CurveState) -> Unit raise @base.QlError
+pub fn BermudanSwaptionExerciseValue::number_of_exercises(Self) -> Int32
+pub fn BermudanSwaptionExerciseValue::possible_cash_flow_times(Self) -> Array[Double]
+pub fn BermudanSwaptionExerciseValue::reset(Self) -> Unit
+pub fn BermudanSwaptionExerciseValue::value(Self, &@marketmodels.CurveState) -> @marketmodels.CashFlow
+pub impl MarketModelExerciseValue for BermudanSwaptionExerciseValue
+
+pub struct NothingExerciseValue {
+  number_of_exercises_ : Int32
+  rate_times_ : Array[Double]
+  is_exercise_time_ : Array[Bool]
+  evolution_ : @marketmodels.EvolutionDescription
+  mut current_index_ : Int32
+  mut cash_flow_ : @marketmodels.CashFlow
+}
+pub fn NothingExerciseValue::clone(Self) -> Self
+pub fn NothingExerciseValue::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn NothingExerciseValue::is_exercise_time(Self) -> Array[Bool]
+pub fn NothingExerciseValue::new(ArrayView[Double], is_exercise_time? : ArrayView[Bool]) -> Self raise @base.QlError
+pub fn NothingExerciseValue::next_step(Self, &@marketmodels.CurveState) -> Unit
+pub fn NothingExerciseValue::number_of_exercises(Self) -> Int32
+pub fn NothingExerciseValue::possible_cash_flow_times(Self) -> Array[Double]
+pub fn NothingExerciseValue::reset(Self) -> Unit
+pub fn NothingExerciseValue::value(Self, &@marketmodels.CurveState) -> @marketmodels.CashFlow
+pub impl MarketModelExerciseValue for NothingExerciseValue
+
 pub struct SwapRateTrigger {
   rate_times : Array[Double]
   swap_triggers : Array[Double]
@@ -31,6 +71,12 @@ pub fn SwapRateTrigger::reset(Self) -> Unit
 // Type aliases
 
 // Traits
+pub(open) trait MarketModelBasisSystem : MarketModelNodeDataProvider {
+  fn number_of_functions(Self) -> Array[Int32]
+  fn number_of_data_impl(Self) -> Array[Int32] = _
+  fn clone(Self) -> &MarketModelBasisSystem
+}
+
 pub(open) trait MarketModelExerciseValue {
   fn number_of_exercises(Self) -> Int32
   fn evolution(Self) -> @marketmodels.EvolutionDescription
@@ -50,4 +96,9 @@ pub(open) trait MarketModelNodeDataProvider {
   fn reset(Self) -> Unit
   fn is_exercise_time(Self) -> Array[Bool]
   fn values(Self, &@marketmodels.CurveState, Array[Double]) -> Unit raise @base.QlError
+}
+
+pub(open) trait MarketModelParametricExercise : MarketModelNodeDataProvider + @montecarlo.ParametricExercise {
+  fn number_of_data_impl(Self) -> Array[Int32] = _
+  fn clone(Self) -> &MarketModelParametricExercise
 }

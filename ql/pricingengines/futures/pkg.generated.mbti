@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/futures"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DiscountingPerpetualFuturesEngine {
+  // private fields
+}
+pub fn DiscountingPerpetualFuturesEngine::assetSpot(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn DiscountingPerpetualFuturesEngine::domesticDiscountCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingPerpetualFuturesEngine::foreignDiscountCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn DiscountingPerpetualFuturesEngine::fundingRates(Self) -> Array[Double]
+pub fn DiscountingPerpetualFuturesEngine::fundingTimes(Self) -> Array[Double]
+pub fn DiscountingPerpetualFuturesEngine::interestRateDiffs(Self) -> Array[Double]
+pub fn DiscountingPerpetualFuturesEngine::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Array[Double], Array[Double], Array[Double], funding_interp_type? : InterpolationType, max_t? : Double) -> Self raise @base.QlError
+pub impl @options.PerpetualFuturesEngine for DiscountingPerpetualFuturesEngine
+pub impl @observe.Observable for DiscountingPerpetualFuturesEngine
+pub impl @valuation.AbstractPricingEngine for DiscountingPerpetualFuturesEngine
+
+#derive(Eq)
+pub(all) enum InterpolationType {
+  PiecewiseConstant
+  Linear
+  CubicSpline
+}
+
+// Type aliases
+
+// Traits

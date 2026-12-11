@@ -1,5 +1,6 @@
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",

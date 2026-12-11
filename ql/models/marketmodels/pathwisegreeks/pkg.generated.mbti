@@ -1,0 +1,118 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/models/marketmodels/pathwisegreeks"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MarketModelPathwiseCashRebate {
+  // private fields
+}
+pub fn MarketModelPathwiseCashRebate::already_deflated(Self) -> Bool
+pub fn MarketModelPathwiseCashRebate::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn MarketModelPathwiseCashRebate::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelPathwiseCashRebate::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelPathwiseCashRebate::new(@marketmodels.EvolutionDescription, ArrayView[Double], @linear_algebra.Matrix, Int32) -> Self raise @base.QlError
+pub fn MarketModelPathwiseCashRebate::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn MarketModelPathwiseCashRebate::number_of_products(Self) -> Int32
+pub fn MarketModelPathwiseCashRebate::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelPathwiseCashRebate::reset(Self) -> Unit
+pub fn MarketModelPathwiseCashRebate::suggested_numeraires(Self) -> Array[Int32]
+pub fn MarketModelPathwiseCashRebate::suggested_numeraires_checked(Self) -> Array[Int32] raise @base.QlError
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseCashRebate
+
+pub struct MarketModelPathwiseCoterminalSwaptionsDeflated {
+  // private fields
+}
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::already_deflated(Self) -> Bool
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::new(ArrayView[Double], ArrayView[Double]) -> Self raise @base.QlError
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::number_of_products(Self) -> Int32
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::reset(Self) -> Unit
+pub fn MarketModelPathwiseCoterminalSwaptionsDeflated::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseCoterminalSwaptionsDeflated
+
+pub struct MarketModelPathwiseCoterminalSwaptionsNumericalDeflated {
+  // private fields
+}
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::already_deflated(Self) -> Bool
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::new(ArrayView[Double], ArrayView[Double], Double) -> Self raise @base.QlError
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::number_of_products(Self) -> Int32
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::reset(Self) -> Unit
+pub fn MarketModelPathwiseCoterminalSwaptionsNumericalDeflated::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseCoterminalSwaptionsNumericalDeflated
+
+pub struct MarketModelPathwiseInverseFloater {
+  // private fields
+}
+pub fn MarketModelPathwiseInverseFloater::already_deflated(Self) -> Bool
+pub fn MarketModelPathwiseInverseFloater::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn MarketModelPathwiseInverseFloater::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelPathwiseInverseFloater::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelPathwiseInverseFloater::new(ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], payer? : Bool) -> Self raise @base.QlError
+pub fn MarketModelPathwiseInverseFloater::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn MarketModelPathwiseInverseFloater::number_of_products(Self) -> Int32
+pub fn MarketModelPathwiseInverseFloater::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelPathwiseInverseFloater::reset(Self) -> Unit
+pub fn MarketModelPathwiseInverseFloater::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseInverseFloater
+
+pub struct MarketModelPathwiseSwap {
+  // private fields
+}
+pub fn MarketModelPathwiseSwap::already_deflated(Self) -> Bool
+pub fn MarketModelPathwiseSwap::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn MarketModelPathwiseSwap::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn MarketModelPathwiseSwap::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn MarketModelPathwiseSwap::new(ArrayView[Double], ArrayView[Double], ArrayView[Double], multiplier? : Double) -> Self raise @base.QlError
+pub fn MarketModelPathwiseSwap::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn MarketModelPathwiseSwap::number_of_products(Self) -> Int32
+pub fn MarketModelPathwiseSwap::possible_cash_flow_times(Self) -> Array[Double]
+pub fn MarketModelPathwiseSwap::reset(Self) -> Unit
+pub fn MarketModelPathwiseSwap::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseSwap
+
+pub struct VegaBumpCluster {
+  // private fields
+}
+pub fn VegaBumpCluster::does_intersect(Self, Self) -> Bool
+pub fn VegaBumpCluster::factor_begin(Self) -> Int32
+pub fn VegaBumpCluster::factor_end(Self) -> Int32
+pub fn VegaBumpCluster::is_compatible(Self, &@marketmodels.MarketModel) -> Bool
+pub fn VegaBumpCluster::new(Int32, Int32, Int32, Int32, Int32, Int32) -> Self raise @base.QlError
+pub fn VegaBumpCluster::rate_begin(Self) -> Int32
+pub fn VegaBumpCluster::rate_end(Self) -> Int32
+pub fn VegaBumpCluster::step_begin(Self) -> Int32
+pub fn VegaBumpCluster::step_end(Self) -> Int32
+
+pub struct VegaBumpCollection {
+  // private fields
+}
+pub fn VegaBumpCollection::all_bumps(Self) -> ArrayView[VegaBumpCluster]
+pub fn VegaBumpCollection::associated_model(Self) -> &@marketmodels.MarketModel
+pub fn VegaBumpCollection::is_full(Self) -> Bool
+pub fn VegaBumpCollection::is_non_overlapping(Self) -> Bool
+pub fn VegaBumpCollection::is_sensible(Self) -> Bool
+pub fn VegaBumpCollection::new(&@marketmodels.MarketModel, factorwise_bumping? : Bool) -> Self raise @base.QlError
+pub fn VegaBumpCollection::number_bumps(Self) -> Int32
+pub fn VegaBumpCollection::with_bumps(ArrayView[VegaBumpCluster], &@marketmodels.MarketModel) -> Self raise @base.QlError
+
+// Type aliases
+
+// Traits

@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -15,6 +16,17 @@ import {
 // Errors
 
 // Types and methods
+pub struct IrregularSettlement {
+}
+
+#alias(Type)
+#derive(Eq)
+pub(all) enum IrregularSettlementType {
+  Physical
+  Cash
+}
+pub impl Show for IrregularSettlementType
+
 pub struct IrregularSwap {
   swap_base : @swapbase.SwapBase
   type_ : @swapbase.SwapType
@@ -67,9 +79,57 @@ pub fn IrregularSwapResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for IrregularSwapResults
 pub impl @valuation.PricingEngineResults for IrregularSwapResults
 
+pub struct IrregularSwaption {
+  instrument : @valuation.InstrumentBase
+  swap : IrregularSwap
+  exercise_value : &@valuation.Exercise
+  settlement_type_value : IrregularSettlementType
+}
+pub fn IrregularSwaption::exercise(Self) -> &@valuation.Exercise
+pub fn IrregularSwaption::impliedVolatility(Self, Double, @observe.Handle[&@yield.YieldTermStructure], Double, accuracy? : Double, max_evaluations? : UInt32, min_vol? : Double, max_vol? : Double) -> Double raise @base.QlError
+pub fn IrregularSwaption::isExpired(Self) -> Bool raise @base.QlError
+pub fn IrregularSwaption::new(IrregularSwap, &@valuation.Exercise, delivery? : IrregularSettlementType) -> Self raise @base.QlError
+pub fn IrregularSwaption::payoff(Self) -> &@valuation.Payoff?
+pub fn IrregularSwaption::set_pricing_engine(Self, &IrregularSwaptionEngine) -> Unit raise @base.QlError
+pub fn IrregularSwaption::settlementType(Self) -> IrregularSettlementType
+pub fn IrregularSwaption::setupArguments(Self, IrregularSwaptionArguments) -> Unit raise @base.QlError
+pub fn IrregularSwaption::type_(Self) -> @swapbase.SwapType
+pub fn IrregularSwaption::underlyingSwap(Self) -> IrregularSwap
+pub impl @observe.Observable for IrregularSwaption
+pub impl @valuation.Instrument for IrregularSwaption
+
+pub(all) struct IrregularSwaptionArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut type_ : @swapbase.SwapType
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut fixed_nominals : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut floating_accrual_times : Array[Double]
+  mut floating_nominals : Array[Double]
+  mut floating_spreads : Array[Double]
+  mut floating_coupons : Array[Double]
+  mut payoff : &@valuation.Payoff?
+  mut exercise : &@valuation.Exercise?
+  mut swap : IrregularSwap?
+  mut settlement_type : IrregularSettlementType
+}
+pub fn IrregularSwaptionArguments::new() -> Self
+pub fn IrregularSwaptionArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for IrregularSwaptionArguments
+
 // Type aliases
+pub using @valuation {type InstrumentResults as IrregularSwaptionResults}
 
 // Traits
 pub(open) trait IrregularSwapEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[IrregularSwapArguments, IrregularSwapResults]
+}
+
+pub(open) trait IrregularSwaptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[IrregularSwaptionArguments, @valuation.InstrumentResults]
 }

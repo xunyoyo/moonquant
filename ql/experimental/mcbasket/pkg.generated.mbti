@@ -2,20 +2,106 @@
 package "xunyoyo/moonquant/ql/experimental/mcbasket"
 
 import {
+  "moonbitlang/core/ref",
+  "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn[T : PathMultiAssetOption, E : PathMultiAssetOptionEngine] set_path_multi_asset_option_engine(T, E) -> Unit raise @base.QlError
 
 // Errors
 
 // Types and methods
+pub struct LongstaffSchwartzMultiPathPricer {
+  payoff : &PathPayoff
+  coefficients : Array[@linear_algebra.QlArray]
+  lower_bounds : @linear_algebra.QlArray
+  time_positions : Array[Int32]
+  forward_term_structures : Array[@observe.Handle[&@yield.YieldTermStructure]]
+  discount_factors : @linear_algebra.QlArray
+  mut paths : Array[PathInfo]
+  basis_functions : Array[(@linear_algebra.QlArray) -> Double raise]
+  mut calibration_phase : Bool
+}
+pub fn LongstaffSchwartzMultiPathPricer::calibrate(Self) -> Unit raise
+pub fn LongstaffSchwartzMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Double raise
+pub fn LongstaffSchwartzMultiPathPricer::new(&PathPayoff, Array[Int32], Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray, Int32, @montecarlo.PolynomialType) -> Self raise @base.QlError
+pub fn LongstaffSchwartzMultiPathPricer::transform_path(Self, @montecarlo.MultiPath) -> PathInfo raise
+pub impl LongstaffSchwartzMultiPathPricerBehavior for LongstaffSchwartzMultiPathPricer
+
+pub struct PathInfo {
+  payments : @linear_algebra.QlArray
+  exercises : @linear_algebra.QlArray
+  states : Array[@linear_algebra.QlArray]
+}
+pub fn PathInfo::new(Int32) -> Self raise @base.QlError
+pub fn PathInfo::path_length(Self) -> Int32
+
+pub struct PathMultiAssetOptionArguments {
+  mut payoff : &PathPayoff?
+  mut fixing_dates : Array[@time.Date]
+}
+pub fn PathMultiAssetOptionArguments::new() -> Self
+pub fn PathMultiAssetOptionArguments::set_fixing_dates(Self, Array[@time.Date]) -> Unit
+pub fn PathMultiAssetOptionArguments::set_payoff(Self, &PathPayoff?) -> Unit
+pub impl @valuation.PricingEngineArguments for PathMultiAssetOptionArguments
+
+pub struct PathMultiAssetOptionBase {
+  instrument : @valuation.InstrumentBase
+}
+pub fn PathMultiAssetOptionBase::new() -> Self raise @base.QlError
+pub fn PathMultiAssetOptionBase::set_results(Self, @valuation.InstrumentResults) -> Unit
+
+pub struct PathMultiAssetOptionResults {
+  instrument_results : @valuation.InstrumentResults
+}
+pub fn PathMultiAssetOptionResults::new() -> Self
+pub impl @valuation.InstrumentEngineResults for PathMultiAssetOptionResults
+pub impl @valuation.PricingEngineResults for PathMultiAssetOptionResults
+
+pub struct ValuationData {
+  // private fields
+}
+pub fn ValuationData::get_asset_value(Self, Int32, Int32) -> Double
+pub fn ValuationData::get_yield_term_structure(Self, Int32) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ValuationData::number_of_assets(Self) -> Int32
+pub fn ValuationData::number_of_times(Self) -> Int32
+pub fn ValuationData::set_exercise_data(Self, Int32, Double, @ref.Ref[@linear_algebra.QlArray]) -> Unit raise @base.QlError
+pub fn ValuationData::set_payoff_value(Self, Int32, Double) -> Unit raise @base.QlError
 
 // Type aliases
 
 // Traits
+pub(open) trait AdaptedPathPayoff : PathPayoff {
+  fn operator(Self, ValuationData) -> Unit raise
+  fn value_adapted(Self, @linear_algebra.Matrix, Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray, @linear_algebra.QlArray, Array[@linear_algebra.QlArray]) -> Unit raise = _
+}
+
+pub(open) trait LongstaffSchwartzMultiPathPricerBehavior {
+  fn multi_path_pricer_base(Self) -> LongstaffSchwartzMultiPathPricer
+  fn call(Self, @montecarlo.MultiPath) -> Double raise = _
+  fn calibrate(Self) -> Unit raise = _
+}
+
+pub(open) trait PathMultiAssetOption : @valuation.Instrument {
+  fn path_multi_asset_option_base(Self) -> PathMultiAssetOptionBase
+  fn path_payoff(Self) -> &PathPayoff
+  fn fixing_dates(Self) -> Array[@time.Date]
+  fn setup_arguments(Self, PathMultiAssetOptionArguments) -> Unit = _
+  fn is_path_option_expired(Self) -> Bool raise = _
+  fn setup_expired_path_option(Self) -> Unit = _
+}
+
+pub(open) trait PathMultiAssetOptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[PathMultiAssetOptionArguments, PathMultiAssetOptionResults]
+}
+
 pub(open) trait PathPayoff {
   fn name(Self) -> String
   fn description(Self) -> String

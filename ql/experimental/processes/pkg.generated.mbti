@@ -16,6 +16,17 @@ import {
 // Errors
 
 // Types and methods
+pub struct ExtOUWithJumpsProcess {
+  // private fields
+}
+pub fn ExtOUWithJumpsProcess::beta(Self) -> Double
+pub fn ExtOUWithJumpsProcess::eta(Self) -> Double
+pub fn ExtOUWithJumpsProcess::get_extended_ornstein_uhlenbeck_process(Self) -> ExtendedOrnsteinUhlenbeckProcess
+pub fn ExtOUWithJumpsProcess::jump_intensity(Self) -> Double
+pub fn ExtOUWithJumpsProcess::new(ExtendedOrnsteinUhlenbeckProcess, Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl @observe.Observable for ExtOUWithJumpsProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess for ExtOUWithJumpsProcess
+
 pub(all) enum ExtendedBlackScholesDiscretization {
   Euler
   Milstein

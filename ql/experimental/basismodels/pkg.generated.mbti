@@ -12,6 +12,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
@@ -100,6 +101,32 @@ pub impl @curvebase.TermStructure for TenorOptionletVTS
 pub impl @observe.Observable for TenorOptionletVTS
 pub impl @volatility.VolatilityTermStructure for TenorOptionletVTS
 pub impl @optionlet.OptionletVolatilityStructure for TenorOptionletVTS
+
+pub struct TenorSwaptionSmileSection {
+  // private fields
+}
+pub impl @observe.Observable for TenorSwaptionSmileSection
+pub impl @volatility.SmileSection for TenorSwaptionSmileSection
+
+pub struct TenorSwaptionVTS {
+  // private fields
+}
+pub fn TenorSwaptionVTS::max_date(Self) -> @time.Date
+pub fn TenorSwaptionVTS::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn TenorSwaptionVTS::max_strike(Self) -> Double
+pub fn TenorSwaptionVTS::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn TenorSwaptionVTS::max_swap_tenor(Self) -> @time.Period
+pub fn TenorSwaptionVTS::max_swap_tenor_checked(Self) -> @time.Period raise @base.QlError
+pub fn TenorSwaptionVTS::min_strike(Self) -> Double
+pub fn TenorSwaptionVTS::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn TenorSwaptionVTS::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], @observe.Handle[&@yield.YieldTermStructure], @indexes.IborIndex, @indexes.IborIndex, @time.Period, @time.Period, @time.DayCounter, @time.DayCounter) -> Self raise @base.QlError
+pub fn TenorSwaptionVTS::smile_section_impl(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn TenorSwaptionVTS::volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
+pub fn TenorSwaptionVTS::volatility_type(Self) -> @volatility.VolatilityType
+pub impl @curvebase.TermStructure for TenorSwaptionVTS
+pub impl @observe.Observable for TenorSwaptionVTS
+pub impl @volatility.VolatilityTermStructure for TenorSwaptionVTS
+pub impl @swaption.SwaptionVolatilityStructure for TenorSwaptionVTS
 
 pub struct TwoParameterCorrelation {
   rho_inf_ : @interpolations.Interpolation

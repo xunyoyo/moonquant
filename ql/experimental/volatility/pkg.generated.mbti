@@ -2,10 +2,25 @@
 package "xunyoyo/moonquant/ql/experimental/volatility"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
+pub const SVI_GLOBAL : Bool = true
+
+pub fn check_svi_parameters(Double, Double, Double, Double, Double, Double) -> Unit raise @base.QlError
+
+pub fn svi_total_variance(Double, Double, Double, Double, Double, Double) -> Double
 
 // Errors
 
@@ -15,6 +30,46 @@ pub struct D0Interpolator {
 }
 pub fn D0Interpolator::call(Self) -> Double raise @base.QlError
 pub fn D0Interpolator::new(Double, Double, Double, Double, Double, Double) -> Self
+
+pub struct ExtendedBlackVarianceCurve {
+  // private fields
+}
+pub fn ExtendedBlackVarianceCurve::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ExtendedBlackVarianceCurve::day_counter(Self) -> @time.DayCounter
+pub fn ExtendedBlackVarianceCurve::max_date(Self) -> @time.Date
+pub fn ExtendedBlackVarianceCurve::max_strike(Self) -> Double
+pub fn ExtendedBlackVarianceCurve::min_strike(Self) -> Double
+pub fn ExtendedBlackVarianceCurve::new(@time.Date, Array[@time.Date], Array[@observe.Handle[&@quotes.Quote]], @time.DayCounter, force_monotone_variance? : Bool) -> Self raise @base.QlError
+pub fn ExtendedBlackVarianceCurve::set_interpolation(Self, @interpolations.InterpolationFactory) -> Unit raise @base.QlError
+pub fn ExtendedBlackVarianceCurve::update(Self) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for ExtendedBlackVarianceCurve
+pub impl @observe.Observable for ExtendedBlackVarianceCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure for ExtendedBlackVarianceCurve
+pub impl @equityfx.BlackVarianceTermStructure for ExtendedBlackVarianceCurve
+pub impl @equityfx.BlackVolTermStructure for ExtendedBlackVarianceCurve
+
+pub struct ExtendedBlackVarianceSurface {
+  // private fields
+}
+pub fn ExtendedBlackVarianceSurface::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ExtendedBlackVarianceSurface::day_counter(Self) -> @time.DayCounter
+pub fn ExtendedBlackVarianceSurface::max_date(Self) -> @time.Date
+pub fn ExtendedBlackVarianceSurface::max_strike(Self) -> Double
+pub fn ExtendedBlackVarianceSurface::min_strike(Self) -> Double
+pub fn ExtendedBlackVarianceSurface::new(@time.Date, @time.Calendar, Array[@time.Date], Array[Double], Array[@observe.Handle[&@quotes.Quote]], @time.DayCounter, lower_extrapolation? : Extrapolation, upper_extrapolation? : Extrapolation) -> Self raise @base.QlError
+pub fn ExtendedBlackVarianceSurface::set_interpolation(Self, (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise) -> Unit raise @base.QlError
+pub fn ExtendedBlackVarianceSurface::update(Self) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for ExtendedBlackVarianceSurface
+pub impl @observe.Observable for ExtendedBlackVarianceSurface
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure for ExtendedBlackVarianceSurface
+pub impl @equityfx.BlackVarianceTermStructure for ExtendedBlackVarianceSurface
+pub impl @equityfx.BlackVolTermStructure for ExtendedBlackVarianceSurface
+
+#derive(Eq)
+pub(all) enum Extrapolation {
+  ConstantExtrapolation
+  InterpolatorDefaultExtrapolation
+}
 
 pub struct NoArbSabrModel {
   // private fields
@@ -32,6 +87,101 @@ pub fn NoArbSabrModel::numerical_forward(Self) -> Double
 pub fn NoArbSabrModel::option_price(Self, Double) -> Double raise
 pub fn NoArbSabrModel::rho(Self) -> Double
 
+pub struct NoArbSabrSmileSection {
+  // private fields
+}
+pub fn NoArbSabrSmileSection::atm_level(Self) -> Double
+pub fn NoArbSabrSmileSection::density(Self, Double, discount? : Double, gap? : Double) -> Double raise @base.QlError
+pub fn NoArbSabrSmileSection::digital_option_price(Self, Double, option_type? : @xunyoyo/moonquant/ql/termstructures/volatility.OptionType, discount? : Double, gap? : Double) -> Double raise @base.QlError
+pub fn NoArbSabrSmileSection::max_strike(Self) -> Double
+pub fn NoArbSabrSmileSection::min_strike(Self) -> Double
+pub fn NoArbSabrSmileSection::model(Self) -> NoArbSabrModel
+pub fn NoArbSabrSmileSection::option_price(Self, Double, option_type? : @xunyoyo/moonquant/ql/termstructures/volatility.OptionType, discount? : Double) -> Double raise @base.QlError
+pub fn NoArbSabrSmileSection::with_exercise_date(@time.Date, Double, Array[Double], day_counter? : @time.DayCounter, shift? : Double, volatility_type? : @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityType) -> Self raise
+pub fn NoArbSabrSmileSection::with_exercise_time(Double, Double, Array[Double], shift? : Double, volatility_type? : @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityType) -> Self raise
+pub impl @observe.Observable for NoArbSabrSmileSection
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.SmileSection for NoArbSabrSmileSection
+
+pub struct SABRVolTermStructure {
+  // private fields
+}
+pub fn SABRVolTermStructure::max_date(Self) -> @time.Date
+pub fn SABRVolTermStructure::max_strike(Self) -> Double
+pub fn SABRVolTermStructure::min_strike(Self) -> Double
+pub fn SABRVolTermStructure::new(Double, Double, Double, Double, Double, Double, @time.Date, @time.DayCounter) -> Self
+pub impl @curvebase.TermStructure for SABRVolTermStructure
+pub impl @observe.Observable for SABRVolTermStructure
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure for SABRVolTermStructure
+pub impl @equityfx.BlackVolTermStructure for SABRVolTermStructure
+pub impl @equityfx.BlackVolatilityTermStructure for SABRVolTermStructure
+
+pub struct Svi {
+  // private fields
+}
+pub fn Svi::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
+pub fn Svi::new(Double, Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self
+
+pub struct SviInterpolation {
+  // private fields
+}
+pub fn SviInterpolation::a(Self) -> Double
+pub fn SviInterpolation::allows_extrapolation(Self) -> Bool
+pub fn SviInterpolation::as_interpolation(Self) -> @interpolations.Interpolation
+pub fn SviInterpolation::b(Self) -> Double
+pub fn SviInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SviInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SviInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn SviInterpolation::empty(Self) -> Bool
+pub fn SviInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn SviInterpolation::end_criteria(Self) -> @optimization.Type
+pub fn SviInterpolation::expiry(Self) -> Double
+pub fn SviInterpolation::forward(Self) -> Double
+pub fn SviInterpolation::interpolation_weights(Self) -> @linear_algebra.QlArray
+pub fn SviInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn SviInterpolation::m(Self) -> Double
+pub fn SviInterpolation::max_error(Self) -> Double
+pub fn SviInterpolation::new(Array[Double], Array[Double], Double, @ref.Ref[Double], Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self raise @base.QlError
+pub fn SviInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SviInterpolation::rho(Self) -> Double
+pub fn SviInterpolation::rms_error(Self) -> Double
+pub fn SviInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn SviInterpolation::sigma(Self) -> Double
+pub fn SviInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn SviInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn SviInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn SviInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn SviInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
+
+pub struct SviSmileSection {
+  // private fields
+}
+pub fn SviSmileSection::atm_level(Self) -> Double
+pub fn SviSmileSection::max_strike(Self) -> Double
+pub fn SviSmileSection::min_strike(Self) -> Double
+pub fn SviSmileSection::with_exercise_date(@time.Date, Double, Array[Double], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn SviSmileSection::with_exercise_time(Double, Double, Array[Double]) -> Self raise @base.QlError
+pub impl @observe.Observable for SviSmileSection
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.SmileSection for SviSmileSection
+pub impl @parametric.XABRModelInstance for SviSmileSection
+
+pub struct SviSpecs(Unit)
+pub fn SviSpecs::eps1(Self) -> Double
+pub fn SviSpecs::eps2(Self) -> Double
+pub fn SviSpecs::instance(Self, Double, Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> SviSmileSection raise @base.QlError
+pub fn SviSpecs::new() -> Self
+pub impl @parametric.XABRModel for SviSpecs
+
 // Type aliases
 
 // Traits
+pub(open) trait BlackAtmVolCurve : @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure {
+  fn atm_vol_impl(Self, Double) -> Double raise @base.QlError
+  fn atm_variance_impl(Self, Double) -> Double raise @base.QlError
+  fn atm_vol(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_vol_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_vol_tenor(Self, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_variance(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_variance_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_variance_tenor(Self, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&BlackAtmVolCurve]) -> Unit raise = _
+}

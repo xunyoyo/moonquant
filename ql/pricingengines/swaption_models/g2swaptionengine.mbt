@@ -94,3 +94,10 @@ pub impl @valuation.AbstractPricingEngine for G2SwaptionEngine with fn calculate
 ) raise {
   G2SwaptionEngine::calculate(self)
 }
+
+///|
+pub impl @valuation.AbstractPricingEngine for G2SwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
+}

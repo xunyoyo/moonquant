@@ -100,6 +100,11 @@ pub impl SwaptionEngine for TreeSwaptionEngine with fn core(self) {
 }
 
 ///|
+pub impl @rates_options.SwaptionEngine for TreeSwaptionEngine with fn core(self) {
+  self.base.generic_engine().engine()
+}
+
+///|
 pub impl @valuation.AbstractPricingEngine for TreeSwaptionEngine with fn reset(
   self,
 ) {
@@ -111,6 +116,13 @@ pub impl @valuation.AbstractPricingEngine for TreeSwaptionEngine with fn calcula
   self,
 ) raise {
   self.calculate()
+}
+
+///|
+pub impl @valuation.AbstractPricingEngine for TreeSwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
 }
 
 ///|

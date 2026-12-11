@@ -657,6 +657,13 @@ pub impl @valuation.AbstractPricingEngine for BlackSwaptionEngine with fn calcul
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for BlackSwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
+}
+
+///|
 pub impl @valuation.AbstractPricingEngine for BachelierSwaptionEngine with fn reset(
   self,
 ) {
@@ -668,6 +675,13 @@ pub impl @valuation.AbstractPricingEngine for BachelierSwaptionEngine with fn ca
   self,
 ) raise {
   self.engine.calculate()
+}
+
+///|
+pub impl @valuation.AbstractPricingEngine for BachelierSwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
 }
 
 ///|
@@ -711,6 +725,13 @@ pub impl @valuation.AbstractPricingEngine for BlackStyleSwaptionEngine with fn c
   self,
 ) raise {
   self.calculate()
+}
+
+///|
+pub impl @valuation.AbstractPricingEngine for BlackStyleSwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
 }
 
 ///|

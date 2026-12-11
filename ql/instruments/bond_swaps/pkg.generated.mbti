@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/bond_swaps"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn set_asset_swap_pricing_engine(AssetSwap, &AssetSwapEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub struct AssetSwap {
+  base : @swapbase.SwapBase
+  bond_ : &@bonds.Bond
+  bond_clean_price_ : Double
+  non_par_repayment_ : Double
+  spread_ : Double
+  par_swap_ : Bool
+  upfront_date_ : @time.Date
+  mut fair_spread_ : Double
+  mut fair_clean_price_ : Double
+  mut fair_non_par_repayment_ : Double
+}
+pub fn AssetSwap::bond(Self) -> &@bonds.Bond
+pub fn AssetSwap::bond_leg(Self) -> Array[&@core.CashFlow]
+pub fn AssetSwap::clean_price(Self) -> Double
+pub fn AssetSwap::fair_clean_price(Self) -> Double raise
+pub fn AssetSwap::fair_non_par_repayment(Self) -> Double raise
+pub fn AssetSwap::fair_spread(Self) -> Double raise
+pub fn AssetSwap::fetch_asset_swap_results(Self, AssetSwapResults) -> Unit raise
+pub fn AssetSwap::floating_leg(Self) -> Array[&@core.CashFlow]
+pub fn AssetSwap::floating_leg_bps(Self) -> Double raise
+pub fn AssetSwap::floating_leg_npv(Self) -> Double raise
+pub fn AssetSwap::new(Bool, &@bonds.Bond, Double, @indexes.IborIndex, Double, float_schedule? : @schedules.Schedule, floating_day_count? : @time.DayCounter, par_swap? : Bool, gearing? : Double, non_par_repayment? : Double, deal_maturity? : @time.Date) -> Self raise @base.QlError
+pub fn AssetSwap::non_par_repayment(Self) -> Double
+pub fn AssetSwap::par_swap(Self) -> Bool
+pub fn AssetSwap::pay_bond_coupon(Self) -> Bool
+pub fn AssetSwap::setup_asset_swap_arguments(Self, AssetSwapArguments) -> Unit raise
+pub fn AssetSwap::spread(Self) -> Double
+pub impl @swapbase.Swap for AssetSwap
+pub impl @observe.Observable for AssetSwap
+pub impl @valuation.Instrument for AssetSwap
+
+pub(all) struct AssetSwapArguments {
+  swap_arguments : @swapbase.SwapArguments
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut floating_accrual_times : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut floating_spreads : Array[Double]
+}
+pub fn AssetSwapArguments::new() -> Self
+pub fn AssetSwapArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for AssetSwapArguments
+
+pub(all) struct AssetSwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut fair_spread : Double
+  mut fair_clean_price : Double
+  mut fair_non_par_repayment : Double
+}
+pub fn AssetSwapResults::new() -> Self
+pub fn AssetSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for AssetSwapResults
+pub impl @valuation.PricingEngineResults for AssetSwapResults
+
+// Type aliases
+
+// Traits
+pub(open) trait AssetSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[AssetSwapArguments, AssetSwapResults]
+}

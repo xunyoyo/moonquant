@@ -439,11 +439,18 @@ fn MakeOIS::start_date(self : Self) -> @time.Date raise @base.QlError {
   } else {
     self.settlement_calendar
   }
-  let spot = settlement_calendar.advance(
-    today,
-    self.settlement_days.unwrap_or(2),
-    @time.Days,
-  )
+  let settlement_days = match self.settlement_days {
+    Some(days) => days
+    // QuantLib v1.44 ql/instruments/makeois.cpp:65 checks the index type.
+    // OvernightIndex carries the index family name in place of that type.
+    None =>
+      match @indexes.InterestRateIndex::family_name(self.index) {
+        "Sonia" => 0
+        "CORRA" => 1
+        _ => 2
+      }
+  }
+  let spot = settlement_calendar.advance(today, settlement_days, @time.Days)
   self.overnight_calendar.adjust(
     spot.add_period(self.forward_start),
     convention=if self.forward_start.length() < 0 {

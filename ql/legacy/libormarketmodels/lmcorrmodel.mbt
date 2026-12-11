@@ -35,7 +35,7 @@ pub fn LmCorrelationModelBase::arguments(
 }
 
 ///|
-/// Replaces protected parameter state and rebuilds derived arguments.
+/// Replaces protected parameter state before the derived model rebuilds its arguments.
 pub fn LmCorrelationModelBase::set_params(
   self : LmCorrelationModelBase,
   arguments : Array[@models.Parameter],

@@ -3,8 +3,13 @@ package "xunyoyo/moonquant/ql/legacy/libormarketmodels"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -20,6 +25,51 @@ pub fn LfmCovarianceParameterizationBase::factors(Self) -> Int32
 pub fn LfmCovarianceParameterizationBase::new(Int32, Int32) -> Self
 pub fn LfmCovarianceParameterizationBase::size(Self) -> Int32
 
+pub struct LfmCovarianceProxy {
+  base : LfmCovarianceParameterizationBase
+  volatility_model : &LmVolatilityModel
+  correlation_model : &LmCorrelationModel
+}
+pub fn LfmCovarianceProxy::correlationModel(Self) -> &LmCorrelationModel
+pub fn LfmCovarianceProxy::integrated_covariance_at(Self, Int32, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn LfmCovarianceProxy::new(&LmVolatilityModel, &LmCorrelationModel) -> Self raise @base.QlError
+pub fn LfmCovarianceProxy::volatilityModel(Self) -> &LmVolatilityModel
+pub impl LfmCovarianceParameterization for LfmCovarianceProxy
+pub impl LfmCovarianceProxyBehavior for LfmCovarianceProxy
+
+pub struct LiborForwardModelProcess {
+  // private fields
+}
+pub fn LiborForwardModelProcess::accrualEndTimes(Self) -> Array[Double]
+pub fn LiborForwardModelProcess::accrualStartTimes(Self) -> Array[Double]
+pub fn LiborForwardModelProcess::cashFlows(Self, amount? : Double) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn LiborForwardModelProcess::covarParam(Self) -> &LfmCovarianceParameterization?
+pub fn LiborForwardModelProcess::discountBond(Self, Array[Double]) -> Array[Double] raise @base.QlError
+pub fn LiborForwardModelProcess::factors_checked(Self) -> Int32 raise @base.QlError
+pub fn LiborForwardModelProcess::fixingDates(Self) -> Array[@time.Date]
+pub fn LiborForwardModelProcess::fixingTimes(Self) -> Array[Double]
+pub fn LiborForwardModelProcess::index(Self) -> @indexes.IborIndex
+pub fn LiborForwardModelProcess::new(Int32, @indexes.IborIndex) -> Self raise @base.QlError
+pub fn LiborForwardModelProcess::nextIndexReset(Self, Double) -> Int32
+pub fn LiborForwardModelProcess::setCovarParam(Self, &LfmCovarianceParameterization?) -> Unit
+pub impl @observe.Observable for LiborForwardModelProcess
+pub impl @processes.StochasticProcess for LiborForwardModelProcess
+
+pub struct LmConstWrapperCorrelationModel {
+  base : LmCorrelationModelBase
+  model : &LmCorrelationModel
+}
+pub fn LmConstWrapperCorrelationModel::new(&LmCorrelationModel) -> Self
+pub impl LmCorrelationModel for LmConstWrapperCorrelationModel
+
+pub struct LmConstWrapperVolatilityModel {
+  base : LmVolatilityModelBase
+  model : &LmVolatilityModel
+}
+pub fn LmConstWrapperVolatilityModel::new(&LmVolatilityModel) -> Self
+pub fn LmConstWrapperVolatilityModel::volatility_at(Self, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub impl LmVolatilityModel for LmConstWrapperVolatilityModel
+
 pub struct LmCorrelationModelBase {
   size_ : Int32
   mut arguments_ : Array[@models.Parameter]
@@ -28,6 +78,34 @@ pub fn LmCorrelationModelBase::arguments(Self) -> Array[@models.Parameter]
 pub fn LmCorrelationModelBase::new(Int32, Int32) -> Self
 pub fn LmCorrelationModelBase::set_params(Self, Array[@models.Parameter]) -> Unit raise @base.QlError
 pub fn LmCorrelationModelBase::size(Self) -> Int32
+
+pub struct LmExponentialCorrelationModel {
+  base : LmCorrelationModelBase
+  // private fields
+}
+pub fn LmExponentialCorrelationModel::new(Int32, Double) -> Self raise @base.QlError
+pub impl LmCorrelationModel for LmExponentialCorrelationModel
+
+pub struct LmExtLinearExponentialVolModel {
+  // private fields
+}
+pub fn LmExtLinearExponentialVolModel::new(Array[Double], Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl LmVolatilityModel for LmExtLinearExponentialVolModel
+
+pub struct LmFixedVolatilityModel {
+  base : LmVolatilityModelBase
+  // private fields
+}
+pub fn LmFixedVolatilityModel::new(@linear_algebra.QlArray, Array[Double]) -> Self raise @base.QlError
+pub impl LmVolatilityModel for LmFixedVolatilityModel
+
+pub struct LmLinearExponentialCorrelationModel {
+  base : LmCorrelationModelBase
+  factors_ : Int32
+  // private fields
+}
+pub fn LmLinearExponentialCorrelationModel::new(Int32, Double, Double, factors? : Int32) -> Self raise @base.QlError
+pub impl LmCorrelationModel for LmLinearExponentialCorrelationModel
 
 pub struct LmLinearExponentialVolatilityModel {
   base : LmVolatilityModelBase
@@ -55,6 +133,11 @@ pub(open) trait LfmCovarianceParameterization {
   fn factors(Self) -> Int32 = _
   fn covariance(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
   fn integratedCovariance(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
+}
+
+pub(open) trait LfmCovarianceProxyBehavior : LfmCovarianceParameterization {
+  fn covariance_proxy_base(Self) -> LfmCovarianceProxy
+  fn integrated_covariance_at(Self, Int32, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError = _
 }
 
 pub(open) trait LmCorrelationModel {

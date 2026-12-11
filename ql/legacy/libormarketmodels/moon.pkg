@@ -1,8 +1,23 @@
 import {
   "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/core" @processes_core,
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
+
+import {
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/termstructures/yield" @yield_curve,
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

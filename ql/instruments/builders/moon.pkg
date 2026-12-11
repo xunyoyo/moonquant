@@ -5,8 +5,10 @@ import {
   "xunyoyo/moonquant/ql/cashflows/inflation" @inflation_cashflows,
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/capfloor",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/inflation" @inflation_index,
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -18,4 +20,5 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/time/calendars",
 } for "test"

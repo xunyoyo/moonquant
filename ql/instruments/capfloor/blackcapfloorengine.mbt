@@ -141,6 +141,11 @@ pub fn BlackCapFloorEngine::termStructure(
 }
 
 ///|
+pub impl CapFloorEngine for BlackCapFloorEngine with fn atm_discount_curve(self) {
+  Some(self.termStructure())
+}
+
+///|
 pub fn BlackCapFloorEngine::volatility(
   self : Self,
 ) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure] {

@@ -3,10 +3,13 @@ package "xunyoyo/moonquant/ql/instruments/builders"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/capfloor",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/inflation",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -18,6 +21,29 @@ import {
 // Errors
 
 // Types and methods
+pub struct MakeCapFloor {
+  // private fields
+}
+pub fn MakeCapFloor::as_optionlet(Self, flag? : Bool) -> Self
+pub fn MakeCapFloor::build(Self) -> @capfloor.CapFloor raise @base.QlError
+pub fn MakeCapFloor::new(@capfloor.CapFloorType, @time.Period, @indexes.IborIndex) -> Self
+#deprecated
+pub fn MakeCapFloor::new_with_strike(@capfloor.CapFloorType, @time.Period, @indexes.IborIndex, Double, forward_start? : @time.Period) -> Self
+pub fn MakeCapFloor::with_calendar(Self, @time.Calendar) -> Self
+pub fn MakeCapFloor::with_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeCapFloor::with_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeCapFloor::with_effective_date(Self, @time.Date, Bool) -> Self
+pub fn MakeCapFloor::with_end_of_month(Self, flag? : Bool) -> Self
+pub fn MakeCapFloor::with_first_date(Self, @time.Date) -> Self
+pub fn MakeCapFloor::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeCapFloor::with_next_to_last_date(Self, @time.Date) -> Self
+pub fn MakeCapFloor::with_nominal(Self, Double) -> Self
+pub fn MakeCapFloor::with_pricing_engine(Self, &@capfloor.CapFloorEngine?) -> Self
+pub fn MakeCapFloor::with_rule(Self, @time.DateGeneration) -> Self
+pub fn MakeCapFloor::with_strike(Self, Double) -> Self
+pub fn MakeCapFloor::with_tenor(Self, @time.Period) -> Self
+pub fn MakeCapFloor::with_termination_date_convention(Self, @time.BusinessDayConvention) -> Self
+
 pub struct MakeCms {
   // private fields
 }
@@ -49,6 +75,28 @@ pub fn MakeCms::with_floating_leg_termination_date_convention(Self, @time.Busine
 pub fn MakeCms::with_forward_start(Self, @time.Period) -> Self
 pub fn MakeCms::with_ibor_spread(Self, Double) -> Self
 pub fn MakeCms::with_nominal(Self, Double) -> Self
+
+pub struct MakeMultipleResetsSwap {
+  // private fields
+}
+pub fn MakeMultipleResetsSwap::build(Self) -> @swaps.MultipleResetsSwap raise @base.QlError
+pub fn MakeMultipleResetsSwap::new(@time.Period, @indexes.IborIndex, Int32) -> Self
+pub fn MakeMultipleResetsSwap::receive_fixed(Self, flag? : Bool) -> Self
+pub fn MakeMultipleResetsSwap::with_averaging_method(Self, @core.RateAveraging) -> Self
+pub fn MakeMultipleResetsSwap::with_discounting_term_structure(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn MakeMultipleResetsSwap::with_effective_date(Self, @time.Date) -> Self
+pub fn MakeMultipleResetsSwap::with_fixed_leg_convention(Self, @time.BusinessDayConvention) -> Self
+pub fn MakeMultipleResetsSwap::with_fixed_leg_day_count(Self, @time.DayCounter) -> Self
+pub fn MakeMultipleResetsSwap::with_fixed_leg_frequency(Self, @time.Frequency) -> Self
+pub fn MakeMultipleResetsSwap::with_fixed_rate(Self, Double) -> Self
+pub fn MakeMultipleResetsSwap::with_fixed_vs_floating_pricing_engine(Self, &@swapbase.FixedVsFloatingSwapEngine) -> Self
+pub fn MakeMultipleResetsSwap::with_floating_leg_spread(Self, Double) -> Self
+pub fn MakeMultipleResetsSwap::with_forward_start(Self, @time.Period) -> Self
+pub fn MakeMultipleResetsSwap::with_nominal(Self, Double) -> Self
+pub fn MakeMultipleResetsSwap::with_pricing_engine(Self, &@swapbase.SwapEngine?) -> Self
+pub fn MakeMultipleResetsSwap::with_settlement_days(Self, UInt32) -> Self
+pub fn MakeMultipleResetsSwap::with_termination_date(Self, @time.Date) -> Self
+pub fn MakeMultipleResetsSwap::with_type(Self, @swapbase.SwapType) -> Self
 
 pub struct MakeSwaption {
   // private fields
@@ -85,6 +133,10 @@ pub fn MakeYoYInflationCapFloor::with_pricing_engine(Self, &@rates_options.YoYIn
 pub fn MakeYoYInflationCapFloor::with_strike(Self, Double) -> Self raise @base.QlError
 
 // Type aliases
+pub using @capfloor {type CapFloor}
+
+pub using @swaps {type MultipleResetsSwap}
+
 pub using @swapbase {type SwapBase as Swap}
 
 pub using @rates_options {type Swaption}

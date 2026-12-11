@@ -109,6 +109,12 @@ pub(open) trait CapFloorEngine: @valuation.AbstractPricingEngine {
     CapFloorArguments,
     @valuation.InstrumentResults,
   ]
+  fn atm_discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]? = _
+}
+
+///|
+impl CapFloorEngine with fn atm_discount_curve(_) {
+  None
 }
 
 ///|

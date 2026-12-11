@@ -326,6 +326,7 @@ pub(open) trait FdmBoundaryCondition {
   fn apply_before_solving(Self, &FdmLinearOp, @linear_algebra.QlArray) -> Unit raise @base.QlError
   fn apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
   fn set_time(Self, Double) -> Unit raise
+  fn as_fdm_dirichlet_boundary(Self) -> FdmDirichletBoundary? = _
 }
 
 pub(open) trait FdmLinearOp {

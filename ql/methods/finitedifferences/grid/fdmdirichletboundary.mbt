@@ -143,3 +143,33 @@ pub impl FdmBoundaryCondition for FdmDirichletBoundary with fn set_time(
 ) {
   self.set_time(time)
 }
+
+///|
+pub impl FdmBoundaryCondition for FdmDirichletBoundary with fn as_fdm_dirichlet_boundary(
+  self,
+) {
+  Some(self)
+}
+
+///|
+test "FDM boundary conversion distinguishes constant and time-dependent Dirichlet conditions" {
+  let mesher = UniformGridMesher::new(FdmLinearOpLayout::new([3]), [(0.0, 2.0)])
+  let constant : &FdmBoundaryCondition = FdmDirichletBoundary::new(
+    mesher,
+    7.0,
+    0,
+    @legacy.Lower,
+  )
+  let time_dependent : &FdmBoundaryCondition = FdmTimeDepDirichletBoundary::new(
+    mesher,
+    t => t,
+    0,
+    @legacy.Lower,
+  )
+  assert_true(time_dependent.as_fdm_dirichlet_boundary() is None)
+  guard constant.as_fdm_dirichlet_boundary() is Some(dirichlet) else {
+    fail("expected a constant Dirichlet boundary")
+  }
+  assert_eq(dirichlet.apply_after_applying_value(-0.5, 3.0), 7.0)
+  assert_eq(dirichlet.apply_after_applying_value(0.0, 3.0), 3.0)
+}

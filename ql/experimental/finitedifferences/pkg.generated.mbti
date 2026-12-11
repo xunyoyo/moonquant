@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/experimental/finitedifferences"
 
 import {
+  "xunyoyo/moonquant/ql/experimental/processes",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
@@ -73,6 +74,21 @@ pub fn FdmExtOUJumpModelInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, 
 pub fn FdmExtOUJumpModelInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, shape? : Array[(Double, Double)]) -> Self
 pub impl @models.FdmInnerValueCalculator for FdmExtOUJumpModelInnerValue
 
+pub struct FdmExtendedOrnsteinUhlenbeckOp {
+  // private fields
+}
+pub fn FdmExtendedOrnsteinUhlenbeckOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::new(&@grid.FdmMesher, @processes.ExtendedOrnsteinUhlenbeckProcess, &@yield.YieldTermStructure, Array[&@grid.FdmBoundaryCondition], direction? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::preconditioner(Self, @linear_algebra.QlArray, Double, receiver? : &@grid.FdmLinearOpComposite) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::size(Self) -> Int32
+pub fn FdmExtendedOrnsteinUhlenbeckOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtendedOrnsteinUhlenbeckOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmExtendedOrnsteinUhlenbeckOp
+pub impl @grid.FdmLinearOpComposite for FdmExtendedOrnsteinUhlenbeckOp
+
 pub struct FdmSpreadPayoffInnerValue {
   payoff_ : &@options.BasketPayoff
   calc1_ : &@models.FdmInnerValueCalculator
@@ -112,6 +128,13 @@ pub fn FdmVPPStepConditionBase::evolve_at_p_max(Self, Double) -> Double
 pub fn FdmVPPStepConditionBase::evolve_at_p_min(Self, Double) -> Double
 pub fn FdmVPPStepConditionBase::n_states(Self) -> Int32
 pub fn FdmVPPStepConditionBase::new(FdmVPPStepConditionParams, Int32, FdmVPPStepConditionMesher, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmVPPStepConditionFactory {
+  // private fields
+}
+pub fn FdmVPPStepConditionFactory::build(Self, FdmVPPStepConditionMesher, Double, &@models.FdmInnerValueCalculator, &@models.FdmInnerValueCalculator) -> &FdmVPPStepCondition raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmVPPStepConditionFactory::new(VanillaVPPOptionArguments) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmVPPStepConditionFactory::stateMesher(Self) -> &@grid.Fdm1dMesher raise @xunyoyo/moonquant/ql/base.QlError
 
 pub(all) struct FdmVPPStepConditionMesher {
   mut stateDirection : Int32

@@ -170,6 +170,13 @@ pub impl @valuation.AbstractPricingEngine for BlackCapFloorEngine with fn reset(
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for BlackCapFloorEngine with fn publish_self(
+  self,
+) {
+  publish_cap_floor_engine(self)
+}
+
+///|
 pub fn BlackCapFloorEngine::calculate(self : Self) -> Unit raise @base.QlError {
   let args = self.core.get_arguments()
   let results = self.core.get_results()

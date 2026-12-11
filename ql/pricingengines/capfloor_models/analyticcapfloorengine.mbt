@@ -164,6 +164,13 @@ pub impl @valuation.AbstractPricingEngine for AnalyticCapFloorEngine with fn res
 }
 
 ///|
+pub impl @valuation.AbstractPricingEngine for AnalyticCapFloorEngine with fn publish_self(
+  self,
+) {
+  @capfloor.publish_cap_floor_engine(self)
+}
+
+///|
 pub impl @valuation.AbstractPricingEngine for AnalyticCapFloorEngine with fn calculate(
   self,
 ) raise {

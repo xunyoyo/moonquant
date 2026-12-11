@@ -1,0 +1,94 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/inflation"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct GenericCPI {
+  // private fields
+}
+pub fn GenericCPI::as_zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn GenericCPI::new(@time.Frequency, Bool, @time.Period, @currency.Currency, term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for GenericCPI
+pub impl @observe.Observable for GenericCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for GenericCPI
+
+pub struct GenericRegion(Unit)
+pub fn GenericRegion::as_region(Self) -> @indexes.Region
+pub fn GenericRegion::new() -> Self
+
+pub struct InterpolatedYoYOptionletVolatilityCurveBase {
+  // private fields
+}
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::data(Self) -> Array[Double]
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::dates(Self) -> Array[@time.Date]
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::interpolation(Self) -> @interpolations.Interpolation
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, Array[@time.Date], Array[Double], Double, Double, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_data(Self, Array[Double]) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_dates(Self, Array[@time.Date]) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_interpolation(Self, @interpolations.Interpolation) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_nodes(Self, Array[(@time.Date, Double)]) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_strikes(Self, Double, Double) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::set_times(Self, Array[Double]) -> Unit
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::setup_interpolation(Self) -> Unit raise @base.QlError
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::setup_times(Self, Array[@time.Date], @time.Date, @time.DayCounter) -> Unit raise @base.QlError
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::times(Self) -> Array[Double]
+pub fn InterpolatedYoYOptionletVolatilityCurveBase::with_base_volatility(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.Frequency, Bool, Double, Double, Double, interpolator? : @interpolations.InterpolationFactory) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for InterpolatedYoYOptionletVolatilityCurveBase
+pub impl InterpolatedYoYOptionletVolatilityCurve for InterpolatedYoYOptionletVolatilityCurveBase
+pub impl @observe.Observable for InterpolatedYoYOptionletVolatilityCurveBase
+pub impl @volatility.VolatilityTermStructure for InterpolatedYoYOptionletVolatilityCurveBase
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface for InterpolatedYoYOptionletVolatilityCurveBase
+
+pub struct Polynomial(Unit)
+pub fn Polynomial::interpolate(Self, Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise
+pub fn Polynomial::new() -> Self
+
+pub struct Polynomial2DSpline {
+  // private fields
+}
+pub fn Polynomial2DSpline::as_interpolation(Self) -> @interpolations.Interpolation2D
+pub fn Polynomial2DSpline::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise
+pub fn Polynomial2DSpline::value(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise
+
+pub struct Polynomial2DSplineImpl {
+  // private fields
+}
+pub fn Polynomial2DSplineImpl::new(Array[Double], Array[Double], @linear_algebra.Matrix) -> Self raise
+pub impl @interpolations.Interpolation2DImpl for Polynomial2DSplineImpl
+
+pub struct YYGenericCPI {
+  // private fields
+}
+pub fn YYGenericCPI::as_yoy_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex
+pub fn YYGenericCPI::new(@time.Frequency, Bool, @time.Period, @currency.Currency, term_structure? : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationTermStructure]) -> Self raise @base.QlError
+pub impl @curvebase.Index for YYGenericCPI
+pub impl @observe.Observable for YYGenericCPI
+pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for YYGenericCPI
+
+// Type aliases
+
+// Traits
+pub(open) trait InterpolatedYoYOptionletVolatilityCurve : @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface {
+  fn curve_base(Self) -> InterpolatedYoYOptionletVolatilityCurveBase
+  fn times(Self) -> Array[Double] raise @base.QlError = _
+  fn dates(Self) -> Array[@time.Date] raise @base.QlError = _
+  fn data(Self) -> Array[Double] raise @base.QlError = _
+  fn nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError = _
+}

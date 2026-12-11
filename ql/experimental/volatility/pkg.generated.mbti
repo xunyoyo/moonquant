@@ -16,6 +16,8 @@ import {
 }
 
 // Values
+pub const NO_ARB_SABR_GLOBAL : Bool = true
+
 pub const SVI_GLOBAL : Bool = true
 
 pub fn check_svi_parameters(Double, Double, Double, Double, Double, Double) -> Unit raise @base.QlError
@@ -25,6 +27,39 @@ pub fn svi_total_variance(Double, Double, Double, Double, Double, Double) -> Dou
 // Errors
 
 // Types and methods
+pub struct AbcdAtmVolCurve {
+  // private fields
+}
+pub fn AbcdAtmVolCurve::a(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn AbcdAtmVolCurve::b(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::c(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::d(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::end_criteria(Self) -> @optimization.Type raise @base.QlError
+pub fn AbcdAtmVolCurve::k(Self) -> Array[Double] raise @base.QlError
+pub fn AbcdAtmVolCurve::k_at(Self, Double) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::max_date(Self) -> @time.Date
+pub fn AbcdAtmVolCurve::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn AbcdAtmVolCurve::max_error(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::max_strike(Self) -> Double
+pub fn AbcdAtmVolCurve::min_strike(Self) -> Double
+pub fn AbcdAtmVolCurve::new(Int32, @time.Calendar, Array[@time.Period], Array[@observe.Handle[&@quotes.Quote]], inclusion_in_interpolation? : Array[Bool], business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn AbcdAtmVolCurve::option_dates(Self) -> Array[@time.Date]
+pub fn AbcdAtmVolCurve::option_dates_checked(Self) -> Array[@time.Date] raise @base.QlError
+pub fn AbcdAtmVolCurve::option_tenors(Self) -> Array[@time.Period]
+pub fn AbcdAtmVolCurve::option_tenors_in_interpolation(Self) -> Array[@time.Period]
+pub fn AbcdAtmVolCurve::option_tenors_in_interpolation_checked(Self) -> Array[@time.Period] raise @base.QlError
+pub fn AbcdAtmVolCurve::option_times(Self) -> Array[Double]
+pub fn AbcdAtmVolCurve::option_times_checked(Self) -> Array[Double] raise @base.QlError
+pub fn AbcdAtmVolCurve::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn AbcdAtmVolCurve::rms_error(Self) -> Double raise @base.QlError
+pub fn AbcdAtmVolCurve::update(Self) -> Unit raise @base.QlError
+pub impl @curvebase.TermStructure for AbcdAtmVolCurve
+pub impl BlackAtmVolCurve for AbcdAtmVolCurve
+pub impl @observe.LazyObjectBehavior for AbcdAtmVolCurve
+pub impl @observe.Observable for AbcdAtmVolCurve
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure for AbcdAtmVolCurve
+
 pub struct D0Interpolator {
   // private fields
 }
@@ -71,6 +106,64 @@ pub(all) enum Extrapolation {
   InterpolatorDefaultExtrapolation
 }
 
+pub struct NoArbSabr {
+  expiry_ : Double
+  forward_ : Double
+  alpha_ : Double
+  beta_ : Double
+  nu_ : Double
+  rho_ : Double
+  alpha_fixed_ : Bool
+  beta_fixed_ : Bool
+  nu_fixed_ : Bool
+  rho_fixed_ : Bool
+  vega_weighted_ : Bool
+  end_criteria_ : @optimization.EndCriteria?
+  optimization_method_ : &@optimization.OptimizationMethod?
+  error_accept_ : Double
+  use_max_error_ : Bool
+  max_guesses_ : Int32
+}
+pub fn NoArbSabr::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
+pub fn NoArbSabr::new(Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self
+
+pub struct NoArbSabrInterpolation {
+  // private fields
+}
+pub fn NoArbSabrInterpolation::a_coefficients(Self) -> ArrayView[Double] raise @base.QlError
+pub fn NoArbSabrInterpolation::allows_extrapolation(Self) -> Bool
+pub fn NoArbSabrInterpolation::alpha(Self) -> Double
+pub fn NoArbSabrInterpolation::as_interpolation(Self) -> @interpolations.Interpolation
+pub fn NoArbSabrInterpolation::b_coefficients(Self) -> ArrayView[Double] raise @base.QlError
+pub fn NoArbSabrInterpolation::beta(Self) -> Double
+pub fn NoArbSabrInterpolation::c_coefficients(Self) -> ArrayView[Double] raise @base.QlError
+pub fn NoArbSabrInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn NoArbSabrInterpolation::empty(Self) -> Bool
+pub fn NoArbSabrInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn NoArbSabrInterpolation::end_criteria(Self) -> @optimization.Type
+pub fn NoArbSabrInterpolation::expiry(Self) -> Double
+pub fn NoArbSabrInterpolation::forward(Self) -> Double
+pub fn NoArbSabrInterpolation::interpolation_weights(Self) -> @linear_algebra.QlArray
+pub fn NoArbSabrInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn NoArbSabrInterpolation::max_error(Self) -> Double
+pub fn NoArbSabrInterpolation::monotonicity_adjustments(Self) -> ArrayView[Bool] raise @base.QlError
+pub fn NoArbSabrInterpolation::new(Array[Double], Array[Double], Double, @ref.Ref[Double], Double, Double, Double, Double, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32, shift? : Double) -> Self raise @base.QlError
+pub fn NoArbSabrInterpolation::nu(Self) -> Double
+pub fn NoArbSabrInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::primitive_constants(Self) -> ArrayView[Double] raise @base.QlError
+pub fn NoArbSabrInterpolation::rho(Self) -> Double
+pub fn NoArbSabrInterpolation::rms_error(Self) -> Double
+pub fn NoArbSabrInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolation::update_left_condition_value(Self, Double) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolation::update_right_condition_value(Self, Double) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn NoArbSabrInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
+
 pub struct NoArbSabrModel {
   // private fields
 }
@@ -101,6 +194,12 @@ pub fn NoArbSabrSmileSection::with_exercise_date(@time.Date, Double, Array[Doubl
 pub fn NoArbSabrSmileSection::with_exercise_time(Double, Double, Array[Double], shift? : Double, volatility_type? : @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityType) -> Self raise
 pub impl @observe.Observable for NoArbSabrSmileSection
 pub impl @xunyoyo/moonquant/ql/termstructures/volatility.SmileSection for NoArbSabrSmileSection
+pub impl @parametric.XABRModelInstance for NoArbSabrSmileSection
+
+pub struct NoArbSabrSpecs(Unit)
+pub fn NoArbSabrSpecs::eps(Self) -> Double
+pub fn NoArbSabrSpecs::new() -> Self
+pub impl @parametric.XABRModel for NoArbSabrSpecs
 
 pub struct SABRVolTermStructure {
   // private fields
@@ -120,6 +219,42 @@ pub struct Svi {
 }
 pub fn Svi::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
 pub fn Svi::new(Double, Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self
+
+pub struct SviInterpolatedSmileSection {
+  mut actual_strikes_ : Array[Double]
+  mut forward_value_ : Double
+  mut vols_ : Array[Double]
+  mut vega_weighted_ : Bool
+  end_criteria_ : @optimization.EndCriteria?
+  method_ : &@optimization.OptimizationMethod?
+  mut interpolation_ : SviInterpolation?
+  // private fields
+}
+pub fn SviInterpolatedSmileSection::a(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::atm_level(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::b(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::create_interpolation(Self) -> Unit raise @base.QlError
+pub fn SviInterpolatedSmileSection::end_criteria(Self) -> @optimization.Type raise @base.QlError
+pub fn SviInterpolatedSmileSection::m(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::max_error(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::max_strike(Self) -> Double
+pub fn SviInterpolatedSmileSection::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::min_strike(Self) -> Double
+pub fn SviInterpolatedSmileSection::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::new(@time.Date, Double, Array[Double], Bool, Double, Array[Double], Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn SviInterpolatedSmileSection::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn SviInterpolatedSmileSection::rho(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::rms_error(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::set_interpolation_parameters(Self, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool) -> Unit
+pub fn SviInterpolatedSmileSection::set_vega_weighted(Self, Bool) -> Unit
+pub fn SviInterpolatedSmileSection::sigma(Self) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::update(Self) -> Unit raise @base.QlError
+pub fn SviInterpolatedSmileSection::variance_impl(Self, Double) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn SviInterpolatedSmileSection::with_handles(@time.Date, @observe.Handle[&@quotes.Quote], Array[Double], Bool, @observe.Handle[&@quotes.Quote], Array[@observe.Handle[&@quotes.Quote]], Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for SviInterpolatedSmileSection
+pub impl @observe.Observable for SviInterpolatedSmileSection
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.SmileSection for SviInterpolatedSmileSection
 
 pub struct SviInterpolation {
   // private fields
@@ -184,4 +319,14 @@ pub(open) trait BlackAtmVolCurve : @xunyoyo/moonquant/ql/termstructures/volatili
   fn atm_variance_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn atm_variance_tenor(Self, @time.Period, extrapolate? : Bool) -> Double raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&BlackAtmVolCurve]) -> Unit raise = _
+}
+
+pub(open) trait BlackVolSurface : BlackAtmVolCurve {
+  fn smile_section_impl(Self, Double) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError
+  fn atm_vol_from_smile(Self, Double) -> Double raise @base.QlError = _
+  fn atm_variance_from_smile(Self, Double) -> Double raise @base.QlError = _
+  fn smile_section_time(Self, Double, extrapolate? : Bool) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError = _
+  fn smile_section_date(Self, @time.Date, extrapolate? : Bool) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError = _
+  fn smile_section_tenor(Self, @time.Period, extrapolate? : Bool) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&BlackVolSurface]) -> Unit raise = _
 }

@@ -1,10 +1,24 @@
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/swaption_basic",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

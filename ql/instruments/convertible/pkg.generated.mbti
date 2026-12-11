@@ -1,0 +1,101 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/instruments/convertible"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+pub fn as_soft_callability(&@rates_options.CallabilityEvent) -> SoftCallability?
+
+pub fn publish_soft_callability(SoftCallability) -> Unit
+
+pub fn set_convertible_bond_pricing_engine(&ConvertibleBond, &ConvertibleBondEngine) -> Unit raise @base.QlError
+
+// Errors
+
+// Types and methods
+pub(all) struct ConvertibleBondArguments {
+  mut exercise : &@valuation.Exercise?
+  mut conversion_ratio : Double
+  mut callability_dates : Array[@time.Date]
+  mut callability_types : Array[@rates_options.CallabilityType]
+  mut callability_prices : Array[Double]
+  mut callability_triggers : Array[Double]
+  mut cashflows : Array[&@core.CashFlow]
+  mut issue_date : @time.Date
+  mut settlement_date : @time.Date
+  mut settlement_days : Int32
+  mut redemption : Double
+}
+pub fn ConvertibleBondArguments::new() -> Self
+pub fn ConvertibleBondArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for ConvertibleBondArguments
+
+pub struct ConvertibleBondBase {
+  bond : @bonds.BondBase
+  // private fields
+}
+pub fn ConvertibleBondBase::new(&@valuation.Exercise?, Double, Array[&@rates_options.CallabilityEvent], @time.Date, Int32, @schedules.Schedule, Double) -> Self raise @base.QlError
+
+pub struct ConvertibleFixedCouponBond {
+  // private fields
+}
+pub fn ConvertibleFixedCouponBond::new(&@valuation.Exercise?, Double, Array[&@rates_options.CallabilityEvent], @time.Date, Int32, Array[Double], @time.DayCounter, @schedules.Schedule, redemption? : Double, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool) -> Self raise @base.QlError
+pub impl @bonds.Bond for ConvertibleFixedCouponBond
+pub impl ConvertibleBond for ConvertibleFixedCouponBond
+pub impl @observe.Observable for ConvertibleFixedCouponBond
+pub impl @valuation.Instrument for ConvertibleFixedCouponBond
+
+pub struct ConvertibleFloatingRateBond {
+  // private fields
+}
+pub fn ConvertibleFloatingRateBond::new(&@valuation.Exercise?, Double, Array[&@rates_options.CallabilityEvent], @time.Date, Int32, @indexes.IborIndex, Int32, Array[Double], @time.DayCounter, @schedules.Schedule, redemption? : Double, ex_coupon_period? : @time.Period, ex_coupon_calendar? : @time.Calendar, ex_coupon_convention? : @time.BusinessDayConvention, ex_coupon_end_of_month? : Bool) -> Self raise @base.QlError
+pub impl @bonds.Bond for ConvertibleFloatingRateBond
+pub impl ConvertibleBond for ConvertibleFloatingRateBond
+pub impl @observe.Observable for ConvertibleFloatingRateBond
+pub impl @valuation.Instrument for ConvertibleFloatingRateBond
+
+pub struct ConvertibleZeroCouponBond {
+  // private fields
+}
+pub fn ConvertibleZeroCouponBond::new(&@valuation.Exercise?, Double, Array[&@rates_options.CallabilityEvent], @time.Date, Int32, @time.DayCounter, @schedules.Schedule, redemption? : Double) -> Self raise @base.QlError
+pub impl @bonds.Bond for ConvertibleZeroCouponBond
+pub impl ConvertibleBond for ConvertibleZeroCouponBond
+pub impl @observe.Observable for ConvertibleZeroCouponBond
+pub impl @valuation.Instrument for ConvertibleZeroCouponBond
+
+pub struct SoftCallability {
+  // private fields
+}
+pub fn SoftCallability::accept(Self, @observe.Visitor[@rates_options.Callability]) -> Unit raise
+pub fn SoftCallability::date(Self) -> @time.Date
+pub fn SoftCallability::new(@bonds.BondPrice, @time.Date, Double) -> Self
+pub fn SoftCallability::price(Self) -> @bonds.BondPrice raise @base.QlError
+pub fn SoftCallability::trigger(Self) -> Double
+pub fn SoftCallability::type_(Self) -> @rates_options.CallabilityType
+pub impl @rates_options.CallabilityEvent for SoftCallability
+pub impl @observe.Event for SoftCallability
+pub impl @observe.Observable for SoftCallability
+
+// Type aliases
+
+// Traits
+pub(open) trait ConvertibleBond : @bonds.Bond {
+  fn convertible_base(Self) -> ConvertibleBondBase
+  fn setup_convertible_arguments(Self, ConvertibleBondArguments) -> Unit raise = _
+}
+pub fn &ConvertibleBond::callability(Self) -> Array[&@rates_options.CallabilityEvent]
+pub fn &ConvertibleBond::conversionRatio(Self) -> Double
+
+pub(open) trait ConvertibleBondEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[ConvertibleBondArguments, @bonds.BondResults]
+}

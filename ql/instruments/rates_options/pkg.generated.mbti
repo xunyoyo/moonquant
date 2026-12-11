@@ -88,6 +88,7 @@ pub fn Callability::date(Self) -> @time.Date
 pub fn Callability::new(@bonds.BondPrice, CallabilityType, @time.Date) -> Self
 pub fn Callability::price(Self) -> @bonds.BondPrice raise @base.QlError
 pub fn Callability::type_(Self) -> CallabilityType
+pub impl CallabilityEvent for Callability
 pub impl @observe.Event for Callability
 pub impl @observe.Observable for Callability
 
@@ -279,7 +280,7 @@ pub impl @observe.Observable for YoYInflationFloor
 pub impl @valuation.Instrument for YoYInflationFloor
 
 // Type aliases
-pub type CallabilitySchedule = Array[Callability]
+pub type CallabilitySchedule = Array[&CallabilityEvent]
 
 pub using @valuation {type InstrumentResults as SwaptionResults}
 
@@ -291,6 +292,13 @@ pub(open) trait CPICapFloorEngine : @valuation.AbstractPricingEngine {
 pub(open) trait CPICapFloorInstrument : @valuation.Instrument {
   fn cpi_cap_floor_base(Self) -> CPICapFloorBase
 }
+
+pub(open) trait CallabilityEvent : @observe.Event {
+  fn callability_base(Self) -> Callability
+  fn publish_self(Self) -> Unit = _
+}
+pub fn &CallabilityEvent::price(Self) -> @bonds.BondPrice raise @base.QlError
+pub fn &CallabilityEvent::type_(Self) -> CallabilityType
 
 pub(open) trait SwaptionEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[SwaptionArguments, @valuation.InstrumentResults]

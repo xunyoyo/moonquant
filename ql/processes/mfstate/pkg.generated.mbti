@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/processes/mfstate"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MfStateProcess {
+  // private fields
+}
+pub fn MfStateProcess::new(Double, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Self raise @base.QlError
+pub impl @observe.Observable for MfStateProcess
+pub impl @processes.StochasticProcess1D for MfStateProcess
+
+// Type aliases
+
+// Traits

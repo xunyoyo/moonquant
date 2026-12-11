@@ -98,6 +98,7 @@ pub fn TreeSwaptionEngine::calculate(Self) -> Unit raise
 pub fn TreeSwaptionEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
 pub fn TreeSwaptionEngine::with_handle_and_steps(@observe.Handle[&@models.ShortRateModel], Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
 pub fn TreeSwaptionEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl @rates_options.SwaptionEngine for TreeSwaptionEngine
 pub impl @observe.Observable for TreeSwaptionEngine
 pub impl @framework.LatticeShortRateModelEngine for TreeSwaptionEngine
 pub impl SwaptionEngine for TreeSwaptionEngine

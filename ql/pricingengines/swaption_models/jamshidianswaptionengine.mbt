@@ -244,6 +244,20 @@ pub impl @observe.Observable for JamshidianSwaptionEngine with fn node(self) {
 }
 
 ///|
+pub impl @rates_options.SwaptionEngine for JamshidianSwaptionEngine with fn core(
+  self,
+) {
+  self.base.engine()
+}
+
+///|
+pub impl @valuation.AbstractPricingEngine for JamshidianSwaptionEngine with fn publish_self(
+  self,
+) {
+  @rates_options.publish_swaption_engine(self)
+}
+
+///|
 pub impl @valuation.AbstractPricingEngine for JamshidianSwaptionEngine with fn reset(
   self,
 ) {

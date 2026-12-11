@@ -30,6 +30,7 @@ pub struct JamshidianSwaptionEngine {
 }
 pub fn JamshidianSwaptionEngine::calculate(Self) -> Unit raise @base.QlError
 pub fn JamshidianSwaptionEngine::new(&@shortrate.OneFactorAffineModel, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for JamshidianSwaptionEngine
 pub impl @observe.Observable for JamshidianSwaptionEngine
 pub impl @valuation.AbstractPricingEngine for JamshidianSwaptionEngine
 

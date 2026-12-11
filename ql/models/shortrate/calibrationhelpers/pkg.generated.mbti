@@ -3,7 +3,10 @@ package "xunyoyo/moonquant/ql/models/shortrate/calibrationhelpers"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -28,6 +31,22 @@ pub impl @models.BlackCalibrationHelper for CapHelper
 pub impl @models.CalibrationHelper for CapHelper
 pub impl @observe.LazyObjectBehavior for CapHelper
 pub impl @observe.Observable for CapHelper
+
+pub struct SwaptionHelper {
+  // private fields
+}
+pub fn SwaptionHelper::add_times_to(Self, Array[Double]) -> Unit raise @base.QlError
+pub fn SwaptionHelper::black_price(Self, Double) -> Double raise @base.QlError
+pub fn SwaptionHelper::model_value(Self) -> Double raise @base.QlError
+pub fn SwaptionHelper::new(@time.Period, @time.Period, @observe.Handle[&@quotes.Quote], @indexes.IborIndex, @time.Period, @time.DayCounter, @time.DayCounter, @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType, strike? : Double, nominal? : Double, volatility_type? : @volatility.VolatilityType, shift? : Double, settlement_days? : Int32, averaging_method? : @core.RateAveraging) -> Self raise @base.QlError
+pub fn SwaptionHelper::swaption(Self) -> @rates_options.Swaption raise @base.QlError
+pub fn SwaptionHelper::underlying(Self) -> &@swapbase.FixedVsFloatingSwap raise @base.QlError
+pub fn SwaptionHelper::with_dates(@time.Date, @time.Date, @observe.Handle[&@quotes.Quote], @indexes.IborIndex, @time.Period, @time.DayCounter, @time.DayCounter, @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType, strike? : Double, nominal? : Double, volatility_type? : @volatility.VolatilityType, shift? : Double, settlement_days? : Int32, averaging_method? : @core.RateAveraging) -> Self raise @base.QlError
+pub fn SwaptionHelper::with_exercise_date(@time.Date, @time.Period, @observe.Handle[&@quotes.Quote], @indexes.IborIndex, @time.Period, @time.DayCounter, @time.DayCounter, @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType, strike? : Double, nominal? : Double, volatility_type? : @volatility.VolatilityType, shift? : Double, settlement_days? : Int32, averaging_method? : @core.RateAveraging) -> Self raise @base.QlError
+pub impl @models.BlackCalibrationHelper for SwaptionHelper
+pub impl @models.CalibrationHelper for SwaptionHelper
+pub impl @observe.LazyObjectBehavior for SwaptionHelper
+pub impl @observe.Observable for SwaptionHelper
 
 // Type aliases
 

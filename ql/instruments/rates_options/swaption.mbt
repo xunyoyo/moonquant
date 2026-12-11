@@ -303,6 +303,27 @@ pub(open) trait SwaptionEngine: @valuation.AbstractPricingEngine {
 }
 
 ///|
+let swaption_engine_slot : Ref[&SwaptionEngine?] = Ref(None)
+
+///|
+/// Publishes a swaption engine for cross-package dynamic conversion.
+pub fn publish_swaption_engine(engine : &SwaptionEngine) -> Unit {
+  swaption_engine_slot.val = Some(engine)
+}
+
+///|
+/// Converts an erased pricing engine to the swaption engine family.
+pub fn as_swaption_engine(
+  engine : &@valuation.AbstractPricingEngine,
+) -> &SwaptionEngine? {
+  swaption_engine_slot.val = None
+  @valuation.AbstractPricingEngine::publish_self(engine)
+  let result = swaption_engine_slot.val
+  swaption_engine_slot.val = None
+  result
+}
+
+///|
 /// Binds a swaption engine using SwaptionArguments and standard instrument
 /// results.
 pub fn Swaption::set_pricing_engine(

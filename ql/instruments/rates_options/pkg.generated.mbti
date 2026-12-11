@@ -13,6 +13,9 @@ import {
 }
 
 // Values
+pub fn as_swaption_engine(&@valuation.AbstractPricingEngine) -> &SwaptionEngine?
+
+pub fn publish_swaption_engine(&SwaptionEngine) -> Unit
 
 // Errors
 

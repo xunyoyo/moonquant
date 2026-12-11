@@ -313,6 +313,13 @@ pub impl @swaption.SwaptionVolatilityStructure for InterpolatedSwaptionVolatilit
 }
 
 ///|
+pub impl @swaption.SwaptionVolatilityStructure for InterpolatedSwaptionVolatilityCube with fn as_swaption_volatility_discrete(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @swaption.SwaptionVolatilityStructure for InterpolatedSwaptionVolatilityCube with fn max_swap_tenor_parts(
   self,
 ) {

@@ -8,10 +8,25 @@ import {
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/time",
 }
+
+import {
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/cms_pricers",
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/indexes/swap" @swap_indexes,
+  "xunyoyo/moonquant/ql/instruments/builders",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+} for "test"

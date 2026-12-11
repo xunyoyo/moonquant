@@ -494,6 +494,13 @@ pub impl SwaptionVolatilityStructure for SwaptionVolatilityMatrix with fn swapti
 }
 
 ///|
+pub impl SwaptionVolatilityStructure for SwaptionVolatilityMatrix with fn as_swaption_volatility_discrete(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl SwaptionVolatilityStructure for SwaptionVolatilityMatrix with fn max_swap_tenor_parts(
   self,
 ) {
@@ -603,4 +610,69 @@ pub impl SwaptionVolatilityDiscrete for SwaptionVolatilityMatrix with fn option_
   option_time,
 ) raise @base.QlError {
   self.discrete_.option_date_from_time(option_time)
+}
+
+///|
+priv struct DiscreteQueryDayCounter(Unit)
+
+///|
+impl @time.DayCounterImpl for DiscreteQueryDayCounter with fn name(_self) raise @base.QlError {
+  "Actual/365 (Fixed)"
+}
+
+///|
+impl @time.DayCounterImpl for DiscreteQueryDayCounter with fn year_fraction(
+  _self,
+  start,
+  end,
+  _ref_start,
+  _ref_end,
+) raise @base.QlError {
+  (end.serial_number() - start.serial_number()).to_double() / 365.0
+}
+
+///|
+test "discrete swaption volatility query through a relinkable handle" {
+  let today = @time.Date::new(2026, 1, 2)
+  let calendar = @time.Calendar::new(
+    implementation=Some(@time.NullCalendar::new()),
+  )
+  let day_counter = @time.DayCounter::new(
+    implementation=Some(DiscreteQueryDayCounter(())),
+  )
+  let tenors = [1, 2].map(years => @time.Period::new(years, Years))
+  let handle : @observe.Handle[&SwaptionVolatilityStructure] = @observe.Handle::new(v => {
+      @observe.Observable::node(v)
+    },
+  )
+  let flat = ConstantSwaptionVolatility::with_reference_date(
+    today,
+    calendar,
+    Following,
+    0.2,
+    day_counter,
+  )
+  handle.link_to(Some(flat))
+  assert_true(
+    SwaptionVolatilityStructure::as_swaption_volatility_discrete(handle.get())
+    is None,
+  )
+  let matrix = SwaptionVolatilityMatrix::with_reference_date(
+    today,
+    calendar,
+    Following,
+    tenors,
+    tenors,
+    @linear_algebra.Matrix::new(2, 2, fill=0.2),
+    day_counter,
+  )
+  handle.link_to(Some(matrix))
+  let discrete = SwaptionVolatilityStructure::as_swaption_volatility_discrete(
+    handle.get(),
+  )
+  guard discrete is Some(discrete) else {
+    fail("expected a discrete ATM matrix")
+  }
+  assert_eq(SwaptionVolatilityDiscrete::option_times(discrete).length(), 2)
+  assert_eq(SwaptionVolatilityDiscrete::swap_lengths(discrete), [1.0, 2.0])
 }

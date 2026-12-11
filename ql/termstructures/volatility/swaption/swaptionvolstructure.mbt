@@ -71,6 +71,7 @@ pub fn SwaptionVolatilityStructureBase::volatility_base(
 /// The abstract interface for swaption volatility structures.
 pub(open) trait SwaptionVolatilityStructure: @volatility.VolatilityTermStructure {
   fn swaption_base(Self) -> SwaptionVolatilityStructureBase
+  fn as_swaption_volatility_discrete(Self) -> &SwaptionVolatilityDiscrete? = _
   fn max_swap_tenor_parts(Self) -> (Int32, @time.TimeUnit)
   fn max_swap_tenor(Self) -> @time.Period = _
   fn volatility_impl(Self, Double, Double, Double) -> Double raise @base.QlError
@@ -190,6 +191,11 @@ pub(open) trait SwaptionVolatilityStructure: @volatility.VolatilityTermStructure
     Double,
     extrapolate? : Bool,
   ) -> &@volatility.SmileSection raise @base.QlError = _
+}
+
+///|
+impl SwaptionVolatilityStructure with fn as_swaption_volatility_discrete(_self) {
+  None
 }
 
 ///|

@@ -1119,6 +1119,13 @@ pub impl @coupons_swaps.FloatingRateCouponPricer for AnalyticHaganPricer with fn
 }
 
 ///|
+pub impl @coupons_swaps.FloatingRateCouponPricer for AnalyticHaganPricer with fn as_mean_reverting_pricer(
+  self,
+) {
+  Some(self)
+}
+
+///|
 pub impl @coupons_swaps.FloatingRateCouponPricer for AnalyticHaganPricer with fn swapletRate(
   self,
 ) raise @base.QlError {
@@ -1399,6 +1406,13 @@ pub impl @coupons_swaps.FloatingRateCouponPricer for NumericHaganPricer with fn 
 
 ///|
 pub impl @coupons_swaps.FloatingRateCouponPricer for NumericHaganPricer with fn as_cms_pricer(
+  self,
+) {
+  Some(self)
+}
+
+///|
+pub impl @coupons_swaps.FloatingRateCouponPricer for NumericHaganPricer with fn as_mean_reverting_pricer(
   self,
 ) {
   Some(self)

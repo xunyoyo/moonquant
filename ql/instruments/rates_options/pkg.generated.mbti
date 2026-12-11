@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/instruments/rates_options"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -16,6 +17,86 @@ import {
 // Errors
 
 // Types and methods
+pub struct CPICapFloor {
+  base : CPICapFloorBase
+}
+pub fn CPICapFloor::fixingDate(Self) -> @time.Date raise @base.QlError
+pub fn CPICapFloor::index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub fn CPICapFloor::isExpired(Self) -> Bool raise @base.QlError
+pub fn CPICapFloor::new(@valuation.OptionType, Double, @time.Date, Double, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.Calendar, @time.BusinessDayConvention, Double, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Period, observation_interpolation? : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType) -> Self raise @base.QlError
+pub fn CPICapFloor::nominal(Self) -> Double
+pub fn CPICapFloor::observationLag(Self) -> @time.Period
+pub fn CPICapFloor::payDate(Self) -> @time.Date raise @base.QlError
+pub fn CPICapFloor::set_pricing_engine(Self, &CPICapFloorEngine) -> Unit raise @base.QlError
+pub fn CPICapFloor::setupArguments(Self, CPICapFloorArguments) -> Unit raise @base.QlError
+pub fn CPICapFloor::strike(Self) -> Double
+pub fn CPICapFloor::type_(Self) -> @valuation.OptionType
+pub impl CPICapFloorInstrument for CPICapFloor
+pub impl @observe.Observable for CPICapFloor
+pub impl @valuation.Instrument for CPICapFloor
+
+pub(all) struct CPICapFloorArguments {
+  mut type_ : @valuation.OptionType?
+  mut nominal : Double
+  mut start_date : @time.Date
+  mut fix_date : @time.Date
+  mut pay_date : @time.Date
+  mut base_cpi : Double
+  mut maturity : @time.Date
+  mut fix_calendar : @time.Calendar
+  mut pay_calendar : @time.Calendar
+  mut fix_convention : @time.BusinessDayConvention
+  mut pay_convention : @time.BusinessDayConvention
+  mut strike : Double
+  mut index : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex?
+  mut observation_lag : @time.Period?
+  mut observation_interpolation : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+}
+pub fn CPICapFloorArguments::new() -> Self
+pub fn CPICapFloorArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CPICapFloorArguments
+
+pub(all) struct CPICapFloorBase {
+  mut instrument_ : @valuation.InstrumentBase
+  mut type_ : @valuation.OptionType
+  mut nominal_ : Double
+  mut start_date_ : @time.Date
+  mut fix_date_ : @time.Date
+  mut pay_date_ : @time.Date
+  mut base_cpi_ : Double
+  mut maturity_ : @time.Date
+  mut fix_calendar_ : @time.Calendar
+  mut fix_convention_ : @time.BusinessDayConvention
+  mut pay_calendar_ : @time.Calendar
+  mut pay_convention_ : @time.BusinessDayConvention
+  mut strike_ : Double
+  mut index_ : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+  mut observation_lag_ : @time.Period
+  mut observation_interpolation_ : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+}
+pub fn CPICapFloorBase::instrument(Self) -> @valuation.InstrumentBase
+pub fn CPICapFloorBase::new(@valuation.OptionType, Double, @time.Date, Double, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.Calendar, @time.BusinessDayConvention, Double, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @time.Period, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType) -> Self raise @base.QlError
+
+pub struct Callability {
+  price_ : @bonds.BondPrice
+  type_ : CallabilityType
+  date_ : @time.Date
+  node_ : @observe.Node
+}
+pub fn Callability::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn Callability::date(Self) -> @time.Date
+pub fn Callability::new(@bonds.BondPrice, CallabilityType, @time.Date) -> Self
+pub fn Callability::price(Self) -> @bonds.BondPrice raise @base.QlError
+pub fn Callability::type_(Self) -> CallabilityType
+pub impl @observe.Event for Callability
+pub impl @observe.Observable for Callability
+
+#derive(Eq)
+pub(all) enum CallabilityType {
+  Call
+  Put
+}
+
 #derive(Eq)
 pub(all) enum PriceType {
   Spot
@@ -198,9 +279,19 @@ pub impl @observe.Observable for YoYInflationFloor
 pub impl @valuation.Instrument for YoYInflationFloor
 
 // Type aliases
+pub type CallabilitySchedule = Array[Callability]
+
 pub using @valuation {type InstrumentResults as SwaptionResults}
 
 // Traits
+pub(open) trait CPICapFloorEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CPICapFloorArguments, @valuation.InstrumentResults]
+}
+
+pub(open) trait CPICapFloorInstrument : @valuation.Instrument {
+  fn cpi_cap_floor_base(Self) -> CPICapFloorBase
+}
+
 pub(open) trait SwaptionEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[SwaptionArguments, @valuation.InstrumentResults]
 }

@@ -8,6 +8,8 @@ import {
 }
 
 // Values
+pub fn expm(@linear_algebra.Matrix, t? : Double, tol? : Double) -> @linear_algebra.Matrix raise
+
 pub fn[T : OdeValue] riemann_liouville_integral(ArrayView[T], Double, Double) -> T raise @base.QlError
 
 // Errors

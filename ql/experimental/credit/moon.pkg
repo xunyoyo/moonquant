@@ -25,6 +25,8 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
+  "xunyoyo/moonquant/ql/pricingengines/credit" @credit_engine,
+  "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/time/schedules",
 } for "test"

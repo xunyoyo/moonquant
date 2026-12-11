@@ -3,6 +3,11 @@ package "xunyoyo/moonquant/ql/pricingengines/lookback"
 
 import {
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/valuation",
@@ -49,6 +54,75 @@ pub impl @options.ContinuousPartialFloatingLookbackOptionEngine for AnalyticCont
 pub impl @observe.Observable for AnalyticContinuousPartialFloatingLookbackEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticContinuousPartialFloatingLookbackEngine
 
+pub struct MCLookbackEngine[A, S] {
+  core : @valuation.GenericEngine[A, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : @equity.GeneralizedBlackScholesProcess
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  antithetic_variate : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+  // private fields
+}
+pub fn[A : MCLookbackArguments, S : @statistics.ConvergenceStatisticsBase] MCLookbackEngine::calculate(Self[A, S]) -> Unit raise
+pub fn[A : MCLookbackArguments, S : @statistics.ConvergenceStatisticsBase] MCLookbackEngine::calculate_simulation(Self[A, S], Double, Int32, Int32) -> Unit raise
+pub fn[A, S] MCLookbackEngine::error_estimate(Self[A, S]) -> Double raise
+pub fn[A : MCLookbackArguments] MCLookbackEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, time_grid? : (A) -> @lattice.TimeGrid raise, path_generator? : (@lattice.TimeGrid) -> @montecarlo.McPathSource[@montecarlo.Path] raise, path_pricer? : (A, @lattice.TimeGrid) -> @montecarlo.PathPricer[@montecarlo.Path] raise) -> Self[A, @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[A : MCLookbackArguments, S] MCLookbackEngine::path_generator(Self[A, S]) -> @montecarlo.McPathSource[@montecarlo.Path] raise
+pub fn[A : MCLookbackArguments, S] MCLookbackEngine::path_pricer(Self[A, S]) -> @montecarlo.PathPricer[@montecarlo.Path] raise
+pub fn[A, S] MCLookbackEngine::sample_accumulator(Self[A, S]) -> MCLookbackStatisticsView[S] raise
+pub fn[A : MCLookbackArguments, S] MCLookbackEngine::time_grid(Self[A, S]) -> @lattice.TimeGrid raise
+pub fn[A, S] MCLookbackEngine::value(Self[A, S], Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn[A, S] MCLookbackEngine::value_with_samples(Self[A, S], Int32) -> Double raise
+pub fn[A : MCLookbackArguments, Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, S] MCLookbackEngine::with_policy(@equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.SingleVariate[Rng, Generator], new_statistics~ : () -> S, time_grid? : (A) -> @lattice.TimeGrid raise, path_generator? : (@lattice.TimeGrid) -> @montecarlo.McPathSource[@montecarlo.Path] raise, path_pricer? : (A, @lattice.TimeGrid) -> @montecarlo.PathPricer[@montecarlo.Path] raise) -> Self[A, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[S : @statistics.ConvergenceStatisticsBase] @options.ContinuousFixedLookbackOptionEngine for MCLookbackEngine[@options.ContinuousFixedLookbackOptionArguments, S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @options.ContinuousFloatingLookbackOptionEngine for MCLookbackEngine[@options.ContinuousFloatingLookbackOptionArguments, S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @options.ContinuousPartialFixedLookbackOptionEngine for MCLookbackEngine[@options.ContinuousPartialFixedLookbackOptionArguments, S]
+pub impl[S : @statistics.ConvergenceStatisticsBase] @options.ContinuousPartialFloatingLookbackOptionEngine for MCLookbackEngine[@options.ContinuousPartialFloatingLookbackOptionArguments, S]
+pub impl[A, S] @observe.Observable for MCLookbackEngine[A, S]
+pub impl[A : MCLookbackArguments, S : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCLookbackEngine[A, S]
+
+pub struct MCLookbackStatisticsView[S] {
+  // private fields
+}
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::error_estimate(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::kurtosis(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::max(Self[S]) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::mean(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::min(Self[S]) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::samples(Self[S]) -> Int32
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::skewness(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::standard_deviation(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::variance(Self[S]) -> Double raise
+pub fn[S : @statistics.ConvergenceStatisticsBase] MCLookbackStatisticsView::weight_sum(Self[S]) -> Double
+
+pub struct MakeMCLookbackEngine[Rng, Generator, S] {
+  // private fields
+}
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator : @montecarlo.MonteCarloSequenceGenerator, S, A : MCLookbackArguments] MakeMCLookbackEngine::build(Self[Rng, Generator, S]) -> MCLookbackEngine[A, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeMCLookbackEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[Rng : @montecarlo.MonteCarloRngPolicy, Generator, S] MakeMCLookbackEngine::withAbsoluteTolerance(Self[Rng, Generator, S], Double) -> Self[Rng, Generator, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withAntitheticVariate(Self[Rng, Generator, S], enabled? : Bool) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withBrownianBridge(Self[Rng, Generator, S], enabled? : Bool) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withMaxSamples(Self[Rng, Generator, S], Int32) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withSamples(Self[Rng, Generator, S], Int32) -> Self[Rng, Generator, S] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withSeed(Self[Rng, Generator, S], UInt64) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withSteps(Self[Rng, Generator, S], Int32) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::withStepsPerYear(Self[Rng, Generator, S], Int32) -> Self[Rng, Generator, S]
+pub fn[Rng, Generator, S] MakeMCLookbackEngine::with_policy(@equity.GeneralizedBlackScholesProcess, @montecarlo.SingleVariate[Rng, Generator], () -> S) -> Self[Rng, Generator, S]
+
 // Type aliases
 
 // Traits
+pub(open) trait MCLookbackArguments {
+  fn create() -> Self
+  fn exercise(Self) -> &@valuation.Exercise?
+  fn make_path_pricer(Self, @equity.GeneralizedBlackScholesProcess, Double) -> @montecarlo.PathPricer[@montecarlo.Path] raise
+}
+pub impl MCLookbackArguments for @options.ContinuousFixedLookbackOptionArguments
+pub impl MCLookbackArguments for @options.ContinuousFloatingLookbackOptionArguments
+pub impl MCLookbackArguments for @options.ContinuousPartialFixedLookbackOptionArguments
+pub impl MCLookbackArguments for @options.ContinuousPartialFloatingLookbackOptionArguments

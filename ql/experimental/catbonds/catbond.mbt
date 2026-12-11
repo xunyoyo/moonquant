@@ -354,18 +354,3 @@ pub impl @valuation.Instrument for FloatingCatBond with fn setup_expired(self) {
 pub impl @valuation.Instrument for FloatingCatBond with fn deep_update(self) {
   @bonds.Bond::deep_update_bond(self)
 }
-
-///|
-pub impl @valuation.Instrument for FloatingCatBond with fn perform_calculations(
-  self,
-) raise {
-  @valuation.Instrument::perform_calculations(self)
-}
-
-///|
-pub impl @valuation.Instrument for FloatingCatBond with fn set_pricing_engine(
-  self,
-  binding,
-) raise @base.QlError {
-  @valuation.Instrument::set_pricing_engine(self, binding)
-}

@@ -2,12 +2,15 @@
 package "xunyoyo/moonquant/ql/methods/finitedifferences/models"
 
 import {
+  "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
+  "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
@@ -46,6 +49,14 @@ pub fn Fdm2dBlackScholesOp::solve_splitting(Self, Int32, @linear_algebra.QlArray
 pub fn Fdm2dBlackScholesOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @grid.FdmLinearOp for Fdm2dBlackScholesOp
 pub impl @grid.FdmLinearOpComposite for Fdm2dBlackScholesOp
+
+pub struct FdmAffineModelSwapInnerValue[M] {
+  // private fields
+}
+pub fn[M : FdmAffineModelState] FdmAffineModelSwapInnerValue::avgInnerValue(Self[M], @grid.FdmLinearOpIterator, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[M : FdmAffineModelState] FdmAffineModelSwapInnerValue::innerValue(Self[M], @grid.FdmLinearOpIterator, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[M : FdmAffineModelState] FdmAffineModelSwapInnerValue::new(M, M, &@swapbase.FixedVsFloatingSwap, @sorted_map.SortedMap[Double, @time.Date], &@grid.FdmMesher, Int32) -> Self[M] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[M : FdmAffineModelState] FdmInnerValueCalculator for FdmAffineModelSwapInnerValue[M]
 
 pub struct FdmAffineModelTermStructure {
   // private fields
@@ -438,6 +449,13 @@ pub impl FdmInnerValueCalculator for FdmZeroInnerValue
 pub type Conditions = Array[@legacy.StepCondition[@linear_algebra.QlArray]]
 
 // Traits
+pub(open) trait FdmAffineModelState : @xunyoyo/moonquant/ql/models.AffineModel {
+  fn state(Self, Double, @grid.FdmLinearOpIterator, &@grid.FdmMesher, Int32) -> @linear_algebra.QlArray raise
+  fn term_structure(Self) -> &@yield.YieldTermStructure raise @xunyoyo/moonquant/ql/base.QlError
+}
+pub impl FdmAffineModelState for @onefactormodels.HullWhite
+pub impl FdmAffineModelState for @twofactormodels.G2
+
 pub(open) trait FdmBlackScholesProcess {
   fn x0(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
   fn dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]

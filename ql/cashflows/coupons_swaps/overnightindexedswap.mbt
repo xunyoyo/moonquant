@@ -21,6 +21,22 @@ pub struct OvernightIndexedSwap {
 }
 
 ///|
+/// Identifies an OvernightIndexedSwap through the common instrument trait.
+let overnight_swap_slot : Ref[OvernightIndexedSwap?] = Ref(None)
+
+///|
+/// Dynamic cast helper used by finite-difference swap calculators (D0322).
+pub fn as_overnight_indexed_swap(
+  swap : &@swapbase.FixedVsFloatingSwap,
+) -> OvernightIndexedSwap? {
+  overnight_swap_slot.val = None
+  @valuation.Instrument::publish_self(swap)
+  let result = overnight_swap_slot.val
+  overnight_swap_slot.val = None
+  result
+}
+
+///|
 pub fn OvernightIndexedSwap::new(
   swap_type : @swapbase.SwapType,
   nominal : Double,
@@ -237,6 +253,13 @@ pub impl @observe.Observable for OvernightIndexedSwap with fn node(self) {
 ///|
 pub impl @valuation.Instrument for OvernightIndexedSwap with fn base(self) {
   self.fixed_floating.swap_base.instrument()
+}
+
+///|
+pub impl @valuation.Instrument for OvernightIndexedSwap with fn publish_self(
+  self,
+) {
+  overnight_swap_slot.val = Some(self)
 }
 
 ///|

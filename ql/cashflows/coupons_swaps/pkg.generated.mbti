@@ -36,6 +36,8 @@ pub fn as_multiple_resets_coupon(&@core.CashFlow) -> MultipleResetsCouponBase?
 
 pub fn as_overnight_indexed_coupon(&@core.CashFlow) -> OvernightIndexedCoupon?
 
+pub fn as_overnight_indexed_swap(&@swapbase.FixedVsFloatingSwap) -> OvernightIndexedSwap?
+
 pub fn as_range_accrual_coupon(&@core.CashFlow) -> RangeAccrualFloatersCoupon?
 
 pub fn as_stub_ibor_coupon(&@core.CashFlow) -> StubIborCoupon?

@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/legacy/libormarketmodels"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LfmCovarianceParameterizationBase {
+  size_ : Int32
+  factors_ : Int32
+}
+pub fn LfmCovarianceParameterizationBase::factors(Self) -> Int32
+pub fn LfmCovarianceParameterizationBase::new(Int32, Int32) -> Self
+pub fn LfmCovarianceParameterizationBase::size(Self) -> Int32
+
+pub struct LmCorrelationModelBase {
+  size_ : Int32
+  mut arguments_ : Array[@models.Parameter]
+}
+pub fn LmCorrelationModelBase::arguments(Self) -> Array[@models.Parameter]
+pub fn LmCorrelationModelBase::new(Int32, Int32) -> Self
+pub fn LmCorrelationModelBase::set_params(Self, Array[@models.Parameter]) -> Unit raise @base.QlError
+pub fn LmCorrelationModelBase::size(Self) -> Int32
+
+pub struct LmLinearExponentialVolatilityModel {
+  base : LmVolatilityModelBase
+  fixing_times : Array[Double]
+}
+pub fn LmLinearExponentialVolatilityModel::new(Array[Double], Double, Double, Double, Double) -> Self raise @base.QlError
+pub impl LmVolatilityModel for LmLinearExponentialVolatilityModel
+
+pub struct LmVolatilityModelBase {
+  size_ : Int32
+  mut arguments_ : Array[@models.Parameter]
+}
+pub fn LmVolatilityModelBase::arguments(Self) -> Array[@models.Parameter]
+pub fn LmVolatilityModelBase::new(Int32, Int32) -> Self
+pub fn LmVolatilityModelBase::set_params(Self, Array[@models.Parameter]) -> Unit raise @base.QlError
+pub fn LmVolatilityModelBase::size(Self) -> Int32
+
+// Type aliases
+
+// Traits
+pub(open) trait LfmCovarianceParameterization {
+  fn base(Self) -> LfmCovarianceParameterizationBase
+  fn diffusion(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError
+  fn size(Self) -> Int32 = _
+  fn factors(Self) -> Int32 = _
+  fn covariance(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn integratedCovariance(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
+}
+
+pub(open) trait LmCorrelationModel {
+  fn base(Self) -> LmCorrelationModelBase
+  fn correlation(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError
+  fn generate_arguments(Self) -> Unit
+  fn size(Self) -> Int32 = _
+  fn factors(Self) -> Int32 = _
+  fn params(Self) -> Array[@models.Parameter] = _
+  fn setParams(Self, Array[@models.Parameter]) -> Unit raise @base.QlError = _
+  fn isTimeIndependent(Self) -> Bool = _
+  fn pseudo_sqrt(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.Matrix raise @base.QlError = _
+  fn correlation_at(Self, Int32, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+}
+
+pub(open) trait LmVolatilityModel {
+  fn base(Self) -> LmVolatilityModelBase
+  fn volatility(Self, Double, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn generate_arguments(Self) -> Unit
+  fn size(Self) -> Int32 = _
+  fn params(Self) -> Array[@models.Parameter] = _
+  fn setParams(Self, Array[@models.Parameter]) -> Unit raise @base.QlError = _
+  fn volatility_at(Self, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+  fn integratedVariance(Self, Int32, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+}

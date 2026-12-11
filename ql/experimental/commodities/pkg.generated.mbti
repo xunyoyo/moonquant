@@ -127,6 +127,65 @@ pub fn DateInterval::start_date(Self) -> @time.Date
 pub impl Eq for DateInterval
 pub impl Show for DateInterval
 
+#derive(Eq, @debug.Debug)
+pub(all) enum DeliverySchedule {
+  Constant
+  Window
+  Hourly
+  Daily
+  Weekly
+  Monthly
+  Quarterly
+  Yearly
+}
+
+pub struct EnergyCommodityArguments {
+  mut currency : @currency.Currency
+  mut unitOfMeasure : UnitOfMeasure
+}
+pub fn EnergyCommodityArguments::new() -> Self raise @base.QlError
+pub impl @valuation.PricingEngineArguments for EnergyCommodityArguments
+
+pub struct EnergyCommodityBase {
+  commodity_base : CommodityBase
+  commodity_type_ : CommodityType
+}
+pub fn EnergyCommodityBase::calculateFxConversionFactor(Self, @currency.Currency, @currency.Currency, @time.Date) -> Double raise @base.QlError
+pub fn EnergyCommodityBase::calculateSecondaryCostAmounts(Self, CommodityType, Double, @time.Date) -> Unit raise @base.QlError
+pub fn EnergyCommodityBase::calculateUnitCost(Self, CommodityType, CommodityUnitCost, @time.Date) -> Double raise @base.QlError
+pub fn EnergyCommodityBase::calculateUomConversionFactor(Self, CommodityType, UnitOfMeasure, UnitOfMeasure) -> Double raise @base.QlError
+pub fn EnergyCommodityBase::commodityType(Self) -> CommodityType
+pub fn EnergyCommodityBase::commodity_base(Self) -> CommodityBase
+pub fn EnergyCommodityBase::new(CommodityType, Map[String, SecondaryCost]?) -> Self raise @base.QlError
+
+pub struct EnergyCommodityResults {
+  instrument_results : @valuation.InstrumentResults
+  mut npv : Double
+  mut currency : @currency.Currency
+  mut unitOfMeasure : UnitOfMeasure
+}
+pub fn EnergyCommodityResults::new() -> Self raise @base.QlError
+pub fn EnergyCommodityResults::npv(Self) -> Double
+pub fn EnergyCommodityResults::set_npv(Self, Double) -> Unit
+pub impl @valuation.InstrumentEngineResults for EnergyCommodityResults
+pub impl @valuation.PricingEngineResults for EnergyCommodityResults
+
+pub struct EnergyDailyPosition {
+  mut date : @time.Date
+  mut quantityAmount : Double
+  mut payLegPrice : Double
+  mut receiveLegPrice : Double
+  mut riskDelta : Double
+  mut unrealized : Bool
+}
+pub fn EnergyDailyPosition::new(@time.Date, Double, Double, Bool) -> Self
+pub fn EnergyDailyPosition::set_date(Self, @time.Date) -> Unit
+pub fn EnergyDailyPosition::set_pay_leg_price(Self, Double) -> Unit
+pub fn EnergyDailyPosition::set_quantity_amount(Self, Double) -> Unit
+pub fn EnergyDailyPosition::set_receive_leg_price(Self, Double) -> Unit
+pub fn EnergyDailyPosition::set_risk_delta(Self, Double) -> Unit
+pub fn EnergyDailyPosition::set_unrealized(Self, Bool) -> Unit
+
 #derive(Eq)
 pub(all) enum EventType {
   TradeDate
@@ -234,6 +293,14 @@ pub fn NullCommodityType::new() -> Self raise @base.QlError
 pub impl Eq for NullCommodityType
 pub impl Show for NullCommodityType
 
+#derive(Eq, @debug.Debug)
+pub(all) enum PaymentSchedule {
+  WindowSettlement
+  MonthlySettlement
+  QuarterlySettlement
+  YearlySettlement
+}
+
 pub struct PaymentTerm {
   // private fields
 }
@@ -262,6 +329,17 @@ pub(all) struct PricingError {
 }
 pub fn PricingError::new(Level, String, detail? : String) -> Self
 pub impl Show for PricingError
+
+pub struct PricingPeriod {
+  date_interval : DateInterval
+  payment_date : @time.Date
+  quantity_ : Quantity
+}
+pub fn PricingPeriod::end_date(Self) -> @time.Date
+pub fn PricingPeriod::new(@time.Date, @time.Date, @time.Date, Quantity) -> Self raise @base.QlError
+pub fn PricingPeriod::paymentDate(Self) -> @time.Date
+pub fn PricingPeriod::quantity(Self) -> Quantity
+pub fn PricingPeriod::start_date(Self) -> @time.Date
 
 pub struct Quantity {
   commodity_type_ : CommodityType
@@ -311,6 +389,17 @@ pub(all) enum QuantityConversionType {
   NoConversion
   BaseUnitOfMeasureConversion
   AutomatedConversion
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum QuantityPeriodicity {
+  Absolute
+  PerHour
+  PerDay
+  PerWeek
+  PerMonth
+  PerQuarter
+  PerYear
 }
 
 pub(all) enum SecondaryCost {
@@ -389,9 +478,13 @@ pub(all) enum UnitOfMeasureConversionType {
 // Type aliases
 pub type CommodityCashFlows = @sorted_map.SortedMap[@time.Date, CommodityCashFlow]
 
+pub type EnergyDailyPositions = @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+
 pub type ExchangeContracts = @sorted_map.SortedMap[@time.Date, ExchangeContract]
 
 pub type PricingErrors = Array[PricingError]
+
+pub type PricingPeriods = Array[PricingPeriod]
 
 pub type SecondaryCostAmounts = @sorted_map.SortedMap[String, @money.Money]
 
@@ -400,4 +493,17 @@ pub type SecondaryCosts = Map[String, SecondaryCost]
 // Traits
 pub(open) trait Commodity : @valuation.Instrument {
   fn commodity_base(Self) -> CommodityBase
+}
+
+pub(open) trait EnergyCommodity : Commodity {
+  fn energy_commodity_base(Self) -> EnergyCommodityBase
+  fn quantity(Self) -> Quantity raise @base.QlError
+  fn commodityType(Self) -> CommodityType = _
+  fn setup_arguments(Self, EnergyCommodityArguments) -> Unit raise = _
+  fn fetch_results(Self, EnergyCommodityResults) -> Unit raise = _
+  fn set_pricing_engine(Self, &EnergyCommodityEngine) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait EnergyCommodityEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[EnergyCommodityArguments, EnergyCommodityResults]
 }

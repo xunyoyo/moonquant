@@ -38,6 +38,13 @@ pub struct DigitalPathPricer {
 pub fn DigitalPathPricer::new(@xunyoyo/moonquant/ql/instruments/base.CashOrNothingPayoff, @valuation.AmericanExercise, @observe.Handle[&@yield.YieldTermStructure], &@processes.StochasticProcess1D, &@randomnumbers.UniformRsg) -> Self
 pub fn DigitalPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct EuropeanGJRGARCHPathPricer {
+  payoff : @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff
+  discount : Double
+}
+pub fn EuropeanGJRGARCHPathPricer::new(@valuation.OptionType, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn EuropeanGJRGARCHPathPricer::operator(Self, @montecarlo.MultiPath) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct EuropeanHestonPathPricer {
   payoff : @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff
   discount : Double
@@ -51,6 +58,14 @@ pub struct EuropeanPathPricer {
 }
 pub fn EuropeanPathPricer::new(@valuation.OptionType, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn EuropeanPathPricer::operator(Self, @montecarlo.Path) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct HestonHullWhitePathPricer {
+  exercise_time : Double
+  payoff : &@valuation.Payoff
+  process : @heston_hybrid.HybridHestonHullWhiteProcess
+}
+pub fn HestonHullWhitePathPricer::new(Double, &@valuation.Payoff, @heston_hybrid.HybridHestonHullWhiteProcess) -> Self
+pub fn HestonHullWhitePathPricer::operator(Self, @montecarlo.MultiPath) -> Double raise
 
 pub struct MCAmericanEngine {
   // private fields
@@ -79,6 +94,16 @@ pub impl @observe.Observable for MCEuropeanEngine
 pub impl MCVanillaEngine for MCEuropeanEngine
 pub impl @valuation.AbstractPricingEngine for MCEuropeanEngine
 
+pub struct MCEuropeanGJRGARCHEngine[Statistics] {
+  state : MCVanillaEngineState[@montecarlo.MultiPath, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, Statistics]
+}
+pub fn MCEuropeanGJRGARCHEngine::new(@heston_hybrid.GJRGARCHProcess, Int32, Int32, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, Statistics : @statistics.ConvergenceStatisticsBase] MCEuropeanGJRGARCHEngine::with_policy(@heston_hybrid.GJRGARCHProcess, Int32, Int32, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.MultiVariate[R, G], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCEuropeanGJRGARCHEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCEuropeanGJRGARCHEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] MCVanillaEngine for MCEuropeanGJRGARCHEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCEuropeanGJRGARCHEngine[Statistics]
+
 pub struct MCEuropeanHestonEngine {
   state : MCVanillaEngineState[@montecarlo.MultiPath, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, @statistics.GeneralStatistics]
 }
@@ -87,6 +112,17 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCEurop
 pub impl @observe.Observable for MCEuropeanHestonEngine
 pub impl MCVanillaEngine for MCEuropeanHestonEngine
 pub impl @valuation.AbstractPricingEngine for MCEuropeanHestonEngine
+
+pub struct MCHestonHullWhiteEngine[Statistics] {
+  process : @heston_hybrid.HybridHestonHullWhiteProcess
+  state : MCVanillaEngineState[@montecarlo.MultiPath, @valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults, Statistics]
+}
+pub fn MCHestonHullWhiteEngine::new(@heston_hybrid.HybridHestonHullWhiteProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64) -> Self[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, Statistics : @statistics.ConvergenceStatisticsBase] MCHestonHullWhiteEngine::with_policy(@heston_hybrid.HybridHestonHullWhiteProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, UInt64, policy~ : @montecarlo.MultiVariate[R, G], new_statistics~ : () -> Statistics) -> Self[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for MCHestonHullWhiteEngine[Statistics]
+pub impl[Statistics] @observe.Observable for MCHestonHullWhiteEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] MCVanillaEngine for MCHestonHullWhiteEngine[Statistics]
+pub impl[Statistics : @statistics.ConvergenceStatisticsBase] @valuation.AbstractPricingEngine for MCHestonHullWhiteEngine[Statistics]
 
 pub(all) struct MCPathSourcePolicy[PathType] {
   make_source : (Int32, UInt64, &@processes.StochasticProcess, @lattice.TimeGrid, Bool) -> @montecarlo.McPathSource[PathType] raise
@@ -223,6 +259,29 @@ pub fn MakeMCEuropeanEngine::with_seed(Self, UInt64) -> Self
 pub fn MakeMCEuropeanEngine::with_steps(Self, Int32) -> Self
 pub fn MakeMCEuropeanEngine::with_steps_per_year(Self, Int32) -> Self
 
+pub struct MakeMCEuropeanGJRGARCHEngine[R, G, Statistics] {
+  process : @heston_hybrid.GJRGARCHProcess
+  mut steps : Int32?
+  mut steps_per_year : Int32?
+  mut samples : Int32?
+  mut tolerance : Double?
+  mut max_samples : Int32
+  mut seed : UInt64
+  mut antithetic_variate : Bool
+  policy : @montecarlo.MultiVariate[R, G]
+  new_statistics : () -> Statistics
+}
+pub fn MakeMCEuropeanGJRGARCHEngine::new(@heston_hybrid.GJRGARCHProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, Statistics : @statistics.ConvergenceStatisticsBase] MakeMCEuropeanGJRGARCHEngine::operator(Self[R, G, Statistics]) -> MCEuropeanGJRGARCHEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withAbsoluteTolerance(Self[R, G, Statistics], Double) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withAntitheticVariate(Self[R, G, Statistics], enabled? : Bool) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withMaxSamples(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withSamples(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withSeed(Self[R, G, Statistics], UInt64) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withSteps(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::withStepsPerYear(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCEuropeanGJRGARCHEngine::with_policy(@heston_hybrid.GJRGARCHProcess, @montecarlo.MultiVariate[R, G], () -> Statistics) -> Self[R, G, Statistics]
+
 pub struct MakeMCEuropeanHestonEngine {
   process : &MCHestonProcess
   mut steps : Int32?
@@ -247,6 +306,31 @@ pub fn MakeMCEuropeanHestonEngine::with_samples(Self, Int32) -> Self raise @xuny
 pub fn MakeMCEuropeanHestonEngine::with_seed(Self, UInt64) -> Self
 pub fn MakeMCEuropeanHestonEngine::with_steps(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn MakeMCEuropeanHestonEngine::with_steps_per_year(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct MakeMCHestonHullWhiteEngine[R, G, Statistics] {
+  process : @heston_hybrid.HybridHestonHullWhiteProcess
+  mut steps : Int32?
+  mut steps_per_year : Int32?
+  mut samples : Int32?
+  mut tolerance : Double?
+  mut max_samples : Int32
+  mut seed : UInt64
+  mut antithetic_variate : Bool
+  mut control_variate : Bool
+  policy : @montecarlo.MultiVariate[R, G]
+  new_statistics : () -> Statistics
+}
+pub fn MakeMCHestonHullWhiteEngine::new(@heston_hybrid.HybridHestonHullWhiteProcess) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative], @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator, Statistics : @statistics.ConvergenceStatisticsBase] MakeMCHestonHullWhiteEngine::operator(Self[R, G, Statistics]) -> MCHestonHullWhiteEngine[Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G, Statistics] MakeMCHestonHullWhiteEngine::withAbsoluteTolerance(Self[R, G, Statistics], Double) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withAntitheticVariate(Self[R, G, Statistics], enabled? : Bool) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withControlVariate(Self[R, G, Statistics], enabled? : Bool) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withMaxSamples(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withSamples(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withSeed(Self[R, G, Statistics], UInt64) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withSteps(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::withStepsPerYear(Self[R, G, Statistics], Int32) -> Self[R, G, Statistics]
+pub fn[R, G, Statistics] MakeMCHestonHullWhiteEngine::with_policy(@heston_hybrid.HybridHestonHullWhiteProcess, @montecarlo.MultiVariate[R, G], () -> Statistics) -> Self[R, G, Statistics]
 
 // Type aliases
 

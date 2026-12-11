@@ -3,6 +3,8 @@ package "xunyoyo/moonquant/ql/experimental/termstructures"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/swapbase",
@@ -17,6 +19,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct IborIborBasisSwapRateHelper {
+  // private fields
+}
+pub fn IborIborBasisSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn IborIborBasisSwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn IborIborBasisSwapRateHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.IborIndex?, @indexes.IborIndex?, @observe.Handle[&@yield.YieldTermStructure], Bool, use_indexed_coupons? : Bool, rule? : @time.DateGeneration, payment_lag? : Int32, base_stub_index_selection? : @coupons_swaps.StubIndexSelection, other_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn IborIborBasisSwapRateHelper::swap(Self) -> &@swapbase.Swap raise @base.QlError
+pub impl @observe.Observable for IborIborBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for IborIborBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for IborIborBasisSwapRateHelper
+
+pub struct OvernightIborBasisSwapRateHelper {
+  // private fields
+}
+pub fn OvernightIborBasisSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OvernightIborBasisSwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn OvernightIborBasisSwapRateHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.OvernightIndex?, @indexes.IborIndex?, discount_handle? : @observe.Handle[&@yield.YieldTermStructure], bootstrap_base_curve? : Bool, payment_lag? : Int32, overnight_payment_frequency? : @time.Frequency, use_indexed_coupons? : Bool, rule? : @time.DateGeneration, averaging_method? : @core.RateAveraging, telescopic_value_dates? : Bool, basis_on_ibor_leg? : Bool, ibor_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn OvernightIborBasisSwapRateHelper::swap(Self) -> &@swapbase.Swap raise @base.QlError
+pub impl @observe.Observable for OvernightIborBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for OvernightIborBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for OvernightIborBasisSwapRateHelper
+
 pub struct OvernightIndexedFundingRateHelper {
   // private fields
 }
@@ -29,6 +53,17 @@ pub fn OvernightIndexedFundingRateHelper::with_dates(@quotes.QuoteHandleInput, @
 pub impl @observe.Observable for OvernightIndexedFundingRateHelper
 pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for OvernightIndexedFundingRateHelper
 pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for OvernightIndexedFundingRateHelper
+
+pub struct OvernightOvernightBasisSwapRateHelper {
+  // private fields
+}
+pub fn OvernightOvernightBasisSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OvernightOvernightBasisSwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn OvernightOvernightBasisSwapRateHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.OvernightIndex?, @indexes.OvernightIndex?, discount_handle? : @observe.Handle[&@yield.YieldTermStructure], bootstrap_base_curve? : Bool, payment_lag? : Int32, payment_frequency? : @time.Frequency, base_averaging_method? : @core.RateAveraging, other_averaging_method? : @core.RateAveraging, telescopic_value_dates? : Bool, rule? : @time.DateGeneration) -> Self raise @base.QlError
+pub fn OvernightOvernightBasisSwapRateHelper::swap(Self) -> &@swapbase.Swap raise @base.QlError
+pub impl @observe.Observable for OvernightOvernightBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for OvernightOvernightBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for OvernightOvernightBasisSwapRateHelper
 
 // Type aliases
 

@@ -20,12 +20,26 @@ pub fn dzero(Int32, Double) -> @tridiagonal.TridiagonalOperator raise @base.QlEr
 // Errors
 
 // Types and methods
+pub struct CrankNicolson[O] {
+  scheme : MixedScheme[O]
+}
+pub fn[O : FiniteDifferenceOperator] CrankNicolson::new(O, Array[&BoundaryCondition]) -> Self[O] raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] CrankNicolson::set_step(Self[O], Double) -> Unit raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] CrankNicolson::step(Self[O], @linear_algebra.QlArray, Double) -> Unit raise
+
 pub struct DirichletBC {
   value : Double
   side : Side
 }
 pub fn DirichletBC::new(Double, Side) -> Self
 pub impl BoundaryCondition for DirichletBC
+
+pub struct ExplicitEuler[O] {
+  scheme : MixedScheme[O]
+}
+pub fn[O : FiniteDifferenceOperator] ExplicitEuler::new(O, Array[&BoundaryCondition]) -> Self[O] raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] ExplicitEuler::set_step(Self[O], Double) -> Unit raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] ExplicitEuler::step(Self[O], @linear_algebra.QlArray, Double) -> Unit raise
 
 pub struct FiniteDifferenceModel[E, State, EvolverView] {
   // private fields
@@ -36,18 +50,25 @@ pub fn[E, State, EvolverView] FiniteDifferenceModel::new(E, (E) -> EvolverView, 
 pub fn[E, State, EvolverView] FiniteDifferenceModel::rollback(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
 pub fn[E, State, EvolverView, BoundarySet] FiniteDifferenceModel::rollback_with_boundaries(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, BoundarySet, (BoundarySet, @ref.Ref[State], Double) -> Unit raise, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
 
-pub struct MixedScheme {
-  operator_ : @tridiagonal.TridiagonalOperator
-  identity_ : @tridiagonal.TridiagonalOperator
-  mut explicit_part_ : @tridiagonal.TridiagonalOperator
-  mut implicit_part_ : @tridiagonal.TridiagonalOperator
+pub struct ImplicitEuler[O] {
+  scheme : MixedScheme[O]
+}
+pub fn[O : FiniteDifferenceOperator] ImplicitEuler::new(O, Array[&BoundaryCondition]) -> Self[O] raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] ImplicitEuler::set_step(Self[O], Double) -> Unit raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] ImplicitEuler::step(Self[O], @linear_algebra.QlArray, Double) -> Unit raise
+
+pub struct MixedScheme[O] {
+  operator_ : O
+  identity_ : O
+  mut explicit_part_ : O
+  mut implicit_part_ : O
   mut dt_ : Double
   theta_ : Double
   boundary_conditions_ : Array[&BoundaryCondition]
 }
-pub fn MixedScheme::new(@tridiagonal.TridiagonalOperator, Double, Array[&BoundaryCondition]) -> Self raise @base.QlError
-pub fn MixedScheme::set_step(Self, Double) -> Unit raise @base.QlError
-pub fn MixedScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+pub fn[O : FiniteDifferenceOperator] MixedScheme::new(O, Double, Array[&BoundaryCondition]) -> Self[O] raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] MixedScheme::set_step(Self[O], Double) -> Unit raise @base.QlError
+pub fn[O : FiniteDifferenceOperator] MixedScheme::step(Self[O], @linear_algebra.QlArray, Double) -> Unit raise
 
 pub struct NeumannBC {
   value : Double
@@ -109,3 +130,20 @@ pub(open) trait BoundaryCondition {
   fn apply_after_solving(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
   fn set_time(Self, Double) -> Unit raise
 }
+
+pub(open) trait FiniteDifferenceOperator {
+  fn size(Self) -> Int32
+  fn identity(Self) -> Self raise @base.QlError
+  fn is_time_dependent(Self) -> Bool
+  fn set_time(Self, Double) -> Unit raise
+  fn mul_scalar(Self, Double) -> Self raise @base.QlError
+  fn add(Self, Self) -> Self
+  fn sub(Self, Self) -> Self
+  fn apply_to(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @base.QlError
+  fn solve_for_into(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn apply_boundary_before_applying(Self, &BoundaryCondition) -> Unit raise @base.QlError
+  fn apply_boundary_after_applying(Self, &BoundaryCondition, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn apply_boundary_before_solving(Self, &BoundaryCondition, @linear_algebra.QlArray) -> Unit raise @base.QlError
+  fn apply_boundary_after_solving(Self, &BoundaryCondition, @linear_algebra.QlArray) -> Unit raise @base.QlError
+}
+pub impl FiniteDifferenceOperator for @tridiagonal.TridiagonalOperator

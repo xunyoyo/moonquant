@@ -1,0 +1,86 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/processes"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum ExtendedBlackScholesDiscretization {
+  Euler
+  Milstein
+  PredictorCorrector
+}
+
+pub struct ExtendedBlackScholesMertonProcess {
+  // private fields
+}
+pub fn ExtendedBlackScholesMertonProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn ExtendedBlackScholesMertonProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ExtendedBlackScholesMertonProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn ExtendedBlackScholesMertonProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], discretization? : &@xunyoyo/moonquant/ql/processes.StochasticProcess1DDiscretization, evolution_discretization? : ExtendedBlackScholesDiscretization) -> Self raise @base.QlError
+pub fn ExtendedBlackScholesMertonProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ExtendedBlackScholesMertonProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for ExtendedBlackScholesMertonProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess1D for ExtendedBlackScholesMertonProcess
+
+pub(all) enum ExtendedOrnsteinUhlenbeckDiscretization {
+  MidPoint
+  Trapezodial
+  GaussLobatto
+}
+
+pub struct ExtendedOrnsteinUhlenbeckProcess {
+  // private fields
+}
+pub fn ExtendedOrnsteinUhlenbeckProcess::new(Double, Double, Double, (Double) -> Double raise, discretization? : ExtendedOrnsteinUhlenbeckDiscretization, integration_accuracy? : Double) -> Self raise @base.QlError
+pub fn ExtendedOrnsteinUhlenbeckProcess::speed(Self) -> Double
+pub fn ExtendedOrnsteinUhlenbeckProcess::volatility(Self) -> Double
+pub fn ExtendedOrnsteinUhlenbeckProcess::x0(Self) -> Double
+pub impl @observe.Observable for ExtendedOrnsteinUhlenbeckProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess1D for ExtendedOrnsteinUhlenbeckProcess
+
+pub struct GemanRoncoroniProcess {
+  // private fields
+}
+pub fn GemanRoncoroniProcess::evolve_with_uniforms(Self, Double, Double, Double, Double, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn GemanRoncoroniProcess::new(Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) -> Self
+pub fn GemanRoncoroniProcess::x0(Self) -> Double
+pub impl @observe.Observable for GemanRoncoroniProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess1D for GemanRoncoroniProcess
+
+pub struct VegaStressedBlackScholesProcess {
+  // private fields
+}
+pub fn VegaStressedBlackScholesProcess::black_volatility(Self) -> @observe.Handle[&@equityfx.BlackVolTermStructure]
+pub fn VegaStressedBlackScholesProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn VegaStressedBlackScholesProcess::get_lower_asset_border_for_stress_test(Self) -> Double
+pub fn VegaStressedBlackScholesProcess::get_lower_time_border_for_stress_test(Self) -> Double
+pub fn VegaStressedBlackScholesProcess::get_stress_level(Self) -> Double
+pub fn VegaStressedBlackScholesProcess::get_upper_asset_border_for_stress_test(Self) -> Double
+pub fn VegaStressedBlackScholesProcess::get_upper_time_border_for_stress_test(Self) -> Double
+pub fn VegaStressedBlackScholesProcess::local_volatility(Self) -> @observe.Handle[&@equityfx.LocalVolTermStructure] raise @base.QlError
+pub fn VegaStressedBlackScholesProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@equityfx.BlackVolTermStructure], lower_time_border_for_stress_test? : Double, upper_time_border_for_stress_test? : Double, lower_asset_border_for_stress_test? : Double, upper_asset_border_for_stress_test? : Double, stress_level? : Double, discretization? : &@xunyoyo/moonquant/ql/processes.StochasticProcess1DDiscretization) -> Self raise @base.QlError
+pub fn VegaStressedBlackScholesProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn VegaStressedBlackScholesProcess::set_lower_asset_border_for_stress_test(Self, Double) -> Unit
+pub fn VegaStressedBlackScholesProcess::set_lower_time_border_for_stress_test(Self, Double) -> Unit
+pub fn VegaStressedBlackScholesProcess::set_stress_level(Self, Double) -> Unit
+pub fn VegaStressedBlackScholesProcess::set_upper_asset_border_for_stress_test(Self, Double) -> Unit
+pub fn VegaStressedBlackScholesProcess::set_upper_time_border_for_stress_test(Self, Double) -> Unit
+pub fn VegaStressedBlackScholesProcess::state_variable(Self) -> @observe.Handle[&@quotes.Quote]
+pub impl @observe.Observable for VegaStressedBlackScholesProcess
+pub impl @xunyoyo/moonquant/ql/processes.StochasticProcess1D for VegaStressedBlackScholesProcess
+
+// Type aliases
+
+// Traits

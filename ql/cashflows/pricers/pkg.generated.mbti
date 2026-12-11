@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
@@ -68,6 +69,22 @@ pub fn AverageBMALeg::withSpreads(Self, Double) -> Self
 pub fn AverageBMALeg::with_gearings(Self, Array[Double]) -> Self
 pub fn AverageBMALeg::with_notionals(Self, Array[Double]) -> Self
 pub fn AverageBMALeg::with_spreads(Self, Array[Double]) -> Self
+
+pub struct BlackAveragingOvernightIndexedCouponPricer {
+  // private fields
+}
+pub fn BlackAveragingOvernightIndexedCouponPricer::new(volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], effective_volatility_input? : Bool) -> Self raise @base.QlError
+pub impl @coupons_swaps.FloatingRateCouponPricer for BlackAveragingOvernightIndexedCouponPricer
+pub impl @coupons_swaps.OvernightIndexedCouponPricer for BlackAveragingOvernightIndexedCouponPricer
+pub impl @observe.Observable for BlackAveragingOvernightIndexedCouponPricer
+
+pub struct BlackCompoundingOvernightIndexedCouponPricer {
+  // private fields
+}
+pub fn BlackCompoundingOvernightIndexedCouponPricer::new(volatility? : @observe.Handle[&@optionlet.OptionletVolatilityStructure], effective_volatility_input? : Bool) -> Self raise @base.QlError
+pub impl @coupons_swaps.FloatingRateCouponPricer for BlackCompoundingOvernightIndexedCouponPricer
+pub impl @coupons_swaps.OvernightIndexedCouponPricer for BlackCompoundingOvernightIndexedCouponPricer
+pub impl @observe.Observable for BlackCompoundingOvernightIndexedCouponPricer
 
 pub struct EquityCashFlow {
   // private fields

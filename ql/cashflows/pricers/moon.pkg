@@ -1,22 +1,29 @@
 import {
+  "moonbitlang/core/math",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math" @qlmath,
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/quanto",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
-  "moonbitlang/core/math",
   "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/internal/testkit",
 } for "test"

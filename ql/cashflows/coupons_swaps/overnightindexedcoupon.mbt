@@ -810,11 +810,28 @@ pub impl @core.CashFlow for CappedFlooredOvernightIndexedCoupon with fn as_coupo
 }
 
 ///|
+let capped_floored_overnight_coupon_slot : Ref[
+  CappedFlooredOvernightIndexedCoupon?,
+] = Ref(None)
+
+///|
+pub fn as_capped_floored_overnight_indexed_coupon(
+  cashflow : &@core.CashFlow,
+) -> CappedFlooredOvernightIndexedCoupon? {
+  capped_floored_overnight_coupon_slot.val = None
+  @core.CashFlow::publish_self(cashflow)
+  let result = capped_floored_overnight_coupon_slot.val
+  capped_floored_overnight_coupon_slot.val = None
+  result
+}
+
+///|
 pub impl @core.CashFlow for CappedFlooredOvernightIndexedCoupon with fn publish_self(
   self,
 ) {
   publish_floating_rate_coupon(self)
   overnight_coupon_slot.val = Some(self.underlying)
+  capped_floored_overnight_coupon_slot.val = Some(self)
 }
 
 ///|

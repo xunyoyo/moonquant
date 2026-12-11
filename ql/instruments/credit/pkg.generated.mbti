@@ -3,12 +3,16 @@ package "xunyoyo/moonquant/ql/instruments/credit"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
+pub fn cdsMaturity(@time.Date, @time.Period, @time.DateGeneration) -> @time.Date raise @base.QlError
 
 // Errors
 
@@ -18,6 +22,82 @@ pub struct ClaimBase {
 }
 pub fn ClaimBase::new() -> Self
 pub fn ClaimBase::node(Self) -> @observe.Node
+
+pub struct CreditDefaultSwap {
+  mut fair_upfront_ : Double?
+  mut fair_spread_ : Double?
+  mut coupon_leg_bps_ : Double?
+  mut coupon_leg_npv_ : Double?
+  mut upfront_bps_ : Double?
+  mut upfront_npv_ : Double?
+  mut default_leg_npv_ : Double?
+  mut accrual_rebate_npv_ : Double?
+  // private fields
+}
+pub fn CreditDefaultSwap::accrualRebate(Self) -> @core.SimpleCashFlow?
+pub fn CreditDefaultSwap::accrualRebateNPV(Self) -> Double raise
+pub fn CreditDefaultSwap::cashSettlementDays(Self) -> Int32
+pub fn CreditDefaultSwap::couponLegBPS(Self) -> Double raise
+pub fn CreditDefaultSwap::couponLegNPV(Self) -> Double raise
+pub fn CreditDefaultSwap::coupons(Self) -> Array[&@core.CashFlow]
+pub fn CreditDefaultSwap::defaultLegNPV(Self) -> Double raise
+pub fn CreditDefaultSwap::fairSpread(Self) -> Double raise
+pub fn CreditDefaultSwap::fairUpfront(Self) -> Double raise
+pub fn CreditDefaultSwap::fetchResults(Self, CreditDefaultSwapResults) -> Unit
+pub fn CreditDefaultSwap::isExpired(Self) -> Bool raise
+pub fn CreditDefaultSwap::new(@base.Side, Double, Double, @schedules.Schedule, @time.BusinessDayConvention, @time.DayCounter, settles_accrual? : Bool, pays_at_default_time? : Bool, protection_start? : @time.Date, claim? : &Claim, last_period_day_counter? : @time.DayCounter, rebates_accrual? : Bool, trade_date? : @time.Date, cash_settlement_days? : Int32) -> Self raise @base.QlError
+pub fn CreditDefaultSwap::notional(Self) -> Double
+pub fn CreditDefaultSwap::paysAtDefaultTime(Self) -> Bool
+pub fn CreditDefaultSwap::protectionEndDate(Self) -> @time.Date raise @base.QlError
+pub fn CreditDefaultSwap::protectionStartDate(Self) -> @time.Date
+pub fn CreditDefaultSwap::rebatesAccrual(Self) -> Bool
+pub fn CreditDefaultSwap::runningSpread(Self) -> Double
+pub fn CreditDefaultSwap::set_pricing_engine(Self, &CreditDefaultSwapEngine) -> Unit raise @base.QlError
+pub fn CreditDefaultSwap::settlesAccrual(Self) -> Bool
+pub fn CreditDefaultSwap::setupArguments(Self, CreditDefaultSwapArguments) -> Unit
+pub fn CreditDefaultSwap::side(Self) -> @base.Side
+pub fn CreditDefaultSwap::tradeDate(Self) -> @time.Date
+pub fn CreditDefaultSwap::upfront(Self) -> Double?
+pub fn CreditDefaultSwap::upfrontBPS(Self) -> Double raise
+pub fn CreditDefaultSwap::upfrontNPV(Self) -> Double raise
+pub fn CreditDefaultSwap::upfrontPayment(Self) -> @core.SimpleCashFlow
+pub fn CreditDefaultSwap::with_upfront(@base.Side, Double, Double, Double, @schedules.Schedule, @time.BusinessDayConvention, @time.DayCounter, settles_accrual? : Bool, pays_at_default_time? : Bool, protection_start? : @time.Date, upfront_date? : @time.Date, claim? : &Claim, last_period_day_counter? : @time.DayCounter, rebates_accrual? : Bool, trade_date? : @time.Date, cash_settlement_days? : Int32) -> Self raise @base.QlError
+pub impl @observe.Observable for CreditDefaultSwap
+pub impl @valuation.Instrument for CreditDefaultSwap
+
+pub(all) struct CreditDefaultSwapArguments {
+  mut side : @base.Side?
+  mut notional : Double?
+  mut upfront : Double?
+  mut spread : Double?
+  mut leg : Array[&@core.CashFlow]
+  mut upfront_payment : @core.SimpleCashFlow?
+  mut accrual_rebate : @core.SimpleCashFlow?
+  mut settles_accrual : Bool
+  mut pays_at_default_time : Bool
+  mut claim : &Claim?
+  mut protection_start : @time.Date
+  mut maturity : @time.Date
+}
+pub fn CreditDefaultSwapArguments::new() -> Self
+pub fn CreditDefaultSwapArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for CreditDefaultSwapArguments
+
+pub(all) struct CreditDefaultSwapResults {
+  mut instrument_results : @valuation.InstrumentResults
+  mut fair_spread : Double?
+  mut fair_upfront : Double?
+  mut coupon_leg_bps : Double?
+  mut coupon_leg_npv : Double?
+  mut default_leg_npv : Double?
+  mut upfront_bps : Double?
+  mut upfront_npv : Double?
+  mut accrual_rebate_npv : Double?
+}
+pub fn CreditDefaultSwapResults::new() -> Self
+pub fn CreditDefaultSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for CreditDefaultSwapResults
+pub impl @valuation.PricingEngineResults for CreditDefaultSwapResults
 
 pub struct FaceValueAccrualClaim {
   // private fields
@@ -33,6 +113,12 @@ pub fn FaceValueClaim::new() -> Self
 pub impl Claim for FaceValueClaim
 pub impl @observe.Observable for FaceValueClaim
 
+#derive(Eq)
+pub(all) enum PricingModel {
+  Midpoint
+  ISDA
+}
+
 // Type aliases
 
 // Traits
@@ -40,4 +126,8 @@ pub(open) trait Claim : @observe.Observable {
   fn claim_base(Self) -> ClaimBase
   fn amount(Self, @time.Date, Double, Double) -> Double raise @base.QlError
   fn update(Self) -> Unit = _
+}
+
+pub(open) trait CreditDefaultSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[CreditDefaultSwapArguments, CreditDefaultSwapResults]
 }

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/models/marketmodels/browniangenerators"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
 }
 
@@ -12,6 +13,16 @@ import {
 // Errors
 
 // Types and methods
+pub struct Burley2020SobolBrownianBridgeRsg {
+  // private fields
+}
+pub fn Burley2020SobolBrownianBridgeRsg::dimension(Self) -> Int32
+pub fn Burley2020SobolBrownianBridgeRsg::lastSequence(Self) -> @randomnumbers.Sample[Array[Double]]
+pub fn Burley2020SobolBrownianBridgeRsg::new(Int32, Int32, ordering? : Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers, scramble_seed? : UInt64) -> Self raise @base.QlError
+pub fn Burley2020SobolBrownianBridgeRsg::nextSequence(Self) -> @randomnumbers.Sample[Array[Double]] raise @base.QlError
+pub impl @randomnumbers.UniformRsg for Burley2020SobolBrownianBridgeRsg
+pub impl @montecarlo.MonteCarloSequenceGenerator for Burley2020SobolBrownianBridgeRsg
+
 pub struct Burley2020SobolBrownianGenerator {
   // private fields
 }
@@ -54,6 +65,16 @@ pub(all) enum Ordering {
   Steps
   Diagonal
 }
+
+pub struct SobolBrownianBridgeRsg {
+  // private fields
+}
+pub fn SobolBrownianBridgeRsg::dimension(Self) -> Int32
+pub fn SobolBrownianBridgeRsg::lastSequence(Self) -> @randomnumbers.Sample[Array[Double]]
+pub fn SobolBrownianBridgeRsg::new(Int32, Int32, ordering? : Ordering, seed? : UInt64, direction_integers? : @randomnumbers.DirectionIntegers) -> Self raise @base.QlError
+pub fn SobolBrownianBridgeRsg::nextSequence(Self) -> @randomnumbers.Sample[Array[Double]] raise @base.QlError
+pub impl @randomnumbers.UniformRsg for SobolBrownianBridgeRsg
+pub impl @montecarlo.MonteCarloSequenceGenerator for SobolBrownianBridgeRsg
 
 pub struct SobolBrownianGenerator {
   // private fields

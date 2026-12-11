@@ -24,14 +24,14 @@ pub(open) trait StrippedOptionletBase: @observe.LazyObjectBehavior {
   /// Returns a read-only view, following the C++ const-reference contract (K0033).
   fn optionlet_strikes(Self, @base.Size) -> ArrayView[Double]
   /// Returns a read-only view, following the C++ const-reference contract (K0033).
-  fn optionlet_volatilities(Self, @base.Size) -> ArrayView[Double]
+  fn optionlet_volatilities(Self, @base.Size) -> ArrayView[Double] raise @base.QlError
   /// Returns a read-only view, following the C++ const-reference contract (K0033).
-  fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date]
+  fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date] raise @base.QlError
   /// Returns a read-only view, following the C++ const-reference contract (K0033).
-  fn optionlet_fixing_times(Self) -> ArrayView[Double]
+  fn optionlet_fixing_times(Self) -> ArrayView[Double] raise @base.QlError
   fn optionlet_maturities(Self) -> @base.Size
   /// Returns a read-only view, following the C++ const-reference contract (K0033).
-  fn atm_optionlet_rates(Self) -> ArrayView[Double]
+  fn atm_optionlet_rates(Self) -> ArrayView[Double] raise @base.QlError
   fn day_counter(Self) -> @time.DayCounter
   fn calendar(Self) -> @time.Calendar
   fn settlement_days(Self) -> @base.Natural

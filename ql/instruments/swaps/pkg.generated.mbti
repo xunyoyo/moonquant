@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/instruments/swaps"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/bonds",
@@ -108,6 +109,104 @@ pub fn CPISwapResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for CPISwapResults
 pub impl @valuation.PricingEngineResults for CPISwapResults
 
+pub struct ConstNotionalCrossCurrencyBasisSwap {
+  // private fields
+}
+pub fn ConstNotionalCrossCurrencyBasisSwap::fairPaySpread(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwap::fairRecSpread(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwap::fetch_results(Self, ConstNotionalCrossCurrencyBasisSwapResults) -> Unit raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwap::new(Double, @currency.Currency, @schedules.Schedule, @indexes.IborIndex, Double, Double, Double, @currency.Currency, @schedules.Schedule, @indexes.IborIndex, Double, Double, pay_payment_lag? : Int32, rec_payment_lag? : Int32, pay_compound_spread? : Bool, pay_lookback_days? : Int32, pay_observation_shift? : Bool, pay_lockout_days? : Int32, pay_averaging_method? : @core.RateAveraging, rec_compound_spread? : Bool, rec_lookback_days? : Int32, rec_observation_shift? : Bool, rec_lockout_days? : Int32, rec_averaging_method? : @core.RateAveraging, telescopic_value_dates? : Bool, use_indexed_coupons? : Bool?, payment_lag_on_notional_exchanges? : Bool, pay_stub_index_selection? : @coupons_swaps.StubIndexSelection, rec_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwap::payCurrency(Self) -> @currency.Currency
+pub fn ConstNotionalCrossCurrencyBasisSwap::payGearing(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::payIndex(Self) -> @indexes.IborIndex
+pub fn ConstNotionalCrossCurrencyBasisSwap::payNominal(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::paySchedule(Self) -> @schedules.Schedule
+pub fn ConstNotionalCrossCurrencyBasisSwap::paySpread(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::payStubIndexSelection(Self) -> @coupons_swaps.StubIndexSelection
+pub fn ConstNotionalCrossCurrencyBasisSwap::recCurrency(Self) -> @currency.Currency
+pub fn ConstNotionalCrossCurrencyBasisSwap::recGearing(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::recIndex(Self) -> @indexes.IborIndex
+pub fn ConstNotionalCrossCurrencyBasisSwap::recNominal(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::recSchedule(Self) -> @schedules.Schedule
+pub fn ConstNotionalCrossCurrencyBasisSwap::recSpread(Self) -> Double
+pub fn ConstNotionalCrossCurrencyBasisSwap::recStubIndexSelection(Self) -> @coupons_swaps.StubIndexSelection
+pub fn ConstNotionalCrossCurrencyBasisSwap::setup_arguments(Self, ConstNotionalCrossCurrencyBasisSwapArguments) -> Unit
+pub impl @swapbase.Swap for ConstNotionalCrossCurrencyBasisSwap
+pub impl CrossCurrencySwapSubclass for ConstNotionalCrossCurrencyBasisSwap
+pub impl @observe.Observable for ConstNotionalCrossCurrencyBasisSwap
+pub impl @valuation.Instrument for ConstNotionalCrossCurrencyBasisSwap
+
+pub(all) struct ConstNotionalCrossCurrencyBasisSwapArguments {
+  mut swap_arguments : CrossCurrencySwapArguments
+  mut pay_spread : Double
+  mut rec_spread : Double
+}
+pub fn ConstNotionalCrossCurrencyBasisSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for ConstNotionalCrossCurrencyBasisSwapArguments
+
+pub(all) struct ConstNotionalCrossCurrencyBasisSwapResults {
+  mut swap_results : CrossCurrencySwapResults
+  mut fair_pay_spread : Double
+  mut fair_rec_spread : Double
+}
+pub fn ConstNotionalCrossCurrencyBasisSwapResults::new() -> Self
+pub fn ConstNotionalCrossCurrencyBasisSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for ConstNotionalCrossCurrencyBasisSwapResults
+pub impl @valuation.PricingEngineResults for ConstNotionalCrossCurrencyBasisSwapResults
+
+pub struct ConstNotionalCrossCurrencyFixedVsFloatingSwap {
+  // private fields
+}
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fairRate(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fairSpread(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fetch_results(Self, ConstNotionalCrossCurrencyFixedVsFloatingSwapResults) -> Unit raise @base.QlError
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedCurrency(Self) -> @currency.Currency
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedDayCount(Self) -> @time.DayCounter
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedNominal(Self) -> Double
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedPaymentBdc(Self) -> @time.BusinessDayConvention
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedPaymentCalendar(Self) -> @time.Calendar
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedPaymentLag(Self) -> Int32
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedRate(Self) -> Double
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::fixedSchedule(Self) -> @schedules.Schedule
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatAveragingMethod(Self) -> @core.RateAveraging
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatCompoundSpread(Self) -> Bool
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatCurrency(Self) -> @currency.Currency
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatIndex(Self) -> @indexes.IborIndex
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatLockoutDays(Self) -> Int32
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatLookbackDays(Self) -> Int32
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatNominal(Self) -> Double
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatPaymentBdc(Self) -> @time.BusinessDayConvention
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatPaymentCalendar(Self) -> @time.Calendar
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatPaymentLag(Self) -> Int32
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatSchedule(Self) -> @schedules.Schedule
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatSpread(Self) -> Double
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::floatStubIndexSelection(Self) -> @coupons_swaps.StubIndexSelection
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::new(@swapbase.SwapType, Double, @currency.Currency, @schedules.Schedule, Double, @time.DayCounter, @time.BusinessDayConvention, Int32, @time.Calendar, Double, @currency.Currency, @schedules.Schedule, @indexes.IborIndex, Double, @time.BusinessDayConvention, Int32, @time.Calendar, telescopic_value_dates? : Bool, float_compound_spread? : Bool, float_lookback_days? : Int32, float_observation_shift? : Bool, float_lockout_days? : Int32, float_averaging_method? : @core.RateAveraging, use_indexed_coupons? : Bool?, float_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::setup_arguments(Self, ConstNotionalCrossCurrencyFixedVsFloatingSwapArguments) -> Unit
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwap::type_(Self) -> @swapbase.SwapType
+pub impl @swapbase.Swap for ConstNotionalCrossCurrencyFixedVsFloatingSwap
+pub impl CrossCurrencySwapSubclass for ConstNotionalCrossCurrencyFixedVsFloatingSwap
+pub impl @observe.Observable for ConstNotionalCrossCurrencyFixedVsFloatingSwap
+pub impl @valuation.Instrument for ConstNotionalCrossCurrencyFixedVsFloatingSwap
+
+pub(all) struct ConstNotionalCrossCurrencyFixedVsFloatingSwapArguments {
+  mut swap_arguments : CrossCurrencySwapArguments
+  mut fixed_rate : Double
+  mut spread : Double
+}
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwapArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for ConstNotionalCrossCurrencyFixedVsFloatingSwapArguments
+
+pub(all) struct ConstNotionalCrossCurrencyFixedVsFloatingSwapResults {
+  mut swap_results : CrossCurrencySwapResults
+  mut fair_fixed_rate : Double
+  mut fair_spread : Double
+}
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwapResults::new() -> Self
+pub fn ConstNotionalCrossCurrencyFixedVsFloatingSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for ConstNotionalCrossCurrencyFixedVsFloatingSwapResults
+pub impl @valuation.PricingEngineResults for ConstNotionalCrossCurrencyFixedVsFloatingSwapResults
+
 pub struct ConstNotionalCrossCurrencySwap {
   // private fields
 }
@@ -166,6 +265,31 @@ pub fn CrossCurrencySwapResults::new() -> Self
 pub fn CrossCurrencySwapResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for CrossCurrencySwapResults
 pub impl @valuation.PricingEngineResults for CrossCurrencySwapResults
+
+pub struct EquityTotalReturnSwap {
+  // private fields
+}
+pub fn EquityTotalReturnSwap::dayCounter(Self) -> @time.DayCounter
+pub fn EquityTotalReturnSwap::equityIndex(Self) -> @indexes.EquityIndex
+pub fn EquityTotalReturnSwap::equityLeg(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn EquityTotalReturnSwap::equityLegNPV(Self) -> Double raise @base.QlError
+pub fn EquityTotalReturnSwap::fairMargin(Self) -> Double raise @base.QlError
+pub fn EquityTotalReturnSwap::gearing(Self) -> Double
+pub fn EquityTotalReturnSwap::interestRateIndex(Self) -> &@indexes.InterestRateIndex
+pub fn EquityTotalReturnSwap::interestRateLeg(Self) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn EquityTotalReturnSwap::interestRateLegNPV(Self) -> Double raise @base.QlError
+pub fn EquityTotalReturnSwap::margin(Self) -> Double
+pub fn EquityTotalReturnSwap::new(@swapbase.SwapType, Double, @schedules.Schedule, @indexes.EquityIndex, @indexes.IborIndex, @time.DayCounter, Double, gearing? : Double, payment_calendar? : @time.Calendar, payment_convention? : @time.BusinessDayConvention, payment_delay? : Int32) -> Self raise @base.QlError
+pub fn EquityTotalReturnSwap::nominal(Self) -> Double
+pub fn EquityTotalReturnSwap::paymentCalendar(Self) -> @time.Calendar
+pub fn EquityTotalReturnSwap::paymentConvention(Self) -> @time.BusinessDayConvention
+pub fn EquityTotalReturnSwap::paymentDelay(Self) -> Int32
+pub fn EquityTotalReturnSwap::schedule(Self) -> @schedules.Schedule
+pub fn EquityTotalReturnSwap::type_(Self) -> @swapbase.SwapType
+pub fn EquityTotalReturnSwap::with_overnight_index(@swapbase.SwapType, Double, @schedules.Schedule, @indexes.EquityIndex, @indexes.OvernightIndex, @time.DayCounter, Double, gearing? : Double, payment_calendar? : @time.Calendar, payment_convention? : @time.BusinessDayConvention, payment_delay? : Int32) -> Self raise @base.QlError
+pub impl @swapbase.Swap for EquityTotalReturnSwap
+pub impl @observe.Observable for EquityTotalReturnSwap
+pub impl @valuation.Instrument for EquityTotalReturnSwap
 
 pub struct MultipleResetsSwap {
   // private fields

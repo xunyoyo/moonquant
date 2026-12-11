@@ -80,6 +80,7 @@ fn InstrumentBase::replace_engine(
 pub(open) trait Instrument: @observe.Observable {
   fn base(Self) -> InstrumentBase
   fn is_expired(Self) -> Bool raise
+  fn publish_self(Self) -> Unit = _
   fn calculate(Self) -> Unit raise = _
   fn setup_expired(Self) -> Unit raise = _
   fn perform_calculations(Self) -> Unit raise = _
@@ -100,6 +101,11 @@ pub(open) trait Instrument: @observe.Observable {
   fn update(Self) -> Unit = _
   // QuantLib Observer::deepUpdate is virtual and defaults to update().
   fn deep_update(Self) -> Unit = _
+}
+
+///|
+impl Instrument with fn publish_self(_self) {
+  ()
 }
 
 ///|

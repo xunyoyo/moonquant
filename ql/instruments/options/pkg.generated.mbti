@@ -19,11 +19,15 @@ pub fn as_min_basket_payoff(&BasketPayoff) -> MinBasketPayoff?
 
 pub fn as_spread_basket_payoff(&BasketPayoff) -> SpreadBasketPayoff?
 
+pub fn as_vanilla_option(&@valuation.Instrument) -> VanillaOption?
+
 pub fn barrier_triggered(&BarrierOptionEngine, Double) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
 
 pub fn double_barrier_triggered(&DoubleBarrierOptionEngine, Double) -> Bool
 
 pub fn publish_basket_payoff(&BasketPayoff) -> Unit
+
+pub fn publish_vanilla_option(VanillaOption) -> Unit
 
 // Errors
 

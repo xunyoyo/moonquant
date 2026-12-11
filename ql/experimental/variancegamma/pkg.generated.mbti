@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/variancegamma"
+
+import {
+  "xunyoyo/moonquant/ql/math/complex",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FFTEngineBase {
+  core : @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : &@processes.StochasticProcess1D
+  lambda : Double
+  // private fields
+}
+pub fn FFTEngineBase::new(&@processes.StochasticProcess1D, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+type FftCachedResult
+
+pub struct VarianceGammaProcess {
+  // private fields
+}
+pub fn VarianceGammaProcess::base_1d(Self) -> @processes.StochasticProcess1DBase
+pub fn VarianceGammaProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn VarianceGammaProcess::new(@observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn VarianceGammaProcess::nu(Self) -> Double
+pub fn VarianceGammaProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn VarianceGammaProcess::s0(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn VarianceGammaProcess::sigma(Self) -> Double
+pub fn VarianceGammaProcess::theta(Self) -> Double
+pub impl @observe.Observable for VarianceGammaProcess
+pub impl @processes.StochasticProcess1D for VarianceGammaProcess
+
+// Type aliases
+
+// Traits
+pub(open) trait FFTEngine : @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine {
+  fn fft_base(Self) -> FFTEngineBase
+  fn clone(Self) -> &FFTEngine raise
+  fn precalculate_expiry(Self, @time.Date) -> Unit raise
+  fn complex_fourier_transform(Self, @complex.Complex) -> @complex.Complex raise
+  fn discount_factor(Self, @time.Date) -> Double raise
+  fn dividend_yield(Self, @time.Date) -> Double raise
+  fn calculate_fft(Self) -> Unit raise = _
+  fn update(Self) -> Unit = _
+  fn precalculate(Self, Array[&@valuation.Instrument]) -> Unit raise = _
+}

@@ -11,6 +11,23 @@ pub struct VanillaOption {
 }
 
 ///|
+let vanilla_option_slot : Ref[VanillaOption?] = Ref(None)
+
+///|
+pub fn publish_vanilla_option(option : VanillaOption) -> Unit {
+  vanilla_option_slot.val = Some(option)
+}
+
+///|
+pub fn as_vanilla_option(instrument : &@valuation.Instrument) -> VanillaOption? {
+  vanilla_option_slot.val = None
+  @valuation.Instrument::publish_self(instrument)
+  let result = vanilla_option_slot.val
+  vanilla_option_slot.val = None
+  result
+}
+
+///|
 pub fn VanillaOption::new(
   payoff : &@instruments.StrikedTypePayoff,
   exercise : &@valuation.Exercise,
@@ -36,6 +53,11 @@ pub impl @valuation.Instrument for VanillaOption with fn is_expired(self) raise 
 ///|
 pub impl @valuation.Instrument for VanillaOption with fn setup_expired(self) raise {
   @valuation.Instrument::setup_expired(self.option)
+}
+
+///|
+pub impl @valuation.Instrument for VanillaOption with fn publish_self(self) {
+  publish_vanilla_option(self)
 }
 
 ///|

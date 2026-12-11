@@ -36,6 +36,19 @@ pub fn[E, State, EvolverView] FiniteDifferenceModel::new(E, (E) -> EvolverView, 
 pub fn[E, State, EvolverView] FiniteDifferenceModel::rollback(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
 pub fn[E, State, EvolverView, BoundarySet] FiniteDifferenceModel::rollback_with_boundaries(Self[E, State, EvolverView], @ref.Ref[State], Double, Double, Int32, BoundarySet, (BoundarySet, @ref.Ref[State], Double) -> Unit raise, condition? : (@ref.Ref[State], Double) -> Unit raise) -> Unit raise
 
+pub struct MixedScheme {
+  operator_ : @tridiagonal.TridiagonalOperator
+  identity_ : @tridiagonal.TridiagonalOperator
+  mut explicit_part_ : @tridiagonal.TridiagonalOperator
+  mut implicit_part_ : @tridiagonal.TridiagonalOperator
+  mut dt_ : Double
+  theta_ : Double
+  boundary_conditions_ : Array[&BoundaryCondition]
+}
+pub fn MixedScheme::new(@tridiagonal.TridiagonalOperator, Double, Array[&BoundaryCondition]) -> Self raise @base.QlError
+pub fn MixedScheme::set_step(Self, Double) -> Unit raise @base.QlError
+pub fn MixedScheme::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
+
 pub struct NeumannBC {
   value : Double
   side : Side
@@ -66,6 +79,13 @@ pub struct StepCondition[T] {
 }
 pub fn[T] StepCondition::apply_to(Self[T], T, Double) -> Unit raise
 pub fn[T] StepCondition::new((T, Double) -> Unit raise) -> Self[T]
+
+pub struct TRBDF2 {
+  // private fields
+}
+pub fn TRBDF2::new(@tridiagonal.TridiagonalOperator, Array[&BoundaryCondition]) -> Self raise @base.QlError
+pub fn TRBDF2::set_step(Self, Double) -> Unit raise @base.QlError
+pub fn TRBDF2::step(Self, @linear_algebra.QlArray, Double) -> Unit raise
 
 pub struct ZeroCondition(Unit)
 pub fn ZeroCondition::apply_to(Self, @linear_algebra.QlArray, Double) -> Unit

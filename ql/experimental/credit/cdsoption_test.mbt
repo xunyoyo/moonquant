@@ -1,3 +1,7 @@
+// Ported from QuantLib v1.44 test-suite/cdsoption.cpp.
+// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
+// Copyright (C) 2008, 2009 StatPro Italia srl
+
 ///|
 test "CDS option results reset the option result and risky annuity" {
   let results = CdsOptionResults::new()
@@ -147,5 +151,106 @@ test "CDS option expiry clears cached results on every valuation entry point" {
       assert_true(instrument.additional_results().is_empty())
       assert_eq(option.riskyAnnuity(), 0.0)
     }
+  })
+}
+
+///|
+test "cdsoption.cpp::testCached" {
+  @observe.with_saved_settings(fn() raise {
+    let cached_today = @time.Date::new(2007, 12, 10)
+    @observe.Settings::set(evaluation_date=Some(cached_today))
+
+    let calendar : @time.Calendar = @time.Calendar::new(
+      implementation=Some(@calendars.TARGET::new()),
+    )
+    let day_counter = @daycounters.Actual360::new().to_day_counter()
+    let convention = @time.ModifiedFollowing
+    let risk_free : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      cached_today, 0.02, day_counter,
+    )
+    let risk_free_handle : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(
+      @observe.Observable::node,
+    )
+    risk_free_handle.link_to(Some(risk_free))
+
+    let expiry = calendar.advance(cached_today, 9, @time.Months)
+    let start_date = calendar.advance(expiry, 1, @time.Months)
+    let maturity = calendar.advance(start_date, 7, @time.Years)
+    let schedule = @schedules.Schedule::new(
+      start_date,
+      maturity,
+      @time.Period::new(3, @time.Months),
+      calendar,
+      convention,
+      convention,
+      @time.Forward,
+      false,
+    )
+
+    let hazard_rate : @quotes.QuoteHandleInput = @quotes.Value(0.001)
+    let default_probability : &@credit_ts.DefaultProbabilityTermStructure = @credit_ts.FlatHazardRate::with_settlement_days(
+      0, calendar, hazard_rate, day_counter,
+    )
+    let probability_handle : @observe.Handle[
+      &@credit_ts.DefaultProbabilityTermStructure,
+    ] = @observe.Handle::new(@observe.Observable::node)
+    probability_handle.link_to(Some(default_probability))
+
+    let notional = 1000000.0
+    let recovery_rate = 0.4
+    let swap_engine = @credit_engine.MidPointCdsEngine::new(
+      probability_handle, recovery_rate, risk_free_handle,
+    )
+    let strike_swap = @instruments_credit.CreditDefaultSwap::new(
+      @base.Seller,
+      notional,
+      0.001,
+      schedule,
+      convention,
+      day_counter,
+    )
+    strike_swap.set_pricing_engine(swap_engine)
+    let strike = strike_swap.fairSpread()
+
+    let volatility : @quotes.QuoteHandleInput = @quotes.Value(0.20)
+    let volatility_handle = @quotes.handle_from_variant(volatility)
+    let exercise = @valuation.EuropeanExercise::new(expiry)
+    let cached_value = 270.976348
+
+    let seller_swap = @instruments_credit.CreditDefaultSwap::new(
+      @base.Seller,
+      notional,
+      strike,
+      schedule,
+      convention,
+      day_counter,
+    )
+    seller_swap.set_pricing_engine(swap_engine)
+    let seller_option = @credit.CdsOption::new(seller_swap, exercise)
+    let seller_option_engine = @credit.BlackCdsOptionEngine::new(
+      probability_handle, recovery_rate, risk_free_handle, volatility_handle,
+    )
+    seller_option.set_pricing_engine(seller_option_engine)
+    assert_true(
+      (@valuation.Instrument::npv(seller_option) - cached_value).abs() <= 1.0e-5,
+    )
+
+    let buyer_swap = @instruments_credit.CreditDefaultSwap::new(
+      @base.Buyer,
+      notional,
+      strike,
+      schedule,
+      convention,
+      day_counter,
+    )
+    buyer_swap.set_pricing_engine(swap_engine)
+    let buyer_option = @credit.CdsOption::new(buyer_swap, exercise)
+    let buyer_option_engine = @credit.BlackCdsOptionEngine::new(
+      probability_handle, recovery_rate, risk_free_handle, volatility_handle,
+    )
+    buyer_option.set_pricing_engine(buyer_option_engine)
+    assert_true(
+      (@valuation.Instrument::npv(buyer_option) - cached_value).abs() <= 1.0e-5,
+    )
   })
 }

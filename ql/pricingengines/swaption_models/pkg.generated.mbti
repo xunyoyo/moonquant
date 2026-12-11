@@ -3,7 +3,9 @@ package "xunyoyo/moonquant/ql/pricingengines/swaption_models"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/models/shortrate",
+  "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
@@ -14,6 +16,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct G2SwaptionEngine {
+  // private fields
+}
+pub fn G2SwaptionEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn G2SwaptionEngine::new(@twofactormodels.G2, Double, Int32) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for G2SwaptionEngine
+pub impl @observe.Observable for G2SwaptionEngine
+pub impl @valuation.AbstractPricingEngine for G2SwaptionEngine
+
 pub struct JamshidianSwaptionEngine {
   // private fields
 }

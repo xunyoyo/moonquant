@@ -129,6 +129,18 @@ pub fn NormalFwdRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Un
 pub fn NormalFwdRatePc::start_new_path(Self) -> Double raise
 pub impl @marketmodels.MarketModelEvolver for NormalFwdRatePc
 
+pub struct SVDDFwdRatePc {
+  // private fields
+}
+pub fn SVDDFwdRatePc::advance_step(Self) -> Double raise
+pub fn SVDDFwdRatePc::current_state(Self) -> &@marketmodels.CurveState
+pub fn SVDDFwdRatePc::current_step(Self) -> Int32
+pub fn SVDDFwdRatePc::new(&@marketmodels.MarketModel, &@marketmodels.BrownianGeneratorFactory, &MarketModelVolProcess, Int32, Int32, ArrayView[Int32], initial_step? : Int32) -> Self raise
+pub fn SVDDFwdRatePc::numeraires(Self) -> Array[Int32]
+pub fn SVDDFwdRatePc::set_initial_state(Self, &@marketmodels.CurveState) -> Unit raise
+pub fn SVDDFwdRatePc::start_new_path(Self) -> Double raise
+pub impl @marketmodels.MarketModelEvolver for SVDDFwdRatePc
+
 pub struct SquareRootAndersen {
   // private fields
 }

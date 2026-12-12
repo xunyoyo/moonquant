@@ -3,8 +3,16 @@ package "xunyoyo/moonquant/ql/experimental/shortrate"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -12,6 +20,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct GeneralizedHullWhite {
+  // private fields
+}
+pub fn GeneralizedHullWhite::a(Self) -> Double raise
+pub fn GeneralizedHullWhite::classical(@observe.Handle[&@yield.YieldTermStructure], a? : Double, sigma? : Double) -> Self raise
+pub fn GeneralizedHullWhite::discount_bond_option(Self, @valuation.OptionType, Double, Double, Double) -> Double raise
+pub fn GeneralizedHullWhite::fixed_reversion(Self) -> Array[Bool]
+pub fn GeneralizedHullWhite::hw_dynamics(Self) -> &@xunyoyo/moonquant/ql/models/shortrate.ShortRateDynamics raise
+pub fn GeneralizedHullWhite::new(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[@time.Date], Array[Double], Array[Double], f? : (Double) -> Double raise, f_inverse? : (Double) -> Double raise) -> Self raise
+pub fn GeneralizedHullWhite::sigma(Self) -> Double raise
+pub fn GeneralizedHullWhite::speed(Self) -> (Double) -> Double raise
+pub fn GeneralizedHullWhite::variance_between(Self, Double, Double) -> Double raise
+pub fn GeneralizedHullWhite::vol(Self) -> (Double) -> Double raise
+pub fn GeneralizedHullWhite::with_interpolations(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[@time.Date], Array[Double], Array[Double], @interpolations.InterpolationFactory, @interpolations.InterpolationFactory, f? : (Double) -> Double raise, f_inverse? : (Double) -> Double raise) -> Self raise
+pub impl @models.AffineModel for GeneralizedHullWhite
+pub impl @models.CalibratedModel for GeneralizedHullWhite
+pub impl @models.ShortRateModel for GeneralizedHullWhite
+pub impl @models.TermStructureConsistentModel for GeneralizedHullWhite
+pub impl @xunyoyo/moonquant/ql/models/shortrate.OneFactorAffineModel for GeneralizedHullWhite
+pub impl @xunyoyo/moonquant/ql/models/shortrate.OneFactorModel for GeneralizedHullWhite
+pub impl @observe.Observable for GeneralizedHullWhite
+
 pub struct GeneralizedOrnsteinUhlenbeckProcess {
   // private fields
 }
@@ -27,6 +57,39 @@ pub fn GeneralizedOrnsteinUhlenbeckProcess::volatility(Self, Double) -> Double r
 pub fn GeneralizedOrnsteinUhlenbeckProcess::x0(Self) -> Double
 pub impl @observe.Observable for GeneralizedOrnsteinUhlenbeckProcess
 pub impl @processes.StochasticProcess1D for GeneralizedOrnsteinUhlenbeckProcess
+
+pub struct InterpolationParameter {
+  // private fields
+}
+pub fn InterpolationParameter::new(Int32, constraint? : @optimization.Constraint) -> Self raise
+pub fn InterpolationParameter::reset(Self, @interpolations.Interpolation) -> Unit
+pub impl @models.ParameterLike for InterpolationParameter
+
+pub struct LinearFlat(Unit)
+pub fn LinearFlat::global(Self) -> Bool
+pub fn LinearFlat::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
+pub fn LinearFlat::new() -> Self
+pub fn LinearFlat::required_points(Self) -> Int32
+
+pub struct LinearFlatInterpolation {
+  // private fields
+}
+pub fn LinearFlatInterpolation::allows_extrapolation(Self) -> Bool
+pub fn LinearFlatInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise
+pub fn LinearFlatInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LinearFlatInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn LinearFlatInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn LinearFlatInterpolation::interpolation(Self) -> @interpolations.Interpolation
+pub fn LinearFlatInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn LinearFlatInterpolation::new(Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn LinearFlatInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LinearFlatInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn LinearFlatInterpolation::update(Self) -> Unit raise
+pub fn LinearFlatInterpolation::value(Self, Double) -> Double raise
+pub fn LinearFlatInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn LinearFlatInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn LinearFlatInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn LinearFlatInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
 
 // Type aliases
 

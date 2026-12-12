@@ -6,10 +6,15 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -18,6 +23,8 @@ pub fn as_fx_reset_coupon(&@core.CashFlow) -> FxResetCoupon?
 pub fn as_fx_reset_notional_exchange(&@core.CashFlow) -> FxResetNotionalExchange?
 
 pub fn setFxResetPricer(Array[&@core.CashFlow], &FxResetPricer?) -> Unit raise @base.QlError
+
+pub fn set_mtm_cross_currency_basis_swap_pricing_engine(MtMCrossCurrencyBasisSwap, &MtMCrossCurrencyBasisSwapEngine) -> Unit raise @base.QlError
 
 // Errors
 
@@ -112,10 +119,104 @@ pub impl @observe.Event for FxResetNotionalExchange
 pub impl @observe.LazyObjectBehavior for FxResetNotionalExchange
 pub impl @observe.Observable for FxResetNotionalExchange
 
+pub struct MtMCrossCurrencyBasisSwap {
+  // private fields
+}
+pub fn MtMCrossCurrencyBasisSwap::constantLeg(Self) -> Array[&@core.CashFlow]
+pub fn MtMCrossCurrencyBasisSwap::constantLegIndex(Self) -> Int32
+pub fn MtMCrossCurrencyBasisSwap::constantLegNotional(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fairFxBaseSpread(Self) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fairFxQuoteSpread(Self) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fairPaySpread(Self) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fairRecSpread(Self) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fetchResults(Self, MtMCrossCurrencyBasisSwapResults) -> Unit raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fetch_cross_currency_results(Self, @swaps.CrossCurrencySwapResults) -> Unit raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fxBaseCurrency(Self) -> @currency.Currency
+pub fn MtMCrossCurrencyBasisSwap::fxBaseGearing(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxBaseIndex(Self) -> @indexes.IborIndex
+pub fn MtMCrossCurrencyBasisSwap::fxBaseNominal(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxBasePaymentConvention(Self) -> @time.BusinessDayConvention
+pub fn MtMCrossCurrencyBasisSwap::fxBaseSchedule(Self) -> @schedules.Schedule
+pub fn MtMCrossCurrencyBasisSwap::fxBaseSpread(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxBaseStubIndexSelection(Self) -> @coupons_swaps.StubIndexSelection
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteCurrency(Self) -> @currency.Currency
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteGearing(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteIndex(Self) -> @indexes.IborIndex
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteNominal(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxQuotePaymentConvention(Self) -> @time.BusinessDayConvention
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteSchedule(Self) -> @schedules.Schedule
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteSpread(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::fxQuoteStubIndexSelection(Self) -> @coupons_swaps.StubIndexSelection
+pub fn MtMCrossCurrencyBasisSwap::fxResetFixingCalendar(Self) -> @time.Calendar
+pub fn MtMCrossCurrencyBasisSwap::fxResetFixingDays(Self) -> Int32
+pub fn MtMCrossCurrencyBasisSwap::fxResetNotionals(Self) -> Array[Double] raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::fxResetRates(Self) -> Array[Double] raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::isFxBaseCurrencyLegResettable(Self) -> Bool
+pub fn MtMCrossCurrencyBasisSwap::leg_currency(Self, Int32) -> @currency.Currency raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::new(Type, Double, @currency.Currency, @schedules.Schedule, @indexes.IborIndex, Double, Double, Double, @currency.Currency, @schedules.Schedule, @indexes.IborIndex, Double, Double, Bool, fx_reset_fixing_days? : Int32, fx_reset_fixing_calendar? : @time.Calendar, fx_base_payment_lag? : Int32, fx_quote_payment_lag? : Int32, fx_base_payment_convention? : @time.BusinessDayConvention, fx_quote_payment_convention? : @time.BusinessDayConvention, fx_base_compound_spread? : Bool, fx_base_lookback_days? : Int32, fx_base_observation_shift? : Bool, fx_base_lockout_days? : Int32, fx_base_averaging_method? : @core.RateAveraging, fx_quote_compound_spread? : Bool, fx_quote_lookback_days? : Int32, fx_quote_observation_shift? : Bool, fx_quote_lockout_days? : Int32, fx_quote_averaging_method? : @core.RateAveraging, telescopic_value_dates? : Bool, use_indexed_coupons? : Bool?, fx_base_stub_index_selection? : @coupons_swaps.StubIndexSelection, fx_quote_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::npv_date_discounts(Self, Int32) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwap::payCurrency(Self) -> @currency.Currency
+pub fn MtMCrossCurrencyBasisSwap::payGearing(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::payIndex(Self) -> @indexes.IborIndex
+pub fn MtMCrossCurrencyBasisSwap::payNominal(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::paySchedule(Self) -> @schedules.Schedule
+pub fn MtMCrossCurrencyBasisSwap::paySpread(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::paysFxBaseCurrency(Self) -> Bool
+pub fn MtMCrossCurrencyBasisSwap::recCurrency(Self) -> @currency.Currency
+pub fn MtMCrossCurrencyBasisSwap::recGearing(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::recIndex(Self) -> @indexes.IborIndex
+pub fn MtMCrossCurrencyBasisSwap::recNominal(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::recSchedule(Self) -> @schedules.Schedule
+pub fn MtMCrossCurrencyBasisSwap::recSpread(Self) -> Double
+pub fn MtMCrossCurrencyBasisSwap::resettingLeg(Self) -> Array[&@core.CashFlow]
+pub fn MtMCrossCurrencyBasisSwap::resettingLegIndex(Self) -> Int32
+pub fn MtMCrossCurrencyBasisSwap::setupArguments(Self, MtMCrossCurrencyBasisSwapArguments) -> Unit
+pub fn MtMCrossCurrencyBasisSwap::type_(Self) -> Type
+pub impl @swapbase.Swap for MtMCrossCurrencyBasisSwap
+pub impl @observe.Observable for MtMCrossCurrencyBasisSwap
+pub impl @valuation.Instrument for MtMCrossCurrencyBasisSwap
+
+pub(all) struct MtMCrossCurrencyBasisSwapArguments {
+  mut swap_arguments : @swaps.CrossCurrencySwapArguments
+  mut resetting_leg_index : Int32
+  mut constant_leg_index : Int32
+  mut fx_reset_fixing_days : Int32
+  mut fx_reset_fixing_calendar : @time.Calendar
+  mut fx_base_spread : Double
+  mut fx_quote_spread : Double
+}
+pub fn MtMCrossCurrencyBasisSwapArguments::new() -> Self
+pub fn MtMCrossCurrencyBasisSwapArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for MtMCrossCurrencyBasisSwapArguments
+
+pub(all) struct MtMCrossCurrencyBasisSwapResults {
+  mut swap_results : @swaps.CrossCurrencySwapResults
+  mut fair_fx_base_spread : Double
+  mut fair_fx_quote_spread : Double
+  mut fx_reset_rates : Array[Double]
+  mut fx_reset_notionals : Array[Double]
+}
+pub fn MtMCrossCurrencyBasisSwapResults::new() -> Self
+pub fn MtMCrossCurrencyBasisSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for MtMCrossCurrencyBasisSwapResults
+pub impl @valuation.PricingEngineResults for MtMCrossCurrencyBasisSwapResults
+
+#derive(Eq)
+pub(all) enum Type {
+  PayFxBaseCurrency
+  ReceiveFxBaseCurrency
+}
+
 // Type aliases
 
 // Traits
 pub(open) trait FxResetPricer : @observe.Observable {
   fn fxRate(Self, FxReset) -> Double raise @base.QlError
   fn update(Self) -> Unit = _
+}
+
+pub(open) trait MtMCrossCurrencyBasisSwapEngine : @valuation.AbstractPricingEngine {
+  fn mtm_core(Self) -> @valuation.GenericEngine[MtMCrossCurrencyBasisSwapArguments, MtMCrossCurrencyBasisSwapResults]
 }

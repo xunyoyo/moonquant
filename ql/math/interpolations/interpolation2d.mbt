@@ -199,6 +199,14 @@ pub fn Interpolation2D::new(
 }
 
 ///|
+/// Shares the interpolation implementation and copies the extrapolation setting.
+pub fn Interpolation2D::copy(self : Interpolation2D) -> Interpolation2D {
+  let result = Interpolation2D::new(implementation=self.implementation)
+  result.enable_extrapolation(enabled=self.allows_extrapolation())
+  result
+}
+
+///|
 fn Interpolation2D::required_implementation(
   self : Interpolation2D,
 ) -> &Interpolation2DImpl raise @base.QlError {
@@ -336,4 +344,25 @@ pub fn Interpolation2D::is_in_range(
 ///|
 pub fn Interpolation2D::update(self : Interpolation2D) -> Unit raise {
   self.required_implementation().calculate()
+}
+
+///|
+test "2D interpolation copies share the implementation and have independent extrapolation" {
+  let prices = @linear_algebra.Matrix::new(2, 2)
+  let original = Bilinear::interpolate([0.0, 1.0], [0.0, 1.0], prices)
+  let copy = original.copy()
+  assert_false(copy.allows_extrapolation())
+  copy.enable_extrapolation()
+  assert_false(original.allows_extrapolation())
+  let second_copy = copy.copy()
+  copy.disable_extrapolation()
+  assert_true(second_copy.allows_extrapolation())
+  assert_true(
+    physical_equal(
+      original.required_implementation(),
+      second_copy.required_implementation(),
+    ),
+  )
+  prices[(0, 0)] = 7.0
+  assert_eq(second_copy.call(0.0, 0.0), 7.0)
 }

@@ -1,0 +1,17 @@
+import {
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/legacy/libormarketmodels",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/browniangenerators",
+  "xunyoyo/moonquant/ql/models/marketmodels/correlations",
+  "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
+  "xunyoyo/moonquant/ql/models/marketmodels/evolvers",
+  "xunyoyo/moonquant/ql/models/marketmodels/models" @market_models,
+  "xunyoyo/moonquant/ql/models/marketmodels/products",
+  "xunyoyo/moonquant/ql/models/marketmodels/products/multistep",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/time/schedules",
+} for "test"

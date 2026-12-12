@@ -4,7 +4,6 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
-  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/curvebase",
@@ -12,6 +11,17 @@ import {
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/integrals",
-  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

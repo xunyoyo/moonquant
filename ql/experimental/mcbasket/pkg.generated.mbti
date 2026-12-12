@@ -4,9 +4,13 @@ package "xunyoyo/moonquant/ql/experimental/mcbasket"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/multi",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -18,6 +22,12 @@ pub fn[T : PathMultiAssetOption, E : PathMultiAssetOptionEngine] set_path_multi_
 // Errors
 
 // Types and methods
+pub struct EuropeanPathMultiPathPricer {
+  // private fields
+}
+pub fn EuropeanPathMultiPathPricer::new(&PathPayoff, Array[Int32], Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray) -> Self
+pub fn EuropeanPathMultiPathPricer::operator(Self, @montecarlo.MultiPath) -> Double raise
+
 pub struct LongstaffSchwartzMultiPathPricer {
   payoff : &PathPayoff
   coefficients : Array[@linear_algebra.QlArray]
@@ -34,6 +44,67 @@ pub fn LongstaffSchwartzMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Do
 pub fn LongstaffSchwartzMultiPathPricer::new(&PathPayoff, Array[Int32], Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray, Int32, @montecarlo.PolynomialType) -> Self raise @base.QlError
 pub fn LongstaffSchwartzMultiPathPricer::transform_path(Self, @montecarlo.MultiPath) -> PathInfo raise
 pub impl LongstaffSchwartzMultiPathPricerBehavior for LongstaffSchwartzMultiPathPricer
+
+pub struct MCLongstaffSchwartzPathEngineBase {
+  core : @valuation.GenericEngine[PathMultiAssetOptionArguments, PathMultiAssetOptionResults]
+  process : &@processes.StochasticProcess
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+  calibration_samples : Int32
+  calibration_seed : UInt64
+  calibration_brownian_bridge : Bool
+  calibration_antithetic_variate : Bool
+  antithetic_variate : Bool
+  control_variate : Bool
+  // private fields
+}
+pub fn MCLongstaffSchwartzPathEngineBase::calculate_mc(Self, Double, Int32, Int32) -> Unit raise
+pub fn MCLongstaffSchwartzPathEngineBase::error_estimate(Self) -> Double raise
+pub fn MCLongstaffSchwartzPathEngineBase::new(&@processes.StochasticProcess, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64, calibration_samples? : Int32, calibration_seed? : UInt64, calibration_brownian_bridge? : Bool, calibration_antithetic_variate? : Bool, lsm_path_pricer~ : (@valuation.GenericEngine[PathMultiAssetOptionArguments, PathMultiAssetOptionResults], &@processes.StochasticProcess, @lattice.TimeGrid) -> &LongstaffSchwartzMultiPathPricerBehavior raise, path_pricer? : (&LongstaffSchwartzMultiPathPricerBehavior?) -> ((@montecarlo.MultiPath) -> Double raise) raise, make_source? : (&@processes.StochasticProcess, @lattice.TimeGrid, Int32, UInt64, Bool) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, make_time_grid? : (&@processes.StochasticProcess, Array[@time.Date], Int32, Int32) -> @lattice.TimeGrid raise, allows_error_estimate? : Bool, control_path_pricer? : () -> ((@montecarlo.MultiPath) -> Double raise) raise, control_path_source? : () -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, control_pricing_engine? : &@valuation.AbstractPricingEngine, control_value? : () -> Double raise, control_variate_enabled? : () -> Bool, new_statistics? : () -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]) -> Self raise @base.QlError
+pub fn MCLongstaffSchwartzPathEngineBase::path_generator(Self) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise
+pub fn MCLongstaffSchwartzPathEngineBase::path_pricer(Self) -> ((@montecarlo.MultiPath) -> Double raise) raise
+pub fn MCLongstaffSchwartzPathEngineBase::sample_accumulator(Self) -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]] raise
+pub fn MCLongstaffSchwartzPathEngineBase::time_grid(Self) -> @lattice.TimeGrid raise
+pub fn MCLongstaffSchwartzPathEngineBase::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCLongstaffSchwartzPathEngineBase::value_with_samples(Self, Int32) -> Double raise
+
+pub struct MCPathBasketEngine {
+  // private fields
+}
+pub fn MCPathBasketEngine::calculate(Self) -> Unit raise
+pub fn MCPathBasketEngine::calculate_mc(Self, Double, Int32, Int32) -> Unit raise
+pub fn MCPathBasketEngine::error_estimate(Self) -> Double raise
+pub fn MCPathBasketEngine::new(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64, control_variate_enabled? : () -> Bool, make_source? : (&@processes.StochasticProcess, @lattice.TimeGrid, Int32, UInt64, Bool) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, make_time_grid? : (&@processes.StochasticProcess, Array[@time.Date], Int32, Int32) -> @lattice.TimeGrid raise, make_path_pricer? : (&PathPayoff, @multi.StochasticProcessArray, Array[@time.Date], @lattice.TimeGrid) -> ((@montecarlo.MultiPath) -> Double raise) raise, allows_error_estimate? : Bool, control_path_pricer? : () -> ((@montecarlo.MultiPath) -> Double raise) raise, control_path_source? : () -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, control_pricing_engine? : &@valuation.AbstractPricingEngine, control_value? : () -> Double raise) -> Self raise @base.QlError
+pub fn MCPathBasketEngine::new_with_statistics(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64, new_statistics~ : () -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]], control_variate_enabled? : () -> Bool, make_source? : (&@processes.StochasticProcess, @lattice.TimeGrid, Int32, UInt64, Bool) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, make_time_grid? : (&@processes.StochasticProcess, Array[@time.Date], Int32, Int32) -> @lattice.TimeGrid raise, make_path_pricer? : (&PathPayoff, @multi.StochasticProcessArray, Array[@time.Date], @lattice.TimeGrid) -> ((@montecarlo.MultiPath) -> Double raise) raise, allows_error_estimate? : Bool, control_path_pricer? : () -> ((@montecarlo.MultiPath) -> Double raise) raise, control_path_source? : () -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, control_pricing_engine? : &@valuation.AbstractPricingEngine, control_value? : () -> Double raise) -> Self raise @base.QlError
+pub fn MCPathBasketEngine::path_generator(Self) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise
+pub fn MCPathBasketEngine::path_pricer(Self) -> ((@montecarlo.MultiPath) -> Double raise) raise
+pub fn MCPathBasketEngine::sample_accumulator(Self) -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]] raise
+pub fn MCPathBasketEngine::time_grid(Self) -> @lattice.TimeGrid raise
+pub fn MCPathBasketEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCPathBasketEngine::value_with_samples(Self, Int32) -> Double raise
+pub impl PathMultiAssetOptionEngine for MCPathBasketEngine
+pub impl @observe.Observable for MCPathBasketEngine
+pub impl @valuation.AbstractPricingEngine for MCPathBasketEngine
+
+pub struct MakeMCPathBasketEngine {
+  // private fields
+}
+pub fn MakeMCPathBasketEngine::new(@multi.StochasticProcessArray, make_source? : (&@processes.StochasticProcess, @lattice.TimeGrid, Int32, UInt64, Bool) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise, new_statistics? : () -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]], allows_error_estimate? : Bool) -> Self
+pub fn MakeMCPathBasketEngine::operator(Self) -> MCPathBasketEngine raise @base.QlError
+pub fn MakeMCPathBasketEngine::withAbsoluteTolerance(Self, Double) -> Self raise @base.QlError
+pub fn MakeMCPathBasketEngine::withAntitheticVariate(Self, enabled? : Bool) -> Self
+pub fn MakeMCPathBasketEngine::withBrownianBridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCPathBasketEngine::withControlVariate(Self, enabled? : Bool) -> Self
+pub fn MakeMCPathBasketEngine::withMaxSamples(Self, Int32) -> Self
+pub fn MakeMCPathBasketEngine::withSamples(Self, Int32) -> Self raise @base.QlError
+pub fn MakeMCPathBasketEngine::withSeed(Self, UInt64) -> Self
+pub fn MakeMCPathBasketEngine::withSteps(Self, Int32) -> Self
+pub fn MakeMCPathBasketEngine::withStepsPerYear(Self, Int32) -> Self
 
 pub struct PathInfo {
   payments : @linear_algebra.QlArray
@@ -76,6 +147,19 @@ pub fn ValuationData::set_exercise_data(Self, Int32, Double, @ref.Ref[@linear_al
 pub fn ValuationData::set_payoff_value(Self, Int32, Double) -> Unit raise @base.QlError
 
 // Type aliases
+pub type MCLongstaffSchwartzPathEnginePathGeneratorType = @montecarlo.McPathSource[@montecarlo.MultiPath]
+
+pub type MCLongstaffSchwartzPathEnginePathPricerType = (@montecarlo.MultiPath) -> Double raise
+
+pub using @montecarlo {type MultiPath as MCLongstaffSchwartzPathEnginePathType}
+
+pub type MCLongstaffSchwartzPathEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
+
+pub type MCPathBasketEnginePathGeneratorType = @montecarlo.McPathSource[@montecarlo.MultiPath]
+
+pub type MCPathBasketEnginePathPricerType = (@montecarlo.MultiPath) -> Double raise
+
+pub type MCPathBasketEngineStatsType = @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]
 
 // Traits
 pub(open) trait AdaptedPathPayoff : PathPayoff {
@@ -88,6 +172,11 @@ pub(open) trait LongstaffSchwartzMultiPathPricerBehavior {
   fn call(Self, @montecarlo.MultiPath) -> Double raise = _
   fn calibrate(Self) -> Unit raise = _
 }
+
+pub(open) trait MCLongstaffSchwartzPathEngine : PathMultiAssetOptionEngine {
+  fn base(Self) -> MCLongstaffSchwartzPathEngineBase
+}
+pub fn &MCLongstaffSchwartzPathEngine::calculate_lsm(Self) -> Unit raise
 
 pub(open) trait PathMultiAssetOption : @valuation.Instrument {
   fn path_multi_asset_option_base(Self) -> PathMultiAssetOptionBase

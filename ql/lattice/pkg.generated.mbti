@@ -88,6 +88,7 @@ pub impl Default for TimeGrid
 // Traits
 pub(open) trait DiscretizedAsset {
   fn base(Self) -> DiscretizedAssetBase
+  fn publish_self(Self) -> Unit = _
   fn time(Self) -> Double = _
   fn set_time(Self, Double) -> Unit = _
   fn values(Self) -> @linear_algebra.QlArray = _

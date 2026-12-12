@@ -94,6 +94,7 @@ pub fn DiscretizedAssetBase::is_on_time(
 /// so each runs once per adjustment time.
 pub(open) trait DiscretizedAsset {
   fn base(Self) -> DiscretizedAssetBase
+  fn publish_self(Self) -> Unit = _
   fn time(Self) -> @base.Time = _
   fn set_time(Self, @base.Time) -> Unit = _
   fn values(Self) -> @linear_algebra.QlArray = _
@@ -114,6 +115,12 @@ pub(open) trait DiscretizedAsset {
   // These two hooks are protected in C++ (K0016).
   fn pre_adjust_values_impl(Self) -> Unit raise = _
   fn post_adjust_values_impl(Self) -> Unit raise = _
+}
+
+///|
+/// Default cross-package dispatch hook for discretized asset subtypes (D0357, K0056).
+impl DiscretizedAsset with fn publish_self(_self) {
+  ()
 }
 
 ///|

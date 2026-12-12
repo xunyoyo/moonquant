@@ -20,6 +20,9 @@ import {
 }
 
 // Values
+pub fn barrier_option_implied_volatility(@options.BarrierOption, Double, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, accuracy? : Double, max_evaluations? : Int32, min_vol? : Double, max_vol? : Double) -> Double raise
+
+pub fn barrier_option_implied_volatility_with_dividends(@options.BarrierOption, Double, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], accuracy? : Double, max_evaluations? : Int32, min_vol? : Double, max_vol? : Double) -> Double raise
 
 // Errors
 
@@ -189,11 +192,12 @@ pub struct MCBarrierEngine {
   max_samples : Int32
   biased : Bool
   seed : UInt64
+  low_discrepancy : Bool
   mut simulation : @framework.McSimulationBase[@montecarlo.Path, Double, @statistics.GeneralStatistics]?
 }
 pub fn MCBarrierEngine::calculate(Self) -> Unit raise
 pub fn MCBarrierEngine::error_estimate(Self) -> Double raise
-pub fn MCBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, Bool, UInt64) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MCBarrierEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, Int32, Bool, Bool, Int32, Double, Int32, Bool, UInt64, low_discrepancy? : Bool) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn MCBarrierEngine::sample_accumulator(Self) -> @statistics.GeneralStatistics raise
 pub fn MCBarrierEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
 pub fn MCBarrierEngine::value_with_samples(Self, Int32) -> Double raise
@@ -210,6 +214,7 @@ pub fn MakeMCBarrierEngine::withAbsoluteTolerance(Self, Double) -> Self raise @x
 pub fn MakeMCBarrierEngine::withAntitheticVariate(Self, enabled? : Bool) -> Self
 pub fn MakeMCBarrierEngine::withBias(Self, enabled? : Bool) -> Self
 pub fn MakeMCBarrierEngine::withBrownianBridge(Self, enabled? : Bool) -> Self
+pub fn MakeMCBarrierEngine::withLowDiscrepancy(Self) -> Self
 pub fn MakeMCBarrierEngine::withMaxSamples(Self, Int32) -> Self
 pub fn MakeMCBarrierEngine::withSamples(Self, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn MakeMCBarrierEngine::withSeed(Self, UInt64) -> Self

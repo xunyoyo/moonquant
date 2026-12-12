@@ -13,15 +13,49 @@ import {
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
 }
 
 // Values
+pub fn interpolated_cpi_cap_price(&CPICapFloorTermPriceSurface, @interpolations.Interpolation2D, @time.Date, Double) -> Double raise @base.QlError
+
+pub fn interpolated_cpi_floor_price(&CPICapFloorTermPriceSurface, @interpolations.Interpolation2D, @time.Date, Double) -> Double raise @base.QlError
+
+pub fn interpolated_cpi_price(&CPICapFloorTermPriceSurface, @time.Date, Double) -> Double raise @base.QlError
+
+pub fn perform_interpolated_cpi_price_calculations(&CPICapFloorTermPriceSurface, InterpolatedCPICapFloorTermPriceSurfaceData) -> Unit raise
 
 // Errors
 
 // Types and methods
+pub struct CPICapFloorTermPriceSurfaceBase {
+  term_structure_ : @curvebase.TermStructureBase
+  mut zero_inflation_index_ : @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+  mut interpolation_type_ : @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType
+  mut nominal_ts_ : @observe.Handle[&@yield.YieldTermStructure]
+  mut cap_strikes_ : Array[Double]
+  mut floor_strikes_ : Array[Double]
+  mut maturities_ : Array[@time.Period]
+  mut maturity_times_ : Array[Double]
+  cap_prices_ : @linear_algebra.Matrix
+  floor_prices_ : @linear_algebra.Matrix
+  mut strikes_ : Array[Double]
+  // private fields
+}
+pub fn CPICapFloorTermPriceSurfaceBase::new(Double, Double, @time.Period, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @observe.Handle[&@yield.YieldTermStructure], Array[Double], Array[Double], Array[@time.Period], @linear_algebra.Matrix, @linear_algebra.Matrix) -> Self raise @base.QlError
+pub fn CPICapFloorTermPriceSurfaceBase::set_cap_prices(Self, @linear_algebra.Matrix) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_cap_strikes(Self, Array[Double]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_floor_prices(Self, @linear_algebra.Matrix) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_floor_strikes(Self, Array[Double]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_interpolation_type(Self, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_maturities(Self, Array[@time.Period]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_maturity_times(Self, Array[Double]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_nominal_ts(Self, @observe.Handle[&@yield.YieldTermStructure]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_strikes(Self, Array[Double]) -> Unit
+pub fn CPICapFloorTermPriceSurfaceBase::set_zero_inflation_index(Self, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex) -> Unit
+
 pub struct GenericCPI {
   // private fields
 }
@@ -34,6 +68,61 @@ pub impl @xunyoyo/moonquant/ql/termstructures/inflation.InflationIndex for Gener
 pub struct GenericRegion(Unit)
 pub fn GenericRegion::as_region(Self) -> @indexes.Region
 pub fn GenericRegion::new() -> Self
+
+pub struct InterpolatedCPICapFloorTermPriceSurface {
+  surface_base_ : CPICapFloorTermPriceSurfaceBase
+  interpolated_ : InterpolatedCPICapFloorTermPriceSurfaceData
+}
+pub fn InterpolatedCPICapFloorTermPriceSurface::atm_rate(Self, @time.Date) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::base_date(Self) -> @time.Date raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::base_rate(Self) -> Double
+pub fn InterpolatedCPICapFloorTermPriceSurface::business_day_convention(Self) -> @time.BusinessDayConvention
+pub fn InterpolatedCPICapFloorTermPriceSurface::cap_price(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::cap_price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::cap_prices(Self) -> @linear_algebra.Matrix
+pub fn InterpolatedCPICapFloorTermPriceSurface::cap_strikes(Self) -> Array[Double]
+pub fn InterpolatedCPICapFloorTermPriceSurface::cpi_option_date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::floor_price(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::floor_price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::floor_prices(Self) -> @linear_algebra.Matrix
+pub fn InterpolatedCPICapFloorTermPriceSurface::floor_strikes(Self) -> Array[Double]
+pub fn InterpolatedCPICapFloorTermPriceSurface::frequency(Self) -> @time.Frequency
+pub fn InterpolatedCPICapFloorTermPriceSurface::interpolated_data(Self) -> InterpolatedCPICapFloorTermPriceSurfaceData
+pub fn InterpolatedCPICapFloorTermPriceSurface::maturities(Self) -> Array[@time.Period]
+pub fn InterpolatedCPICapFloorTermPriceSurface::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::max_strike(Self) -> Double
+pub fn InterpolatedCPICapFloorTermPriceSurface::min_date(Self) -> @time.Date raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::min_strike(Self) -> Double
+pub fn InterpolatedCPICapFloorTermPriceSurface::new(Double, Double, @time.Period, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex, @xunyoyo/moonquant/ql/termstructures/inflation.InterpolationType, @observe.Handle[&@yield.YieldTermStructure], Array[Double], Array[Double], Array[@time.Period], @linear_algebra.Matrix, @linear_algebra.Matrix, interpolator? : (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise) -> Self raise
+pub fn InterpolatedCPICapFloorTermPriceSurface::nominal(Self) -> Double
+pub fn InterpolatedCPICapFloorTermPriceSurface::observation_lag(Self) -> @time.Period
+pub fn InterpolatedCPICapFloorTermPriceSurface::perform_calculations(Self) -> Unit raise
+pub fn InterpolatedCPICapFloorTermPriceSurface::price(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurface::strikes(Self) -> Array[Double]
+pub fn InterpolatedCPICapFloorTermPriceSurface::zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+pub impl @curvebase.TermStructure for InterpolatedCPICapFloorTermPriceSurface
+pub impl CPICapFloorTermPriceSurface for InterpolatedCPICapFloorTermPriceSurface
+pub impl @observe.Observable for InterpolatedCPICapFloorTermPriceSurface
+
+pub struct InterpolatedCPICapFloorTermPriceSurfaceData {
+  mut interpolator_ : (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise
+  cap_price_grid_ : @linear_algebra.Matrix
+  floor_price_grid_ : @linear_algebra.Matrix
+  mut cap_interpolation_ : @interpolations.Interpolation2D
+  mut floor_interpolation_ : @interpolations.Interpolation2D
+}
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::cap_price(Self, &CPICapFloorTermPriceSurface, @time.Date, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::cap_price_grid(Self) -> @linear_algebra.Matrix
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::floor_price(Self, &CPICapFloorTermPriceSurface, @time.Date, Double) -> Double raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::floor_price_grid(Self) -> @linear_algebra.Matrix
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::new() -> Self raise @base.QlError
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::set_cap_interpolation(Self, @interpolations.Interpolation2D) -> Unit
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::set_cap_price_grid(Self, @linear_algebra.Matrix) -> Unit
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::set_floor_interpolation(Self, @interpolations.Interpolation2D) -> Unit
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::set_floor_price_grid(Self, @linear_algebra.Matrix) -> Unit
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::set_interpolator(Self, (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise) -> Unit
+pub fn InterpolatedCPICapFloorTermPriceSurfaceData::with_interpolator((Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise) -> Self raise @base.QlError
 
 pub struct InterpolatedYoYOptionletVolatilityCurveBase {
   // private fields
@@ -140,6 +229,37 @@ pub(all) struct YoYOptionletHelperBase {
 // Type aliases
 
 // Traits
+pub(open) trait CPICapFloorTermPriceSurface : @curvebase.TermStructure {
+  fn surface_base(Self) -> CPICapFloorTermPriceSurfaceBase
+  fn price(Self, @time.Date, Double) -> Double raise @base.QlError
+  fn cap_price(Self, @time.Date, Double) -> Double raise @base.QlError
+  fn floor_price(Self, @time.Date, Double) -> Double raise @base.QlError
+  fn price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError = _
+  fn cap_price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError = _
+  fn floor_price_tenor(Self, @time.Period, Double) -> Double raise @base.QlError = _
+  fn cpi_option_date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+  fn observation_lag(Self) -> @time.Period = _
+  fn frequency(Self) -> @time.Frequency = _
+  fn base_date(Self) -> @time.Date raise @base.QlError = _
+  fn base_rate(Self) -> Double = _
+  fn nominal(Self) -> Double = _
+  fn business_day_convention(Self) -> @time.BusinessDayConvention = _
+  fn strikes(Self) -> Array[Double] = _
+  fn cap_strikes(Self) -> Array[Double] = _
+  fn floor_strikes(Self) -> Array[Double] = _
+  fn maturities(Self) -> Array[@time.Period] = _
+  fn cap_prices(Self) -> @linear_algebra.Matrix = _
+  fn floor_prices(Self) -> @linear_algebra.Matrix = _
+  fn min_strike(Self) -> Double = _
+  fn max_strike(Self) -> Double = _
+  fn min_date(Self) -> @time.Date raise @base.QlError = _
+  fn check_strike(Self, Double) -> Bool = _
+  fn check_maturity(Self, @time.Date) -> Bool raise @base.QlError = _
+}
+pub fn &CPICapFloorTermPriceSurface::atm_rate(Self, @time.Date) -> Double raise @base.QlError
+pub fn &CPICapFloorTermPriceSurface::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn &CPICapFloorTermPriceSurface::zero_inflation_index(Self) -> @xunyoyo/moonquant/ql/termstructures/inflation.ZeroInflationIndex
+
 pub(open) trait InterpolatedYoYOptionletVolatilityCurve : @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface {
   fn curve_base(Self) -> InterpolatedYoYOptionletVolatilityCurveBase
   fn times(Self) -> Array[Double] raise @base.QlError = _

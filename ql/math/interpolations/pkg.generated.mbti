@@ -359,6 +359,7 @@ pub struct Interpolation2D {
 pub fn Interpolation2D::allows_extrapolation(Self) -> Bool
 pub fn Interpolation2D::call(Self, Double, Double, allow_extrapolation? : Bool) -> Double raise
 pub fn Interpolation2D::check_range(Self, Double, Double, Bool) -> Unit raise @base.QlError
+pub fn Interpolation2D::copy(Self) -> Self
 pub fn Interpolation2D::disable_extrapolation(Self, disabled? : Bool) -> Unit
 pub fn Interpolation2D::enable_extrapolation(Self, enabled? : Bool) -> Unit
 pub fn Interpolation2D::is_in_range(Self, Double, Double) -> Bool raise @base.QlError

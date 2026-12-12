@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/cmp",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
@@ -11,13 +12,25 @@ import {
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
   "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/fixings",
   "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/instruments/base" @instruments,
+  "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/forwards",
+  "xunyoyo/moonquant/ql/instruments/swaps",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/quotes/derived",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/yield/helpers",
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/time/futures_codes",
   "xunyoyo/moonquant/ql/termstructures/yield",
 } for "test"

@@ -21,16 +21,16 @@ pub fn LmLinearExponentialVolatilityModel::new(
   let base = LmVolatilityModelBase::new(fixing_times.length(), 4)
   let arguments = base.arguments()
   let positive = @optimization.PositiveConstraint::new()
-  let parameter_a = @base.ql_wrap(fn() {
+  let parameter_a = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(a, positive)
   })
-  let parameter_b = @base.ql_wrap(fn() {
+  let parameter_b = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(b, positive)
   })
-  let parameter_c = @base.ql_wrap(fn() {
+  let parameter_c = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(c, positive)
   })
-  let parameter_d = @base.ql_wrap(fn() {
+  let parameter_d = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(d, positive)
   })
   arguments[0] = @models.ParameterLike::parameter(parameter_a)
@@ -62,10 +62,10 @@ pub impl LmVolatilityModel for LmLinearExponentialVolatilityModel with fn volati
   _state,
 ) raise @base.QlError {
   let arguments = self.base.arguments()
-  let a = @base.ql_wrap(fn() { arguments[0].call(0.0) })
-  let b = @base.ql_wrap(fn() { arguments[1].call(0.0) })
-  let c = @base.ql_wrap(fn() { arguments[2].call(0.0) })
-  let d = @base.ql_wrap(fn() { arguments[3].call(0.0) })
+  let a = @base.ql_wrap(fn() raise { arguments[0].call(0.0) })
+  let b = @base.ql_wrap(fn() raise { arguments[1].call(0.0) })
+  let c = @base.ql_wrap(fn() raise { arguments[2].call(0.0) })
+  let d = @base.ql_wrap(fn() raise { arguments[3].call(0.0) })
   let result = @linear_algebra.QlArray::new(self.base.size())
   for i in 0..<self.base.size() {
     let fixing_time = self.fixing_times[i]
@@ -89,10 +89,10 @@ pub impl LmVolatilityModel for LmLinearExponentialVolatilityModel with fn volati
   _state,
 ) raise @base.QlError {
   let arguments = self.base.arguments()
-  let a = @base.ql_wrap(fn() { arguments[0].call(0.0) })
-  let b = @base.ql_wrap(fn() { arguments[1].call(0.0) })
-  let c = @base.ql_wrap(fn() { arguments[2].call(0.0) })
-  let d = @base.ql_wrap(fn() { arguments[3].call(0.0) })
+  let a = @base.ql_wrap(fn() raise { arguments[0].call(0.0) })
+  let b = @base.ql_wrap(fn() raise { arguments[1].call(0.0) })
+  let c = @base.ql_wrap(fn() raise { arguments[2].call(0.0) })
+  let d = @base.ql_wrap(fn() raise { arguments[3].call(0.0) })
   let fixing_time = self.fixing_times[i]
   if fixing_time > time {
     (a * (fixing_time - time) + d) * @core_math.exp(-b * (fixing_time - time)) +
@@ -111,10 +111,10 @@ pub impl LmVolatilityModel for LmLinearExponentialVolatilityModel with fn integr
   _state,
 ) raise @base.QlError {
   let arguments = self.base.arguments()
-  let a = @base.ql_wrap(fn() { arguments[0].call(0.0) })
-  let b = @base.ql_wrap(fn() { arguments[1].call(0.0) })
-  let c = @base.ql_wrap(fn() { arguments[2].call(0.0) })
-  let d = @base.ql_wrap(fn() { arguments[3].call(0.0) })
+  let a = @base.ql_wrap(fn() raise { arguments[0].call(0.0) })
+  let b = @base.ql_wrap(fn() raise { arguments[1].call(0.0) })
+  let c = @base.ql_wrap(fn() raise { arguments[2].call(0.0) })
+  let d = @base.ql_wrap(fn() raise { arguments[3].call(0.0) })
   let t = self.fixing_times[i]
   let s = self.fixing_times[j]
   let k1 = @core_math.exp(b * u)

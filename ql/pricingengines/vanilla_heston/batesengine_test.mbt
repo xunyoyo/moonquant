@@ -55,3 +55,47 @@ test "Bates engine shares calibrated Heston state and recalculates" {
     assert_true((recalculated_price - initial_price).abs() > 1.0e-6)
   })
 }
+
+///|
+/// Regression for the EquityOption example Bates row (r = 6%, q = 0, S = 36,
+/// K = 40, sigma = 20%, T = 1y). QuantLib-Python 1.44 gives
+/// 3.844306356886257 for the put; the buggy log-moneyness gave 3.414584.
+test "Bates engine matches QuantLib EquityOption example when r differs from q" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(1998, 5, 15)
+    let settlement = @time.Date::new(1998, 5, 17)
+    let maturity = @time.Date::new(1999, 5, 17)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let variance = 0.2 * 0.2
+    let process = @heston.BatesProcess::new(
+      flat_curve_handle(settlement, 0.06),
+      flat_curve_handle(settlement, 0.0),
+      @quotes.make_quote_handle(36.0),
+      variance,
+      1.0,
+      variance,
+      0.001,
+      0.0,
+      1.0e-14,
+      1.0e-14,
+      1.0e-14,
+    )
+    let engine = BatesEngine::new(
+      @equity.BatesModel::new(process),
+      integration_order=144,
+    )
+    for
+      kind in [
+        (@valuation.Put, 3.844306356886257),
+        (@valuation.Call, 2.1737250135163144),
+      ] {
+      let option = @instruments.OneAssetOption::new(
+        @instruments.PlainVanillaPayoff::new(kind.0, 40.0),
+        @valuation.EuropeanExercise::new(maturity),
+      )
+      option.set_pricing_engine(engine)
+      let value = @valuation.Instrument::npv(option)
+      assert_true((value - kind.1).abs() / kind.1 < 1.0e-8)
+    }
+  })
+}

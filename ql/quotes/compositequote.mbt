@@ -136,5 +136,5 @@ pub impl Quote for CompositeQuote with fn is_valid(self) {
 
 ///|
 pub impl Quote for CompositeQuote with fn value(self) {
-  @base.ql_wrap(fn() { self.value() })
+  @base.ql_wrap(fn() raise { self.value() })
 }

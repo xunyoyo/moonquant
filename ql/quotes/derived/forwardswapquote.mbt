@@ -204,7 +204,7 @@ pub impl @observe.Observable for ForwardSwapQuote with fn node(self) {
 
 ///|
 pub impl @quotes.Quote for ForwardSwapQuote with fn value(self) {
-  @base.ql_wrap(fn() { self.value() })
+  @base.ql_wrap(fn() raise { self.value() })
 }
 
 ///|

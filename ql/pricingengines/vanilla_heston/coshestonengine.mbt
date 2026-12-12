@@ -474,7 +474,7 @@ pub fn COSHestonEngine::variance(self : Self, t : Double) -> Double {
 
 ///|
 pub fn COSHestonEngine::skew(self : Self, t : Double) -> Double {
-  self.c3(t) / self.c2(t).pow(1.5)
+  self.c3(t) / @core_math.pow(self.c2(t), 1.5)
 }
 
 ///|

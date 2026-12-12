@@ -106,7 +106,7 @@ pub fn AccountingEngine::multiplePathValues(
 ) -> Unit raise @base.QlError {
   let values = Array::make(self.product_.number_of_products(), 0.0)
   for _ in 0..<number_of_paths {
-    let weight = @base.ql_wrap(fn() { self.single_path_values(values) })
+    let weight = @base.ql_wrap(fn() raise { self.single_path_values(values) })
     stats.add(values, weight~)
   }
 }

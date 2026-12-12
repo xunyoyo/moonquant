@@ -215,7 +215,7 @@ fn LfmCovarianceProxy::integrated_covariance_numeric(
     max_function_evaluations=10000,
   )
   for k in 0..<64 {
-    result += @base.ql_wrap(fn() {
+    result += @base.ql_wrap(fn() raise {
       @integrals.Integrator::call(
         integrator,
         integrand,

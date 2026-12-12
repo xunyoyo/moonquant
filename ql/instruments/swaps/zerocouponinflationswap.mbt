@@ -260,7 +260,7 @@ pub fn ZeroCouponInflationSwap::inflation_leg(
 pub fn ZeroCouponInflationSwap::fixed_leg_npv(
   self : Self,
 ) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_npv[0])
 }
 
@@ -268,7 +268,7 @@ pub fn ZeroCouponInflationSwap::fixed_leg_npv(
 pub fn ZeroCouponInflationSwap::inflation_leg_npv(
   self : Self,
 ) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_npv[1])
 }
 
@@ -285,7 +285,7 @@ fn checked_swap_result(value : Double?) -> Double raise @base.QlError {
 pub fn ZeroCouponInflationSwap::fixed_leg_bps(
   self : Self,
 ) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   let end_discount = self.base.end_discounts[0]
   @base.ql_require(
     end_discount is Some(value) && !@base.is_null(value),
@@ -378,7 +378,7 @@ pub impl @swap.Swap for ZeroCouponInflationSwap with fn fetch_results(
   self,
   results,
 ) raise {
-  @base.ql_wrap(fn() { @swap.Swap::fetch_results(self.base, results) })
+  @base.ql_wrap(fn() raise { @swap.Swap::fetch_results(self.base, results) })
 }
 
 ///|
@@ -400,7 +400,9 @@ pub fn set_zero_coupon_inflation_swap_pricing_engine(
     engine,
     ZeroCouponInflationSwapEngine::core(engine),
     fn(arguments) raise { swap.setup_arguments(arguments) },
-    results => @base.ql_wrap(fn() { @swap.Swap::fetch_results(swap, results) }),
+    results => {
+      @base.ql_wrap(fn() raise { @swap.Swap::fetch_results(swap, results) })
+    },
   )
   @valuation.Instrument::set_pricing_engine(swap, Some(binding))
 }

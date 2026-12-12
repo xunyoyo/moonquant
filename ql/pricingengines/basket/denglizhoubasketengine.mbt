@@ -100,7 +100,7 @@ pub fn DengLiZhouBasketEngine::calculate(self : Self) -> Unit raise {
   let dividends = extractor.getDividendYieldDf(maturity)
   let variances = extractor.getBlackVariance(maturity)
   let discount = extractor.getInterestRateDf(maturity)
-  let assets : Array[DengLiZhouAsset] = Array::new(capacity=size + 1)
+  let assets : Array[DengLiZhouAsset] = Array(capacity=size + 1)
   for i in 0..<size {
     assets.push({
       weight: weights[i],

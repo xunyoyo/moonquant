@@ -371,7 +371,7 @@ fn HestonProcess::heston_cdf_nu_ds(
       if x >= upper {
         1.0
       } else {
-        let value = rule.call(fn(u) {
+        let value = rule.call(fn(u) raise {
           HestonProcess::heston_ch(self, x, u, nu0, nut, dt)
         }) catch {
           _ => @base.ql_fail("Heston CDF quadrature failed")
@@ -392,7 +392,7 @@ fn HestonProcess::heston_cdf_nu_ds(
         let integrator = @integrals.GaussLobattoIntegral::new(10000, tolerance)
         @integrals.Integrator::integrate(
           integrator,
-          fn(u) { HestonProcess::heston_ch(self, x, u, nu0, nut, dt) },
+          fn(u) raise { HestonProcess::heston_ch(self, x, u, nu0, nut, dt) },
           @base.QL_EPSILON,
           upper,
         ) catch {
@@ -536,7 +536,7 @@ fn HestonProcess::heston_int_ph(
   let rule = @integrals.QuadratureRule::rule(
     @integrals.GaussLaguerreIntegration::new(128),
   )
-  let fourier = rule.call(fn(u) {
+  let fourier = rule.call(fn(u) raise {
     @base.M_2_PI *
     @math.cos(u * y) *
     HestonProcess::heston_phi(self, @complex.Complex::new(u), nu0, nut, dt).real()
@@ -818,7 +818,7 @@ pub fn HestonProcess::pdf(
   let segment = @integrals.SegmentIntegral::new(100)
   let integral = @integrals.Integrator::integrate(
     segment,
-    fn(y) {
+    fn(y) raise {
       HestonProcess::heston_int_ph(self, a, x, y, self.initial_variance, v, t)
     },
     @base.QL_EPSILON,

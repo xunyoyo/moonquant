@@ -382,7 +382,7 @@ pub fn CapFloor::impliedVolatility(
     calculated_vol: None,
   }
   let solver = @solvers1d.NewtonSafe::new()
-  solver.set_max_evaluations(max_evaluations.to_int())
+  solver.set_max_evaluations(max_evaluations.reinterpret_as_int())
   @base.ql_wrap(() => {
     solver.solve_with_bracket(helper, accuracy, guess, min_vol, max_vol)
   })

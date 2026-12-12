@@ -55,9 +55,9 @@ pub fn Fdm3DimSolver::new(
     solver_desc.condition,
   )
   let initial_values = @linear_algebra.QlArray::new(layout.size())
-  let x = Array::new(capacity=dimensions[0])
-  let y = Array::new(capacity=dimensions[1])
-  let z = Array::new(capacity=dimensions[2])
+  let x = Array(capacity=dimensions[0])
+  let y = Array(capacity=dimensions[1])
+  let z = Array(capacity=dimensions[2])
   let iter = layout.begin()
   let end = layout.end()
   while iter != end {
@@ -109,17 +109,17 @@ fn Fdm3DimSolver::perform_calculations(self : Fdm3DimSolver) -> Unit raise {
     self.scheme_desc,
     condition=self.conditions,
   ).rollback(
-    Ref::new(rhs),
+    Ref::Ref(rhs),
     self.solver_desc.maturity,
     0.0,
     self.solver_desc.time_steps,
     self.solver_desc.damping_steps,
   )
   let slice_size = self.x.length() * self.y.length()
-  let result_values = Array::new(capacity=self.z.length())
-  let interpolation = Array::new(capacity=self.z.length())
+  let result_values = Array(capacity=self.z.length())
+  let interpolation = Array(capacity=self.z.length())
   for slice_index in 0..<self.z.length() {
-    let slice_values = Array::new(capacity=slice_size)
+    let slice_values = Array(capacity=slice_size)
     for value_index in 0..<slice_size {
       slice_values.push(rhs[slice_index * slice_size + value_index])
     }
@@ -145,7 +145,7 @@ fn Fdm3DimSolver::interpolate(
   z : Double,
 ) -> Double raise {
   @observe.LazyObjectBehavior::calculate(self)
-  let z_values = Array::new(capacity=self.interpolation.length())
+  let z_values = Array(capacity=self.interpolation.length())
   for interpolation in self.interpolation {
     z_values.push(interpolation.value(x, y))
   }
@@ -175,9 +175,9 @@ pub fn Fdm3DimSolver::thetaAt(
   @observe.LazyObjectBehavior::calculate(self)
   let rhs = self.theta_condition.get_values()
   let slice_size = self.x.length() * self.y.length()
-  let z_values = Array::new(capacity=self.z.length())
+  let z_values = Array(capacity=self.z.length())
   for slice_index in 0..<self.z.length() {
-    let slice_values = Array::new(capacity=slice_size)
+    let slice_values = Array(capacity=slice_size)
     for value_index in 0..<slice_size {
       slice_values.push(rhs[slice_index * slice_size + value_index])
     }

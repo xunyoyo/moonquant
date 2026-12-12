@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/examples/fra"
+
+// Values
+
+// Errors
+
+// Types and methods
+type FraResult
+
+type FraRow
+
+// Type aliases
+
+// Traits

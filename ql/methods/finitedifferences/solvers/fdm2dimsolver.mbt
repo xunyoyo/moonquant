@@ -50,8 +50,8 @@ pub fn Fdm2DimSolver::new(
   let layout = @grid.FdmMesher::layout(solver_desc.mesher)
   let dimensions = layout.dim()
   let initial_values = @linear_algebra.QlArray::new(layout.size())
-  let x = Array::new(capacity=dimensions[0])
-  let y = Array::new(capacity=dimensions[1])
+  let x = Array(capacity=dimensions[0])
+  let y = Array(capacity=dimensions[1])
   let iter = layout.begin()
   let end = layout.end()
   while iter != end {
@@ -99,7 +99,7 @@ fn Fdm2DimSolver::perform_calculations(self : Fdm2DimSolver) -> Unit raise {
     self.scheme_desc,
     condition=self.conditions,
   ).rollback(
-    Ref::new(rhs),
+    Ref::Ref(rhs),
     self.solver_desc.maturity,
     0.0,
     self.solver_desc.time_steps,

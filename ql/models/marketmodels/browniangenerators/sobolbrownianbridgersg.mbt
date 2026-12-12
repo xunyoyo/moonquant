@@ -8,7 +8,7 @@ fn set_next_bridge_sequence(
   generator : &@marketmodels.BrownianGenerator,
   values : Array[Double],
 ) -> Unit raise @base.QlError {
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     ignore(@marketmodels.BrownianGenerator::next_path(generator))
     let factors = @marketmodels.BrownianGenerator::number_of_factors(generator)
     let steps = @marketmodels.BrownianGenerator::number_of_steps(generator)

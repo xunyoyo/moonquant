@@ -57,7 +57,7 @@ pub fn GridModelLocalVolSurface::new(
   )
   let parameters = calibrated_model.arguments()
   for index in 0..<parameters.length() {
-    let constant = @base.ql_wrap(fn() {
+    let constant = @base.ql_wrap(fn() raise {
       @models.ConstantParameter::with_value(
         1.0,
         @optimization.PositiveConstraint::new(),
@@ -100,7 +100,7 @@ fn GridModelLocalVolSurface::generate_local_vol(
   for index in 0..<parameters.length() {
     let row = index / self.times_.length()
     let column = index % self.times_.length()
-    let value = @base.ql_wrap(fn() { parameters[index].value(0.0) })
+    let value = @base.ql_wrap(fn() raise { parameters[index].value(0.0) })
     matrix.set_checked(row, column, value)
   }
   let fixed_surface = @equityfx.FixedLocalVolSurface::with_times_and_strike_grids(

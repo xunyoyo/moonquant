@@ -84,7 +84,7 @@ fn multiple_resets_coupon_schedule(
   reset_schedule : @schedules.Schedule,
   resets_per_coupon : Int32,
 ) -> @schedules.Schedule raise @base.QlError {
-  let dates = Array::new(
+  let dates = Array(
     capacity=(reset_schedule.size() - 1) / resets_per_coupon + 1,
   )
   for index = 0
@@ -162,13 +162,13 @@ pub impl @swap.FixedVsFloatingSwap for MultipleResetsSwap with fn setup_floating
   args,
 ) raise {
   let leg = self.fixed_floating.swap_base.legs[1]
-  args.floating_reset_dates = Array::new(capacity=leg.length())
-  args.floating_pay_dates = Array::new(capacity=leg.length())
-  args.floating_fixing_dates = Array::new(capacity=leg.length())
-  args.floating_accrual_times = Array::new(capacity=leg.length())
-  args.floating_spreads = Array::new(capacity=leg.length())
-  args.floating_coupons = Array::new(capacity=leg.length())
-  args.floating_nominals = Array::new(capacity=leg.length())
+  args.floating_reset_dates = Array(capacity=leg.length())
+  args.floating_pay_dates = Array(capacity=leg.length())
+  args.floating_fixing_dates = Array(capacity=leg.length())
+  args.floating_accrual_times = Array(capacity=leg.length())
+  args.floating_spreads = Array(capacity=leg.length())
+  args.floating_coupons = Array(capacity=leg.length())
+  args.floating_nominals = Array(capacity=leg.length())
   for cashflow in leg {
     let coupon = match @coupons_swaps.as_multiple_resets_coupon(cashflow) {
       Some(coupon) => coupon

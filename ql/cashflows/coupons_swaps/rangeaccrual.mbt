@@ -850,7 +850,7 @@ pub fn RangeAccrualLeg::build(self : Self) -> @core.Leg raise @base.QlError {
   }
   let calendar = self.schedule.calendar()
   let convention = self.schedule.business_day_convention()
-  let leg : @core.Leg = Array::new(capacity=periods)
+  let leg : @core.Leg = Array(capacity=periods)
   for i = 0; i < periods; i = i + 1 {
     let start = self.schedule[i]
     let end = self.schedule[i + 1]

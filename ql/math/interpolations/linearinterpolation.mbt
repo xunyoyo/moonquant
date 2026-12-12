@@ -6,9 +6,9 @@
 ///|
 /// Linear interpolation between discrete points.
 priv struct LinearInterpolationImpl {
-  priv template : TemplateImpl
-  priv primitive_constants : Array[Double]
-  priv slopes : Array[Double]
+  template : TemplateImpl
+  primitive_constants : Array[Double]
+  slopes : Array[Double]
 }
 
 ///|

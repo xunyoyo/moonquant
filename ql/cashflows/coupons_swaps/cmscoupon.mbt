@@ -345,7 +345,7 @@ pub fn CmsLeg::build(
     }
     CappedFlooredCouponBase::new(underlying, cap=spec.cap, floor=spec.floor)
   }
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @core.floating_leg(
       self.schedule,
       self.notionals,

@@ -32,7 +32,7 @@ pub fn ProjectedCostFunction::with_projection(
   let base = projection.base()
   let copied = ProjectionBase::new(
     base.fixed_parameters(),
-    fix_parameters=base.fix_parameters().view(),
+    fix_parameters=base.fix_parameters().exact_view(),
   )
   ProjectedCostFunction::{ cost_function, projection: copied, }
 }

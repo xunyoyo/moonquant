@@ -24,7 +24,7 @@ pub fn ProjectedConstraint::with_projection(
   let base = projection.base()
   let copied_projection = ProjectionBase::new(
     base.fixed_parameters(),
-    fix_parameters=base.fix_parameters().view(),
+    fix_parameters=base.fix_parameters().exact_view(),
   )
   Constraint::new(implementation=ProjectedConstraintImpl::{
     constraint,

@@ -1002,7 +1002,10 @@ fn AnalyticHestonEngine::price_vanilla_payoff_with_forward(
           0.0001.max((1.0 - params.rho * params.rho).sqrt() / params.sigma),
         ) *
         (params.v0 + params.kappa * params.theta * maturity)
-      let log_moneyness = @core_math.ln(spot) - @core_math.ln(strike / df)
+      // C++ Fj_Helper: dd_ - sx_ = ln(s0) - ln(ratio) - ln(strike), ratio == df.
+      let log_moneyness = @core_math.ln(spot) -
+        @core_math.ln(df) -
+        @core_math.ln(strike)
       let p1 = self.integration.calculate(
           c_inf,
           fj_integrand(

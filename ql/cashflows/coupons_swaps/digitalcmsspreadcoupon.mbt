@@ -324,7 +324,7 @@ pub fn DigitalCmsSpreadLeg::build(
       naked_option=spec.naked_option,
     )
   }
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @core.floating_digital_leg(
       self.schedule,
       self.notionals,

@@ -231,13 +231,11 @@ pub fn PiecewiseBlackVarianceSurface::make_from_grid(
     "mismatch between dates and matrix columns",
   )
   let day_counter = day_counter.unwrap_or(@time.DayCounter::new())
-  let linear = @interpolations.InterpolationFactory::with_update_flag(fn(
+  let linear = @interpolations.InterpolationFactory::with_update_flag((
     x,
     y,
     update,
-  ) {
-    @interpolations.LinearInterpolation::new(x, y, update~)
-  })
+  ) => @interpolations.LinearInterpolation::new(x, y, update~))
   let sections : Array[&@volatility.SmileSection] = []
   for j in 0..<dates.length() {
     let time = day_counter.year_fraction(reference_date, dates[j])

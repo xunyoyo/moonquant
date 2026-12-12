@@ -1270,7 +1270,7 @@ priv struct IrrFinder {
 
 ///|
 impl @solvers1d.SolverFunction for IrrFinder with fn value(self, rate) raise {
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     let interest_rate = @curvebase.InterestRate::from_rate(
       rate,
       self.day_counter,
@@ -1290,7 +1290,7 @@ impl @solvers1d.SolverFunction for IrrFinder with fn value(self, rate) raise {
 
 ///|
 impl @solvers1d.SolverFunction for IrrFinder with fn derivative(self, rate) raise {
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     let interest_rate = @curvebase.InterestRate::from_rate(
       rate,
       self.day_counter,
@@ -1570,7 +1570,7 @@ priv struct ZSpreadFinder {
 
 ///|
 impl @solvers1d.SolverFunction for ZSpreadFinder with fn value(self, spread) raise {
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     self.spread_quote.set_value(spread)
     self.target_npv -
     CashFlows::npv(
@@ -1698,7 +1698,9 @@ pub fn CashFlows::zSpread(
   }
   let solver = @solvers1d.Brent::new()
   solver.set_max_evaluations(max_iterations)
-  @base.ql_wrap(fn() { solver.solve_with_step(finder, accuracy, guess, 0.01) })
+  @base.ql_wrap(fn() raise {
+    solver.solve_with_step(finder, accuracy, guess, 0.01)
+  })
 }
 
 ///|

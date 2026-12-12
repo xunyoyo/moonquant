@@ -52,10 +52,10 @@ fn lbfgsb_no_lower(value : Double) -> Bool {
 
 ///|
 priv struct LBFGSBCompactRep {
-  priv w : @linear_algebra.Matrix
-  priv m : @linear_algebra.Matrix
-  priv theta : Double
-  priv columns : Int32
+  w : @linear_algebra.Matrix
+  m : @linear_algebra.Matrix
+  theta : Double
+  columns : Int32
 }
 
 ///|

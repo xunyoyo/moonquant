@@ -20,7 +20,7 @@ pub fn PolynomialFunction::new(
 ) -> PolynomialFunction raise @base.QlError {
   @base.ql_require(coeff.length() > 0, "empty coefficient vector")
   let order_ = coeff.length()
-  let c_ = coeff.to_array()
+  let c_ = coeff.to_owned()
   let der_c_ = Array::make(order_ - 1, 0.0)
   let pr_c_ = Array::make(order_, 0.0)
   for i in 0..<(order_ - 1) {

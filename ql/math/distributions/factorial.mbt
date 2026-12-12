@@ -19,7 +19,7 @@ let first_factorials : Array[Double] = [
 ///|
 pub fn Factorial::get(n : UInt32) -> Double raise @base.QlError {
   if n <= 27U {
-    first_factorials[n.to_int()]
+    first_factorials[n.reinterpret_as_int()]
   } else {
     @core_math.exp(GammaFunction::new().log_value(n.to_double() + 1.0))
   }
@@ -28,7 +28,7 @@ pub fn Factorial::get(n : UInt32) -> Double raise @base.QlError {
 ///|
 pub fn Factorial::ln(n : UInt32) -> Double raise @base.QlError {
   if n <= 27U {
-    @core_math.ln(first_factorials[n.to_int()])
+    @core_math.ln(first_factorials[n.reinterpret_as_int()])
   } else {
     GammaFunction::new().log_value(n.to_double() + 1.0)
   }

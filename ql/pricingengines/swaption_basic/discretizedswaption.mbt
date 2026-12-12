@@ -191,7 +191,7 @@ fn prepare_swaption_with_snapped_dates(
   let floating_schedule = @schedules.Schedule::from_dates(floating_dates)
   let snapped_swap = @coupons_swaps.VanillaSwap::new(
     @swapbase.FixedVsFloatingSwap::type_(swap),
-    @base.ql_wrap(fn() { @swapbase.FixedVsFloatingSwap::nominal(swap) }),
+    @base.ql_wrap(fn() raise { @swapbase.FixedVsFloatingSwap::nominal(swap) }),
     fixed_schedule,
     @swapbase.FixedVsFloatingSwap::fixed_rate(swap),
     @swapbase.FixedVsFloatingSwap::fixed_day_count(swap),

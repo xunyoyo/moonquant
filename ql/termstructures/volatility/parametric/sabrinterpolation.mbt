@@ -19,10 +19,10 @@ pub fn SABRSpecs::new() -> SABRSpecs {
 
 ///|
 struct SABRWrapper {
-  priv expiry_time : Double
-  priv forward : @ref.Ref[Double]
-  priv parameters : @linear_algebra.QlArray
-  priv shift : Double
+  expiry_time : Double
+  forward : @ref.Ref[Double]
+  parameters : @linear_algebra.QlArray
+  shift : Double
 }
 
 ///|

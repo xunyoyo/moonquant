@@ -7,11 +7,11 @@
 ///|
 /// Black call-price function used by the Kahale construction.
 pub struct KahaleCFunction {
-  pub f_ : Double
-  pub s_ : Double
-  pub a_ : Double
-  pub b_ : Double
-  pub exponential_ : Bool
+  f_ : Double
+  s_ : Double
+  a_ : Double
+  b_ : Double
+  exponential_ : Bool
 }
 
 ///|
@@ -52,10 +52,10 @@ pub fn KahaleCFunction::call(
 ///|
 /// Parameters of the left-wing volatility solve.
 pub struct KahaleSHelper {
-  pub k0_ : Double
-  pub c0_ : Double
-  pub c0p_ : Double
-  pub mut f_ : Double
+  k0_ : Double
+  c0_ : Double
+  c0p_ : Double
+  mut f_ : Double
 }
 
 ///|
@@ -91,12 +91,12 @@ impl @solvers1d.SolverFunction for KahaleSHelper with fn derivative(_self, _x) {
 
 ///|
 pub struct KahaleSHelper1 {
-  pub k1_ : Double
-  pub c0_ : Double
-  pub c1_ : Double
-  pub c1p_ : Double
-  pub mut f_ : Double
-  pub mut b_ : Double
+  k1_ : Double
+  c0_ : Double
+  c1_ : Double
+  c1p_ : Double
+  mut f_ : Double
+  mut b_ : Double
 }
 
 ///|
@@ -134,15 +134,15 @@ impl @solvers1d.SolverFunction for KahaleSHelper1 with fn derivative(_self, _x) 
 
 ///|
 pub struct KahaleAHelper {
-  pub k0_ : Double
-  pub k1_ : Double
-  pub c0_ : Double
-  pub c1_ : Double
-  pub c0p_ : Double
-  pub c1p_ : Double
-  pub mut s_ : Double
-  pub mut f_ : Double
-  pub mut b_ : Double
+  k0_ : Double
+  k1_ : Double
+  c0_ : Double
+  c1_ : Double
+  c0p_ : Double
+  c1p_ : Double
+  mut s_ : Double
+  mut f_ : Double
+  mut b_ : Double
 }
 
 ///|

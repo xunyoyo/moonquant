@@ -26,8 +26,8 @@ pub(all) enum CrossoverType {
 
 ///|
 pub struct Candidate {
-  pub mut values : @linear_algebra.QlArray
-  pub mut cost : Double
+  mut values : @linear_algebra.QlArray
+  mut cost : Double
 }
 
 ///|
@@ -37,17 +37,17 @@ pub fn Candidate::new(size~ : Int32 = 0) -> Candidate raise {
 
 ///|
 pub struct Configuration {
-  pub mut strategy : Strategy
-  pub mut crossover_type : CrossoverType
-  pub mut population_members : Int32
-  pub mut stepsize_weight : Double
-  pub mut crossover_probability : Double
-  pub mut seed : UInt64
-  pub mut apply_bounds : Bool
-  pub mut crossover_is_adaptive : Bool
-  pub mut initial_population : Array[@linear_algebra.QlArray]
-  pub mut upper_bound : @linear_algebra.QlArray
-  pub mut lower_bound : @linear_algebra.QlArray
+  mut strategy : Strategy
+  mut crossover_type : CrossoverType
+  mut population_members : Int32
+  mut stepsize_weight : Double
+  mut crossover_probability : Double
+  mut seed : UInt64
+  mut apply_bounds : Bool
+  mut crossover_is_adaptive : Bool
+  mut initial_population : Array[@linear_algebra.QlArray]
+  mut upper_bound : @linear_algebra.QlArray
+  mut lower_bound : @linear_algebra.QlArray
 }
 
 ///|
@@ -258,7 +258,7 @@ fn randomize_candidates(
   rng : @randomnumbers.MersenneTwisterUniformRng,
 ) -> Unit {
   for i = candidates.length() - 1; i > 0; i = i - 1 {
-    let j = (rng.nextInt32() % (i + 1).to_uint()).to_int()
+    let j = (rng.nextInt32() % (i + 1).reinterpret_as_uint()).reinterpret_as_int()
     let temporary = candidates[i]
     candidates[i] = candidates[j]
     candidates[j] = temporary
@@ -272,7 +272,7 @@ fn rotate_values(
 ) -> @linear_algebra.QlArray raise {
   let result = values.copy()
   for i = result.length() - 1; i > 0; i = i - 1 {
-    let j = (rng.nextInt32() % (i + 1).to_uint()).to_int()
+    let j = (rng.nextInt32() % (i + 1).reinterpret_as_uint()).reinterpret_as_int()
     let temporary = result[i]
     result.set(i, result[j])
     result.set(j, temporary)

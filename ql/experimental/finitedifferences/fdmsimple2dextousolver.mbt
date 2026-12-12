@@ -88,7 +88,7 @@ pub fn FdmSimple2dExtOUSolverBase::perform_calculations(
   )
   let composite : &@grid.FdmLinearOpComposite = op
   self.solver = Some(
-    @base.ql_wrap(fn() {
+    @base.ql_wrap(fn() raise {
       @solvers.Fdm2DimSolver::new(self.solver_desc, self.scheme_desc, composite)
     }),
   )

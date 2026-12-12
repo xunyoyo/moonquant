@@ -19,7 +19,7 @@ pub fn LmExponentialCorrelationModel::new(
   @base.ql_require(size >= 0, "negative correlation matrix size")
   let base = LmCorrelationModelBase::new(size, 1)
   let constraint = @optimization.PositiveConstraint::new()
-  let parameter = @base.ql_wrap(fn() {
+  let parameter = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(rho, constraint)
   })
   let arguments = base.arguments()

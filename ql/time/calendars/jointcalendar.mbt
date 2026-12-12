@@ -68,7 +68,7 @@ pub fn JointCalendar::name(self : JointCalendar) -> String raise @base.QlError {
     JoinHolidays => "JoinHolidays("
     JoinBusinessDays => "JoinBusinessDays("
   }
-  let names = self.calendars.map(fn(calendar) { calendar.name() })
+  let names = self.calendars.map(calendar => calendar.name())
   prefix + names.join(", ") + ")"
 }
 
@@ -78,10 +78,9 @@ pub fn JointCalendar::is_weekend(
   weekday : @time.Weekday,
 ) -> Bool raise @base.QlError {
   match self.rule {
-    JoinHolidays =>
-      self.calendars.any(fn(calendar) { calendar.is_weekend(weekday) })
+    JoinHolidays => self.calendars.any(calendar => calendar.is_weekend(weekday))
     JoinBusinessDays =>
-      self.calendars.all(fn(calendar) { calendar.is_weekend(weekday) })
+      self.calendars.all(calendar => calendar.is_weekend(weekday))
   }
 }
 

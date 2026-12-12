@@ -104,7 +104,7 @@ pub fn SwapRateTrigger::as_exercise_strategy(
     exercise_times=fn() { self.exercise_times() },
     relevant_times=fn() { self.relevant_times() },
     reset=fn() { self.reset() },
-    exercise=fn(state) { self.exercise(state) },
+    exercise=fn(state) raise { self.exercise(state) },
     next_step=fn(state) { self.next_step(state) },
     clone=fn() { self.clone().as_exercise_strategy() },
   )

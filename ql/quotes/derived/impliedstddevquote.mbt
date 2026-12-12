@@ -95,5 +95,5 @@ pub impl @quotes.Quote for ImpliedStdDevQuote with fn is_valid(self) {
 
 ///|
 pub impl @quotes.Quote for ImpliedStdDevQuote with fn value(self) {
-  @base.ql_wrap(fn() { self.value() })
+  @base.ql_wrap(fn() raise { self.value() })
 }

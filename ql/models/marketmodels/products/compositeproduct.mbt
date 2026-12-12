@@ -6,26 +6,26 @@
 ///|
 /// State for a component held by a composite market-model product.
 pub struct CompositeSubProduct {
-  pub product : &@marketmodels.MarketModelMultiProduct
-  pub multiplier : Double
-  pub mut number_of_cashflows : Array[Int32]
-  pub mut cashflows : Array[Array[@marketmodels.CashFlow]]
-  pub mut time_indices : Array[Int32]
-  pub mut done : Bool
+  product : &@marketmodels.MarketModelMultiProduct
+  multiplier : Double
+  mut number_of_cashflows : Array[Int32]
+  mut cashflows : Array[Array[@marketmodels.CashFlow]]
+  mut time_indices : Array[Int32]
+  mut done : Bool
 }
 
 ///|
 /// Shared state and protected working data for `MarketModelComposite`.
 pub struct MarketModelCompositeBase {
-  pub mut components : Array[CompositeSubProduct]
-  pub mut rate_times : Array[Double]
-  pub mut evolution_times : Array[Double]
-  pub mut evolution_description : @marketmodels.EvolutionDescription
-  pub mut finalized : Bool
-  pub mut current_index : Int32
-  pub mut cashflow_times : Array[Double]
-  pub mut all_evolution_times : Array[Array[Double]]
-  pub mut is_in_subset : Array[Array[Bool]]
+  mut components : Array[CompositeSubProduct]
+  mut rate_times : Array[Double]
+  mut evolution_times : Array[Double]
+  mut evolution_description : @marketmodels.EvolutionDescription
+  mut finalized : Bool
+  mut current_index : Int32
+  mut cashflow_times : Array[Double]
+  mut all_evolution_times : Array[Array[Double]]
+  mut is_in_subset : Array[Array[Bool]]
 }
 
 ///|

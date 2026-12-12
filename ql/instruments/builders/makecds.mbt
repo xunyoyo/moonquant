@@ -223,7 +223,7 @@ pub fn MakeCreditDefaultSwap::with_cash_settlement_days(
   self : Self,
   value : @base.Natural,
 ) -> Self {
-  self.cash_settlement_days = value.to_int()
+  self.cash_settlement_days = value.reinterpret_as_int()
   self
 }
 

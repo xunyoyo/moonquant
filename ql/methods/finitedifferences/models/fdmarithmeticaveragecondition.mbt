@@ -102,5 +102,7 @@ pub fn FdmArithmeticAverageCondition::apply_to(
 pub fn FdmArithmeticAverageCondition::as_step_condition(
   self : FdmArithmeticAverageCondition,
 ) -> @legacy.StepCondition[@linear_algebra.QlArray] {
-  @legacy.StepCondition::new(fn(state, time) { self.apply_to(state, time) })
+  @legacy.StepCondition::new(fn(state, time) raise {
+    self.apply_to(state, time)
+  })
 }

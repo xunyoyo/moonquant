@@ -246,12 +246,12 @@ pub(open) trait LazyObjectBehavior: Observable {
 
 ///|
 impl LazyObjectBehavior with fn calculate(self) {
-  self.base().calculate(fn() { self.perform_calculations() })
+  self.base().calculate(fn() raise { self.perform_calculations() })
 }
 
 ///|
 impl LazyObjectBehavior with fn recalculate(self) {
-  self.base().recalculate(fn() { self.calculate() })
+  self.base().recalculate(fn() raise { self.calculate() })
 }
 
 ///|
@@ -364,7 +364,9 @@ pub fn[T] LazyObject::get(self : LazyObject[T]) -> T raise {
 
 ///|
 pub fn[T] LazyObject::calculate(self : LazyObject[T]) -> Unit raise {
-  self.base.calculate(fn() { self.value = Some((self.perform_calculations)()) })
+  self.base.calculate(fn() raise {
+    self.value = Some((self.perform_calculations)())
+  })
 }
 
 ///|
@@ -411,5 +413,5 @@ pub fn[T] LazyObject::update(self : LazyObject[T]) -> Unit {
 
 ///|
 pub fn[T] LazyObject::recalculate(self : LazyObject[T]) -> Unit raise {
-  self.base.recalculate(fn() { self.calculate() })
+  self.base.recalculate(fn() raise { self.calculate() })
 }

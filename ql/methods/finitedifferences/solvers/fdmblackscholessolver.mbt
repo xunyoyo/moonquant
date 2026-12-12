@@ -77,7 +77,7 @@ fn FdmBlackScholesSolver::perform_calculations(
 
 ///|
 fn FdmBlackScholesSolver::calculate(self : FdmBlackScholesSolver) -> Unit raise {
-  @observe.LazyObjectBase::calculate(self.lazy_state, fn() {
+  @observe.LazyObjectBase::calculate(self.lazy_state, fn() raise {
     self.perform_calculations()
   })
 }

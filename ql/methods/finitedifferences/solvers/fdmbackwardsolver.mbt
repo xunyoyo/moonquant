@@ -108,10 +108,10 @@ pub fn FdmSchemeDesc::tr_bdf2() -> FdmSchemeDesc {
 ///|
 /// Backward finite-difference solver state. The C++ members are protected.
 pub struct FdmBackwardSolverBase {
-  pub map : &@grid.FdmLinearOpComposite
-  pub bc_set : @grid.FdmBoundaryConditionSet
-  pub condition : @models.FdmStepConditionComposite
-  pub scheme_desc : FdmSchemeDesc
+  map : &@grid.FdmLinearOpComposite
+  bc_set : @grid.FdmBoundaryConditionSet
+  condition : @models.FdmStepConditionComposite
+  scheme_desc : FdmSchemeDesc
 }
 
 ///|

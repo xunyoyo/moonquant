@@ -295,7 +295,7 @@ pub fn CPICapFloor::set_pricing_engine(
   let binding = @valuation.EngineBinding::new(
     engine,
     CPICapFloorEngine::core(engine),
-    fn(arguments) { self.setupArguments(arguments) },
+    fn(arguments) raise { self.setupArguments(arguments) },
     fn(_results) { () },
   )
   @valuation.Instrument::set_pricing_engine(self, Some(binding))

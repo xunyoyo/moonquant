@@ -178,7 +178,7 @@ pub fn CommodityCurve::setPrices(
   self : CommodityCurve,
   prices : @sorted_map.SortedMap[@time.Date, Double],
 ) -> Unit raise @base.QlError {
-  @base.ql_require(prices.size() > 1, "too few prices")
+  @base.ql_require(prices.length() > 1, "too few prices")
   let dates : Array[@time.Date] = []
   let data : Array[Double] = []
   for (date, price) in prices.iter() {

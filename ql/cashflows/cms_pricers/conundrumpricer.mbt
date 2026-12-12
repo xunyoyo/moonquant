@@ -193,7 +193,7 @@ fn GFunctionExactYield::new(
   )
   let delta = (payment_time - start_time) / (first_time - start_time)
   let leg = @swapbase.FixedVsFloatingSwap::fixed_leg(swap)
-  let accruals = Array::new(capacity=leg.length())
+  let accruals = Array(capacity=leg.length())
   for cashflow in leg {
     let coupon = match @core.CashFlow::as_coupon(cashflow) {
       Some(value) => value
@@ -310,9 +310,9 @@ fn GFunctionWithShifts::new(
     @quotes.Quote::value(mean_reversion.get()),
   )
   let leg = @swapbase.FixedVsFloatingSwap::fixed_leg(swap)
-  let accruals = Array::new(capacity=leg.length())
-  let shaped_times = Array::new(capacity=leg.length())
-  let discounts = Array::new(capacity=leg.length())
+  let accruals = Array(capacity=leg.length())
+  let shaped_times = Array(capacity=leg.length())
+  let discounts = Array(capacity=leg.length())
   for cashflow in leg {
     let coupon = match @core.CashFlow::as_coupon(cashflow) {
       Some(value) => value

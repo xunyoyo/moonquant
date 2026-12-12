@@ -8,8 +8,6 @@ import {
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/multi",
   "xunyoyo/moonquant/ql/math/solvers1d",
-  "xunyoyo/moonquant/ql/observe",
-  "xunyoyo/moonquant/ql/termstructures/yield",
 }
 
 import {

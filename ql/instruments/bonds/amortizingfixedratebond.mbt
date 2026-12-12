@@ -153,7 +153,7 @@ pub fn sinkingNotionals(
   let notionals = Array::make(n_periods + 1, 0.0)
   notionals[0] = initial_notional
   let coupon = coupon_rate / frequency.to_int().to_double()
-  let total_value = (1.0 + coupon).pow(n_periods.to_double())
+  let total_value = @core_math.pow(1.0 + coupon, n_periods.to_double())
   let mut compounded_interest = 1.0
   for i in 0..<(n_periods - 1) {
     compounded_interest = compounded_interest * (1.0 + coupon)

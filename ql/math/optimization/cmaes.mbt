@@ -5,12 +5,12 @@
 
 ///|
 pub struct CmaesConfiguration {
-  pub mut population_size : Int32
-  pub mut sigma : Double
-  pub mut seed : UInt64
-  pub mut lower_bound : @linear_algebra.QlArray
-  pub mut upper_bound : @linear_algebra.QlArray
-  pub mut initial_mean : @linear_algebra.QlArray
+  mut population_size : Int32
+  mut sigma : Double
+  mut seed : UInt64
+  mut lower_bound : @linear_algebra.QlArray
+  mut upper_bound : @linear_algebra.QlArray
+  mut initial_mean : @linear_algebra.QlArray
 }
 
 ///|

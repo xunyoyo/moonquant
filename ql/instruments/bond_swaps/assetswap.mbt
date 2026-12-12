@@ -8,15 +8,15 @@
 ///|
 /// Engine arguments specific to AssetSwap.
 pub(all) struct AssetSwapArguments {
-  pub swap_arguments : @swapbase.SwapArguments
-  pub mut fixed_reset_dates : Array[@time.Date]
-  pub mut fixed_pay_dates : Array[@time.Date]
-  pub mut fixed_coupons : Array[Double]
-  pub mut floating_accrual_times : Array[Double]
-  pub mut floating_reset_dates : Array[@time.Date]
-  pub mut floating_fixing_dates : Array[@time.Date]
-  pub mut floating_pay_dates : Array[@time.Date]
-  pub mut floating_spreads : Array[Double]
+  swap_arguments : @swapbase.SwapArguments
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut floating_accrual_times : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut floating_spreads : Array[Double]
 }
 
 ///|
@@ -71,10 +71,10 @@ pub impl @valuation.PricingEngineArguments for AssetSwapArguments with fn valida
 
 ///|
 pub(all) struct AssetSwapResults {
-  pub mut swap_results : @swapbase.SwapResults
-  pub mut fair_spread : Double
-  pub mut fair_clean_price : Double
-  pub mut fair_non_par_repayment : Double
+  mut swap_results : @swapbase.SwapResults
+  mut fair_spread : Double
+  mut fair_clean_price : Double
+  mut fair_non_par_repayment : Double
 }
 
 ///|

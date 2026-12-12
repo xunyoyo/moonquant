@@ -116,10 +116,10 @@ pub fn MCForwardVanillaEngine::calculate(self : Self) -> Unit raise {
       path => {
         match @instruments.TypePayoff::option_type(striked_payoff) {
           @valuation.OptionType::Call =>
-            @math.maximum(path.back() - moneyness * path[reset_index], 0.0) *
+            @cmp.maximum(path.back() - moneyness * path[reset_index], 0.0) *
             discount
           @valuation.OptionType::Put =>
-            @math.maximum(moneyness * path[reset_index] - path.back(), 0.0) *
+            @cmp.maximum(moneyness * path[reset_index] - path.back(), 0.0) *
             discount
         }
       }

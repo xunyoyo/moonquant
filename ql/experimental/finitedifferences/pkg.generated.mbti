@@ -19,6 +19,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct DynProgVPPIntrinsicValueEngine {
+  // private fields
+}
+pub fn DynProgVPPIntrinsicValueEngine::calculate(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn DynProgVPPIntrinsicValueEngine::new(Array[Double], Array[Double], Double, &@yield.YieldTermStructure) -> Self
+pub impl VanillaVPPOptionEngine for DynProgVPPIntrinsicValueEngine
+pub impl @observe.Observable for DynProgVPPIntrinsicValueEngine
+pub impl @valuation.AbstractPricingEngine for DynProgVPPIntrinsicValueEngine
+
 pub struct FdOrnsteinUhlenbeckVanillaEngine {
   engine_ : @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
   process_ : @xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess
@@ -74,6 +83,21 @@ pub fn FdmExtOUJumpModelInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, 
 pub fn FdmExtOUJumpModelInnerValue::new(&@valuation.Payoff, &@grid.FdmMesher, shape? : Array[(Double, Double)]) -> Self
 pub impl @models.FdmInnerValueCalculator for FdmExtOUJumpModelInnerValue
 
+pub struct FdmExtOUJumpOp {
+  // private fields
+}
+pub fn FdmExtOUJumpOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::new(&@grid.FdmMesher, @processes.ExtOUWithJumpsProcess, &@yield.YieldTermStructure, Array[&@grid.FdmBoundaryCondition], Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::size(Self) -> Int32
+pub fn FdmExtOUJumpOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmExtOUJumpOp
+pub impl @grid.FdmLinearOpComposite for FdmExtOUJumpOp
+
 pub struct FdmExtendedOrnsteinUhlenbeckOp {
   // private fields
 }
@@ -88,6 +112,27 @@ pub fn FdmExtendedOrnsteinUhlenbeckOp::solve_splitting(Self, Int32, @linear_alge
 pub fn FdmExtendedOrnsteinUhlenbeckOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @grid.FdmLinearOp for FdmExtendedOrnsteinUhlenbeckOp
 pub impl @grid.FdmLinearOpComposite for FdmExtendedOrnsteinUhlenbeckOp
+
+pub struct FdmSimple2dExtOUSolver {
+  // private fields
+}
+pub fn FdmSimple2dExtOUSolver::new(@observe.Handle[@processes.ExtendedOrnsteinUhlenbeckProcess], &@yield.YieldTermStructure, @models.FdmSolverDesc, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSimple2dExtOUSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl FdmSimple2dExtOUSolverImpl for FdmSimple2dExtOUSolver
+pub impl @observe.LazyObjectBehavior for FdmSimple2dExtOUSolver
+pub impl @observe.Observable for FdmSimple2dExtOUSolver
+
+pub struct FdmSimple2dExtOUSolverBase {
+  lazy_state : @observe.LazyObjectBase
+  process : @observe.Handle[@processes.ExtendedOrnsteinUhlenbeckProcess]
+  r_ts : &@yield.YieldTermStructure
+  solver_desc : @models.FdmSolverDesc
+  scheme_desc : @solvers.FdmSchemeDesc
+  mut solver : @solvers.Fdm2DimSolver?
+}
+pub fn FdmSimple2dExtOUSolverBase::perform_calculations(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.LazyObjectBehavior for FdmSimple2dExtOUSolverBase
+pub impl @observe.Observable for FdmSimple2dExtOUSolverBase
 
 pub struct FdmSpreadPayoffInnerValue {
   payoff_ : &@options.BasketPayoff
@@ -246,6 +291,11 @@ pub impl @valuation.PricingEngineArguments for VanillaVPPOptionArguments
 pub type Shape = Array[(Double, Double)]
 
 // Traits
+pub(open) trait FdmSimple2dExtOUSolverImpl {
+  fn base(Self) -> FdmSimple2dExtOUSolverBase
+  fn perform_calculations(Self) -> Unit raise
+}
+
 pub(open) trait FdmVPPStepCondition {
   fn base(Self) -> FdmVPPStepConditionBase
   fn nStates(Self) -> Int32 = _

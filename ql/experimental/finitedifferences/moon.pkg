@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/math" @core_math,
+  "moonbitlang/core/sorted_set",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/experimental/processes" @experimental_processes,

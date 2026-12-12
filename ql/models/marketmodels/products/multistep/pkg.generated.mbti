@@ -5,6 +5,8 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/callability",
+  "xunyoyo/moonquant/ql/models/marketmodels/products",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -31,6 +33,22 @@ pub fn CallSpecifiedMultiProduct::strategy(Self) -> @montecarlo.ExerciseStrategy
 pub fn CallSpecifiedMultiProduct::suggested_numeraires(Self) -> Array[Int32]
 pub fn CallSpecifiedMultiProduct::underlying(Self) -> &@marketmodels.MarketModelMultiProduct
 pub impl @marketmodels.MarketModelMultiProduct for CallSpecifiedMultiProduct
+
+pub struct ExerciseAdapter {
+  // private fields
+}
+pub fn ExerciseAdapter::clone(Self) -> &@marketmodels.MarketModelMultiProduct
+pub fn ExerciseAdapter::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn ExerciseAdapter::exercise_value(Self) -> &@callability.MarketModelExerciseValue
+pub fn ExerciseAdapter::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn ExerciseAdapter::new(&@callability.MarketModelExerciseValue, number_of_products? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ExerciseAdapter::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.CashFlow]]) -> Bool raise @xunyoyo/moonquant/ql/base.QlError
+pub fn ExerciseAdapter::number_of_products(Self) -> Int32
+pub fn ExerciseAdapter::possible_cash_flow_times(Self) -> Array[Double]
+pub fn ExerciseAdapter::reset(Self) -> Unit
+pub fn ExerciseAdapter::suggested_numeraires(Self) -> Array[Int32]
+pub impl @marketmodels.MarketModelMultiProduct for ExerciseAdapter
+pub impl @products.MultiProductMultiStep for ExerciseAdapter
 
 pub struct MarketModelCashRebate {
   // private fields

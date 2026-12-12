@@ -4,6 +4,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/callability",
   "xunyoyo/moonquant/ql/models/marketmodels/products",
   "xunyoyo/moonquant/ql/valuation",
 }

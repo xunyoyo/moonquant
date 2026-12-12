@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
@@ -36,6 +37,10 @@ pub impl @volatility.VolatilityTermStructure for InterpolatedSwaptionVolatilityC
 pub impl @swaption.SwaptionVolatilityDiscrete for InterpolatedSwaptionVolatilityCube
 pub impl @swaption.SwaptionVolatilityStructure for InterpolatedSwaptionVolatilityCube
 pub impl SwaptionVolatilityCube for InterpolatedSwaptionVolatilityCube
+
+pub struct SwaptionVolCubeSabrModel(Unit)
+pub fn SwaptionVolCubeSabrModel::new() -> Self
+pub impl XabrModelTraits for SwaptionVolCubeSabrModel
 
 pub struct SwaptionVolatilityCubeBase {
   discrete_ : @swaption.SwaptionVolatilityDiscreteBase
@@ -76,6 +81,55 @@ pub fn SwaptionVolatilityCubeBase::settlement_days(Self) -> Int32 raise @base.Ql
 pub fn SwaptionVolatilityCubeBase::volatility_type(Self) -> @volatility.VolatilityType
 pub fn SwaptionVolatilityCubeBase::volatility_type_checked(Self) -> @volatility.VolatilityType raise @base.QlError
 
+pub struct XabrCalibrationCube {
+  // private fields
+}
+
+pub(all) struct XabrFitSettings {
+  vega_weighted : Bool
+  end_criteria : @optimization.EndCriteria?
+  optimization_method : &@optimization.OptimizationMethod?
+  error_accept : Double
+  use_max_error : Bool
+  max_guesses : Int32
+  shift : Double
+  volatility_type : @volatility.VolatilityType
+}
+
+#alias(SabrSwaptionVolatilityCube)
+pub struct XabrSwaptionVolatilityCube {
+  // private fields
+}
+pub fn XabrSwaptionVolatilityCube::calibrated_atm_alpha(Self, Double, Double, Double, Array[Double], Double) -> Double raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::create_sparse_smiles(Self) -> Array[Array[&@volatility.SmileSection]] raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::dense_sabr_parameters(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::fill_volatility_cube(Self, market_spreads? : Bool) -> XabrCalibrationCube raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::market_vol_cube(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::market_vol_cube_at(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], Array[@time.Period], Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]], &@coupons_swaps.SwapIndex, &@coupons_swaps.SwapIndex, Bool, Array[Array[@observe.Handle[&@quotes.Quote]]], Array[Bool], Bool, end_criteria? : @optimization.EndCriteria, max_error_tolerance? : Double, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32, backward_flat? : Bool, cutoff_strike? : Double, single_pass_calibration? : Bool, model? : &XabrModelTraits) -> Self raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::recalibration(Self, Double, @time.Period) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::recalibration_with_betas(Self, Array[Double], @time.Period) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::recalibration_with_tenors(Self, Array[@time.Period], Array[Double], @time.Period) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::register_with_parameters_guess(Self) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::sabr_calibration(Self, XabrCalibrationCube) -> XabrCalibrationCube raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::sabr_calibration_section(Self, XabrCalibrationCube, XabrCalibrationCube, @time.Period) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::set_parameter_guess(Self) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::smile_errors(Self, Double, Double, Array[Double], Double, Array[Double], Array[Double], @linear_algebra.QlArray) -> (Double, Double) raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::smile_section_from_parameters(Self, Double, Double, XabrCalibrationCube) -> &@volatility.SmileSection raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::smile_section_impl(Self, Double, Double) -> &@volatility.SmileSection raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::sparse_sabr_parameters(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::spread_vol_interpolation(Self, @time.Date, @time.Period, Bool) -> Array[Double] raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::update_after_recalibration(Self) -> Unit raise @base.QlError
+pub fn XabrSwaptionVolatilityCube::vol_cube_atm_calibrated(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub impl @curvebase.TermStructure for XabrSwaptionVolatilityCube
+pub impl @observe.LazyObjectBehavior for XabrSwaptionVolatilityCube
+pub impl @observe.Observable for XabrSwaptionVolatilityCube
+pub impl @volatility.VolatilityTermStructure for XabrSwaptionVolatilityCube
+pub impl @swaption.SwaptionVolatilityDiscrete for XabrSwaptionVolatilityCube
+pub impl @swaption.SwaptionVolatilityStructure for XabrSwaptionVolatilityCube
+pub impl SwaptionVolatilityCube for XabrSwaptionVolatilityCube
+
 // Type aliases
 
 // Traits
@@ -95,4 +149,21 @@ pub(open) trait SwaptionVolatilityCube : @swaption.SwaptionVolatilityDiscrete {
   fn cube_volatility_date_tenor(Self, @time.Date, @time.Period, Double) -> Double raise @base.QlError = _
   fn cube_shift_time_length(Self, Double, Double) -> Double raise @base.QlError = _
   fn cube_volatility_type(Self) -> @volatility.VolatilityType = _
+}
+
+pub(open) trait XabrCubeInterpolation {
+  fn update(Self) -> Unit raise @base.QlError
+  fn as_interpolation(Self) -> @interpolations.Interpolation
+  fn parameters(Self) -> Array[Double]
+  fn weights(Self) -> @linear_algebra.QlArray
+  fn rms_error(Self) -> Double
+  fn max_error(Self) -> Double
+  fn end_criteria(Self) -> @optimization.Type
+}
+
+pub(open) trait XabrModelTraits {
+  fn n_params(Self) -> Int32 = _
+  fn create_interpolation(Self, Array[Double], Array[Double], Double, Double, Array[Double], Array[Bool], XabrFitSettings) -> &XabrCubeInterpolation raise @base.QlError
+  fn extract_gamma(Self, &XabrCubeInterpolation) -> Double = _
+  fn create_smile_section(Self, Double, Double, Array[Double], Double, @volatility.VolatilityType) -> &@volatility.SmileSection raise @base.QlError
 }

@@ -13,6 +13,7 @@ import {
   "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/processes/densities",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/quotes",
@@ -27,6 +28,25 @@ import {
 // Errors
 
 // Types and methods
+pub struct BSMRNDCalculator {
+  // private fields
+}
+pub fn BSMRNDCalculator::cdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BSMRNDCalculator::invcdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn BSMRNDCalculator::new(&FdmBlackScholesProcess) -> Self
+pub fn BSMRNDCalculator::pdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @densities.RiskNeutralDensityCalculator for BSMRNDCalculator
+
+pub struct CEVRNDCalculator {
+  // private fields
+}
+pub fn CEVRNDCalculator::cdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CEVRNDCalculator::invcdf(Self, Double, Double, receiver? : &@densities.RiskNeutralDensityCalculator) -> Double raise
+pub fn CEVRNDCalculator::massAtZero(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CEVRNDCalculator::new(Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn CEVRNDCalculator::pdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @densities.RiskNeutralDensityCalculator for CEVRNDCalculator
+
 pub struct EscrowedDividendAdjustment {
   // private fields
 }
@@ -474,6 +494,15 @@ pub fn FdmZeroInnerValue::avgInnerValue(Self, @grid.FdmLinearOpIterator, Double)
 pub fn FdmZeroInnerValue::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double
 pub fn FdmZeroInnerValue::new() -> Self
 pub impl FdmInnerValueCalculator for FdmZeroInnerValue
+
+pub struct GBSMRNDCalculator {
+  // private fields
+}
+pub fn GBSMRNDCalculator::cdf(Self, Double, Double) -> Double raise
+pub fn GBSMRNDCalculator::invcdf(Self, Double, Double, receiver? : &@densities.RiskNeutralDensityCalculator) -> Double raise
+pub fn GBSMRNDCalculator::new(&FdmBlackScholesProcess) -> Self
+pub fn GBSMRNDCalculator::pdf(Self, Double, Double, receiver? : &@densities.RiskNeutralDensityCalculator) -> Double raise
+pub impl @densities.RiskNeutralDensityCalculator for GBSMRNDCalculator
 
 // Type aliases
 pub type Conditions = Array[@legacy.StepCondition[@linear_algebra.QlArray]]

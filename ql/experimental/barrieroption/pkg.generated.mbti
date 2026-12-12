@@ -90,6 +90,15 @@ pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_seed(Self[R, G, S], UInt64) -> S
 pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_steps(Self[R, G, S], Int32) -> Self[R, G, S]
 pub fn[R, G, S] MakeMCDoubleBarrierEngine::with_steps_per_year(Self[R, G, S], Int32) -> Self[R, G, S]
 
+pub struct PerturbativeBarrierOptionEngine {
+  // private fields
+}
+pub fn PerturbativeBarrierOptionEngine::calculate(Self) -> Unit raise
+pub fn PerturbativeBarrierOptionEngine::new(@equity.GeneralizedBlackScholesProcess, order? : UInt32, zero_gamma? : Bool, npoint? : Int32, npoint2? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BarrierOptionEngine for PerturbativeBarrierOptionEngine
+pub impl @observe.Observable for PerturbativeBarrierOptionEngine
+pub impl @valuation.AbstractPricingEngine for PerturbativeBarrierOptionEngine
+
 pub struct QuantoDoubleBarrierOption {
   // private fields
 }

@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/pricingengines/swaption_gaussian1d"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Gaussian1dSwaptionEngine {
+  // private fields
+}
+pub fn Gaussian1dSwaptionEngine::calculate(Self) -> Unit raise
+pub fn Gaussian1dSwaptionEngine::new(&@onefactormodels.Gaussian1dModel, integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, discount_curve? : @observe.Handle[&@yield.YieldTermStructure], probabilities? : Probabilities) -> Self raise @base.QlError
+pub fn Gaussian1dSwaptionEngine::with_handle(@observe.Handle[&@onefactormodels.Gaussian1dModel], integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, discount_curve? : @observe.Handle[&@yield.YieldTermStructure], probabilities? : Probabilities) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for Gaussian1dSwaptionEngine
+pub impl @observe.Observable for Gaussian1dSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for Gaussian1dSwaptionEngine
+
+#derive(Eq)
+pub(all) enum Probabilities {
+  None
+  Naive
+  Digital
+}
+
+// Type aliases
+
+// Traits

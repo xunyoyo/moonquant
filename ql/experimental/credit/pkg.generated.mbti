@@ -17,6 +17,10 @@ import {
 }
 
 // Values
+pub fn earlier_than_default_event(&DefaultEventBehavior, &DefaultEventBehavior) -> Bool
+
+pub fn equal_default_events(&DefaultEventBehavior, &DefaultEventBehavior) -> Bool
+
 pub fn make_isda_conv_map() -> @sorted_map.SortedMap[Seniority, Double]
 
 // Errors
@@ -47,6 +51,27 @@ pub(all) enum AtomicDefault {
 pub fn AtomicDefault::cross_default() -> Self
 pub fn AtomicDefault::obligation_acceleration() -> Self
 pub fn AtomicDefault::obligation_default() -> Self
+
+pub struct BankruptcyEvent {
+  // private fields
+}
+pub fn BankruptcyEvent::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn BankruptcyEvent::currency(Self) -> @currency.Currency
+pub fn BankruptcyEvent::date(Self) -> @time.Date
+pub fn BankruptcyEvent::defaultType(Self) -> DefaultType
+pub fn BankruptcyEvent::eventSeniority(Self) -> Seniority
+pub fn BankruptcyEvent::hasSettled(Self) -> Bool
+pub fn BankruptcyEvent::isDefault(Self) -> Bool
+pub fn BankruptcyEvent::isRestructuring(Self) -> Bool
+pub fn BankruptcyEvent::matchesDefaultKey(Self, DefaultProbKey) -> Bool raise @base.QlError
+pub fn BankruptcyEvent::matchesEventType(Self, DefaultType) -> Bool
+pub fn BankruptcyEvent::new(@time.Date, @currency.Currency, Seniority, @time.Date, @sorted_map.SortedMap[Seniority, Double]) -> Self raise @base.QlError
+pub fn BankruptcyEvent::recoveryRate(Self, Seniority) -> Double raise @base.QlError
+pub fn BankruptcyEvent::settlement(Self) -> DefaultSettlement
+pub fn BankruptcyEvent::with_recovery_rate(@time.Date, @currency.Currency, Seniority, @time.Date, Double) -> Self raise @base.QlError
+pub impl DefaultEventBehavior for BankruptcyEvent
+pub impl @observe.Event for BankruptcyEvent
+pub impl @observe.Observable for BankruptcyEvent
 
 #derive(Eq)
 pub(all) enum BaseCorrelationInterpolation {
@@ -149,6 +174,33 @@ pub fn CorrelationTermStructureBase::term_structure(Self) -> @curvebase.TermStru
 pub fn CorrelationTermStructureBase::with_reference_date(@time.Date, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
 pub fn CorrelationTermStructureBase::with_settlement_days(Int32, @time.Calendar, @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
 
+pub struct DefaultEvent {
+  // private fields
+}
+pub fn DefaultEvent::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn DefaultEvent::bonds_currency(Self) -> @currency.Currency
+pub fn DefaultEvent::bonds_seniority(Self) -> Seniority
+pub fn DefaultEvent::currency(Self) -> @currency.Currency
+pub fn DefaultEvent::date(Self) -> @time.Date
+pub fn DefaultEvent::defaultType(Self) -> DefaultType
+pub fn DefaultEvent::default_date(Self) -> @time.Date
+pub fn DefaultEvent::default_settlement(Self) -> DefaultSettlement
+pub fn DefaultEvent::eventSeniority(Self) -> Seniority
+pub fn DefaultEvent::event_type(Self) -> DefaultType
+pub fn DefaultEvent::hasSettled(Self) -> Bool
+pub fn DefaultEvent::isDefault(Self) -> Bool
+pub fn DefaultEvent::isRestructuring(Self) -> Bool
+pub fn DefaultEvent::matchesDefaultKey(Self, DefaultProbKey) -> Bool raise @base.QlError
+pub fn DefaultEvent::matchesEventType(Self, DefaultType) -> Bool
+pub fn DefaultEvent::new(@time.Date, DefaultType, @currency.Currency, Seniority, settle_date? : @time.Date, recovery_rates? : @sorted_map.SortedMap[Seniority, Double]) -> Self raise @base.QlError
+pub fn DefaultEvent::recoveryRate(Self, Seniority) -> Double raise @base.QlError
+pub fn DefaultEvent::settlement(Self) -> DefaultSettlement
+pub fn DefaultEvent::with_recovery_rate(@time.Date, DefaultType, @currency.Currency, Seniority, @time.Date, Double) -> Self raise @base.QlError
+pub impl Eq for DefaultEvent
+pub impl DefaultEventBehavior for DefaultEvent
+pub impl @observe.Event for DefaultEvent
+pub impl @observe.Observable for DefaultEvent
+
 pub struct DefaultProbKey {
   // private fields
 }
@@ -159,6 +211,15 @@ pub fn DefaultProbKey::new(Array[DefaultType], @currency.Currency, Seniority) ->
 pub fn DefaultProbKey::seniority(Self) -> Seniority
 pub fn DefaultProbKey::size(Self) -> Int32
 pub impl Eq for DefaultProbKey
+
+pub struct DefaultSettlement {
+  // private fields
+}
+pub fn DefaultSettlement::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn DefaultSettlement::date(Self) -> @time.Date
+pub fn DefaultSettlement::recoveryRate(Self, Seniority) -> Double raise @base.QlError
+pub impl @observe.Event for DefaultSettlement
+pub impl @observe.Observable for DefaultSettlement
 
 pub struct DefaultType {
   // private fields
@@ -228,6 +289,28 @@ pub fn FailureToPay::is_restructuring(Self) -> Bool
 pub fn FailureToPay::new(@time.Period, amount_required? : Double) -> Self
 pub fn FailureToPay::restructuring_type(Self) -> Restructuring
 pub impl Eq for FailureToPay
+
+pub struct FailureToPayEvent {
+  // private fields
+}
+pub fn FailureToPayEvent::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn FailureToPayEvent::amountDefaulted(Self) -> Double
+pub fn FailureToPayEvent::currency(Self) -> @currency.Currency
+pub fn FailureToPayEvent::date(Self) -> @time.Date
+pub fn FailureToPayEvent::defaultType(Self) -> DefaultType
+pub fn FailureToPayEvent::eventSeniority(Self) -> Seniority
+pub fn FailureToPayEvent::hasSettled(Self) -> Bool
+pub fn FailureToPayEvent::isDefault(Self) -> Bool
+pub fn FailureToPayEvent::isRestructuring(Self) -> Bool
+pub fn FailureToPayEvent::matchesDefaultKey(Self, DefaultProbKey) -> Bool raise @base.QlError
+pub fn FailureToPayEvent::matchesEventType(Self, DefaultType) -> Bool raise @base.QlError
+pub fn FailureToPayEvent::new(@time.Date, @currency.Currency, Seniority, Double, @time.Date, @sorted_map.SortedMap[Seniority, Double]) -> Self raise @base.QlError
+pub fn FailureToPayEvent::recoveryRate(Self, Seniority) -> Double raise @base.QlError
+pub fn FailureToPayEvent::settlement(Self) -> DefaultSettlement
+pub fn FailureToPayEvent::with_recovery_rate(@time.Date, @currency.Currency, Seniority, Double, @time.Date, Double) -> Self raise @base.QlError
+pub impl DefaultEventBehavior for FailureToPayEvent
+pub impl @observe.Event for FailureToPayEvent
+pub impl @observe.Observable for FailureToPayEvent
 
 #alias(AffineHazardRateCurve)
 pub struct InterpolatedAffineHazardRateCurve {
@@ -400,6 +483,14 @@ pub(open) trait CorrelationTermStructure : @curvebase.TermStructure {
   fn correlation_size(Self) -> Int32
   fn business_day_convention(Self) -> @time.BusinessDayConvention = _
   fn date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+}
+
+pub(open) trait DefaultEventBehavior : @observe.Event {
+  fn default_event_base(Self) -> DefaultEvent
+  fn matchesEventType(Self, DefaultType) -> Bool raise @base.QlError = _
+  fn matchesDefaultKey(Self, DefaultProbKey) -> Bool raise @base.QlError = _
+  fn recoveryRate(Self, Seniority) -> Double raise @base.QlError = _
+  fn accept_default_event(Self, @observe.Visitor[&DefaultEventBehavior]) -> Unit raise = _
 }
 
 pub(open) trait OneFactorAffineSurvival : @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure {

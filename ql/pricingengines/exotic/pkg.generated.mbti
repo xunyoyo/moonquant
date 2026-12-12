@@ -47,6 +47,14 @@ pub impl @options.MargrabeOptionEngine for AnalyticEuropeanMargrabeEngine
 pub impl @observe.Observable for AnalyticEuropeanMargrabeEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticEuropeanMargrabeEngine
 
+pub struct AnalyticHolderExtensibleOptionEngine {
+  // private fields
+}
+pub fn AnalyticHolderExtensibleOptionEngine::new(@equity.GeneralizedBlackScholesProcess) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.HolderExtensibleOptionEngine for AnalyticHolderExtensibleOptionEngine
+pub impl @observe.Observable for AnalyticHolderExtensibleOptionEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticHolderExtensibleOptionEngine
+
 pub struct AnalyticSimpleChooserEngine {
   // private fields
 }

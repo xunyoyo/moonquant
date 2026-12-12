@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/double",
   "moonbitlang/core/math",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
@@ -20,6 +21,7 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/ql/base" @test_base,
   "xunyoyo/moonquant/ql/instruments/options" @test_options,
   "xunyoyo/moonquant/ql/instruments/base" @test_instruments,
   "xunyoyo/moonquant/ql/observe" @test_observe,

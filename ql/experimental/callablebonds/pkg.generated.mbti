@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -136,6 +137,15 @@ pub impl CallableBond for CallableZeroCouponBond
 pub impl @bonds.Bond for CallableZeroCouponBond
 pub impl @observe.Observable for CallableZeroCouponBond
 pub impl @valuation.Instrument for CallableZeroCouponBond
+
+pub struct DiscretizedCallableFixedRateBond {
+  // private fields
+}
+#alias(mandatoryTimes)
+pub fn DiscretizedCallableFixedRateBond::mandatory_times(Self) -> Array[Double]
+pub fn DiscretizedCallableFixedRateBond::new(CallableBondArguments, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn DiscretizedCallableFixedRateBond::reset(Self, Int32) -> Unit raise
+pub impl @lattice.DiscretizedAsset for DiscretizedCallableFixedRateBond
 
 // Type aliases
 

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/models/marketmodels/pathwisegreeks"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
 }
 
@@ -12,6 +13,26 @@ import {
 // Errors
 
 // Types and methods
+pub struct CallSpecifiedPathwiseMultiProduct {
+  // private fields
+}
+pub fn CallSpecifiedPathwiseMultiProduct::already_deflated(Self) -> Bool
+pub fn CallSpecifiedPathwiseMultiProduct::clone(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn CallSpecifiedPathwiseMultiProduct::disable_callability(Self) -> Unit
+pub fn CallSpecifiedPathwiseMultiProduct::enable_callability(Self) -> Unit
+pub fn CallSpecifiedPathwiseMultiProduct::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn CallSpecifiedPathwiseMultiProduct::max_number_of_cash_flows_per_product_per_step(Self) -> Int32
+pub fn CallSpecifiedPathwiseMultiProduct::new(&@marketmodels.MarketModelPathwiseMultiProduct, @montecarlo.ExerciseStrategy[&@marketmodels.CurveState], rebate? : &@marketmodels.MarketModelPathwiseMultiProduct) -> Self raise @base.QlError
+pub fn CallSpecifiedPathwiseMultiProduct::next_time_step(Self, &@marketmodels.CurveState, Array[Int32], Array[Array[@marketmodels.PathwiseCashFlow]]) -> Bool raise
+pub fn CallSpecifiedPathwiseMultiProduct::number_of_products(Self) -> Int32
+pub fn CallSpecifiedPathwiseMultiProduct::possible_cash_flow_times(Self) -> Array[Double]
+pub fn CallSpecifiedPathwiseMultiProduct::rebate(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub fn CallSpecifiedPathwiseMultiProduct::reset(Self) -> Unit
+pub fn CallSpecifiedPathwiseMultiProduct::strategy(Self) -> @montecarlo.ExerciseStrategy[&@marketmodels.CurveState]
+pub fn CallSpecifiedPathwiseMultiProduct::suggested_numeraires(Self) -> Array[Int32]
+pub fn CallSpecifiedPathwiseMultiProduct::underlying(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
+pub impl @marketmodels.MarketModelPathwiseMultiProduct for CallSpecifiedPathwiseMultiProduct
+
 pub struct MarketModelPathwiseCashRebate {
   // private fields
 }

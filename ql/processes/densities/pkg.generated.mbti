@@ -1,6 +1,10 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "xunyoyo/moonquant/ql/processes/densities"
 
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
 // Values
 
 // Errors
@@ -11,6 +15,18 @@ pub struct InvCDFHelper {
 }
 pub fn InvCDFHelper::inverse_cdf(Self, Double, Double) -> Double raise
 pub fn InvCDFHelper::new(&RiskNeutralDensityCalculator, Double, Double, Int32, step_size? : Double) -> Self
+
+pub struct SquareRootProcessRNDCalculator {
+  // private fields
+}
+pub fn SquareRootProcessRNDCalculator::cdf(Self, Double, Double) -> Double raise
+pub fn SquareRootProcessRNDCalculator::invcdf(Self, Double, Double) -> Double raise
+pub fn SquareRootProcessRNDCalculator::new(Double, Double, Double, Double) -> Self
+pub fn SquareRootProcessRNDCalculator::pdf(Self, Double, Double) -> Double raise
+pub fn SquareRootProcessRNDCalculator::stationary_cdf(Self, Double) -> Double raise @base.QlError
+pub fn SquareRootProcessRNDCalculator::stationary_invcdf(Self, Double) -> Double raise @base.QlError
+pub fn SquareRootProcessRNDCalculator::stationary_pdf(Self, Double) -> Double raise @base.QlError
+pub impl RiskNeutralDensityCalculator for SquareRootProcessRNDCalculator
 
 // Type aliases
 

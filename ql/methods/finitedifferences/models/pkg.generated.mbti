@@ -83,6 +83,21 @@ pub fn FdmArithmeticAverageCondition::apply_to(Self, @linear_algebra.QlArray, Do
 pub fn FdmArithmeticAverageCondition::as_step_condition(Self) -> @legacy.StepCondition[@linear_algebra.QlArray]
 pub fn FdmArithmeticAverageCondition::new(ArrayView[Double], Double, UInt32, &@grid.FdmMesher, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct FdmBatesOp {
+  // private fields
+}
+pub fn FdmBatesOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::new(&@grid.FdmMesher, @heston_hybrid.BatesProcess, Array[&@grid.FdmBoundaryCondition], Int32, quanto_helper? : FdmQuantoHelper?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::size(Self) -> Int32
+pub fn FdmBatesOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmBatesOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmBatesOp
+pub impl @grid.FdmLinearOpComposite for FdmBatesOp
+
 pub struct FdmBermudanStepCondition {
   // private fields
 }
@@ -210,6 +225,21 @@ pub fn FdmEscrowedLogInnerValueCalculator::avgInnerValue(Self, @grid.FdmLinearOp
 pub fn FdmEscrowedLogInnerValueCalculator::innerValue(Self, @grid.FdmLinearOpIterator, Double) -> Double raise
 pub fn FdmEscrowedLogInnerValueCalculator::new(EscrowedDividendAdjustment, &@valuation.Payoff, &@grid.FdmMesher, Int32) -> Self
 pub impl FdmInnerValueCalculator for FdmEscrowedLogInnerValueCalculator
+
+pub struct FdmG2Op {
+  // private fields
+}
+pub fn FdmG2Op::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::new(&@grid.FdmMesher, @twofactormodels.G2, Int32, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::size(Self) -> Int32
+pub fn FdmG2Op::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmG2Op::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmG2Op
+pub impl @grid.FdmLinearOpComposite for FdmG2Op
 
 pub struct FdmHestonEquityPart {
   // private fields

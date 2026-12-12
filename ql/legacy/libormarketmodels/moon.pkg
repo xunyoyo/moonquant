@@ -8,6 +8,11 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/termstructures/yield" @yield_curve,
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/valuation",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/core" @processes_core,
   "xunyoyo/moonquant/ql/curvebase",
@@ -18,6 +23,11 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/currency",
-  "xunyoyo/moonquant/ql/termstructures/yield" @yield_curve,
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

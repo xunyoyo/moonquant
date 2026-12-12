@@ -9,7 +9,10 @@ import {
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -36,6 +39,39 @@ pub fn LfmCovarianceProxy::new(&LmVolatilityModel, &LmCorrelationModel) -> Self 
 pub fn LfmCovarianceProxy::volatilityModel(Self) -> &LmVolatilityModel
 pub impl LfmCovarianceParameterization for LfmCovarianceProxy
 pub impl LfmCovarianceProxyBehavior for LfmCovarianceProxy
+
+pub struct LfmHullWhiteParameterization {
+  diffusion_ : @linear_algebra.Matrix
+  covariance_ : @linear_algebra.Matrix
+  fixing_times_ : Array[Double]
+  // private fields
+}
+pub fn LfmHullWhiteParameterization::new(LiborForwardModelProcess, &@optionlet.OptionletVolatilityStructure, correlation? : @linear_algebra.Matrix, factors? : Int32) -> Self raise @base.QlError
+pub fn LfmHullWhiteParameterization::nextIndexReset(Self, Double) -> Int32
+pub impl LfmCovarianceParameterization for LfmHullWhiteParameterization
+
+pub struct LiborForwardModel {
+  f_ : Array[Double]
+  accrual_period_ : Array[Double]
+  covar_proxy_ : LfmCovarianceProxy
+  process_ : LiborForwardModelProcess
+  mut swaption_volatility : @swaption.SwaptionVolatilityMatrix?
+  // private fields
+}
+pub fn LiborForwardModel::discount(Self, Double) -> Double raise
+pub fn LiborForwardModel::discountBond(Self, Double, Double, @linear_algebra.QlArray) -> Double raise
+pub fn LiborForwardModel::discountBondOption(Self, @valuation.OptionType, Double, Double, Double) -> Double raise
+pub fn LiborForwardModel::getSwaptionVolatilityMatrix(Self) -> @swaption.SwaptionVolatilityMatrix raise @base.QlError
+pub fn LiborForwardModel::new(LiborForwardModelProcess, &LmVolatilityModel, &LmCorrelationModel) -> Self raise @base.QlError
+#alias(S_0)
+pub fn LiborForwardModel::s_0(Self, Int32, Int32) -> Double raise @base.QlError
+pub fn LiborForwardModel::setParams(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn LiborForwardModel::set_swaption_volatility(Self, @swaption.SwaptionVolatilityMatrix?) -> Unit
+pub fn LiborForwardModel::w_0(Self, Int32, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub impl LiborForwardModelBehavior for LiborForwardModel
+pub impl @models.AffineModel for LiborForwardModel
+pub impl @models.CalibratedModel for LiborForwardModel
+pub impl @observe.Observable for LiborForwardModel
 
 pub struct LiborForwardModelProcess {
   // private fields
@@ -138,6 +174,11 @@ pub(open) trait LfmCovarianceParameterization {
 pub(open) trait LfmCovarianceProxyBehavior : LfmCovarianceParameterization {
   fn covariance_proxy_base(Self) -> LfmCovarianceProxy
   fn integrated_covariance_at(Self, Int32, Int32, Double, @linear_algebra.QlArray) -> Double raise @base.QlError = _
+}
+
+pub(open) trait LiborForwardModelBehavior : @models.CalibratedModel + @models.AffineModel {
+  fn forward_model_base(Self) -> LiborForwardModel
+  fn getSwaptionVolatilityMatrix(Self) -> @swaption.SwaptionVolatilityMatrix raise @base.QlError = _
 }
 
 pub(open) trait LmCorrelationModel {

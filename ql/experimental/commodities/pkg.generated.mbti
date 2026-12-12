@@ -7,6 +7,7 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/money",
   "xunyoyo/moonquant/ql/observe",
@@ -87,6 +88,33 @@ pub impl @core.CashFlow for CommodityCashFlow
 pub impl @observe.Event for CommodityCashFlow
 pub impl @observe.LazyObjectBehavior for CommodityCashFlow
 pub impl @observe.Observable for CommodityCashFlow
+
+pub struct CommodityCurve {
+  // private fields
+}
+pub fn CommodityCurve::basisOfCurve(Self) -> Self?
+pub fn CommodityCurve::basisOfPrice(Self, @time.Date) -> Double raise @base.QlError
+pub fn CommodityCurve::basis_of_price_impl(Self, Double) -> Double raise @base.QlError
+pub fn CommodityCurve::commodityType(Self) -> CommodityType
+pub fn CommodityCurve::currency(Self) -> @currency.Currency
+pub fn CommodityCurve::dates(Self) -> Array[@time.Date]
+pub fn CommodityCurve::empty(Self) -> Bool
+pub fn CommodityCurve::maxDate(Self) -> @time.Date
+pub fn CommodityCurve::name(Self) -> String
+pub fn CommodityCurve::new(String, CommodityType, @currency.Currency, UnitOfMeasure, @time.Calendar, Array[@time.Date], Array[Double], day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn CommodityCurve::nodes(Self) -> Array[(@time.Date, Double)]
+pub fn CommodityCurve::price(Self, @time.Date, @sorted_map.SortedMap[@time.Date, ExchangeContract]?, Int32) -> Double raise @base.QlError
+pub fn CommodityCurve::prices(Self) -> Array[Double]
+pub fn CommodityCurve::setBasisOfCurve(Self, Self?) -> Unit raise @base.QlError
+pub fn CommodityCurve::setPrices(Self, @sorted_map.SortedMap[@time.Date, Double]) -> Unit raise @base.QlError
+pub fn CommodityCurve::times(Self) -> Array[Double]
+pub fn CommodityCurve::underlyingPriceDate(Self, @time.Date, @sorted_map.SortedMap[@time.Date, ExchangeContract]?, Int32) -> @time.Date raise @base.QlError
+pub fn CommodityCurve::unitOfMeasure(Self) -> UnitOfMeasure
+pub fn CommodityCurve::with_reference_date(String, CommodityType, @currency.Currency, UnitOfMeasure, @time.Calendar, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl Eq for CommodityCurve
+pub impl Show for CommodityCurve
+pub impl @curvebase.TermStructure for CommodityCurve
+pub impl @observe.Observable for CommodityCurve
 
 pub struct CommodityPricingHelper {
 }

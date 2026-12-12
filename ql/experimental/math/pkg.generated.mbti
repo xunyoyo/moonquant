@@ -10,6 +10,8 @@ import {
 }
 
 // Values
+pub fn find_brightest(&Intensity) -> Unit raise
+
 pub fn laplaceInterpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? : ArrayView[Double], rel_tol? : Double, max_iter_multiplier? : Int32) -> Unit raise @base.QlError
 
 pub fn laplace_interpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? : ArrayView[Double], rel_tol? : Double, max_iter_multiplier? : Int32) -> Unit raise @base.QlError
@@ -17,6 +19,8 @@ pub fn laplace_interpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? 
 pub fn moore_penrose_inverse(@linear_algebra.Matrix, tol? : Double) -> @linear_algebra.Matrix raise @base.QlError
 
 pub fn[Key : Compare, Value] piecewise_function(ArrayView[Key], ArrayView[Value], Key) -> Value
+
+pub fn walk(&RandomWalk) -> Unit raise
 
 // Errors
 
@@ -36,11 +40,52 @@ pub fn CumulativeBehrensFisher::density(Self, Double) -> Double raise @base.QlEr
 pub fn CumulativeBehrensFisher::factors(Self) -> Array[Double]
 pub fn CumulativeBehrensFisher::new(degrees_freedom? : ArrayView[Int32], factors? : ArrayView[Double]) -> Self raise @base.QlError
 
+pub struct DecreasingGaussianWalk {
+  gaussian_walk : GaussianWalk
+  // private fields
+}
+pub fn DecreasingGaussianWalk::new(Double, delta? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn DecreasingGaussianWalk::walk(Self) -> Unit raise
+pub impl RandomWalk for DecreasingGaussianWalk
+
+pub struct DistributionRandomWalk {
+  // private fields
+}
+pub fn DistributionRandomWalk::delta(Self) -> Double
+pub fn DistributionRandomWalk::new((@randomnumbers.MersenneTwisterUniformRng) -> Double raise, delta? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn DistributionRandomWalk::set_delta(Self, Double) -> Unit
+pub fn DistributionRandomWalk::walk(Self) -> Unit raise
+pub fn DistributionRandomWalk::walk_random(Self) -> IsotropicRandomWalk[@randomnumbers.MersenneTwisterUniformRng]
+pub impl RandomWalk for DistributionRandomWalk
+
+pub struct ExponentialIntensity {
+  beta0 : Double
+  beta_min : Double
+  gamma : Double
+  // private fields
+}
+pub fn ExponentialIntensity::find_brightest(Self) -> Unit raise
+pub fn ExponentialIntensity::new(Double, Double, Double) -> Self
+pub impl Intensity for ExponentialIntensity
+
 pub struct FarlieGumbelMorgensternCopulaRng[R] {
   // private fields
 }
 pub fn[R] FarlieGumbelMorgensternCopulaRng::new(R, Double) -> Self[R] raise @base.QlError
 pub fn[R : @randomnumbers.UniformRng] FarlieGumbelMorgensternCopulaRng::next(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
+pub struct FireflyAlgorithm {
+  // private fields
+}
+pub fn FireflyAlgorithm::minimize(Self, @optimization.Problem, @optimization.EndCriteria) -> @optimization.Type raise
+pub fn FireflyAlgorithm::minimize_from_state(Self, @optimization.Problem, @optimization.EndCriteria) -> @optimization.Type raise
+pub fn FireflyAlgorithm::new(Int32, &Intensity, &RandomWalk, mde? : Int32, mutation_factor? : Double, crossover_factor? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn FireflyAlgorithm::position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn FireflyAlgorithm::ranked_value(Self, Int32) -> (Double, Int32) raise @base.QlError
+pub fn FireflyAlgorithm::set_position(Self, Int32, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FireflyAlgorithm::set_ranked_cost(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn FireflyAlgorithm::start_state(Self, @optimization.Problem, @optimization.EndCriteria) -> Unit raise
+pub impl @optimization.OptimizationMethod for FireflyAlgorithm
 
 pub struct FrankCopulaRng[R] {
   // private fields
@@ -80,6 +125,13 @@ pub fn GaussianQuadMultidimIntegrator::integrate_vector(Self, (Array[Double]) ->
 pub fn GaussianQuadMultidimIntegrator::new(Int32, Int32, mu? : Double) -> Self raise @base.QlError
 pub fn GaussianQuadMultidimIntegrator::order(Self) -> Int32
 
+pub struct GaussianWalk {
+  distribution_walk : DistributionRandomWalk
+}
+pub fn GaussianWalk::new(Double, delta? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn GaussianWalk::walk(Self) -> Unit raise
+pub impl RandomWalk for GaussianWalk
+
 pub struct HybridSimulatedAnnealing[S, P, T, R] {
   // private fields
 }
@@ -87,11 +139,33 @@ pub fn[S, P, T, R] HybridSimulatedAnnealing::minimize(Self[S, P, T, R], @optimiz
 pub fn[S, P, T, R] HybridSimulatedAnnealing::new(S, (S, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, P, (P, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError, T, (T, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, R, (R, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError, (R, @optimization.Problem) -> Unit, start_temperature? : Double, end_temperature? : Double, reanneal_steps? : Int32, reset_scheme? : ResetScheme, reset_steps? : Int32, local_optimizer? : &@optimization.OptimizationMethod?, optimize_scheme? : LocalOptimizeScheme) -> Self[S, P, T, R]
 pub impl[S, P, T, R] @optimization.OptimizationMethod for HybridSimulatedAnnealing[S, P, T, R]
 
+pub struct IntensityBase {
+  // private fields
+}
+pub fn IntensityBase::dimension(Self) -> Int32
+pub fn IntensityBase::distance(Self, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Double raise @base.QlError
+pub fn IntensityBase::firefly_count(Self) -> Int32
+pub fn IntensityBase::intensity_step(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn IntensityBase::new() -> Self
+pub fn IntensityBase::position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn IntensityBase::ranked_value(Self, Int32) -> (Double, Int32) raise @base.QlError
+pub fn IntensityBase::set_dimension(Self, Int32) -> Unit raise @base.QlError
+pub fn IntensityBase::set_firefly_count(Self, Int32) -> Unit raise @base.QlError
+
 pub struct InverseCumulativeBehrensFisher {
   // private fields
 }
 pub fn InverseCumulativeBehrensFisher::call(Self, Double) -> Double raise
 pub fn InverseCumulativeBehrensFisher::new(degrees_freedom? : ArrayView[Int32], factors? : ArrayView[Double], accuracy? : Double) -> Self raise @base.QlError
+
+pub struct InverseLawSquareIntensity {
+  beta0 : Double
+  beta_min : Double
+  // private fields
+}
+pub fn InverseLawSquareIntensity::find_brightest(Self) -> Unit raise
+pub fn InverseLawSquareIntensity::new(Double, Double) -> Self
+pub impl Intensity for InverseLawSquareIntensity
 
 pub struct IsotropicRandomWalk[Engine] {
   // private fields
@@ -132,6 +206,13 @@ pub struct LevyFlightParam {
 pub fn LevyFlightParam::alpha(Self) -> Double
 pub fn LevyFlightParam::new(xm? : Double, alpha? : Double) -> Self raise @base.QlError
 pub fn LevyFlightParam::xm(Self) -> Double
+
+pub struct LevyFlightWalk {
+  distribution_walk : DistributionRandomWalk
+}
+pub fn LevyFlightWalk::new(Double, xm? : Double, delta? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn LevyFlightWalk::walk(Self) -> Unit raise
+pub impl RandomWalk for LevyFlightWalk
 
 pub(all) enum LocalOptimizeScheme {
   NoLocalOptimize
@@ -176,6 +257,21 @@ pub struct ProbabilityBoltzmannDownhill {
 }
 pub fn ProbabilityBoltzmannDownhill::call(Self, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError
 pub fn ProbabilityBoltzmannDownhill::new(seed? : UInt64) -> Self
+
+pub struct RandomWalkBase {
+  // private fields
+}
+pub fn RandomWalkBase::dimension(Self) -> Int32
+pub fn RandomWalkBase::firefly_count(Self) -> Int32
+pub fn RandomWalkBase::init(Self, FireflyAlgorithm) -> Unit
+pub fn RandomWalkBase::lower_bound(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub fn RandomWalkBase::new() -> Self
+pub fn RandomWalkBase::position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn RandomWalkBase::random_step(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn RandomWalkBase::ranked_value(Self, Int32) -> (Double, Int32) raise @base.QlError
+pub fn RandomWalkBase::set_dimension(Self, Int32) -> Unit raise @base.QlError
+pub fn RandomWalkBase::set_firefly_count(Self, Int32) -> Unit raise @base.QlError
+pub fn RandomWalkBase::upper_bound(Self) -> @linear_algebra.QlArray raise @base.QlError
 
 pub struct ReannealingFiniteDifferences {
   // private fields
@@ -308,3 +404,13 @@ pub type VeryFastSimulatedAnnealing = HybridSimulatedAnnealing[SamplerVeryFastAn
 pub type VeryFastSimulatedReAnnealing = HybridSimulatedAnnealing[SamplerVeryFastAnnealing, ProbabilityBoltzmannDownhill, TemperatureVeryFastAnnealing, ReannealingFiniteDifferences]
 
 // Traits
+pub(open) trait Intensity {
+  fn base(Self) -> IntensityBase
+  fn intensity_impl(Self, Double, Double, Double) -> Double raise
+}
+
+pub(open) trait RandomWalk {
+  fn base(Self) -> RandomWalkBase
+  fn walk_impl(Self, @linear_algebra.QlArray) -> Unit raise
+  fn init(Self, FireflyAlgorithm) -> Unit raise = _
+}

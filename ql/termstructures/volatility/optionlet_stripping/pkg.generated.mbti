@@ -3,10 +3,13 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet_stripping"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -15,6 +18,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct OptionletStripperBase {
+  stripped_optionlet_base : StrippedOptionletBaseBase
+  discount : @observe.Handle[&@yield.YieldTermStructure]
+  n_strikes : Int32
+  n_optionlet_tenors : Int32
+  optionlet_strikes : Array[Array[Double]]
+  optionlet_volatilities : Array[Array[Double]]
+  optionlet_dates : Array[@time.Date]
+  optionlet_times : Array[Double]
+  atm_optionlet_rates : Array[Double]
+  optionlet_payment_dates : Array[@time.Date]
+  optionlet_accrual_periods : Array[Double]
+  // private fields
+}
+pub fn OptionletStripperBase::cap_floor_lengths(Self) -> ArrayView[@time.Period]
+pub fn OptionletStripperBase::constant_optionlet_volatility(Self, @observe.Handle[&@quotes.Quote]) -> @observe.Handle[&@optionlet.OptionletVolatilityStructure] raise @base.QlError
+pub fn OptionletStripperBase::is_overnight_index(Self) -> Bool
+pub fn OptionletStripperBase::make_cap_floor_leg(Self, @time.Period) -> Array[&@core.CashFlow] raise @base.QlError
+pub fn OptionletStripperBase::make_cap_floor_pricing_engine(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@optionlet.OptionletVolatilityStructure]) -> &@xunyoyo/moonquant/ql/instruments/capfloor.CapFloorEngine raise @base.QlError
+pub fn OptionletStripperBase::make_cap_floor_pricing_engine_with_quote(Self, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote]) -> &@xunyoyo/moonquant/ql/instruments/capfloor.CapFloorEngine raise @base.QlError
+pub fn OptionletStripperBase::new(@xunyoyo/moonquant/ql/termstructures/volatility/capfloor.CapFloorTermVolSurface, @indexes.IborIndex, discount? : @observe.Handle[&@yield.YieldTermStructure], volatility_type? : @volatility.VolatilityType, displacement? : Double, optionlet_frequency? : @time.Period, payment_lag? : UInt32) -> Self raise @base.QlError
+
 pub struct StrippedOptionlet {
   // private fields
 }
@@ -45,6 +70,31 @@ pub fn StrippedOptionletBaseBase::new() -> Self
 // Type aliases
 
 // Traits
+pub(open) trait OptionletStripper : StrippedOptionletBase {
+  fn optionlet_stripper_base(Self) -> OptionletStripperBase
+  fn optionlet_strikes_checked(Self, Int32) -> ArrayView[Double] raise @base.QlError = _
+  fn optionlet_strikes_base(Self, Int32) -> ArrayView[Double] = _
+  fn optionlet_volatilities_base(Self, Int32) -> ArrayView[Double] raise @base.QlError = _
+  fn optionlet_fixing_dates_base(Self) -> ArrayView[@time.Date] raise @base.QlError = _
+  fn optionlet_fixing_times_base(Self) -> ArrayView[Double] raise @base.QlError = _
+  fn optionlet_maturities_base(Self) -> Int32 = _
+  fn atm_optionlet_rates_base(Self) -> ArrayView[Double] raise @base.QlError = _
+  fn day_counter_base(Self) -> @time.DayCounter = _
+  fn calendar_base(Self) -> @time.Calendar = _
+  fn settlement_days_checked(Self) -> UInt32 raise @base.QlError = _
+  fn settlement_days_base(Self) -> UInt32 = _
+  fn business_day_convention_base(Self) -> @time.BusinessDayConvention = _
+  fn displacement_base(Self) -> Double = _
+  fn volatility_type_base(Self) -> @volatility.VolatilityType = _
+  fn optionlet_fixing_tenors(Self) -> ArrayView[@time.Period] = _
+  fn optionlet_payment_dates(Self) -> ArrayView[@time.Date] raise @base.QlError = _
+  fn optionlet_accrual_periods(Self) -> ArrayView[Double] raise @base.QlError = _
+  fn term_vol_surface(Self) -> @xunyoyo/moonquant/ql/termstructures/volatility/capfloor.CapFloorTermVolSurface = _
+  fn ibor_index(Self) -> @indexes.IborIndex = _
+  fn optionlet_frequency(Self) -> @time.Period? = _
+  fn payment_lag(Self) -> UInt32 = _
+}
+
 pub(open) trait StrippedOptionletBase : @observe.LazyObjectBehavior {
   fn stripped_optionlet_base(Self) -> StrippedOptionletBaseBase
   fn base(Self) -> @observe.LazyObjectBase = _

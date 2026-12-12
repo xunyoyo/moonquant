@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx"
 
 import {
+  "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/valuation",
@@ -55,6 +56,44 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for JuQuadr
 pub impl @observe.Observable for JuQuadraticApproximationEngine
 pub impl @valuation.AbstractPricingEngine for JuQuadraticApproximationEngine
 
+pub struct QdPlusAddOnValue {
+  // private fields
+}
+pub fn QdPlusAddOnValue::call(Self, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QdPlusAddOnValue::new(Double, Double, Double, Double, Double, Double, Double, @interpolations.Interpolation) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct QdPlusAmericanEngine {
+  // private fields
+}
+pub fn QdPlusAmericanEngine::get_put_exercise_boundary(Self, Double, Double, Double, Double, Double, Double) -> @interpolations.ChebyshevInterpolation raise
+pub fn QdPlusAmericanEngine::new(@equity.GeneralizedBlackScholesProcess?, interpolation_points? : Int32, solver_type? : SolverType, eps? : Double, max_iter? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QdPlusAmericanEngine::put_exercise_boundary_at_tau(Self, Double, Double, Double, Double, Double, Double, Double) -> (Int32, Double) raise
+pub fn QdPlusAmericanEngine::x_max(Double, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for QdPlusAmericanEngine
+pub impl @observe.Observable for QdPlusAmericanEngine
+pub impl QdPutCallParityEngine for QdPlusAmericanEngine
+pub impl @valuation.AbstractPricingEngine for QdPlusAmericanEngine
+
+pub struct QdPutCallParityEngineBase {
+  core : @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
+  process : @equity.GeneralizedBlackScholesProcess?
+}
+pub fn QdPutCallParityEngineBase::new(@equity.GeneralizedBlackScholesProcess?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+
+#derive(Eq)
+pub(all) enum SolverType {
+  Brent
+  Newton
+  Ridder
+  Halley
+  SuperHalley
+}
+
 // Type aliases
 
 // Traits
+pub(open) trait QdPutCallParityEngine : @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine {
+  fn base(Self) -> QdPutCallParityEngineBase
+  fn calculate_put(Self, Double, Double, Double, Double, Double, Double) -> Double raise
+  fn calculate_qd(Self) -> Unit raise = _
+}

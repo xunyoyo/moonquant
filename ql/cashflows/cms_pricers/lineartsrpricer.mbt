@@ -471,6 +471,13 @@ pub impl @coupons_swaps.FloatingRateCouponPricer for LinearTsrPricer with fn as_
 }
 
 ///|
+pub impl @coupons_swaps.FloatingRateCouponPricer for LinearTsrPricer with fn as_mean_reverting_pricer(
+  self,
+) {
+  Some(self)
+}
+
+///|
 fn LinearTsrPricer::initialized_coupon(
   self : Self,
 ) -> LinearTsrCoupon raise @base.QlError {

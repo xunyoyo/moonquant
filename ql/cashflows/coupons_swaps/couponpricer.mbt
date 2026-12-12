@@ -18,6 +18,7 @@ pub(open) trait FloatingRateCouponPricer: @observe.Observable {
   fn as_ibor_pricer(Self) -> &IborCouponPricer? = _
   fn as_overnight_pricer(Self) -> &OvernightIndexedCouponPricer? = _
   fn as_cms_pricer(Self) -> &CmsCouponPricer? = _
+  fn as_mean_reverting_pricer(Self) -> &MeanRevertingPricer? = _
   fn as_cms_spread_pricer(Self) -> &CmsSpreadCouponPricer? = _
   fn as_range_accrual_pricer(Self) -> &RangeAccrualPricer? = _
   fn as_multiple_resets_pricer(Self) -> &MultipleResetsPricer? = _
@@ -40,6 +41,11 @@ impl FloatingRateCouponPricer with fn as_overnight_pricer(_self) {
 
 ///|
 impl FloatingRateCouponPricer with fn as_cms_pricer(_self) {
+  None
+}
+
+///|
+impl FloatingRateCouponPricer with fn as_mean_reverting_pricer(_self) {
   None
 }
 

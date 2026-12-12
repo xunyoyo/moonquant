@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/swaption_calibration"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CmsMarket {
+  // private fields
+}
+pub fn CmsMarket::browse(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn CmsMarket::impliedCmsSpreads(Self) -> @linear_algebra.Matrix
+pub fn CmsMarket::new(Array[@time.Period], Array[&@coupons_swaps.SwapIndex], @indexes.IborIndex, Array[Array[@observe.Handle[&@quotes.Quote]]], Array[&@coupons_swaps.CmsCouponPricer], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn CmsMarket::reprice(Self, @observe.Handle[&@swaption.SwaptionVolatilityStructure], Double) -> Unit raise @base.QlError
+pub fn CmsMarket::spreadErrors(Self) -> @linear_algebra.Matrix
+pub fn CmsMarket::swapLengths(Self) -> Array[@time.Period]
+pub fn CmsMarket::swapTenors(Self) -> Array[@time.Period]
+pub fn CmsMarket::update(Self) -> Unit
+pub fn CmsMarket::weightedFwdNpvError(Self, @linear_algebra.Matrix) -> Double raise @base.QlError
+pub fn CmsMarket::weightedFwdNpvErrors(Self, @linear_algebra.Matrix) -> @linear_algebra.QlArray raise @base.QlError
+pub fn CmsMarket::weightedSpotNpvError(Self, @linear_algebra.Matrix) -> Double raise @base.QlError
+pub fn CmsMarket::weightedSpotNpvErrors(Self, @linear_algebra.Matrix) -> @linear_algebra.QlArray raise @base.QlError
+pub fn CmsMarket::weightedSpreadError(Self, @linear_algebra.Matrix) -> Double raise @base.QlError
+pub fn CmsMarket::weightedSpreadErrors(Self, @linear_algebra.Matrix) -> @linear_algebra.QlArray raise @base.QlError
+pub impl @observe.LazyObjectBehavior for CmsMarket
+pub impl @observe.Observable for CmsMarket
+
+// Type aliases
+
+// Traits

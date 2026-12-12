@@ -19,6 +19,8 @@ pub fn as_cpi_coupon_pricer(&InflationCouponPricer) -> &CPICouponPricerContract?
 
 pub fn as_inflation_coupon(&@core.CashFlow) -> &InflationCoupon?
 
+pub fn as_zero_inflation_cash_flow(&@core.CashFlow) -> ZeroInflationCashFlow?
+
 pub fn publish_cpi_coupon(CPICoupon) -> Unit
 
 pub fn publish_inflation_coupon(&InflationCoupon) -> Unit

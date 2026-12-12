@@ -4,10 +4,13 @@ package "xunyoyo/moonquant/ql/termstructures/inflation/curves"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/inflation",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
 }
@@ -105,9 +108,75 @@ pub impl @inflation.InflationTermStructure for PiecewiseZeroInflationCurve
 pub impl @inflation.ZeroInflationTermStructure for PiecewiseZeroInflationCurve
 pub impl @piecewise.BootstrapCurve for PiecewiseZeroInflationCurve
 
+pub struct YearOnYearInflationSwapHelper {
+  // private fields
+}
+pub fn YearOnYearInflationSwapHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn YearOnYearInflationSwapHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.YoYInflationIndex, @inflation.InterpolationType, @observe.Handle[&@yield.YieldTermStructure], pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub fn YearOnYearInflationSwapHelper::setTermStructure(Self, &@inflation.YoYInflationTermStructure?) -> Unit raise @base.QlError
+pub fn YearOnYearInflationSwapHelper::swap(Self) -> @swaps.YearOnYearInflationSwap raise @base.QlError
+pub fn YearOnYearInflationSwapHelper::with_start_date(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.YoYInflationIndex, @inflation.InterpolationType, @observe.Handle[&@yield.YieldTermStructure], pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub impl @observe.Observable for YearOnYearInflationSwapHelper
+pub impl @termstructures.BootstrapHelper for YearOnYearInflationSwapHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for YearOnYearInflationSwapHelper
+pub impl YearOnYearInflationSwapHelperBehavior for YearOnYearInflationSwapHelper
+
+pub struct YearOnYearInflationSwapHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  observation_lag : @time.Period
+  start_date : @time.Date
+  maturity : @time.Date
+  calendar : @time.Calendar
+  payment_convention : @time.BusinessDayConvention
+  day_counter : @time.DayCounter
+  index : @inflation.YoYInflationIndex
+  interpolation : @inflation.InterpolationType
+  pillar : @termstructures.Choice
+  nominal_term_structure : @observe.Handle[&@yield.YieldTermStructure]
+  term_structure_handle : @observe.Handle[&@inflation.YoYInflationTermStructure]
+  // private fields
+}
+pub fn YearOnYearInflationSwapHelperBase::initialize_dates(Self) -> Unit raise @base.QlError
+pub fn YearOnYearInflationSwapHelperBase::new(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.YoYInflationIndex, @inflation.InterpolationType, @observe.Handle[&@yield.YieldTermStructure], @termstructures.Choice, @time.Date) -> Self raise @base.QlError
+pub fn YearOnYearInflationSwapHelperBase::set_swap(Self, @swaps.YearOnYearInflationSwap) -> Unit
+pub fn YearOnYearInflationSwapHelperBase::swap(Self) -> @swaps.YearOnYearInflationSwap raise @base.QlError
+
 pub struct YoYInflationTraits(Unit)
 pub fn YoYInflationTraits::new() -> Self
 pub impl @piecewise.BootstrapTraits for YoYInflationTraits
+
+pub struct ZeroCouponInflationSwapHelper {
+  // private fields
+}
+pub fn ZeroCouponInflationSwapHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn ZeroCouponInflationSwapHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.ZeroInflationIndex, @inflation.InterpolationType, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub fn ZeroCouponInflationSwapHelper::setTermStructure(Self, &@inflation.ZeroInflationTermStructure?) -> Unit raise @base.QlError
+pub fn ZeroCouponInflationSwapHelper::swap(Self) -> @swaps.ZeroCouponInflationSwap raise @base.QlError
+pub fn ZeroCouponInflationSwapHelper::with_start_date(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.ZeroInflationIndex, @inflation.InterpolationType, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @base.QlError
+pub impl @observe.Observable for ZeroCouponInflationSwapHelper
+pub impl @termstructures.BootstrapHelper for ZeroCouponInflationSwapHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for ZeroCouponInflationSwapHelper
+pub impl ZeroCouponInflationSwapHelperBehavior for ZeroCouponInflationSwapHelper
+
+pub struct ZeroCouponInflationSwapHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  observation_lag : @time.Period
+  start_date : @time.Date
+  maturity : @time.Date
+  calendar : @time.Calendar
+  payment_convention : @time.BusinessDayConvention
+  day_counter : @time.DayCounter
+  index : @inflation.ZeroInflationIndex
+  observation_interpolation : @inflation.InterpolationType
+  pillar : @termstructures.Choice
+  nominal_term_structure : @observe.Handle[&@yield.YieldTermStructure]
+  term_structure_handle : @observe.Handle[&@inflation.ZeroInflationTermStructure]
+  // private fields
+}
+pub fn ZeroCouponInflationSwapHelperBase::initialize_dates(Self) -> Unit raise @base.QlError
+pub fn ZeroCouponInflationSwapHelperBase::new(@observe.Handle[&@quotes.Quote], @time.Period, @time.Date, @time.Date, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @inflation.ZeroInflationIndex, @inflation.InterpolationType, @termstructures.Choice, @time.Date) -> Self raise @base.QlError
+pub fn ZeroCouponInflationSwapHelperBase::set_swap(Self, @swaps.ZeroCouponInflationSwap) -> Unit
+pub fn ZeroCouponInflationSwapHelperBase::swap(Self) -> @swaps.ZeroCouponInflationSwap raise @base.QlError
 
 pub struct ZeroInflationTraits(Unit)
 pub fn ZeroInflationTraits::new() -> Self
@@ -116,3 +185,10 @@ pub impl @piecewise.BootstrapTraits for ZeroInflationTraits
 // Type aliases
 
 // Traits
+pub(open) trait YearOnYearInflationSwapHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn year_on_year_inflation_swap_helper_base(Self) -> YearOnYearInflationSwapHelperBase
+}
+
+pub(open) trait ZeroCouponInflationSwapHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn zero_coupon_inflation_swap_helper_base(Self) -> ZeroCouponInflationSwapHelperBase
+}

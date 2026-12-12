@@ -4,6 +4,26 @@
 // Copyright (C) 2021 Ralf Konrad Eckel
 
 ///|
+let zero_inflation_cash_flow_slot : Ref[ZeroInflationCashFlow?] = Ref(None)
+
+///|
+fn publish_zero_inflation_cash_flow(cashflow : ZeroInflationCashFlow) -> Unit {
+  zero_inflation_cash_flow_slot.val = Some(cashflow)
+}
+
+///|
+/// Recovers a zero inflation cash flow from a cash-flow trait object.
+pub fn as_zero_inflation_cash_flow(
+  cashflow : &@core.CashFlow,
+) -> ZeroInflationCashFlow? {
+  zero_inflation_cash_flow_slot.val = None
+  @core.CashFlow::publish_self(cashflow)
+  let result = zero_inflation_cash_flow_slot.val
+  zero_inflation_cash_flow_slot.val = None
+  result
+}
+
+///|
 /// Cash flow whose amount depends on a zero inflation index ratio.
 pub struct ZeroInflationCashFlow {
   priv indexed_cash_flow : @core.IndexedCashFlow
@@ -206,6 +226,11 @@ pub impl @observe.LazyObjectBehavior for ZeroInflationCashFlow with fn perform_c
 ///|
 pub impl @core.CashFlow for ZeroInflationCashFlow with fn cashflow_base(self) {
   @core.CashFlow::cashflow_base(self.indexed_cash_flow)
+}
+
+///|
+pub impl @core.CashFlow for ZeroInflationCashFlow with fn publish_self(self) {
+  publish_zero_inflation_cash_flow(self)
 }
 
 ///|

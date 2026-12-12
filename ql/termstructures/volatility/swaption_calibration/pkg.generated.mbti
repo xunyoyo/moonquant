@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
@@ -18,6 +19,13 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq)
+pub(all) enum CalibrationType {
+  OnSpread
+  OnPrice
+  OnForwardCmsPrice
+}
+
 pub struct CmsMarket {
   // private fields
 }
@@ -37,6 +45,27 @@ pub fn CmsMarket::weightedSpreadError(Self, @linear_algebra.Matrix) -> Double ra
 pub fn CmsMarket::weightedSpreadErrors(Self, @linear_algebra.Matrix) -> @linear_algebra.QlArray raise @base.QlError
 pub impl @observe.LazyObjectBehavior for CmsMarket
 pub impl @observe.Observable for CmsMarket
+
+pub(all) struct CmsMarketCalibration {
+  mut vol_cube_ : @observe.Handle[&@swaption.SwaptionVolatilityStructure]
+  mut cms_market_ : CmsMarket
+  mut weights_ : @linear_algebra.Matrix
+  mut calibration_type_ : CalibrationType
+  mut sparse_sabr_parameters_ : @linear_algebra.Matrix
+  mut dense_sabr_parameters_ : @linear_algebra.Matrix
+  mut browse_cms_market_ : @linear_algebra.Matrix
+  // private fields
+}
+pub fn CmsMarketCalibration::betaTransformDirect(Double) -> Double
+pub fn CmsMarketCalibration::betaTransformInverse(Double) -> Double
+pub fn CmsMarketCalibration::compute(Self, @optimization.EndCriteria, &@optimization.OptimizationMethod, @linear_algebra.QlArray, Bool) -> @linear_algebra.QlArray raise
+pub fn CmsMarketCalibration::computeParametric(Self, @optimization.EndCriteria, &@optimization.OptimizationMethod, @linear_algebra.Matrix, Bool, mean_reversion_guess? : Double) -> @linear_algebra.Matrix raise
+pub fn CmsMarketCalibration::compute_matrix(Self, @optimization.EndCriteria, &@optimization.OptimizationMethod, @linear_algebra.Matrix, Bool, mean_reversion_guess? : Double) -> @linear_algebra.Matrix raise
+pub fn CmsMarketCalibration::endCriteria(Self) -> @optimization.Type
+pub fn CmsMarketCalibration::error(Self) -> Double
+pub fn CmsMarketCalibration::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], CmsMarket, @linear_algebra.Matrix, CalibrationType) -> Self raise @base.QlError
+pub fn CmsMarketCalibration::reversionTransformDirect(Double) -> Double
+pub fn CmsMarketCalibration::reversionTransformInverse(Double) -> Double
 
 // Type aliases
 

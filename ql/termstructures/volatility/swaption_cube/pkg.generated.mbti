@@ -16,6 +16,7 @@ import {
 }
 
 // Values
+pub fn as_sabr_swaption_volatility_cube(&@swaption.SwaptionVolatilityStructure) -> XabrSwaptionVolatilityCube?
 
 // Errors
 
@@ -162,6 +163,7 @@ pub(open) trait XabrCubeInterpolation {
 }
 
 pub(open) trait XabrModelTraits {
+  fn as_sabr_model(Self) -> SwaptionVolCubeSabrModel? = _
   fn n_params(Self) -> Int32 = _
   fn create_interpolation(Self, Array[Double], Array[Double], Double, Double, Array[Double], Array[Bool], XabrFitSettings) -> &XabrCubeInterpolation raise @base.QlError
   fn extract_gamma(Self, &XabrCubeInterpolation) -> Double = _

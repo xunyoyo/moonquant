@@ -46,6 +46,8 @@ pub const MIXED_LINEAR_CUBIC_GLOBAL : Bool = true
 
 pub const MIXED_LINEAR_CUBIC_REQUIRED_POINTS : Int32 = 3
 
+pub fn interpolate_with_default_update(InterpolationFactory, Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+
 pub fn interpolate_without_update(InterpolationFactory, Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 
 // Errors

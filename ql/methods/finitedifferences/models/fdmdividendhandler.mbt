@@ -32,9 +32,9 @@ pub fn FdmDividendHandler::new(
     equity_direction >= 0 && equity_direction < dimensions.length(),
     "equity direction out of range",
   )
-  let amounts = Array::new(capacity=schedule.length())
-  let dates = Array::new(capacity=schedule.length())
-  let times = Array::new(capacity=schedule.length())
+  let amounts = Array(capacity=schedule.length())
+  let dates = Array(capacity=schedule.length())
+  let times = Array(capacity=schedule.length())
   for dividend in schedule {
     amounts.push(@core.CashFlow::amount(dividend))
     let date = dividend.date()
@@ -137,5 +137,7 @@ fn FdmDividendHandler::apply_to_slice(
 pub fn FdmDividendHandler::as_step_condition(
   self : FdmDividendHandler,
 ) -> @legacy.StepCondition[@linear_algebra.QlArray] {
-  @legacy.StepCondition::new(fn(state, time) { self.apply_to(state, time) })
+  @legacy.StepCondition::new(fn(state, time) raise {
+    self.apply_to(state, time)
+  })
 }

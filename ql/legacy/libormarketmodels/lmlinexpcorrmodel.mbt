@@ -22,13 +22,13 @@ pub fn LmLinearExponentialCorrelationModel::new(
   @base.ql_require(size >= 0, "negative correlation matrix size")
   let base = LmCorrelationModelBase::new(size, 2)
   let arguments = base.arguments()
-  let rho_parameter = @base.ql_wrap(fn() {
+  let rho_parameter = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(
       rho,
       @optimization.BoundaryConstraint::new(-1.0, 1.0),
     )
   })
-  let beta_parameter = @base.ql_wrap(fn() {
+  let beta_parameter = @base.ql_wrap(fn() raise {
     @models.ConstantParameter::with_value(
       beta,
       @optimization.PositiveConstraint::new(),

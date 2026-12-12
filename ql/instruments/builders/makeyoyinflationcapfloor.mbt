@@ -178,7 +178,7 @@ pub fn MakeYoYInflationCapFloor::build(
     }
     let spot_date = self.calendar.advance(
       reference_date,
-      self.fixing_days.to_int(),
+      self.fixing_days.reinterpret_as_int(),
       @time.Days,
     )
     spot_date.add_period(self.forward_start)

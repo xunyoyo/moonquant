@@ -115,11 +115,11 @@ pub fn DynProgVPPIntrinsicValueEngine::calculate(
   let mut j = self.power_prices.length()
   while j > 0 {
     j = j - 1
-    @base.ql_wrap(fn() {
+    @base.ql_wrap(fn() raise {
       FdmVPPStepCondition::applyTo(step_condition, state, j.to_double())
     })
   }
-  let value = @base.ql_wrap(fn() {
+  let value = @base.ql_wrap(fn() raise {
     FdmVPPStepCondition::maxValue(step_condition, state)
   })
   self.engine.get_results().instrument_results.set_values(value~)

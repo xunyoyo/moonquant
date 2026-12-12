@@ -90,7 +90,7 @@ pub fn FdBlackScholesShoutEngine::calculate(
     self.dividends[:],
     risk_free_handle,
     self.process.dividend_yield(),
-    fn(date) { @processes.StochasticProcess1D::time(self.process, date) },
+    fn(date) raise { @processes.StochasticProcess1D::time(self.process, date) },
     maturity,
   )
   let dividend_adjustment = adjustment.dividend_adjustment(

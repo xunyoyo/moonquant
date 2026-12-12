@@ -95,7 +95,7 @@ pub fn IrregularSwaptionArguments::validate(
     floating_spreads: self.floating_spreads,
     floating_coupons: self.floating_coupons,
   }
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @valuation.PricingEngineArguments::validate(swap_arguments)
   })
   @base.ql_require(self.swap is Some(_), "Irregular swap not set")
@@ -201,7 +201,7 @@ pub fn IrregularSwaption::impliedVolatility(
   max_vol~ : Double = 4.0,
 ) -> Double raise @base.QlError {
   let _ = (accuracy, max_evaluations, min_vol, max_vol)
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   @base.ql_require(!self.isExpired(), "instrument expired")
   @base.ql_fail("wrong argument type")
 }
@@ -212,7 +212,7 @@ pub fn IrregularSwaption::setupArguments(
   arguments : IrregularSwaptionArguments,
 ) -> Unit raise @base.QlError {
   let swap_arguments = IrregularSwapArguments::new()
-  @base.ql_wrap(fn() { self.swap.setup_arguments(swap_arguments) })
+  @base.ql_wrap(fn() raise { self.swap.setup_arguments(swap_arguments) })
   arguments.legs = swap_arguments.legs
   arguments.payer = swap_arguments.payer
   arguments.type_ = swap_arguments.type_
@@ -255,7 +255,7 @@ pub fn IrregularSwaption::set_pricing_engine(
   let binding = @valuation.EngineBinding::new(
     engine,
     IrregularSwaptionEngine::core(engine),
-    fn(arguments) { self.setupArguments(arguments) },
+    fn(arguments) raise { self.setupArguments(arguments) },
     fn(_results) {  },
   )
   @valuation.Instrument::set_pricing_engine(self, Some(binding))

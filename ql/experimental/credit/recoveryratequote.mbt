@@ -115,7 +115,7 @@ pub impl Compare for Seniority with fn compare(self, other) {
 pub fn RecoveryRateQuote::make_isda_map(
   recoveries : ArrayView[Double],
 ) -> @sorted_map.SortedMap[Seniority, Double] {
-  let result = @sorted_map.SortedMap::new()
+  let result = @sorted_map.SortedMap([])
   let seniorities = [SecDom, SnrFor, SubLT2, JrSubT2, PrefT1, NoSeniority]
   for index in 0..<recoveries.length() {
     if index < seniorities.length() {

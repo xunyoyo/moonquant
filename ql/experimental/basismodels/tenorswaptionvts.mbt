@@ -364,13 +364,13 @@ fn TenorSwaptionSmileSection::new(
   @swapbase.set_swap_pricing_engine(base_swap, base_engine)
   @swapbase.set_swap_pricing_engine(target_swap, target_engine)
   @swapbase.set_swap_pricing_engine(final_swap, final_engine)
-  let base_rate = @base.ql_wrap(fn() {
+  let base_rate = @base.ql_wrap(fn() raise {
     @swapbase.FixedVsFloatingSwap::fair_rate(base_swap)
   })
-  let target_rate = @base.ql_wrap(fn() {
+  let target_rate = @base.ql_wrap(fn() raise {
     @swapbase.FixedVsFloatingSwap::fair_rate(target_swap)
   })
-  let final_rate = @base.ql_wrap(fn() {
+  let final_rate = @base.ql_wrap(fn() raise {
     @swapbase.FixedVsFloatingSwap::fair_rate(final_swap)
   })
   let base_exercise = @valuation.EuropeanExercise::new(exercise_date)
@@ -423,10 +423,10 @@ fn TenorSwaptionSmileSection::new(
       (u * (terminal_time - target_float_times[k]) + v)
   }
   let lambda = sum_target - sum_base
-  let annuity_scaling = @base.ql_wrap(fn() {
+  let annuity_scaling = @base.ql_wrap(fn() raise {
       @swapbase.FixedVsFloatingSwap::fixed_leg_bps(target_swap)
     }) /
-    @base.ql_wrap(fn() {
+    @base.ql_wrap(fn() raise {
       @swapbase.FixedVsFloatingSwap::fixed_leg_bps(final_swap)
     })
   {

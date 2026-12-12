@@ -6,8 +6,8 @@
 ///|
 /// Shared protected state for a single-step product.
 pub struct MultiProductOneStepBase {
-  pub rate_times : Array[Double]
-  pub mut evolution_description : @marketmodels.EvolutionDescription
+  rate_times : Array[Double]
+  mut evolution_description : @marketmodels.EvolutionDescription
 }
 
 ///|

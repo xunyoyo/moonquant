@@ -25,7 +25,7 @@ pub fn FdmStepConditionComposite::new(
     all_stopping_times.append(times)
   }
   all_stopping_times.sort()
-  let unique_stopping_times = Array::new(capacity=all_stopping_times.length())
+  let unique_stopping_times = Array(capacity=all_stopping_times.length())
   for time in all_stopping_times {
     if unique_stopping_times.is_empty() ||
       unique_stopping_times[unique_stopping_times.length() - 1] != time {

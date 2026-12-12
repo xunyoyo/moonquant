@@ -12,7 +12,6 @@ import {
   "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
-  "xunyoyo/moonquant/ql/valuation",
   "moonbitlang/core/math" @core_math,
 }
 

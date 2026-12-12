@@ -117,17 +117,17 @@ pub fn CubicInterpolationBaseImpl::update_right_condition_value(
 ///|
 /// Cubic interpolation over discrete data points.
 priv struct CubicInterpolationImpl {
-  priv template : TemplateImpl
-  priv base : CubicInterpolationBaseImpl
-  priv n : Int32
-  priv approximation : DerivativeApprox
-  priv monotonic : Bool
-  priv left_condition : BoundaryCondition
-  priv right_condition : BoundaryCondition
-  priv temporary : Array[Double]
-  priv widths : Array[Double]
-  priv slopes : Array[Double]
-  priv tridiagonal : @tridiagonal.TridiagonalOperator
+  template : TemplateImpl
+  base : CubicInterpolationBaseImpl
+  n : Int32
+  approximation : DerivativeApprox
+  monotonic : Bool
+  left_condition : BoundaryCondition
+  right_condition : BoundaryCondition
+  temporary : Array[Double]
+  widths : Array[Double]
+  slopes : Array[Double]
+  tridiagonal : @tridiagonal.TridiagonalOperator
 }
 
 ///|

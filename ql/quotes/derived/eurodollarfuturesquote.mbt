@@ -132,5 +132,5 @@ pub impl @quotes.Quote for EurodollarFuturesImpliedStdDevQuote with fn is_valid(
 pub impl @quotes.Quote for EurodollarFuturesImpliedStdDevQuote with fn value(
   self,
 ) {
-  @base.ql_wrap(fn() { self.value() })
+  @base.ql_wrap(fn() raise { self.value() })
 }

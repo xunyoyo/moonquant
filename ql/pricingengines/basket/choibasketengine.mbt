@@ -258,7 +258,7 @@ pub fn ChoiBasketEngine::calculate(self : Self) -> Unit raise {
     )
   })
   let norm_factor = @math.pow(@math.PI, -0.5 * (n - 1).to_double())
-  let d_store = Array::new()
+  let d_store = Array()
   let price_integrand = fn(z : Array[Double]) raise {
     let correlated = v.mul_vector(@linear_algebra.QlArray::from_iter(z.iter()))
     for i in 0..<n {

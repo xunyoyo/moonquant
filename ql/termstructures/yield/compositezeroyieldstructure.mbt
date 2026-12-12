@@ -65,7 +65,7 @@ pub fn CompositeZeroYieldStructure::zero_yield_impl(
     extrapolate=true,
   )
   // 错误在 trait 边界经 ql_wrap 收窄为 QlError，见 K0057。
-  let combined_rate = @base.ql_wrap(fn() {
+  let combined_rate = @base.ql_wrap(fn() raise {
     (self.combine_)(rate1.rate(), rate2.rate())
   })
   let composite = @curvebase.InterestRate::from_rate(

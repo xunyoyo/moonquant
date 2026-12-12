@@ -329,7 +329,7 @@ pub impl @valuation.AbstractPricingEngine for DiscountingPerpetualFuturesEngine 
         @math.exp(
           -@integrals.Integrator::integrate(
             integrator,
-            fn(x) { funding_rate_interp.call(x) },
+            fn(x) raise { funding_rate_interp.call(x) },
             0.0,
             time,
           ),
@@ -338,7 +338,7 @@ pub impl @valuation.AbstractPricingEngine for DiscountingPerpetualFuturesEngine 
         @math.exp(
           -@integrals.Integrator::integrate(
             integrator,
-            fn(x) { funding_rate_interp.call(x) },
+            fn(x) raise { funding_rate_interp.call(x) },
             0.0,
             funding_rate_x_max,
           ) -

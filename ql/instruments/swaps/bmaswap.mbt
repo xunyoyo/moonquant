@@ -88,13 +88,13 @@ pub fn BMASwap::bmaLeg(self : Self) -> Array[&@core.CashFlow] {
 
 ///|
 pub fn BMASwap::liborLegBPS(self : Self) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_bps[0])
 }
 
 ///|
 pub fn BMASwap::liborLegNPV(self : Self) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_npv[0])
 }
 
@@ -113,19 +113,19 @@ pub fn BMASwap::fairLiborFraction(self : Self) -> Double raise @base.QlError {
 ///|
 pub fn BMASwap::fairLiborSpread(self : Self) -> Double raise @base.QlError {
   let basis_point = 1.0e-4
-  let npv = @base.ql_wrap(fn() { @valuation.Instrument::npv(self) })
+  let npv = @base.ql_wrap(fn() raise { @valuation.Instrument::npv(self) })
   self.libor_spread_ - npv / (self.liborLegBPS() / basis_point)
 }
 
 ///|
 pub fn BMASwap::bmaLegBPS(self : Self) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_bps[1])
 }
 
 ///|
 pub fn BMASwap::bmaLegNPV(self : Self) -> Double raise @base.QlError {
-  @base.ql_wrap(fn() { @valuation.Instrument::calculate(self) })
+  @base.ql_wrap(fn() raise { @valuation.Instrument::calculate(self) })
   checked_swap_result(self.base.leg_npv[1])
 }
 

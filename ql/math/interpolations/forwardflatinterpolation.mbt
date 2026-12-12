@@ -5,8 +5,8 @@
 ///|
 /// Forward-flat interpolation between discrete points.
 priv struct ForwardFlatInterpolationImpl {
-  priv template : TemplateImpl
-  priv primitive_constants : Array[Double]
+  template : TemplateImpl
+  primitive_constants : Array[Double]
 }
 
 ///|

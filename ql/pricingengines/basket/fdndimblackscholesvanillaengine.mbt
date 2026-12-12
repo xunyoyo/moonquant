@@ -184,7 +184,7 @@ pub fn FdndimBlackScholesVanillaEngine::calculate(self : Self) -> Unit raise {
     }
     @base.ql_require(grid_size >= 4, "minimum grid size is four")
     let step = (1.0 - 2.0 * epsilon) / (grid_size - 1).to_double()
-    let locations = Array::new(capacity=grid_size)
+    let locations = Array(capacity=grid_size)
     for j in 0..<grid_size {
       locations.push(
         1.3 *
@@ -201,7 +201,7 @@ pub fn FdndimBlackScholesVanillaEngine::calculate(self : Self) -> Unit raise {
     None => @base.ql_fail("basket payoff expected")
   }
   let rate = self.processes[0].risk_free_rate().get()
-  let dividends = Array::new(capacity=size)
+  let dividends = Array(capacity=size)
   for process in self.processes {
     dividends.push(process.dividend_yield().get())
   }

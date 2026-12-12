@@ -336,10 +336,10 @@ pub fn FdHestonVanillaEngine::calculate(
       @base.ql_fail("non-striked payoff given")
     }
     let exercise_type = exercise.type_()
-    let exercise_dates = exercise.dates().to_array()
+    let exercise_dates = exercise.dates().to_owned()
     let option_type = @instruments.TypePayoff::option_type(striked_payoff)
     let base_strike = striked_payoff.strike()
-    let cache = Array::new(capacity=self.strikes.length())
+    let cache = Array(capacity=self.strikes.length())
     for strike in self.strikes {
       let ratio = base_strike / strike
       let scaled_spot = spot * ratio

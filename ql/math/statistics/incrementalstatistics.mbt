@@ -252,7 +252,7 @@ pub fn IncrementalStatistics::kurtosis(
   let n = self.samples().to_double()
   @base.ql_require(n > 3.0, "sample number <= 3, unsufficient")
   let excess = self.weighted_moment(4, false) /
-    self.weighted_moment(2, false).pow(2) -
+    @core_math.pow(self.weighted_moment(2, false), 2) -
     3.0
   let r1 = (n - 1.0) / (n - 2.0)
   let r2 = (n + 1.0) / (n - 3.0)

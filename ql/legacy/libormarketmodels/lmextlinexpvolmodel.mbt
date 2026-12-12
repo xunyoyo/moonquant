@@ -29,7 +29,7 @@ pub fn LmExtLinearExponentialVolModel::new(
   let positive = @optimization.PositiveConstraint::new()
   for _ in 0..<base.size() {
     arguments.push(
-      @base.ql_wrap(fn() {
+      @base.ql_wrap(fn() raise {
         @models.ParameterLike::parameter(
           @models.ConstantParameter::with_value(1.0, positive),
         )
@@ -101,7 +101,7 @@ fn LmExtLinearExponentialVolModel::scale(
     i >= 0 && i < base.size() && i + 4 < arguments.length(),
     "invalid extended volatility index or missing scale parameter",
   )
-  @base.ql_wrap(fn() { arguments[4 + i].call(0.0) })
+  @base.ql_wrap(fn() raise { arguments[4 + i].call(0.0) })
 }
 
 ///|

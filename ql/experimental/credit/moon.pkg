@@ -10,7 +10,6 @@ import {
   "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/instruments/credit" @instruments_credit,
   "xunyoyo/moonquant/ql/instruments/base" @instruments_base,
-  "xunyoyo/moonquant/ql/cashflows/core" @cashflows_core,
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models/shortrate",

@@ -86,7 +86,7 @@ impl LfmCovarianceParameterization with fn integratedCovariance(
           1.0e-10,
           max_function_evaluations=10000,
         )
-        value += @base.ql_wrap(fn() {
+        value += @base.ql_wrap(fn() raise {
           @integrals.Integrator::call(
             integrator,
             integrand,

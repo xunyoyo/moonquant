@@ -69,7 +69,7 @@ pub fn BermudanSwaptionExerciseValue::next_step(
       self.current_index_,
       self.current_index_,
     ) *
-    @base.ql_wrap(fn() {
+    @base.ql_wrap(fn() raise {
       payoff.evaluate(state.coterminal_swap_rate(self.current_index_))
     })
   let amount = if amount < 0.0 { 0.0 } else { amount }

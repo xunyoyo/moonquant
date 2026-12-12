@@ -45,7 +45,7 @@ fn FdmSimple2dBSSolver::perform_calculations(
 
 ///|
 fn FdmSimple2dBSSolver::calculate(self : FdmSimple2dBSSolver) -> Unit raise {
-  @observe.LazyObjectBase::calculate(self.lazy_state, fn() {
+  @observe.LazyObjectBase::calculate(self.lazy_state, fn() raise {
     self.perform_calculations()
   })
 }

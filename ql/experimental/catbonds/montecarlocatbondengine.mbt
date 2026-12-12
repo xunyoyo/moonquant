@@ -80,9 +80,9 @@ pub fn MonteCarloCatBondEngine::calculate(
   let include_reference_date_flows = self.include_settlement_date_flows.unwrap_or(
     @observe.Settings::current().include_reference_date_events(),
   )
-  let loss_probability = @ref.Ref::new(0.0)
-  let exhaustion_probability = @ref.Ref::new(0.0)
-  let expected_loss = @ref.Ref::new(0.0)
+  let loss_probability = @ref.Ref::Ref(0.0)
+  let exhaustion_probability = @ref.Ref::Ref(0.0)
+  let expected_loss = @ref.Ref::Ref(0.0)
   let value = self.npv(
     include_reference_date_flows, valuation_date, valuation_date, loss_probability,
     exhaustion_probability, expected_loss,

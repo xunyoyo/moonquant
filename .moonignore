@@ -1,0 +1,24 @@
+# Files that stay in the repository but are not shipped in the mooncakes package.
+# Syntax is the same as .gitignore; `moon package` / `moon publish` honour it.
+
+# Python scripts that regenerate the reference data
+/oracle/
+
+# Design notes, API drafts and contest material
+/docs/
+
+# Integration test packages and the golden data they embed
+/qltest/
+/testdata/
+
+# Repository tooling and the benchmark suite
+/scripts/
+/bench/
+
+# Unit tests: run them from a clone of the repository, not from the installed package
+*_test.mbt
+*_wbtest.mbt
+
+# Reference-comparison material of the examples (kept in the repository)
+/examples/*/REFERENCE.md
+/examples/*/*.py

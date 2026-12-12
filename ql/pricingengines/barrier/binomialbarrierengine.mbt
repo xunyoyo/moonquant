@@ -58,13 +58,11 @@ pub fn BinomialBarrierEngine::new(
   @observe.Observable::node(engine).register_with(
     @observe.Observable::node(process),
   )
-  let option_factory = option_factory.unwrap_or(fn(
+  let option_factory = option_factory.unwrap_or((
     arguments : @options.BarrierOptionArguments,
     process : &@processes.StochasticProcess,
     grid : @lattice.TimeGrid,
-  ) {
-    DiscretizedBarrierOption::new(arguments, process, grid~)
-  })
+  ) => DiscretizedBarrierOption::new(arguments, process, grid~))
   {
     engine,
     process,
@@ -100,18 +98,16 @@ pub fn BinomialBarrierEngine::crr(
   BinomialBarrierEngine::new(
     process,
     time_steps,
-    fn(process, maturity, steps, strike) {
+    (process, maturity, steps, strike) => {
       @methods_lattices.CoxRossRubinstein::new(process, maturity, steps, strike)
     },
     true,
     max_time_steps=max_time_steps.unwrap_or(0),
-    option_factory=option_factory.unwrap_or(fn(
+    option_factory=option_factory.unwrap_or((
       arguments : @options.BarrierOptionArguments,
       process : &@processes.StochasticProcess,
       grid : @lattice.TimeGrid,
-    ) {
-      DiscretizedBarrierOption::new(arguments, process, grid~)
-    }),
+    ) => DiscretizedBarrierOption::new(arguments, process, grid~)),
   )
 }
 

@@ -19,16 +19,16 @@ pub struct MixedInterpolation(Unit)
 ///|
 /// Mixed linear and cubic interpolation over one sample range.
 priv struct MixedInterpolationImpl {
-  priv template : TemplateImpl
-  priv switch_index : Int32
-  priv behavior : Behavior
+  template : TemplateImpl
+  switch_index : Int32
+  behavior : Behavior
   first : Interpolation
   second : Interpolation
-  priv first_x : Array[Double]
-  priv first_y : Array[Double]
-  priv second_x : Array[Double]
-  priv second_y : Array[Double]
-  priv match_derivatives : Bool
+  first_x : Array[Double]
+  first_y : Array[Double]
+  second_x : Array[Double]
+  second_y : Array[Double]
+  match_derivatives : Bool
 }
 
 ///|

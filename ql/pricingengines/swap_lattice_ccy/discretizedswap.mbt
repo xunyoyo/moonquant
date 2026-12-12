@@ -158,7 +158,7 @@ pub impl @lattice.DiscretizedAsset for DiscretizedSwap with fn reset(self, size)
 pub fn DiscretizedSwap::mandatory_times(
   self : DiscretizedSwap,
 ) -> Array[@base.Time] {
-  let times = Array::new()
+  let times = Array()
   for time in self.fixed_reset_times {
     if time >= 0.0 {
       times.push(time)

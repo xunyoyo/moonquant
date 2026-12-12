@@ -149,7 +149,7 @@ pub impl @valuation.PricingEngineArguments for SwaptionArguments with fn validat
     floating_spreads: self.floating_spreads,
     floating_coupons: self.floating_coupons,
   }
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @valuation.PricingEngineArguments::validate(base_arguments)
   })
   @base.ql_require(self.swap is Some(_), "swap not set")
@@ -246,7 +246,7 @@ pub fn Swaption::setupArguments(
   arguments : SwaptionArguments,
 ) -> Unit raise @base.QlError {
   let fixed_arguments = @swapbase.FixedVsFloatingSwapArguments::new()
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @swapbase.FixedVsFloatingSwap::setup_fixed_vs_floating_arguments(
       self.swap,
       fixed_arguments,
@@ -333,7 +333,7 @@ pub fn Swaption::set_pricing_engine(
   let binding = @valuation.EngineBinding::new(
     engine,
     SwaptionEngine::core(engine),
-    fn(arguments) { self.setupArguments(arguments) },
+    fn(arguments) raise { self.setupArguments(arguments) },
     fn(_results) {  },
   )
   @valuation.Instrument::set_pricing_engine(self, Some(binding))

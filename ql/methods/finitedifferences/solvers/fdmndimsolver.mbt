@@ -49,7 +49,7 @@ pub fn FdmNdimSolver::new(
   let layout = @grid.FdmMesher::layout(solver_desc.mesher)
   let dimensions = layout.dim()
   let initial_values = @linear_algebra.QlArray::new(layout.size())
-  let x = Array::new(capacity=dimensions.length())
+  let x = Array(capacity=dimensions.length())
   for _ in dimensions {
     x.push([])
   }
@@ -116,7 +116,7 @@ fn FdmNdimSolver::perform_calculations(self : FdmNdimSolver) -> Unit raise {
     self.scheme_desc,
     condition=self.conditions,
   ).rollback(
-    Ref::new(rhs),
+    Ref::Ref(rhs),
     self.solver_desc.maturity,
     0.0,
     self.solver_desc.time_steps,

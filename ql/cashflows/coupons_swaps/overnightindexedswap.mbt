@@ -307,13 +307,13 @@ pub impl @swapbase.FixedVsFloatingSwap for OvernightIndexedSwap with fn setup_fl
   args,
 ) {
   let leg = self.fixed_floating.swap_base.legs[1]
-  args.floating_reset_dates = Array::new(capacity=leg.length())
-  args.floating_pay_dates = Array::new(capacity=leg.length())
-  args.floating_fixing_dates = Array::new(capacity=leg.length())
-  args.floating_accrual_times = Array::new(capacity=leg.length())
-  args.floating_spreads = Array::new(capacity=leg.length())
-  args.floating_coupons = Array::new(capacity=leg.length())
-  args.floating_nominals = Array::new(capacity=leg.length())
+  args.floating_reset_dates = Array(capacity=leg.length())
+  args.floating_pay_dates = Array(capacity=leg.length())
+  args.floating_fixing_dates = Array(capacity=leg.length())
+  args.floating_accrual_times = Array(capacity=leg.length())
+  args.floating_spreads = Array(capacity=leg.length())
+  args.floating_coupons = Array(capacity=leg.length())
+  args.floating_nominals = Array(capacity=leg.length())
   for cashflow in leg {
     let coupon = match as_overnight_indexed_coupon(cashflow) {
       Some(coupon) => coupon

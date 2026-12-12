@@ -595,7 +595,7 @@ pub fn IborLeg::build(
       floor=spec.floor,
     )
   }
-  let leg = @base.ql_wrap(fn() {
+  let leg = @base.ql_wrap(fn() raise {
     @core.floating_leg(
       self.schedule,
       self.notionals,

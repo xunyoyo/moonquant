@@ -19,7 +19,7 @@ pub fn MultiCompositeQuote::new(
   for element in elements {
     cache.node.register_with(@observe.Observable::node(element))
   }
-  { cache, elements: elements.to_array(), combine, }
+  { cache, elements: elements.to_owned(), combine, }
 }
 
 ///|
@@ -68,5 +68,5 @@ pub impl Quote for MultiCompositeQuote with fn is_valid(self) {
 
 ///|
 pub impl Quote for MultiCompositeQuote with fn value(self) {
-  @base.ql_wrap(fn() { self.value() })
+  @base.ql_wrap(fn() raise { self.value() })
 }

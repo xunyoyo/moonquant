@@ -520,7 +520,7 @@ fn XABRInterpolationImpl::calibrate(
     let projected_cost = @optimization.ProjectedCostFunction::new(
       xabr_cost,
       inverse_guess,
-      self.holder.parameter_is_fixed.view(),
+      self.holder.parameter_is_fixed.exact_view(),
     )
     let projected_cost_ref : &@optimization.CostFunction = projected_cost
     let projected_guess = @optimization.Projection::project(

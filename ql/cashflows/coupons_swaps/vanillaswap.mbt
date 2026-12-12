@@ -104,13 +104,13 @@ pub impl @swapbase.FixedVsFloatingSwap for VanillaSwap with fn setup_floating_ar
 ) {
   let floating_leg = self.fixed_floating.swap_base.legs[1]
   let size = floating_leg.length()
-  args.floating_reset_dates = Array::new(capacity=size)
-  args.floating_pay_dates = Array::new(capacity=size)
-  args.floating_fixing_dates = Array::new(capacity=size)
-  args.floating_accrual_times = Array::new(capacity=size)
-  args.floating_spreads = Array::new(capacity=size)
-  args.floating_coupons = Array::new(capacity=size)
-  args.floating_nominals = Array::new(capacity=size)
+  args.floating_reset_dates = Array(capacity=size)
+  args.floating_pay_dates = Array(capacity=size)
+  args.floating_fixing_dates = Array(capacity=size)
+  args.floating_accrual_times = Array(capacity=size)
+  args.floating_spreads = Array(capacity=size)
+  args.floating_coupons = Array(capacity=size)
+  args.floating_nominals = Array(capacity=size)
   for cashflow in floating_leg {
     let coupon = match as_ibor_coupon(cashflow) {
       Some(coupon) => coupon

@@ -451,7 +451,7 @@ impl CalibratedModel with fn calibrate(
   }
   let projection = @optimization.ProjectionBase::new(
     params,
-    fix_parameters=fix_parameters.view(),
+    fix_parameters=fix_parameters.exact_view(),
   )
   let function = CalibrationFunction::{
     model: self,

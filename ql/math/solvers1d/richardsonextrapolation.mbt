@@ -30,7 +30,7 @@ pub fn RichardsonExtrapolation::evaluate_known_order(
     !@base.is_null(self.order),
     "order of convergence must be known",
   )
-  let tk = t.pow(self.order)
+  let tk = @core_math.pow(t, self.order)
   (tk * (self.function)(self.delta_h / t) - self.f_delta_h) / (tk - 1.0)
 }
 
@@ -69,7 +69,7 @@ pub fn RichardsonExtrapolation::evaluate_unknown_order(
     left,
     left + step,
   )
-  let ts = s.pow(order)
+  let ts = @core_math.pow(s, order)
   (ts * fs - self.f_delta_h) / (ts - 1.0)
 }
 
@@ -85,9 +85,9 @@ priv struct RichardsonEquation {
 ///|
 impl SolverFunction for RichardsonEquation with fn value(self, k) {
   self.f_t +
-  (self.f_t - self.f_h) / (self.t.pow(k) - 1.0) -
+  (self.f_t - self.f_h) / (@core_math.pow(self.t, k) - 1.0) -
   self.f_s -
-  (self.f_s - self.f_h) / (self.s.pow(k) - 1.0)
+  (self.f_s - self.f_h) / (@core_math.pow(self.s, k) - 1.0)
 }
 
 ///|

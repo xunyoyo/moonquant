@@ -347,27 +347,15 @@ pub fn BlackVolatilitySurfaceDelta::blackVolSmile(
       atm_level,
       interpolator=match self.interpolation_method_ {
         Linear =>
-          @interpolations.InterpolationFactory::with_update_flag(fn(
-            x,
-            y,
-            update,
-          ) {
+          @interpolations.InterpolationFactory::with_update_flag((x, y, update) => {
             @interpolations.LinearInterpolation::new(x, y, update~)
           })
         NaturalCubic =>
-          @interpolations.InterpolationFactory::with_update_flag(fn(
-            x,
-            y,
-            update,
-          ) {
+          @interpolations.InterpolationFactory::with_update_flag((x, y, update) => {
             @interpolations.KrugerCubic::new(x, y, update~)
           })
         FinancialCubic =>
-          @interpolations.InterpolationFactory::with_update_flag(fn(
-            x,
-            y,
-            update,
-          ) {
+          @interpolations.InterpolationFactory::with_update_flag((x, y, update) => {
             @interpolations.CubicInterpolation::new(
               x,
               y,
@@ -380,11 +368,7 @@ pub fn BlackVolatilitySurfaceDelta::blackVolSmile(
             )
           })
         CubicSpline =>
-          @interpolations.InterpolationFactory::with_update_flag(fn(
-            x,
-            y,
-            update,
-          ) {
+          @interpolations.InterpolationFactory::with_update_flag((x, y, update) => {
             @interpolations.CubicNaturalSpline::new(x, y, update~)
           })
       },

@@ -214,3 +214,82 @@ test "AnalyticHestonEngine control variates cover all formulas" {
     assert_true(helper.evaluate(0.5).is_finite())
   }
 }
+
+///|
+fn flat_curve_handle(
+  reference : @time.Date,
+  rate : Double,
+) -> @observe.Handle[&@yield.YieldTermStructure] raise @base.QlError {
+  let curve = @yield.FlatForward::with_rate(
+    reference,
+    rate,
+    @daycounters.Actual365Fixed::new().to_day_counter(),
+  )
+  let handle : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+      @observe.Observable::node(curve)
+    },
+  )
+  handle.link_to(Some(curve))
+  handle
+}
+
+///|
+/// Regression: the Gatheral/BranchCorrection log-moneyness must be
+/// ln(s0) - ln(ratio) - ln(strike) with ratio = riskFreeDiscount /
+/// dividendDiscount (C++ Fj_Helper dd_ - sx_). The sign of ln(ratio) was
+/// wrong, which is invisible whenever r == q.
+///
+/// Expected values come from QuantLib-Python 1.44, engine
+/// AnalyticHestonEngine(model, Gatheral, FourierIntegration.gaussLaguerre(144)):
+/// r = 6%, q = 0 (EquityOption example) and r = 6%, q = 2%.
+test "AnalyticHestonEngine Gatheral and BranchCorrection match QuantLib when r differs from q" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(1998, 5, 15)
+    let settlement = @time.Date::new(1998, 5, 17)
+    let maturity = @time.Date::new(1999, 5, 17)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let spot = @quotes.make_quote_handle(36.0)
+    let cases : Array[
+      (Double, Double, Double, Double, Double, Double, Double, Double),
+    ] = [
+      // q, v0, kappa, theta, sigma, rho, call, put
+      (0.0, 0.04, 1.0, 0.04, 0.001, 0.0, 2.1737250135163144, 3.844306356886257),
+      (0.02, 0.04, 1.5, 0.05, 0.4, -0.7, 1.628724309373938, 4.012153413700691),
+    ]
+    for case in cases {
+      let (q, v0, kappa, theta, sigma, rho, expected_call, expected_put) = case
+      let process = @heston.HestonProcess::new(
+        flat_curve_handle(settlement, 0.06),
+        flat_curve_handle(settlement, q),
+        spot,
+        v0,
+        kappa,
+        theta,
+        sigma,
+        rho,
+      )
+      let model = @equity.HestonModel::new(process)
+      for
+        formula in [@vanilla_heston.Gatheral, @vanilla_heston.BranchCorrection] {
+        let engine = AnalyticHestonEngine::with_integration(
+          model,
+          formula,
+          @integrals.FourierIntegration::gauss_laguerre(integration_order=144),
+        )
+        for
+          kind in [
+            (@valuation.Call, expected_call),
+            (@valuation.Put, expected_put),
+          ] {
+          let option = @instruments.OneAssetOption::new(
+            @instruments.PlainVanillaPayoff::new(kind.0, 40.0),
+            @valuation.EuropeanExercise::new(maturity),
+          )
+          option.set_pricing_engine(engine)
+          let value = @valuation.Instrument::npv(option)
+          assert_true((value - kind.1).abs() / kind.1 < 1.0e-8)
+        }
+      }
+    }
+  })
+}

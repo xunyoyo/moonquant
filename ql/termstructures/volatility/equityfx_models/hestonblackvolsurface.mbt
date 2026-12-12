@@ -222,8 +222,10 @@ fn HestonBlackVolSurface::black_vol_impl(
     @valuation.Call
   }
   let payoff = @instruments.PlainVanillaPayoff::new(option_type, strike)
-  let npv = @base.ql_wrap(fn() { engine.price_vanilla_payoff(payoff, time) })
-  let theta = @base.ql_wrap(fn() { model.theta() })
+  let npv = @base.ql_wrap(fn() raise {
+    engine.price_vanilla_payoff(payoff, time)
+  })
+  let theta = @base.ql_wrap(fn() raise { model.theta() })
   if npv <= 0.0 {
     theta.sqrt()
   } else {
@@ -237,7 +239,7 @@ fn HestonBlackVolSurface::black_vol_impl(
       discount,
       npv,
     }
-    @base.ql_wrap(fn() {
+    @base.ql_wrap(fn() raise {
       solver.solve_with_step(function, @base.QL_EPSILON, theta.sqrt(), 0.01)
     })
   }

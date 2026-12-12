@@ -91,7 +91,7 @@ pub fn ReplicatingVarianceSwapEngine::calculate(self : Self) -> Unit raise {
 pub fn ReplicatingVarianceSwapEngine::compute_option_weights(
   self : Self,
 ) -> Array[(&@instruments.StrikedTypePayoff, Double)] raise @base.QlError {
-  let weights = Array::new()
+  let weights = Array()
   self.compute_side_weights(
     self.call_strikes,
     @valuation.OptionType::Call,
@@ -129,7 +129,7 @@ fn ReplicatingVarianceSwapEngine::compute_side_weights(
     @valuation.OptionType::Put => @cmp.maximum(last - self.dk, 0.0)
   }
   strikes.push(end_strike)
-  let unique_strikes = Array::new()
+  let unique_strikes = Array()
   for strike in strikes {
     if unique_strikes.is_empty() ||
       unique_strikes[unique_strikes.length() - 1] != strike {

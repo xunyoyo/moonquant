@@ -390,7 +390,7 @@ pub fn CrossCurrencySwap::fetch_results(
   self : Self,
   results : CrossCurrencySwapResults,
 ) -> Unit raise @base.QlError {
-  @base.ql_wrap(fn() {
+  @base.ql_wrap(fn() raise {
     @swap.Swap::fetch_results(self.base, results.swap_results)
   })
   self.in_ccy_leg_npv = copy_cross_values(
@@ -412,7 +412,7 @@ pub fn CrossCurrencySwap::fetch_results(
 
 ///|
 pub impl @swap.Swap for CrossCurrencySwap with fn fetch_results(self, results) raise {
-  @base.ql_wrap(fn() { @swap.Swap::fetch_results(self.base, results) })
+  @base.ql_wrap(fn() raise { @swap.Swap::fetch_results(self.base, results) })
   @base.ql_fail("The results are not of type cross currency swap")
 }
 

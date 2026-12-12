@@ -156,6 +156,7 @@ pub impl EquitySpotLink for @observe.Handle[&@quotes.Quote]
 
 pub(open) trait InterestRateIndex : @curvebase.Index {
   fn base(Self) -> InterestRateIndexBase
+  fn as_ibor_index(Self) -> IborIndex? = _
   fn maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
   fn forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
   fn node(Self) -> @observe.Node = _

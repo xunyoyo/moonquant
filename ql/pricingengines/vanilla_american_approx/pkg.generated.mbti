@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx"
 
 import {
+  "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
@@ -48,6 +49,13 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Bjerksu
 pub impl @observe.Observable for BjerksundStenslandApproximationEngine
 pub impl @valuation.AbstractPricingEngine for BjerksundStenslandApproximationEngine
 
+#derive(Eq)
+pub(all) enum FixedPointEquation {
+  FP_A
+  FP_B
+  Auto
+}
+
 pub struct JuQuadraticApproximationEngine {
   // private fields
 }
@@ -55,6 +63,36 @@ pub fn JuQuadraticApproximationEngine::new(@equity.GeneralizedBlackScholesProces
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for JuQuadraticApproximationEngine
 pub impl @observe.Observable for JuQuadraticApproximationEngine
 pub impl @valuation.AbstractPricingEngine for JuQuadraticApproximationEngine
+
+pub struct QdFpAmericanEngine {
+  // private fields
+}
+pub fn QdFpAmericanEngine::accurate_scheme() -> &QdFpIterationScheme raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QdFpAmericanEngine::fast_scheme() -> &QdFpIterationScheme raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QdFpAmericanEngine::high_precision_scheme() -> &QdFpIterationScheme raise @xunyoyo/moonquant/ql/base.QlError
+pub fn QdFpAmericanEngine::new(@equity.GeneralizedBlackScholesProcess?, iteration_scheme? : &QdFpIterationScheme, fp_equation? : FixedPointEquation) -> Self raise
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for QdFpAmericanEngine
+pub impl @observe.Observable for QdFpAmericanEngine
+pub impl QdPutCallParityEngine for QdFpAmericanEngine
+pub impl @valuation.AbstractPricingEngine for QdFpAmericanEngine
+
+pub struct QdFpLegendreScheme {
+  // private fields
+}
+pub fn QdFpLegendreScheme::new(Int32, Int32, Int32, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl QdFpIterationScheme for QdFpLegendreScheme
+
+pub struct QdFpLegendreTanhSinhScheme {
+  // private fields
+}
+pub fn QdFpLegendreTanhSinhScheme::new(Int32, Int32, Int32, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl QdFpIterationScheme for QdFpLegendreTanhSinhScheme
+
+pub struct QdFpTanhSinhIterationScheme {
+  // private fields
+}
+pub fn QdFpTanhSinhIterationScheme::new(Int32, Int32, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl QdFpIterationScheme for QdFpTanhSinhIterationScheme
 
 pub struct QdPlusAddOnValue {
   // private fields
@@ -92,6 +130,14 @@ pub(all) enum SolverType {
 // Type aliases
 
 // Traits
+pub(open) trait QdFpIterationScheme {
+  fn get_number_of_chebyshev_interpolation_nodes(Self) -> Int32
+  fn get_number_of_naive_fixed_point_steps(Self) -> Int32
+  fn get_number_of_jacobi_newton_fixed_point_steps(Self) -> Int32
+  fn get_fixed_point_integrator(Self) -> &@integrals.Integrator raise
+  fn get_exercise_boundary_to_price_integrator(Self) -> &@integrals.Integrator raise
+}
+
 pub(open) trait QdPutCallParityEngine : @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine {
   fn base(Self) -> QdPutCallParityEngineBase
   fn calculate_put(Self, Double, Double, Double, Double, Double, Double) -> Double raise

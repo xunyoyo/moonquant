@@ -27,6 +27,8 @@ import {
   "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models" @fdm,
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx",
   "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
   "xunyoyo/moonquant/ql/pricingengines/basket",
   "xunyoyo/moonquant/ql/pricingengines/quanto",

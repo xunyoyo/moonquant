@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/bonds",
+  "xunyoyo/moonquant/ql/instruments/forwards",
   "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -168,6 +169,38 @@ pub impl @observe.Observable for FxSwapRateHelper
 pub impl @termstructures.BootstrapHelper for FxSwapRateHelper
 pub impl @termstructures.RelativeDateBootstrapHelper for FxSwapRateHelper
 
+pub struct MultipleResetsSwapRateHelper {
+  // private fields
+}
+pub fn MultipleResetsSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn MultipleResetsSwapRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultipleResetsSwapRateHelper::multiple_resets_swap_rate_helper_base(Self) -> MultipleResetsSwapRateHelperBase
+pub fn MultipleResetsSwapRateHelper::new(UInt32, @time.Period, @quotes.QuoteHandleInput, @indexes.IborIndex, Int32, discounting_curve? : @observe.Handle[&@yield.YieldTermStructure], averaging_method? : @core.RateAveraging, spread? : Double, fixed_frequency? : @time.Frequency, fixed_day_count? : @time.DayCounter, fixed_convention? : @time.BusinessDayConvention) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultipleResetsSwapRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MultipleResetsSwapRateHelper::swap(Self) -> @swaps.MultipleResetsSwap raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for MultipleResetsSwapRateHelper
+pub impl @termstructures.BootstrapHelper for MultipleResetsSwapRateHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for MultipleResetsSwapRateHelper
+pub impl MultipleResetsSwapRateHelperBehavior for MultipleResetsSwapRateHelper
+
+pub(all) struct MultipleResetsSwapRateHelperBase {
+  helper_base : @termstructures.BootstrapHelperBase
+  mut settlement_days : UInt32
+  mut tenor : @time.Period
+  mut ibor_index : @indexes.IborIndex
+  mut resets_per_coupon : Int32
+  mut averaging_method : @core.RateAveraging
+  mut spread : Double
+  mut fixed_frequency : @time.Frequency
+  mut fixed_day_count : @time.DayCounter
+  mut fixed_convention : @time.BusinessDayConvention
+  mut discount_handle : @observe.Handle[&@yield.YieldTermStructure]
+  term_structure_handle : @observe.Handle[&@yield.YieldTermStructure]
+  discount_relinkable_handle : @observe.Handle[&@yield.YieldTermStructure]
+  mut swap_ : @swaps.MultipleResetsSwap?
+}
+pub fn MultipleResetsSwapRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
 pub struct OISRateHelper {
   // private fields
 }
@@ -217,6 +250,30 @@ pub(all) struct OISRateHelperBase {
 }
 pub fn OISRateHelperBase::initialize(Self, @indexes.OvernightIndex, @time.Date) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 pub fn OISRateHelperBase::initialize_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct OvernightIndexFutureRateHelper {
+  // private fields
+}
+pub fn OvernightIndexFutureRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn OvernightIndexFutureRateHelper::convexityAdjustment(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OvernightIndexFutureRateHelper::future(Self) -> @forwards.OvernightIndexFuture
+pub fn OvernightIndexFutureRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OvernightIndexFutureRateHelper::new(@observe.Handle[&@quotes.Quote], @time.Date, @time.Date, @indexes.OvernightIndex, convexity_adjustment? : @observe.Handle[&@quotes.Quote], averaging_method? : @core.RateAveraging, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn OvernightIndexFutureRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for OvernightIndexFutureRateHelper
+pub impl @termstructures.BootstrapHelper for OvernightIndexFutureRateHelper
+
+pub struct SofrFutureRateHelper {
+  // private fields
+}
+pub fn SofrFutureRateHelper::accept(Self, @observe.Visitor[OvernightIndexFutureRateHelper]) -> Unit raise
+pub fn SofrFutureRateHelper::convexityAdjustment(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SofrFutureRateHelper::future(Self) -> @forwards.OvernightIndexFuture
+pub fn SofrFutureRateHelper::impliedQuote(Self) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SofrFutureRateHelper::new(@quotes.QuoteHandleInput, @time.Month, Int32, @time.Frequency, convexity_adjustment? : @quotes.QuoteHandleInput, pillar? : @termstructures.Choice, custom_pillar_date? : @time.Date) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SofrFutureRateHelper::setTermStructure(Self, &@yield.YieldTermStructure?) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.Observable for SofrFutureRateHelper
+pub impl @termstructures.BootstrapHelper for SofrFutureRateHelper
 
 pub struct SwapRateHelper {
   // private fields
@@ -276,6 +333,11 @@ pub(open) trait BMASwapRateHelperBehavior : @termstructures.RelativeDateBootstra
 
 pub(open) trait BondHelperBehavior : @termstructures.BootstrapHelper {
   fn bond_helper_base(Self) -> BondHelperBase
+}
+
+pub(open) trait MultipleResetsSwapRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {
+  fn multiple_resets_swap_rate_helper_base(Self) -> MultipleResetsSwapRateHelperBase
+  fn initialize_multiple_resets_swap_dates(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError = _
 }
 
 pub(open) trait OISRateHelperBehavior : @termstructures.RelativeDateBootstrapHelper {

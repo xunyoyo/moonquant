@@ -785,19 +785,6 @@ pub fn CPILeg::withBaseDate(self : CPILeg, base_date : @time.Date) -> CPILeg {
 }
 
 ///|
-fn cpi_leg_get(
-  values : Array[Double],
-  index : Int32,
-  default_value : Double,
-) -> Double {
-  if index < values.length() {
-    values[index]
-  } else {
-    default_value
-  }
-}
-
-///|
 pub fn CPILeg::build(self : CPILeg) -> @core.Leg raise @base.QlError {
   @base.ql_require(self.notionals.length() > 0, "no notional given")
   let count = self.schedule.size() - 1
@@ -847,8 +834,8 @@ pub fn CPILeg::build(self : CPILeg) -> @core.Leg raise @base.QlError {
             convention=self.schedule.business_day_convention(),
           )
       }
-      let fixed_rate = cpi_leg_get(self.fixed_rates, i, 1.0)
-      let nominal = cpi_leg_get(self.notionals, i, 0.0)
+      let fixed_rate = @base.get(self.fixed_rates[:], i, 1.0)
+      let nominal = @base.get(self.notionals[:], i, 0.0)
       if fixed_rate == 0.0 {
         let rate = @core.effective_fixed_rate([], self.caps, self.floors, i)
         let coupon = @core.FixedRateCoupon::new(
@@ -895,7 +882,7 @@ pub fn CPILeg::build(self : CPILeg) -> @core.Leg raise @base.QlError {
   )
   leg.push(
     CPICashFlow::new(
-      cpi_leg_get(self.notionals, count, 0.0),
+      @base.get(self.notionals[:], count, 0.0),
       self.index,
       base_date,
       self.base_cpi,

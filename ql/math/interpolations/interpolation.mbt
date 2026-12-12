@@ -358,9 +358,10 @@ fn Interpolation::check_range(
 }
 
 ///|
-/// A factory normalized to the call shape used by `interpolate_without_update`.
+/// A factory supporting default construction and construction with updates disabled.
 pub struct InterpolationFactory {
   priv interpolate : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+  priv interpolate_default : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError
 }
 
 ///|
@@ -368,7 +369,10 @@ pub struct InterpolationFactory {
 pub fn InterpolationFactory::with_update_flag(
   factory : (Array[Double], Array[Double], Bool) -> Interpolation raise @base.QlError,
 ) -> InterpolationFactory {
-  { interpolate: (x, y) => factory(x, y, false), }
+  {
+    interpolate: (x, y) => factory(x, y, false),
+    interpolate_default: (x, y) => factory(x, y, true),
+  }
 }
 
 ///|
@@ -376,7 +380,7 @@ pub fn InterpolationFactory::with_update_flag(
 pub fn InterpolationFactory::without_update_flag(
   factory : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError,
 ) -> InterpolationFactory {
-  { interpolate: factory, }
+  { interpolate: factory, interpolate_default: factory, }
 }
 
 ///|
@@ -387,4 +391,42 @@ pub fn interpolate_without_update(
   y : Array[Double],
 ) -> Interpolation raise @base.QlError {
   (factory.interpolate)(x, y)
+}
+
+///|
+/// Constructs an interpolation using the factory's default update behavior.
+pub fn interpolate_with_default_update(
+  factory : InterpolationFactory,
+  x : Array[Double],
+  y : Array[Double],
+) -> Interpolation raise @base.QlError {
+  (factory.interpolate_default)(x, y)
+}
+
+///|
+test "default construction passes true to a factory with an update flag" {
+  let flags = []
+  let factory = InterpolationFactory::with_update_flag((x, y, update) => {
+    flags.push(update)
+    Linear::interpolate(x, y, update~)
+  })
+  let interpolation = interpolate_with_default_update(factory, [0.0, 1.0], [
+    1.0, 3.0,
+  ])
+  assert_eq(flags, [true])
+  assert_eq(interpolation.call(0.5), 2.0)
+}
+
+///|
+test "default construction calls the two-argument factory once" {
+  let mut calls = 0
+  let factory = InterpolationFactory::without_update_flag((x, y) => {
+    calls += 1
+    BackwardFlat::interpolate(x, y)
+  })
+  let interpolation = interpolate_with_default_update(factory, [0.0, 1.0], [
+    1.0, 3.0,
+  ])
+  assert_eq(calls, 1)
+  assert_eq(interpolation.call(0.5), 3.0)
 }

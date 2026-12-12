@@ -116,6 +116,43 @@ pub impl Show for CommodityCurve
 pub impl @curvebase.TermStructure for CommodityCurve
 pub impl @observe.Observable for CommodityCurve
 
+pub struct CommodityIndex {
+  base_ : CommodityIndexBase
+}
+pub fn CommodityIndex::base(Self) -> CommodityIndexBase
+pub fn CommodityIndex::commodityType(Self) -> CommodityType
+pub fn CommodityIndex::currency(Self) -> @currency.Currency
+pub fn CommodityIndex::empty(Self) -> Bool
+pub fn CommodityIndex::fixing(Self, @time.Date, forecast_todays_fixing? : Bool) -> Double raise @base.QlError
+pub fn CommodityIndex::fixingCalendar(Self) -> @time.Calendar
+pub fn CommodityIndex::forwardCurve(Self) -> CommodityCurve?
+pub fn CommodityIndex::forwardCurveEmpty(Self) -> Bool
+pub fn CommodityIndex::forwardPrice(Self, @time.Date) -> Double raise @base.QlError
+pub fn CommodityIndex::isValidFixingDate(Self, @time.Date) -> Bool raise @base.QlError
+pub fn CommodityIndex::lastQuoteDate(Self) -> @time.Date raise @base.QlError
+pub fn CommodityIndex::lotQuantity(Self) -> Double
+pub fn CommodityIndex::name(Self) -> String
+pub fn CommodityIndex::new(String, CommodityType, @currency.Currency, UnitOfMeasure, @time.Calendar, Double, CommodityCurve?, @sorted_map.SortedMap[@time.Date, ExchangeContract]?, Int32) -> Self raise @base.QlError
+pub fn CommodityIndex::unitOfMeasure(Self) -> UnitOfMeasure
+pub fn CommodityIndex::update(Self) -> Unit
+pub impl @curvebase.Index for CommodityIndex
+pub impl @observe.Observable for CommodityIndex
+
+pub struct CommodityIndexBase {
+  node : @observe.Node
+  name_ : String
+  commodity_type_ : CommodityType
+  unit_of_measure_ : UnitOfMeasure
+  currency_ : @currency.Currency
+  calendar_ : @time.Calendar
+  lot_quantity_ : Double
+  forward_curve_ : CommodityCurve?
+  forward_curve_uom_conversion_factor_ : Double
+  exchange_contracts_ : @sorted_map.SortedMap[@time.Date, ExchangeContract]?
+  nearby_offset_ : Int32
+}
+pub fn CommodityIndexBase::new(String, CommodityType, @currency.Currency, UnitOfMeasure, @time.Calendar, Double, CommodityCurve?, @sorted_map.SortedMap[@time.Date, ExchangeContract]?, Int32) -> Self raise @base.QlError
+
 pub struct CommodityPricingHelper {
 }
 pub fn CommodityPricingHelper::calculateFxConversionFactor(@currency.Currency, @currency.Currency, @time.Date) -> Double raise @base.QlError

@@ -666,6 +666,11 @@ pub impl @core.CashFlow for FxResetCoupon with fn amount(self) raise @base.QlErr
 }
 
 ///|
+pub impl @core.CashFlow for FxResetCoupon with fn as_coupon(self) {
+  Some(self)
+}
+
+///|
 pub impl @core.CashFlow for FxResetCoupon with fn publish_self(self) {
   fx_reset_coupon_slot.val = Some(self)
 }

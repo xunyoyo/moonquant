@@ -17,5 +17,7 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/currencies",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

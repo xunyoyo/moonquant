@@ -5,13 +5,12 @@
 
 ///|
 /// Mixed explicit/implicit scheme for the deprecated finite-difference
-/// framework. The template aliases are specialized to this package's
-/// TridiagonalOperator, QlArray, and boundary-condition types.
-pub struct MixedScheme {
-  operator_ : @tridiagonal.TridiagonalOperator
-  identity_ : @tridiagonal.TridiagonalOperator
-  mut explicit_part_ : @tridiagonal.TridiagonalOperator
-  mut implicit_part_ : @tridiagonal.TridiagonalOperator
+/// framework. O remains the concrete operator type selected by the caller.
+pub struct MixedScheme[O] {
+  operator_ : O
+  identity_ : O
+  mut explicit_part_ : O
+  mut implicit_part_ : O
   mut dt_ : @base.Time
   theta_ : @base.Real
   boundary_conditions_ : BCSet
@@ -20,18 +19,14 @@ pub struct MixedScheme {
 ///|
 /// Constructs the mixed scheme. Public mutable fields correspond to C++
 /// protected members so derived evolvers can access and update the scheme state.
-pub fn MixedScheme::new(
-  operator : @tridiagonal.TridiagonalOperator,
+pub fn[O : FiniteDifferenceOperator] MixedScheme::new(
+  operator : O,
   theta : @base.Real,
   boundary_conditions : BCSet,
-) -> MixedScheme raise @base.QlError {
-  let identity = @tridiagonal.TridiagonalOperator::identity(operator.size())
-  let explicit_part = @tridiagonal.TridiagonalOperator::identity(
-    operator.size(),
-  )
-  let implicit_part = @tridiagonal.TridiagonalOperator::identity(
-    operator.size(),
-  )
+) -> MixedScheme[O] raise @base.QlError {
+  let identity = FiniteDifferenceOperator::identity(operator)
+  let explicit_part = FiniteDifferenceOperator::identity(operator)
+  let implicit_part = FiniteDifferenceOperator::identity(operator)
   {
     operator_: operator,
     identity_: identity,
@@ -45,8 +40,8 @@ pub fn MixedScheme::new(
 
 ///|
 /// Advances the array by one mixed explicit/implicit time step.
-pub fn MixedScheme::step(
-  self : MixedScheme,
+pub fn[O : FiniteDifferenceOperator] MixedScheme::step(
+  self : MixedScheme[O],
   values : @linear_algebra.QlArray,
   time : @base.Time,
 ) -> Unit raise {
@@ -55,52 +50,91 @@ pub fn MixedScheme::step(
   }
 
   if self.theta_ != 1.0 {
-    if self.operator_.is_time_dependent() {
-      self.operator_.set_time(time)
-      self.explicit_part_ = self.identity_ -
-        self.operator_.mul_scalar((1.0 - self.theta_) * self.dt_)
+    if FiniteDifferenceOperator::is_time_dependent(self.operator_) {
+      FiniteDifferenceOperator::set_time(self.operator_, time)
+      self.explicit_part_ = FiniteDifferenceOperator::sub(
+        self.identity_,
+        FiniteDifferenceOperator::mul_scalar(
+          self.operator_,
+          (1.0 - self.theta_) * self.dt_,
+        ),
+      )
     }
     for boundary in self.boundary_conditions_ {
-      boundary.apply_before_applying(self.explicit_part_)
+      FiniteDifferenceOperator::apply_boundary_before_applying(
+        self.explicit_part_,
+        boundary,
+      )
     }
-    let result = self.explicit_part_.apply_to(values)
+    let result = FiniteDifferenceOperator::apply_to(self.explicit_part_, values)
     for i = 0; i < values.length(); i = i + 1 {
       values[i] = result[i]
     }
     for boundary in self.boundary_conditions_ {
-      boundary.apply_after_applying(values)
+      FiniteDifferenceOperator::apply_boundary_after_applying(
+        self.explicit_part_,
+        boundary,
+        values,
+      )
     }
   }
 
   if self.theta_ != 0.0 {
-    if self.operator_.is_time_dependent() {
-      self.operator_.set_time(time - self.dt_)
-      self.implicit_part_ = self.identity_ +
-        self.operator_.mul_scalar(self.theta_ * self.dt_)
+    if FiniteDifferenceOperator::is_time_dependent(self.operator_) {
+      FiniteDifferenceOperator::set_time(self.operator_, time - self.dt_)
+      self.implicit_part_ = FiniteDifferenceOperator::add(
+        self.identity_,
+        FiniteDifferenceOperator::mul_scalar(
+          self.operator_,
+          self.theta_ * self.dt_,
+        ),
+      )
     }
     for boundary in self.boundary_conditions_ {
-      boundary.apply_before_solving(self.implicit_part_, values)
+      FiniteDifferenceOperator::apply_boundary_before_solving(
+        self.implicit_part_,
+        boundary,
+        values,
+      )
     }
-    self.implicit_part_.solve_for_into(values, values)
+    FiniteDifferenceOperator::solve_for_into(
+      self.implicit_part_,
+      values,
+      values,
+    )
     for boundary in self.boundary_conditions_ {
-      boundary.apply_after_solving(values)
+      FiniteDifferenceOperator::apply_boundary_after_solving(
+        self.implicit_part_,
+        boundary,
+        values,
+      )
     }
   }
 }
 
 ///|
 /// Sets the step size and precomputes the explicit and implicit operators.
-pub fn MixedScheme::set_step(
-  self : MixedScheme,
+pub fn[O : FiniteDifferenceOperator] MixedScheme::set_step(
+  self : MixedScheme[O],
   dt : @base.Time,
 ) -> Unit raise @base.QlError {
   self.dt_ = dt
   if self.theta_ != 1.0 {
-    self.explicit_part_ = self.identity_ -
-      self.operator_.mul_scalar((1.0 - self.theta_) * self.dt_)
+    self.explicit_part_ = FiniteDifferenceOperator::sub(
+      self.identity_,
+      FiniteDifferenceOperator::mul_scalar(
+        self.operator_,
+        (1.0 - self.theta_) * self.dt_,
+      ),
+    )
   }
   if self.theta_ != 0.0 {
-    self.implicit_part_ = self.identity_ +
-      self.operator_.mul_scalar(self.theta_ * self.dt_)
+    self.implicit_part_ = FiniteDifferenceOperator::add(
+      self.identity_,
+      FiniteDifferenceOperator::mul_scalar(
+        self.operator_,
+        self.theta_ * self.dt_,
+      ),
+    )
   }
 }

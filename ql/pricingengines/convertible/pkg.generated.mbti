@@ -6,12 +6,16 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
 }
 
 // Values
+pub fn as_discretized_convertible(&@lattice.DiscretizedAsset) -> DiscretizedConvertible?
+
+pub fn publish_discretized_convertible(DiscretizedConvertible) -> Unit
 
 // Errors
 
@@ -34,6 +38,25 @@ pub fn DiscretizedConvertible::reset(Self, Int32) -> Unit raise
 pub fn DiscretizedConvertible::spread_adjusted_rate(Self) -> @linear_algebra.QlArray
 pub fn DiscretizedConvertible::spread_adjusted_rate_mut(Self) -> @linear_algebra.QlArray
 pub impl @lattice.DiscretizedAsset for DiscretizedConvertible
+
+pub struct TsiveriotisFernandesLattice {
+  // private fields
+}
+#alias(creditSpread)
+pub fn TsiveriotisFernandesLattice::credit_spread(Self) -> Double
+pub fn TsiveriotisFernandesLattice::descendant(Self, Int32, Int32, Int32) -> Int32
+pub fn TsiveriotisFernandesLattice::discount(Self, Int32, Int32) -> Double
+pub fn TsiveriotisFernandesLattice::dt(Self) -> Double
+pub fn TsiveriotisFernandesLattice::new(&@lattices.BinomialTree, Double, Double, Int32, Double, Double, Double) -> Self raise @base.QlError
+pub fn TsiveriotisFernandesLattice::probability(Self, Int32, Int32, Int32) -> Double
+#alias(riskFreeRate)
+pub fn TsiveriotisFernandesLattice::risk_free_rate(Self) -> Double
+pub fn TsiveriotisFernandesLattice::size(Self, Int32) -> Int32
+pub fn TsiveriotisFernandesLattice::stepback(Self, Int32, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn TsiveriotisFernandesLattice::underlying(Self, Int32, Int32) -> Double
+pub impl @lattice.Lattice for TsiveriotisFernandesLattice
+pub impl @lattices.TreeLattice for TsiveriotisFernandesLattice
+pub impl @lattices.TreeLattice1D for TsiveriotisFernandesLattice
 
 // Type aliases
 

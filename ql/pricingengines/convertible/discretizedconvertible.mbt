@@ -327,6 +327,13 @@ pub impl @lattice.DiscretizedAsset for DiscretizedConvertible with fn base(self)
 }
 
 ///|
+pub impl @lattice.DiscretizedAsset for DiscretizedConvertible with fn publish_self(
+  self,
+) {
+  publish_discretized_convertible(self)
+}
+
+///|
 pub impl @lattice.DiscretizedAsset for DiscretizedConvertible with fn reset(
   self,
   size,

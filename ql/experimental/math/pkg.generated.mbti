@@ -7,6 +7,9 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/randomnumbers/distribution_generators",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
 }
 
 // Values
@@ -17,6 +20,8 @@ pub fn laplaceInterpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? :
 pub fn laplace_interpolation(@linear_algebra.Matrix, x? : ArrayView[Double], y? : ArrayView[Double], rel_tol? : Double, max_iter_multiplier? : Int32) -> Unit raise @base.QlError
 
 pub fn moore_penrose_inverse(@linear_algebra.Matrix, tol? : Double) -> @linear_algebra.Matrix raise @base.QlError
+
+pub fn multiply_v(Double, Array[Double]) -> Array[Double]
 
 pub fn[Key : Compare, Value] piecewise_function(ArrayView[Key], ArrayView[Value], Key) -> Value
 
@@ -68,6 +73,18 @@ pub fn ExponentialIntensity::find_brightest(Self) -> Unit raise
 pub fn ExponentialIntensity::new(Double, Double, Double) -> Self
 pub impl Intensity for ExponentialIntensity
 
+pub struct FactorSampler[R, P] {
+  sequence_generator : R
+  sample : @randomnumbers.Sample[Array[Double]]
+  copula : P
+  direct_sample : Bool
+}
+pub fn[P : LatentCopula] FactorSampler::from_seed(P, seed? : UInt64) -> Self[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], P]
+pub fn[R : @randomnumbers.UniformRsg, P : LatentCopula] FactorSampler::from_sequence_generator(R, P) -> Self[R, P]
+pub fn[R : @randomnumbers.UniformRng] FactorSampler::gaussian_from_seed(GaussianCopulaPolicy, (UInt64) -> R, seed? : UInt64) -> Self[GaussianSequenceGenerator[R], GaussianCopulaPolicy] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRsg, P : LatentCopula] FactorSampler::new(P, (Int32, UInt64) -> R raise @base.QlError, seed? : UInt64) -> Self[R, P] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRsg, P : LatentCopula] FactorSampler::next_sequence(Self[R, P]) -> @randomnumbers.Sample[Array[Double]] raise @base.QlError
+
 pub struct FarlieGumbelMorgensternCopulaRng[R] {
   // private fields
 }
@@ -114,6 +131,8 @@ pub fn GaussianCopulaPolicy::inverse_cumulative_y(Self, Double, Int32) -> Double
 pub fn GaussianCopulaPolicy::inverse_cumulative_z(Self, Double) -> Double raise @base.QlError
 pub fn GaussianCopulaPolicy::new(factor_weights? : ArrayView[Array[Double]], init_traits? : Int32) -> Self raise @base.QlError
 pub fn GaussianCopulaPolicy::num_factors(Self) -> Int32
+pub impl LatentCopula for GaussianCopulaPolicy
+pub impl LatentCopulaView for GaussianCopulaPolicy
 
 pub struct GaussianQuadMultidimIntegrator {
   // private fields
@@ -124,6 +143,15 @@ pub fn GaussianQuadMultidimIntegrator::integrate(Self, (Array[Double]) -> Double
 pub fn GaussianQuadMultidimIntegrator::integrate_vector(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise
 pub fn GaussianQuadMultidimIntegrator::new(Int32, Int32, mu? : Double) -> Self raise @base.QlError
 pub fn GaussianQuadMultidimIntegrator::order(Self) -> Int32
+
+pub struct GaussianSequenceGenerator[R] {
+  rng : @distribution_generators.BoxMullerGaussianRng[R]
+  dimension : Int32
+}
+pub fn[R] GaussianSequenceGenerator::dimension(Self[R]) -> Int32
+pub fn[R : @randomnumbers.UniformRng] GaussianSequenceGenerator::generate_sequence(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+pub fn[R : @randomnumbers.UniformRng] GaussianSequenceGenerator::new(Int32, (UInt64) -> R, seed? : UInt64) -> Self[R] raise @base.QlError
+pub impl[R : @randomnumbers.UniformRng] @randomnumbers.UniformRsg for GaussianSequenceGenerator[R]
 
 pub struct GaussianWalk {
   distribution_walk : DistributionRandomWalk
@@ -138,6 +166,17 @@ pub struct HybridSimulatedAnnealing[S, P, T, R] {
 pub fn[S, P, T, R] HybridSimulatedAnnealing::minimize(Self[S, P, T, R], @optimization.Problem, @optimization.EndCriteria) -> @optimization.Type raise
 pub fn[S, P, T, R] HybridSimulatedAnnealing::new(S, (S, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, P, (P, Double, Double, @linear_algebra.QlArray) -> Bool raise @base.QlError, T, (T, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError, R, (R, @linear_algebra.QlArray, @linear_algebra.QlArray, Double, @linear_algebra.QlArray) -> Unit raise @base.QlError, (R, @optimization.Problem) -> Unit, start_temperature? : Double, end_temperature? : Double, reanneal_steps? : Int32, reset_scheme? : ResetScheme, reset_steps? : Int32, local_optimizer? : &@optimization.OptimizationMethod?, optimize_scheme? : LocalOptimizeScheme) -> Self[S, P, T, R]
 pub impl[S, P, T, R] @optimization.OptimizationMethod for HybridSimulatedAnnealing[S, P, T, R]
+
+pub struct IntegrationBase {
+  scalar_integral : ((Array[Double]) -> Double raise) -> Double raise
+  vector_integral : (((Array[Double]) -> Array[Double] raise) -> Array[Double] raise)?
+}
+pub fn IntegrationBase::gaussian_quadrature(Int32, Int32) -> Self raise @base.QlError
+pub fn IntegrationBase::integrate(Self, (Array[Double]) -> Double raise) -> Double raise
+pub fn IntegrationBase::integrate_v(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise
+pub fn IntegrationBase::multidim_integral(ArrayView[&@integrals.Integrator], Double, Double) -> Self raise @base.QlError
+pub fn IntegrationBase::new(((Array[Double]) -> Double raise) -> Double raise, vector_integral? : ((Array[Double]) -> Array[Double] raise) -> Array[Double] raise) -> Self
+pub impl LMIntegration for IntegrationBase
 
 pub struct IntensityBase {
   // private fields
@@ -182,6 +221,53 @@ pub struct LaplaceInterpolation {
 }
 pub fn LaplaceInterpolation::call(Self, ArrayView[Int32]) -> Double raise @base.QlError
 pub fn LaplaceInterpolation::new((Array[Int32]) -> Double raise @base.QlError, ArrayView[Array[Double]], rel_tol? : Double, max_iter_multiplier? : Int32) -> Self raise @base.QlError
+
+pub struct LatentModel[P] {
+  base : LatentModelBase
+  mut copula : P
+  mut market_factor : @observe.Handle[&@quotes.Quote]?
+  mut market_revision : UInt64
+  node : @observe.Node
+}
+pub fn[P : LatentCopula] LatentModel::all_factor_cumul_inverter(Self[P], ArrayView[Double]) -> Array[Double] raise
+pub fn[P : LatentCopula] LatentModel::cumulative_y(Self[P], Double, Int32) -> Double raise
+pub fn[P : LatentCopula] LatentModel::cumulative_z(Self[P], Double) -> Double raise
+pub fn[P : LatentCopula] LatentModel::density(Self[P], ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : LatentCopula] LatentModel::factor_weights(Self[P]) -> Array[Array[Double]] raise
+pub fn[P : LatentCopula] LatentModel::from_market_factor(@observe.Handle[&@quotes.Quote], Int32, P) -> Self[P] raise @base.QlError
+pub fn[P : LatentCopula] LatentModel::idiosync_fctrs(Self[P]) -> Array[Double] raise
+pub fn[P : LatentCopula] LatentModel::integrated_expected_value(Self[P], (Array[Double]) -> Double raise) -> Double raise
+pub fn[P : LatentCopula] LatentModel::integrated_expected_value_v(Self[P], (Array[Double]) -> Array[Double] raise) -> Array[Double] raise
+pub fn[P : LatentCopula] LatentModel::inverse_cumulative_density(Self[P], Double, Int32) -> Double raise
+pub fn[P : LatentCopula] LatentModel::inverse_cumulative_y(Self[P], Double, Int32) -> Double raise
+pub fn[P : LatentCopula] LatentModel::inverse_cumulative_z(Self[P], Double) -> Double raise
+pub fn[P : LatentCopula] LatentModel::latent_var_value(Self[P], ArrayView[Double], Int32) -> Double raise
+pub fn[P : LatentCopula] LatentModel::latent_variable_correl(Self[P], Int32, Int32) -> Double raise
+pub fn[P : LatentCopula] LatentModel::new(ArrayView[Array[Double]], P) -> Self[P] raise @base.QlError
+pub fn[P : LatentCopula] LatentModel::new_equal_factor(Double, Int32, P) -> Self[P] raise @base.QlError
+pub fn[P : LatentCopula] LatentModel::new_single_factor(ArrayView[Double], P) -> Self[P] raise @base.QlError
+pub fn[P : LatentCopula] LatentModel::num_factors(Self[P]) -> Int32
+pub fn[P : LatentCopula] LatentModel::num_total_factors(Self[P]) -> Int32
+pub fn[P : LatentCopula] LatentModel::set_integration(Self[P], &LMIntegration) -> Unit
+pub fn[P : LatentCopula] LatentModel::size(Self[P]) -> Int32
+pub fn[P : LatentCopula] LatentModel::update(Self[P]) -> Unit raise @base.QlError
+pub impl[P : LatentCopula] LatentModelBehavior for LatentModel[P]
+pub impl[P : LatentCopula] @observe.Observable for LatentModel[P]
+
+pub struct LatentModelBase {
+  mut factor_weights : Array[Array[Double]]
+  mut idiosync_factors : Array[Double]
+  n_factors : Int32
+  n_variables : Int32
+  mut integration : &LMIntegration?
+}
+pub fn LatentModelBase::create_lm_integration(Self, Int32, integration_type? : LatentModelIntegrationType) -> IntegrationBase raise @base.QlError
+pub fn LatentModelBase::new(ArrayView[Array[Double]]) -> Self raise @base.QlError
+
+pub(all) enum LatentModelIntegrationType {
+  GaussianQuadrature
+  Trapezoid
+}
 
 pub struct LevyFlightDistribution {
   // private fields
@@ -328,6 +414,13 @@ pub struct SamplerVeryFastAnnealing {
 pub fn SamplerVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn SamplerVeryFastAnnealing::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self raise @base.QlError
 
+pub struct StudentFactorSampler[R] {
+  sequence : @randomnumbers.Sample[Array[Double]]
+  generators : Array[PolarStudentTRng[R]]
+}
+pub fn[R] StudentFactorSampler::new(TCopulaPolicy, (UInt64) -> R, (R) -> R, seed? : UInt64) -> Self[R] raise @base.QlError
+pub fn[R : @randomnumbers.UniformRng] StudentFactorSampler::next_sequence(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
 pub(all) struct TCopulaInitTraits {
   mut t_orders : Array[Int32]
 }
@@ -346,6 +439,8 @@ pub fn TCopulaPolicy::inverse_cumulative_z(Self, Double) -> Double raise @base.Q
 pub fn TCopulaPolicy::new(factor_weights? : ArrayView[Array[Double]], init_traits? : TCopulaInitTraits) -> Self raise @base.QlError
 pub fn TCopulaPolicy::num_factors(Self) -> Int32
 pub fn TCopulaPolicy::variance_factors(Self) -> Array[Double]
+pub impl LatentCopula for TCopulaPolicy
+pub impl LatentCopulaView for TCopulaPolicy
 
 pub struct TemperatureBoltzmann {
   // private fields
@@ -407,6 +502,35 @@ pub type VeryFastSimulatedReAnnealing = HybridSimulatedAnnealing[SamplerVeryFast
 pub(open) trait Intensity {
   fn base(Self) -> IntensityBase
   fn intensity_impl(Self, Double, Double, Double) -> Double raise
+}
+
+pub(open) trait LMIntegration {
+  fn integrate(Self, (Array[Double]) -> Double raise) -> Double raise @base.QlError
+  fn integrate_v(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise @base.QlError = _
+}
+
+pub(open) trait LatentCopula : LatentCopulaView {
+  fn with_factor_weights(Self, ArrayView[Array[Double]]) -> Self raise @base.QlError
+}
+
+pub(open) trait LatentCopulaView {
+  fn num_factors(Self) -> Int32
+  fn cumulative_y(Self, Double, Int32) -> Double raise @base.QlError
+  fn cumulative_z(Self, Double) -> Double raise @base.QlError
+  fn density(Self, ArrayView[Double]) -> Double raise @base.QlError
+  fn inverse_cumulative_density(Self, Double, Int32) -> Double raise @base.QlError
+  fn inverse_cumulative_y(Self, Double, Int32) -> Double raise @base.QlError
+  fn inverse_cumulative_z(Self, Double) -> Double raise @base.QlError
+  fn all_factor_cumul_inverter(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+}
+
+pub(open) trait LatentModelBehavior : @observe.Observable {
+  fn base(Self) -> LatentModelBase
+  fn copula(Self) -> &LatentCopulaView raise @base.QlError
+  fn integration(Self) -> &LMIntegration raise @base.QlError = _
+  fn update(Self) -> Unit raise @base.QlError
+  fn integrated_expected_value(Self, (Array[Double]) -> Double raise) -> Double raise = _
+  fn integrated_expected_value_v(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise = _
 }
 
 pub(open) trait RandomWalk {

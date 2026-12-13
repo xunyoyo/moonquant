@@ -2,6 +2,7 @@
 package "xunyoyo/moonquant/ql/models/marketmodels/models"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models/marketmodels",
@@ -26,6 +27,13 @@ pub struct AbcdVol {
 }
 pub fn AbcdVol::new(Double, Double, Double, Double, Array[Double], &@marketmodels.PiecewiseConstantCorrelation, @marketmodels.EvolutionDescription, Int32, Array[Double], Array[Double]) -> Self raise @base.QlError
 pub impl @marketmodels.MarketModel for AbcdVol
+
+pub struct AlphaFinder {
+  // private fields
+}
+pub fn AlphaFinder::new(&AlphaForm) -> Self
+pub fn AlphaFinder::solve(Self, Double, Int32, Array[Double], Array[Double], Array[Double], Double, Double, Double, Double, Double, Double, Int32, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double], Array[Double]) -> Bool
+pub fn AlphaFinder::solveWithMaxHomogeneity(Self, Double, Int32, Array[Double], Array[Double], Array[Double], Double, Double, Double, Double, Double, Double, Int32, @ref.Ref[Double], @ref.Ref[Double], @ref.Ref[Double], Array[Double]) -> Bool
 
 pub struct AlphaFormInverseLinear {
   times : Array[Double]

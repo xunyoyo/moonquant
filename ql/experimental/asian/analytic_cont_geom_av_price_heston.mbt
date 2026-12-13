@@ -272,7 +272,7 @@ pub fn AnalyticContinuousGeometricAveragePriceAsianHestonEngine::calculate(
   let integrated_dcf = @integrals.Integrator::integrate(
     self.integrator,
     fn(u) { self.heston_discount_integrand(t, maturity, u) },
-    0.0,
+    -1.0,
     1.0,
   )
   self.a3 = (tau * log_s0 + integrated_dcf) / maturity -
@@ -326,7 +326,7 @@ pub fn AnalyticContinuousGeometricAveragePriceAsianHestonEngine::calculate(
       let value = (inner1 + inner2) * phase / imaginary.mul_real(xi_dash)
       0.5 * self.xi_right_limit * value.real()
     },
-    0.0,
+    -1.0,
     1.0,
   )
   let term2 = term2_integral / 3.141592653589793

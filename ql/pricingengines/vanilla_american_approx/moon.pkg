@@ -19,6 +19,10 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/instruments/options",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

@@ -47,6 +47,15 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdOrnst
 pub impl @observe.Observable for FdOrnsteinUhlenbeckVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdOrnsteinUhlenbeckVanillaEngine
 
+pub struct FdSimpleExtOUStorageEngine {
+  // private fields
+}
+pub fn FdSimpleExtOUStorageEngine::calculate(Self) -> Unit raise
+pub fn FdSimpleExtOUStorageEngine::new(@processes.ExtendedOrnsteinUhlenbeckProcess, &@yield.YieldTermStructure, t_grid? : Int32, x_grid? : Int32, y_grid? : Int32, shape? : Array[(Double, Double)], scheme_desc? : @solvers.FdmSchemeDesc) -> Self
+pub impl @options.VanillaStorageOptionEngine for FdSimpleExtOUStorageEngine
+pub impl @observe.Observable for FdSimpleExtOUStorageEngine
+pub impl @valuation.AbstractPricingEngine for FdSimpleExtOUStorageEngine
+
 pub struct FdmDupire1dOp {
   // private fields
 }
@@ -98,6 +107,22 @@ pub fn FdmExtOUJumpOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMat
 pub impl @grid.FdmLinearOp for FdmExtOUJumpOp
 pub impl @grid.FdmLinearOpComposite for FdmExtOUJumpOp
 
+pub struct FdmExtOUJumpSolver {
+  // private fields
+}
+pub fn FdmExtOUJumpSolver::new(@observe.Handle[@processes.ExtOUWithJumpsProcess], &@yield.YieldTermStructure, @models.FdmSolverDesc, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[I : FdmExtOUJumpSolverImpl] FdmExtOUJumpSolver::valueAt(I, Double, Double) -> Double raise
+pub impl FdmExtOUJumpSolverImpl for FdmExtOUJumpSolver
+pub impl @observe.LazyObjectBehavior for FdmExtOUJumpSolver
+pub impl @observe.Observable for FdmExtOUJumpSolver
+
+pub struct FdmExtOUJumpSolverBase {
+  // private fields
+}
+pub fn FdmExtOUJumpSolverBase::lazy_object_base(Self) -> @observe.LazyObjectBase
+pub fn FdmExtOUJumpSolverBase::new(@observe.Handle[@processes.ExtOUWithJumpsProcess], &@yield.YieldTermStructure, @models.FdmSolverDesc, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmExtOUJumpSolverBase::perform_calculations(Self) -> Unit raise
+
 pub struct FdmExtendedOrnsteinUhlenbeckOp {
   // private fields
 }
@@ -112,6 +137,21 @@ pub fn FdmExtendedOrnsteinUhlenbeckOp::solve_splitting(Self, Int32, @linear_alge
 pub fn FdmExtendedOrnsteinUhlenbeckOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @grid.FdmLinearOp for FdmExtendedOrnsteinUhlenbeckOp
 pub impl @grid.FdmLinearOpComposite for FdmExtendedOrnsteinUhlenbeckOp
+
+pub struct FdmKlugeExtOUOp {
+  // private fields
+}
+pub fn FdmKlugeExtOUOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::new(&@grid.FdmMesher, @processes.KlugeExtOUProcess, &@yield.YieldTermStructure, Array[&@grid.FdmBoundaryCondition], Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::size(Self) -> Int32
+pub fn FdmKlugeExtOUOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmKlugeExtOUOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmKlugeExtOUOp
+pub impl @grid.FdmLinearOpComposite for FdmKlugeExtOUOp
 
 pub struct FdmSimple2dExtOUSolver {
   // private fields
@@ -133,6 +173,22 @@ pub struct FdmSimple2dExtOUSolverBase {
 pub fn FdmSimple2dExtOUSolverBase::perform_calculations(Self) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @observe.LazyObjectBehavior for FdmSimple2dExtOUSolverBase
 pub impl @observe.Observable for FdmSimple2dExtOUSolverBase
+
+pub struct FdmSimple3dExtOUJumpSolver {
+  // private fields
+}
+pub fn FdmSimple3dExtOUJumpSolver::new(@observe.Handle[@processes.ExtOUWithJumpsProcess], &@yield.YieldTermStructure, @models.FdmSolverDesc, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn[I : FdmSimple3dExtOUJumpSolverImpl] FdmSimple3dExtOUJumpSolver::valueAt(I, Double, Double, Double) -> Double raise
+pub impl FdmSimple3dExtOUJumpSolverImpl for FdmSimple3dExtOUJumpSolver
+pub impl @observe.LazyObjectBehavior for FdmSimple3dExtOUJumpSolver
+pub impl @observe.Observable for FdmSimple3dExtOUJumpSolver
+
+pub struct FdmSimple3dExtOUJumpSolverBase {
+  // private fields
+}
+pub fn FdmSimple3dExtOUJumpSolverBase::lazy_object_base(Self) -> @observe.LazyObjectBase
+pub fn FdmSimple3dExtOUJumpSolverBase::new(@observe.Handle[@processes.ExtOUWithJumpsProcess], &@yield.YieldTermStructure, @models.FdmSolverDesc, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSimple3dExtOUJumpSolverBase::perform_calculations(Self) -> Unit raise
 
 pub struct FdmSpreadPayoffInnerValue {
   payoff_ : &@options.BasketPayoff
@@ -291,9 +347,17 @@ pub impl @valuation.PricingEngineArguments for VanillaVPPOptionArguments
 pub type Shape = Array[(Double, Double)]
 
 // Traits
+pub(open) trait FdmExtOUJumpSolverImpl : @observe.LazyObjectBehavior {
+  fn solver_base(Self) -> FdmExtOUJumpSolverBase
+}
+
 pub(open) trait FdmSimple2dExtOUSolverImpl {
   fn base(Self) -> FdmSimple2dExtOUSolverBase
   fn perform_calculations(Self) -> Unit raise
+}
+
+pub(open) trait FdmSimple3dExtOUJumpSolverImpl : @observe.LazyObjectBehavior {
+  fn solver_base(Self) -> FdmSimple3dExtOUJumpSolverBase
 }
 
 pub(open) trait FdmVPPStepCondition {

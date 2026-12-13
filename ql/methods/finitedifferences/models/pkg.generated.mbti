@@ -202,6 +202,17 @@ pub fn FdmBlackScholesOp::to_matrix_decomp(Self) -> Array[@linear_algebra.Sparse
 pub impl @grid.FdmLinearOp for FdmBlackScholesOp
 pub impl @grid.FdmLinearOpComposite for FdmBlackScholesOp
 
+pub struct FdmCEV1dMesher {
+  // private fields
+}
+pub fn FdmCEV1dMesher::dminus(Self, Int32) -> Double
+pub fn FdmCEV1dMesher::dplus(Self, Int32) -> Double
+pub fn FdmCEV1dMesher::location(Self, Int32) -> Double
+pub fn FdmCEV1dMesher::locations(Self) -> Array[Double]
+pub fn FdmCEV1dMesher::new(Int32, Double, Double, Double, Double, eps? : Double, scale_factor? : Double, c_point? : (Double, Double)) -> Self raise
+pub fn FdmCEV1dMesher::size(Self) -> Int32
+pub impl @grid.Fdm1dMesher for FdmCEV1dMesher
+
 pub struct FdmCEVOp {
   r_ts_ : &@yield.YieldTermStructure
   direction_ : Int32

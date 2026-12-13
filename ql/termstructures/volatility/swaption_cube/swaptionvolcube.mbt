@@ -49,6 +49,25 @@ pub(open) trait SwaptionVolatilityCube: @swaption.SwaptionVolatilityDiscrete {
 }
 
 ///|
+let swaption_volatility_cube_slot : Ref[&SwaptionVolatilityCube?] = Ref(None)
+
+///|
+pub fn publish_swaption_volatility_cube(cube : &SwaptionVolatilityCube) -> Unit {
+  swaption_volatility_cube_slot.val = Some(cube)
+}
+
+///|
+pub fn as_swaption_volatility_cube(
+  structure : &@swaption.SwaptionVolatilityStructure,
+) -> &SwaptionVolatilityCube? {
+  swaption_volatility_cube_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let result = swaption_volatility_cube_slot.val
+  swaption_volatility_cube_slot.val = None
+  result
+}
+
+///|
 impl SwaptionVolatilityCube with fn required_number_of_strikes(self) {
   SwaptionVolatilityCubeBase::required_number_of_strikes(
     SwaptionVolatilityCube::cube_base(self),

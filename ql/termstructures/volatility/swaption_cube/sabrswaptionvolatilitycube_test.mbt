@@ -98,6 +98,10 @@ test "ATM calibration queries the current ATM grid through the parent trait" {
         single_pass_calibration=single_pass,
       )
       let erased : &@swaption.SwaptionVolatilityStructure = cube
+      assert_true(@swaption_cube.as_swaption_volatility_cube(erased) is Some(_))
+      assert_true(
+        @swaption_cube.as_sabr_swaption_volatility_cube(erased) is Some(_),
+      )
       assert_true(
         @swaption.SwaptionVolatilityStructure::as_swaption_volatility_discrete(
           erased,
@@ -456,6 +460,11 @@ test "five-parameter XABR fits retain gamma across grid and tenor recalibration"
         atm_calibrated,
         single_pass_calibration=single_pass,
         model=FiveParameterTestModel::{ },
+      )
+      let erased : &@swaption.SwaptionVolatilityStructure = cube
+      assert_true(@swaption_cube.as_swaption_volatility_cube(erased) is Some(_))
+      assert_true(
+        @swaption_cube.as_sabr_swaption_volatility_cube(erased) is None,
       )
       assert_test_gamma_layers(cube.sparse_sabr_parameters(), 0.0, 0.0)
       let dense = atm_calibrated || single_pass

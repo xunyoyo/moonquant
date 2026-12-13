@@ -23,5 +23,16 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/cashflows/core" @cashflow,
+  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_analytic",
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

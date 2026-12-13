@@ -5,6 +5,23 @@
 // Copyright (C) 2006, 2007, 2009 StatPro Italia srl
 
 ///|
+let swap_index_slot : Ref[&SwapIndex?] = Ref(None)
+
+///|
+pub fn publish_swap_index(index : &SwapIndex) -> Unit {
+  swap_index_slot.val = Some(index)
+}
+
+///|
+pub fn as_swap_index(index : &@indexes.InterestRateIndex) -> &SwapIndex? {
+  swap_index_slot.val = None
+  @indexes.InterestRateIndex::publish_self(index)
+  let result = swap_index_slot.val
+  swap_index_slot.val = None
+  result
+}
+
+///|
 pub(open) trait SwapIndex: @indexes.InterestRateIndex {
   fn fixedLegTenor(Self) -> @time.Period
   fn fixedLegConvention(Self) -> @time.BusinessDayConvention
@@ -376,6 +393,11 @@ pub impl SwapIndex for OvernightIndexedSwapIndex with fn clone(self, forwarding)
 }
 
 ///|
+pub impl @indexes.InterestRateIndex for SwapIndexBase with fn publish_self(self) {
+  publish_swap_index(self)
+}
+
+///|
 pub impl @indexes.InterestRateIndex for SwapIndexBase with fn base(self) {
   self.rate_index
 }
@@ -432,6 +454,13 @@ pub impl @curvebase.Index for SwapIndexBase with fn fixing(
   forecast_todays_fixing~ = false,
 ) {
   @indexes.InterestRateIndex::fixing(self, fixing, forecast_todays_fixing~)
+}
+
+///|
+pub impl @indexes.InterestRateIndex for OvernightIndexedSwapIndex with fn publish_self(
+  self,
+) {
+  publish_swap_index(self)
 }
 
 ///|

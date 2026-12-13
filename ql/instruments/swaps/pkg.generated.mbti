@@ -23,6 +23,8 @@ pub fn set_cpi_swap_pricing_engine(CPISwap, &CPISwapEngine) -> Unit raise @base.
 
 pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, &CrossCurrencySwapEngine) -> Unit raise @base.QlError
 
+pub fn set_float_float_swap_pricing_engine(FloatFloatSwap, &FloatFloatSwapEngine) -> Unit raise @base.QlError
+
 pub fn set_year_on_year_inflation_swap_pricing_engine(YearOnYearInflationSwap, &YearOnYearInflationSwapEngine) -> Unit raise @base.QlError
 
 pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
@@ -291,6 +293,83 @@ pub impl @swapbase.Swap for EquityTotalReturnSwap
 pub impl @observe.Observable for EquityTotalReturnSwap
 pub impl @valuation.Instrument for EquityTotalReturnSwap
 
+pub struct FloatFloatSwap {
+  // private fields
+}
+pub fn FloatFloatSwap::cappedRate1(Self) -> Array[Double]
+pub fn FloatFloatSwap::cappedRate2(Self) -> Array[Double]
+pub fn FloatFloatSwap::dayCount1(Self) -> @time.DayCounter
+pub fn FloatFloatSwap::dayCount2(Self) -> @time.DayCounter
+pub fn FloatFloatSwap::fairSpread1(Self) -> Double raise
+pub fn FloatFloatSwap::fairSpread2(Self) -> Double raise
+pub fn FloatFloatSwap::fetch_results(Self, FloatFloatSwapResults) -> Unit raise
+pub fn FloatFloatSwap::flooredRate1(Self) -> Array[Double]
+pub fn FloatFloatSwap::flooredRate2(Self) -> Array[Double]
+pub fn FloatFloatSwap::gearing1(Self) -> Array[Double]
+pub fn FloatFloatSwap::gearing2(Self) -> Array[Double]
+pub fn FloatFloatSwap::index1(Self) -> &@indexes.InterestRateIndex
+pub fn FloatFloatSwap::index2(Self) -> &@indexes.InterestRateIndex
+pub fn FloatFloatSwap::leg1(Self) -> Array[&@core.CashFlow]
+pub fn FloatFloatSwap::leg2(Self) -> Array[&@core.CashFlow]
+pub fn FloatFloatSwap::new(@swapbase.SwapType, Double, Double, @schedules.Schedule, &@indexes.InterestRateIndex, @time.DayCounter, @schedules.Schedule, &@indexes.InterestRateIndex, @time.DayCounter, intermediate_capital_exchange? : Bool, final_capital_exchange? : Bool, gearing1? : Double, spread1? : Double, capped_rate1? : Double, floored_rate1? : Double, gearing2? : Double, spread2? : Double, capped_rate2? : Double, floored_rate2? : Double, payment_convention1? : @time.BusinessDayConvention, payment_convention2? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub fn FloatFloatSwap::nominal1(Self) -> Array[Double]
+pub fn FloatFloatSwap::nominal2(Self) -> Array[Double]
+pub fn FloatFloatSwap::paymentConvention1(Self) -> @time.BusinessDayConvention
+pub fn FloatFloatSwap::paymentConvention2(Self) -> @time.BusinessDayConvention
+pub fn FloatFloatSwap::schedule1(Self) -> @schedules.Schedule
+pub fn FloatFloatSwap::schedule2(Self) -> @schedules.Schedule
+pub fn FloatFloatSwap::setup_arguments(Self, FloatFloatSwapArguments) -> Unit raise
+pub fn FloatFloatSwap::spread1(Self) -> Array[Double]
+pub fn FloatFloatSwap::spread2(Self) -> Array[Double]
+pub fn FloatFloatSwap::type_(Self) -> @swapbase.SwapType
+pub fn FloatFloatSwap::with_notionals(@swapbase.SwapType, Array[Double], Array[Double], @schedules.Schedule, &@indexes.InterestRateIndex, @time.DayCounter, @schedules.Schedule, &@indexes.InterestRateIndex, @time.DayCounter, intermediate_capital_exchange? : Bool, final_capital_exchange? : Bool, gearing1? : Array[Double], spread1? : Array[Double], capped_rate1? : Array[Double], floored_rate1? : Array[Double], gearing2? : Array[Double], spread2? : Array[Double], capped_rate2? : Array[Double], floored_rate2? : Array[Double], payment_convention1? : @time.BusinessDayConvention, payment_convention2? : @time.BusinessDayConvention) -> Self raise @base.QlError
+pub impl @swapbase.Swap for FloatFloatSwap
+pub impl @observe.Observable for FloatFloatSwap
+pub impl @valuation.Instrument for FloatFloatSwap
+
+pub(all) struct FloatFloatSwapArguments {
+  mut legs : Array[Array[&@core.CashFlow]]
+  mut payer : Array[Double]
+  mut type_ : @swapbase.SwapType
+  mut nominal1 : Array[Double]
+  mut index1 : &@indexes.InterestRateIndex?
+  mut leg1_reset_dates : Array[@time.Date]
+  mut leg1_fixing_dates : Array[@time.Date]
+  mut leg1_pay_dates : Array[@time.Date]
+  mut leg1_spreads : Array[Double]
+  mut leg1_gearings : Array[Double]
+  mut leg1_capped_rates : Array[Double]
+  mut leg1_floored_rates : Array[Double]
+  mut leg1_coupons : Array[Double]
+  mut leg1_accrual_times : Array[Double]
+  mut leg1_is_redemption_flow : Array[Bool]
+  mut nominal2 : Array[Double]
+  mut index2 : &@indexes.InterestRateIndex?
+  mut leg2_reset_dates : Array[@time.Date]
+  mut leg2_fixing_dates : Array[@time.Date]
+  mut leg2_pay_dates : Array[@time.Date]
+  mut leg2_spreads : Array[Double]
+  mut leg2_gearings : Array[Double]
+  mut leg2_capped_rates : Array[Double]
+  mut leg2_floored_rates : Array[Double]
+  mut leg2_coupons : Array[Double]
+  mut leg2_accrual_times : Array[Double]
+  mut leg2_is_redemption_flow : Array[Bool]
+}
+pub fn FloatFloatSwapArguments::new() -> Self
+pub fn FloatFloatSwapArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for FloatFloatSwapArguments
+
+pub(all) struct FloatFloatSwapResults {
+  mut swap_results : @swapbase.SwapResults
+  mut fair_spread1 : Double
+  mut fair_spread2 : Double
+}
+pub fn FloatFloatSwapResults::new() -> Self
+pub fn FloatFloatSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for FloatFloatSwapResults
+pub impl @valuation.PricingEngineResults for FloatFloatSwapResults
+
 pub struct MultipleResetsSwap {
   // private fields
 }
@@ -443,6 +522,10 @@ pub(open) trait CrossCurrencySwapSubclass : @swapbase.Swap {
   fn subclass_in_ccy_leg_npv(Self, Int32) -> Double raise @base.QlError = _
   fn subclass_in_ccy_leg_bps(Self, Int32) -> Double raise @base.QlError = _
   fn subclass_npv_date_discounts(Self, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait FloatFloatSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[FloatFloatSwapArguments, FloatFloatSwapResults]
 }
 
 pub(open) trait YearOnYearInflationSwapEngine : @valuation.AbstractPricingEngine {

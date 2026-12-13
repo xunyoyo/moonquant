@@ -16,6 +16,7 @@ import {
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -149,6 +150,24 @@ pub impl @observe.Observable for InterpolatedYoYOptionletVolatilityCurveBase
 pub impl @volatility.VolatilityTermStructure for InterpolatedYoYOptionletVolatilityCurveBase
 pub impl @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface for InterpolatedYoYOptionletVolatilityCurveBase
 
+pub struct InterpolatingCPICapFloorEngine {
+  // private fields
+}
+pub fn InterpolatingCPICapFloorEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn InterpolatingCPICapFloorEngine::name(Self) -> String
+pub fn InterpolatingCPICapFloorEngine::new(@observe.Handle[&CPICapFloorTermPriceSurface]) -> Self raise @base.QlError
+pub impl InterpolatingCPICapFloorEngineBehavior for InterpolatingCPICapFloorEngine
+pub impl @rates_options.CPICapFloorEngine for InterpolatingCPICapFloorEngine
+pub impl @observe.Observable for InterpolatingCPICapFloorEngine
+pub impl @valuation.AbstractPricingEngine for InterpolatingCPICapFloorEngine
+
+pub(all) struct InterpolatingCPICapFloorEngineBase {
+  core : @valuation.GenericEngine[@rates_options.CPICapFloorArguments, @valuation.InstrumentResults]
+  mut price_surface : @observe.Handle[&CPICapFloorTermPriceSurface]
+}
+pub fn InterpolatingCPICapFloorEngineBase::calculate(Self) -> Unit raise @base.QlError
+pub fn InterpolatingCPICapFloorEngineBase::new(@observe.Handle[&CPICapFloorTermPriceSurface]) -> Self raise @base.QlError
+
 pub struct PiecewiseYoYOptionletVolatilityCurve {
   // private fields
 }
@@ -266,6 +285,11 @@ pub(open) trait InterpolatedYoYOptionletVolatilityCurve : @xunyoyo/moonquant/ql/
   fn dates(Self) -> Array[@time.Date] raise @base.QlError = _
   fn data(Self) -> Array[Double] raise @base.QlError = _
   fn nodes(Self) -> Array[(@time.Date, Double)] raise @base.QlError = _
+}
+
+pub(open) trait InterpolatingCPICapFloorEngineBehavior : @rates_options.CPICapFloorEngine {
+  fn engine_base(Self) -> InterpolatingCPICapFloorEngineBase
+  fn name(Self) -> String = _
 }
 
 pub(open) trait YoYOptionletBootstrap {

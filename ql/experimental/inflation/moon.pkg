@@ -24,6 +24,9 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/indexes/inflation" @inflation_indexes,
   "xunyoyo/moonquant/ql/termstructures/inflation/curves",
+  "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

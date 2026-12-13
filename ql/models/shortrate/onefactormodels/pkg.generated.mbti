@@ -7,10 +7,12 @@ import {
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -79,6 +81,29 @@ pub fn Gaussian1dModelBase::perform_calculations(Self) -> Unit raise @base.QlErr
 pub fn Gaussian1dModelBase::set_state_process(Self, &@processes.StochasticProcess1D?) -> Unit
 pub fn Gaussian1dModelBase::term_structure_base(Self) -> @models.TermStructureConsistentModelBase
 pub fn Gaussian1dModelBase::underlying_swap(Self, &@coupons_swaps.SwapIndex, @time.Date, @time.Period) -> @coupons_swaps.VanillaSwap raise @base.QlError
+
+pub struct Gsr {
+  // private fields
+}
+pub fn Gsr::calibrate_reversions_iterative(Self, ArrayView[&@models.BlackCalibrationHelper], &@optimization.OptimizationMethod, @optimization.EndCriteria, constraint? : @optimization.Constraint, weights? : Array[Double]) -> Unit raise
+pub fn Gsr::calibrate_volatilities_iterative(Self, ArrayView[&@models.BlackCalibrationHelper], &@optimization.OptimizationMethod, @optimization.EndCriteria, constraint? : @optimization.Constraint, weights? : Array[Double]) -> Unit raise
+pub fn Gsr::fixed_reversions(Self) -> Array[Bool]
+pub fn Gsr::fixed_volatilities(Self) -> Array[Bool]
+pub fn Gsr::move_reversion(Self, Int32) -> Array[Bool] raise @base.QlError
+pub fn Gsr::move_volatility(Self, Int32) -> Array[Bool] raise @base.QlError
+pub fn Gsr::new(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[Double], Double, numeraire_time? : Double) -> Self raise @base.QlError
+pub fn Gsr::numeraire_time(Self) -> Double
+pub fn Gsr::reversion(Self) -> @linear_algebra.QlArray
+pub fn Gsr::set_numeraire_time(Self, Double) -> Unit
+pub fn Gsr::volatility(Self) -> @linear_algebra.QlArray
+pub fn Gsr::with_quote_handles(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[@observe.Handle[&@quotes.Quote]], @observe.Handle[&@quotes.Quote], numeraire_time? : Double) -> Self raise @base.QlError
+pub fn Gsr::with_quote_handles_and_reversions(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[@observe.Handle[&@quotes.Quote]], Array[@observe.Handle[&@quotes.Quote]], numeraire_time? : Double) -> Self raise @base.QlError
+pub fn Gsr::with_reversions(@observe.Handle[&@yield.YieldTermStructure], Array[@time.Date], Array[Double], Array[Double], numeraire_time? : Double) -> Self raise @base.QlError
+pub impl @models.CalibratedModel for Gsr
+pub impl @models.TermStructureConsistentModel for Gsr
+pub impl Gaussian1dModel for Gsr
+pub impl @observe.LazyObjectBehavior for Gsr
+pub impl @observe.Observable for Gsr
 
 pub struct HullWhite {
   // private fields

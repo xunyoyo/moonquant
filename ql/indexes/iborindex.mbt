@@ -533,3 +533,24 @@ test "InterestRateIndex exposes the original IborIndex through its optional view
   let other : &InterestRateIndex = BMAIndex::new()
   assert_true(InterestRateIndex::as_ibor_index(other) is None)
 }
+
+///|
+pub impl InterestRateIndex for OvernightIndex with fn as_ibor_index(self) {
+  Some(self.index)
+}
+
+///|
+test "InterestRateIndex exposes the original IborIndex of an OvernightIndex" {
+  let overnight = OvernightIndex::new(
+    "TestOvernightIborView",
+    0,
+    @currencies.eur_currency(),
+    @time.Calendar::new(implementation=Some(@time.NullCalendar::new())),
+    @daycounters.Actual360::new().to_day_counter(),
+  )
+  let index : &InterestRateIndex = overnight
+  guard InterestRateIndex::as_ibor_index(index) is Some(ibor) else {
+    fail("expected an IborIndex view of an OvernightIndex")
+  }
+  assert_true(physical_equal(ibor, overnight.as_ibor_index()))
+}

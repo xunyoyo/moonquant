@@ -40,6 +40,15 @@ pub fn DiscretizedCapFloor::mandatoryTimes(Self) -> Array[Double]
 pub fn DiscretizedCapFloor::new(@capfloor.CapFloorArguments, @time.Date, @time.DayCounter) -> Self raise @base.QlError
 pub impl @lattice.DiscretizedAsset for DiscretizedCapFloor
 
+pub struct Gaussian1dCapFloorEngine {
+  // private fields
+}
+pub fn Gaussian1dCapFloorEngine::calculate(Self) -> Unit raise
+pub fn Gaussian1dCapFloorEngine::new(&@onefactormodels.Gaussian1dModel, integration_points? : Int32, stddevs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, discount_curve? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @capfloor.CapFloorEngine for Gaussian1dCapFloorEngine
+pub impl @observe.Observable for Gaussian1dCapFloorEngine
+pub impl @valuation.AbstractPricingEngine for Gaussian1dCapFloorEngine
+
 pub struct HullWhiteCapFloorPricer {
   // private fields
 }

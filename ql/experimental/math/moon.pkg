@@ -3,11 +3,14 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/math/randomnumbers/distribution_generators",
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
 }
 
 import {

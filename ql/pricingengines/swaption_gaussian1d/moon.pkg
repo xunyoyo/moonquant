@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/cmp",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
@@ -7,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/instruments/swapbase",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels" @gaussian,
   "xunyoyo/moonquant/ql/observe",
@@ -15,3 +17,9 @@ import {
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/ql/indexes/ibor",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/time/schedules",
+} for "test"

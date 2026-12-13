@@ -201,6 +201,12 @@ pub impl DefaultEventBehavior for DefaultEvent
 pub impl @observe.Event for DefaultEvent
 pub impl @observe.Observable for DefaultEvent
 
+pub struct DefaultEventSet {
+  // private fields
+}
+pub fn DefaultEventSet::events(Self) -> Array[&DefaultEventBehavior]
+pub fn DefaultEventSet::new(events? : ArrayView[&DefaultEventBehavior]) -> Self
+
 pub struct DefaultProbKey {
   // private fields
 }
@@ -337,6 +343,22 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStruc
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for InterpolatedAffineHazardRateCurve
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve for InterpolatedAffineHazardRateCurve
 
+pub struct Issuer {
+  // private fields
+}
+pub fn Issuer::defaultProbability(Self, DefaultProbKey) -> IssuerProbabilityHandle raise @base.QlError
+pub fn Issuer::defaultedBetween(Self, @time.Date, @time.Date, DefaultProbKey, include_ref_date? : Bool) -> &DefaultEventBehavior? raise @base.QlError
+pub fn Issuer::defaultsBetween(Self, @time.Date, @time.Date, DefaultProbKey, Bool) -> Array[&DefaultEventBehavior] raise @base.QlError
+pub fn Issuer::from_event_types(ArrayView[Array[DefaultType]], ArrayView[@currency.Currency], ArrayView[Seniority], ArrayView[@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]], events? : DefaultEventSet) -> Self raise @base.QlError
+pub fn Issuer::new(probabilities? : ArrayView[(DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])], events? : DefaultEventSet) -> Self
+
+pub struct IssuerProbabilityHandle {
+  // private fields
+}
+pub fn IssuerProbabilityHandle::empty(Self) -> Bool
+pub fn IssuerProbabilityHandle::get(Self) -> &@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure raise @base.QlError
+pub impl @observe.Observable for IssuerProbabilityHandle
+
 pub(all) struct Loss {
   mut time : Double
   mut amount : Double
@@ -472,6 +494,7 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStruc
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
 
 // Type aliases
+pub type IssuerKeyCurvePair = (DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])
 
 // Traits
 pub(open) trait CdsOptionEngine : @valuation.AbstractPricingEngine {

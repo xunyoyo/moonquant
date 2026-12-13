@@ -1,5 +1,6 @@
 // Ported from QuantLib v1.44 ql/termstructures/volatility/optionlet/optionletstripper.hpp.
 // Ported from QuantLib v1.44 ql/termstructures/volatility/optionlet/optionletstripper.cpp.
+// Ported from QuantLib v1.44 ql/termstructures/volatility/optionlet/strippedoptionletadapter.cpp.
 // Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
 // Copyright (C) 2007 Ferdinando Ametrano
 // Copyright (C) 2007 Giorgio Facchinetti

@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/optionlet_stripping"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -62,6 +63,28 @@ pub impl @observe.LazyObjectBehavior for StrippedOptionlet
 pub impl @observe.Observable for StrippedOptionlet
 pub impl StrippedOptionletBase for StrippedOptionlet
 
+pub struct StrippedOptionletAdapter {
+  // private fields
+}
+pub fn StrippedOptionletAdapter::deep_update(Self) -> Unit
+pub fn StrippedOptionletAdapter::displacement(Self) -> Double
+pub fn StrippedOptionletAdapter::max_date(Self) -> @time.Date
+pub fn StrippedOptionletAdapter::max_date_checked(Self) -> @time.Date raise @base.QlError
+pub fn StrippedOptionletAdapter::max_strike(Self) -> Double
+pub fn StrippedOptionletAdapter::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn StrippedOptionletAdapter::min_strike(Self) -> Double
+pub fn StrippedOptionletAdapter::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn StrippedOptionletAdapter::new(&StrippedOptionletBase) -> Self raise @base.QlError
+pub fn StrippedOptionletAdapter::optionlet_stripper(Self) -> &OptionletStripper?
+pub fn StrippedOptionletAdapter::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn StrippedOptionletAdapter::update(Self) -> Unit
+pub fn StrippedOptionletAdapter::volatility_type(Self) -> @volatility.VolatilityType
+pub impl @curvebase.TermStructure for StrippedOptionletAdapter
+pub impl @observe.LazyObjectBehavior for StrippedOptionletAdapter
+pub impl @observe.Observable for StrippedOptionletAdapter
+pub impl @volatility.VolatilityTermStructure for StrippedOptionletAdapter
+pub impl @optionlet.OptionletVolatilityStructure for StrippedOptionletAdapter
+
 pub struct StrippedOptionletBaseBase {
   lazy_base : @observe.LazyObjectBase
 }
@@ -96,9 +119,11 @@ pub(open) trait OptionletStripper : StrippedOptionletBase {
 }
 
 pub(open) trait StrippedOptionletBase : @observe.LazyObjectBehavior {
+  fn as_optionlet_stripper(Self) -> &OptionletStripper? = _
   fn stripped_optionlet_base(Self) -> StrippedOptionletBaseBase
   fn base(Self) -> @observe.LazyObjectBase = _
-  fn optionlet_strikes(Self, Int32) -> ArrayView[Double]
+  fn optionlet_strikes(Self, Int32) -> ArrayView[Double] = _
+  fn checked_optionlet_strikes(Self, Int32) -> ArrayView[Double] raise @base.QlError
   fn optionlet_volatilities(Self, Int32) -> ArrayView[Double] raise @base.QlError
   fn optionlet_fixing_dates(Self) -> ArrayView[@time.Date] raise @base.QlError
   fn optionlet_fixing_times(Self) -> ArrayView[Double] raise @base.QlError
@@ -106,7 +131,8 @@ pub(open) trait StrippedOptionletBase : @observe.LazyObjectBehavior {
   fn atm_optionlet_rates(Self) -> ArrayView[Double] raise @base.QlError
   fn day_counter(Self) -> @time.DayCounter
   fn calendar(Self) -> @time.Calendar
-  fn settlement_days(Self) -> UInt32
+  fn settlement_days(Self) -> UInt32 = _
+  fn checked_settlement_days(Self) -> UInt32 raise @base.QlError
   fn business_day_convention(Self) -> @time.BusinessDayConvention
   fn volatility_type(Self) -> @volatility.VolatilityType
   fn displacement(Self) -> Double

@@ -109,6 +109,33 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Analyti
 pub impl @observe.Observable for AnalyticPTDHestonEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticPTDHestonEngine
 
+pub struct AnalyticRoughHestonEngine {
+  // private fields
+}
+pub fn AnalyticRoughHestonEngine::calculate(Self) -> Unit raise
+#alias(chF)
+pub fn AnalyticRoughHestonEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+#alias(lnChF)
+pub fn AnalyticRoughHestonEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticRoughHestonEngine::new(@equity.RoughHestonModel, integration_order? : Int32, time_steps? : Int32, approximation? : Approximation, n_factors? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticRoughHestonEngine::number_of_evaluations(Self) -> Int32
+pub fn AnalyticRoughHestonEngine::price_vanilla_payoff(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, Double) -> Double raise
+pub fn AnalyticRoughHestonEngine::price_vanilla_payoff_at_date(Self, @xunyoyo/moonquant/ql/instruments/base.PlainVanillaPayoff, @time.Date) -> Double raise
+#alias(riccatiSolution)
+pub fn AnalyticRoughHestonEngine::riccati_solution(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticRoughHestonEngine::update(Self) -> Unit
+pub fn AnalyticRoughHestonEngine::with_integration(@equity.RoughHestonModel, @integrals.FourierIntegration, time_steps? : Int32, andersen_piterbarg_epsilon? : Double, alpha? : Double, approximation? : Approximation, n_factors? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticRoughHestonEngine
+pub impl @observe.Observable for AnalyticRoughHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticRoughHestonEngine
+
+#derive(Eq)
+pub(all) enum Approximation {
+  AdamsPredictorCorrector
+  Pade
+  Lifted
+}
+
 pub struct BatesDetJumpEngine {
   // private fields
 }

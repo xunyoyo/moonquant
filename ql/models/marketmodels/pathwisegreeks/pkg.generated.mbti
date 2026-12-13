@@ -109,6 +109,24 @@ pub fn MarketModelPathwiseSwap::reset(Self) -> Unit
 pub fn MarketModelPathwiseSwap::suggested_numeraires(Self) -> Array[Int32]
 pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseSwap
 
+pub struct RatePseudoRootJacobian {
+  // private fields
+}
+pub fn RatePseudoRootJacobian::getBumps(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], @linear_algebra.Matrix) -> Unit raise @base.QlError
+pub fn RatePseudoRootJacobian::new(@linear_algebra.Matrix, Int32, Int32, ArrayView[Double], ArrayView[@linear_algebra.Matrix], ArrayView[Double]) -> Self raise @base.QlError
+
+pub struct RatePseudoRootJacobianAllElements {
+  // private fields
+}
+pub fn RatePseudoRootJacobianAllElements::getBumps(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], Array[@linear_algebra.Matrix]) -> Unit raise @base.QlError
+pub fn RatePseudoRootJacobianAllElements::new(@linear_algebra.Matrix, Int32, Int32, ArrayView[Double], ArrayView[Double]) -> Self raise @base.QlError
+
+pub struct RatePseudoRootJacobianNumerical {
+  // private fields
+}
+pub fn RatePseudoRootJacobianNumerical::getBumps(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], @linear_algebra.Matrix) -> Unit raise @base.QlError
+pub fn RatePseudoRootJacobianNumerical::new(@linear_algebra.Matrix, Int32, Int32, ArrayView[Double], ArrayView[@linear_algebra.Matrix], ArrayView[Double]) -> Self raise @base.QlError
+
 pub struct VegaBumpCluster {
   // private fields
 }

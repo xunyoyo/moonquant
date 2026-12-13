@@ -4,12 +4,15 @@ package "xunyoyo/moonquant/ql/pricingengines/convertible"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/instruments/bonds",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -20,6 +23,18 @@ pub fn publish_discretized_convertible(DiscretizedConvertible) -> Unit
 // Errors
 
 // Types and methods
+pub struct BinomialConvertibleEngine {
+  // private fields
+}
+pub fn BinomialConvertibleEngine::calculate(Self) -> Unit raise
+#alias(creditSpread)
+pub fn BinomialConvertibleEngine::credit_spread(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn BinomialConvertibleEngine::dividends(Self) -> Array[&@core.Dividend]
+pub fn BinomialConvertibleEngine::new(@equity.GeneralizedBlackScholesProcess, Int32, @observe.Handle[&@quotes.Quote], dividends? : Array[&@core.Dividend], tree_factory~ : (&@processes.StochasticProcess1D, Double, Int32, Double) -> &@lattices.BinomialTree raise) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/convertible.ConvertibleBondEngine for BinomialConvertibleEngine
+pub impl @observe.Observable for BinomialConvertibleEngine
+pub impl @valuation.AbstractPricingEngine for BinomialConvertibleEngine
+
 pub struct DiscretizedConvertible {
   // private fields
 }

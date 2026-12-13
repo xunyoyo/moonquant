@@ -36,6 +36,8 @@ pub(open) trait XabrCubeInterpolation {
 ///|
 /// Model customization points for four-parameter SABR and five-parameter models.
 pub(open) trait XabrModelTraits {
+  /// Supplies the concrete SABR model when this is the SABR specialization.
+  fn as_sabr_model(Self) -> SwaptionVolCubeSabrModel? = _
   fn n_params(Self) -> Int32 = _
   fn create_interpolation(
     Self,
@@ -59,6 +61,11 @@ pub(open) trait XabrModelTraits {
 }
 
 ///|
+impl XabrModelTraits with fn as_sabr_model(_self) {
+  None
+}
+
+///|
 impl XabrModelTraits with fn n_params(_self) {
   4
 }
@@ -75,6 +82,13 @@ pub struct SwaptionVolCubeSabrModel(Unit)
 ///|
 pub fn SwaptionVolCubeSabrModel::new() -> SwaptionVolCubeSabrModel {
   SwaptionVolCubeSabrModel(())
+}
+
+///|
+pub impl XabrModelTraits for SwaptionVolCubeSabrModel with fn as_sabr_model(
+  self,
+) {
+  Some(self)
 }
 
 ///|
@@ -339,6 +353,7 @@ pub struct XabrSwaptionVolatilityCube {
   priv mut grid : @swaption.SwaptionVolatilityDiscreteBase
   priv mut grid_reference : @time.Date
   priv model : &XabrModelTraits
+  priv is_sabr : Bool
   priv parameters_guess_quotes : Array[Array[@observe.Handle[&@quotes.Quote]]]
   priv guess_node : @observe.Node
   priv is_parameter_fixed : Array[Bool]
@@ -355,6 +370,32 @@ pub struct XabrSwaptionVolatilityCube {
   priv volatility_type : @volatility.VolatilityType
   priv mut initial_guesses : (XabrCalibrationCube, UInt64)?
   priv mut state : XabrCubeState?
+}
+
+///|
+let sabr_swaption_volatility_cube_slot : Ref[SabrSwaptionVolatilityCube?] = Ref(
+  None,
+)
+
+///|
+/// Returns the original SABR specialization behind the volatility structure.
+pub fn as_sabr_swaption_volatility_cube(
+  structure : &@swaption.SwaptionVolatilityStructure,
+) -> SabrSwaptionVolatilityCube? {
+  sabr_swaption_volatility_cube_slot.val = None
+  @curvebase.TermStructure::publish_self(structure)
+  let cube = sabr_swaption_volatility_cube_slot.val
+  sabr_swaption_volatility_cube_slot.val = None
+  cube
+}
+
+///|
+pub impl @curvebase.TermStructure for XabrSwaptionVolatilityCube with fn publish_self(
+  self,
+) {
+  if self.is_sabr {
+    sabr_swaption_volatility_cube_slot.val = Some(self)
+  }
 }
 
 ///|
@@ -385,9 +426,13 @@ pub fn XabrSwaptionVolatilityCube::new(
     atm_vol_structure, option_tenors, swap_tenors, strike_spreads, vol_spreads, swap_index_base,
     short_swap_index_base, vega_weighted_smile_fit,
   )
-  let model = match model {
-    Some(model) => model
-    None => SwaptionVolCubeSabrModel::new()
+  let (model, is_sabr) : (&XabrModelTraits, Bool) = match model {
+    Some(model) =>
+      match model.as_sabr_model() {
+        Some(sabr) => (sabr, true)
+        None => (model, false)
+      }
+    None => (SwaptionVolCubeSabrModel::new(), true)
   }
   let n_params = model.n_params()
   @base.ql_require(
@@ -434,6 +479,7 @@ pub fn XabrSwaptionVolatilityCube::new(
   let self = {
     cube_,
     model,
+    is_sabr,
     grid,
     grid_reference,
     parameters_guess_quotes: parameters_guess.map(row => row.copy()),

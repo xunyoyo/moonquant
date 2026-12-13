@@ -5,12 +5,14 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -49,6 +51,15 @@ pub struct LfmHullWhiteParameterization {
 pub fn LfmHullWhiteParameterization::new(LiborForwardModelProcess, &@optionlet.OptionletVolatilityStructure, correlation? : @linear_algebra.Matrix, factors? : Int32) -> Self raise @base.QlError
 pub fn LfmHullWhiteParameterization::nextIndexReset(Self, Double) -> Int32
 pub impl LfmCovarianceParameterization for LfmHullWhiteParameterization
+
+pub struct LfmSwaptionEngine {
+  // private fields
+}
+pub fn LfmSwaptionEngine::calculate(Self) -> Unit raise
+pub fn LfmSwaptionEngine::new(&LiborForwardModelBehavior, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for LfmSwaptionEngine
+pub impl @observe.Observable for LfmSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for LfmSwaptionEngine
 
 pub struct LiborForwardModel {
   f_ : Array[Double]

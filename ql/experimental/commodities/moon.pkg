@@ -14,5 +14,6 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/valuation",
 }

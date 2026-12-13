@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -29,6 +30,14 @@ pub fn BlackIborQuantoCouponPricer::new(@observe.Handle[&@equityfx.BlackVolTermS
 pub impl @coupons_swaps.FloatingRateCouponPricer for BlackIborQuantoCouponPricer
 pub impl @coupons_swaps.IborCouponPricer for BlackIborQuantoCouponPricer
 pub impl @observe.Observable for BlackIborQuantoCouponPricer
+
+pub struct LognormalCmsSpreadPricer {
+  // private fields
+}
+pub fn LognormalCmsSpreadPricer::new(&@coupons_swaps.CmsCouponPricer, @observe.Handle[&@quotes.Quote], coupon_discount_curve? : @observe.Handle[&@yield.YieldTermStructure], integration_points? : Int32, volatility_type? : @volatility.VolatilityType, shift1? : Double, shift2? : Double) -> Self raise @base.QlError
+pub impl @coupons_swaps.CmsSpreadCouponPricer for LognormalCmsSpreadPricer
+pub impl @coupons_swaps.FloatingRateCouponPricer for LognormalCmsSpreadPricer
+pub impl @observe.Observable for LognormalCmsSpreadPricer
 
 pub struct ProxyIbor {
   // private fields

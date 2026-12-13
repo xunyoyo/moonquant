@@ -393,6 +393,7 @@ pub fn as_sabr_swaption_volatility_cube(
 pub impl @curvebase.TermStructure for XabrSwaptionVolatilityCube with fn publish_self(
   self,
 ) {
+  publish_swaption_volatility_cube(self)
   if self.is_sabr {
     sabr_swaption_volatility_cube_slot.val = Some(self)
   }

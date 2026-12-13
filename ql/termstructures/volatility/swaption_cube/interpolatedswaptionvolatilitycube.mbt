@@ -235,6 +235,13 @@ pub impl @curvebase.TermStructure for InterpolatedSwaptionVolatilityCube with fn
 }
 
 ///|
+pub impl @curvebase.TermStructure for InterpolatedSwaptionVolatilityCube with fn publish_self(
+  self,
+) {
+  publish_swaption_volatility_cube(self)
+}
+
+///|
 pub impl @volatility.VolatilityTermStructure for InterpolatedSwaptionVolatilityCube with fn volatility_base(
   self,
 ) {

@@ -18,6 +18,10 @@ import {
 // Values
 pub fn as_sabr_swaption_volatility_cube(&@swaption.SwaptionVolatilityStructure) -> XabrSwaptionVolatilityCube?
 
+pub fn as_swaption_volatility_cube(&@swaption.SwaptionVolatilityStructure) -> &SwaptionVolatilityCube?
+
+pub fn publish_swaption_volatility_cube(&SwaptionVolatilityCube) -> Unit
+
 // Errors
 
 // Types and methods

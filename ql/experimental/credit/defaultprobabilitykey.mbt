@@ -116,6 +116,14 @@ pub fn NorthAmericaCorpDefaultKey::new(
 }
 
 ///|
+/// Returns the underlying key for APIs that take a DefaultProbKey.
+pub fn NorthAmericaCorpDefaultKey::as_default_prob_key(
+  self : NorthAmericaCorpDefaultKey,
+) -> DefaultProbKey {
+  self.key
+}
+
+///|
 pub fn NorthAmericaCorpDefaultKey::currency(
   self : NorthAmericaCorpDefaultKey,
 ) -> @currency.Currency {

@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
@@ -19,6 +20,21 @@ import {
 // Errors
 
 // Types and methods
+pub struct OptionletStripper1 {
+  // private fields
+}
+pub fn OptionletStripper1::capFloorPrices(Self) -> @linear_algebra.Matrix raise
+pub fn OptionletStripper1::capFloorVolatilities(Self) -> @linear_algebra.Matrix raise
+pub fn OptionletStripper1::capletVols(Self) -> @linear_algebra.Matrix raise
+pub fn OptionletStripper1::new(@xunyoyo/moonquant/ql/termstructures/volatility/capfloor.CapFloorTermVolSurface, @indexes.IborIndex, switch_strike? : Double, accuracy? : Double, max_iterations? : UInt32, discount? : @observe.Handle[&@yield.YieldTermStructure], volatility_type? : @volatility.VolatilityType, displacement? : Double, dont_throw? : Bool, optionlet_frequency? : @time.Period, payment_lag? : UInt32) -> Self raise @base.QlError
+pub fn OptionletStripper1::optionletPrices(Self) -> @linear_algebra.Matrix raise
+pub fn OptionletStripper1::performCalculations(Self) -> Unit raise @base.QlError
+pub fn OptionletStripper1::switchStrike(Self) -> Double raise
+pub impl @observe.LazyObjectBehavior for OptionletStripper1
+pub impl @observe.Observable for OptionletStripper1
+pub impl OptionletStripper for OptionletStripper1
+pub impl StrippedOptionletBase for OptionletStripper1
+
 pub struct OptionletStripperBase {
   stripped_optionlet_base : StrippedOptionletBaseBase
   discount : @observe.Handle[&@yield.YieldTermStructure]

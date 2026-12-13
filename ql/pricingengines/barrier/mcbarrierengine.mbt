@@ -206,7 +206,7 @@ pub fn BiasedBarrierPathPricer::operator(
 }
 
 ///|
-/// Monte Carlo engine for barrier options using pseudo-random paths.
+/// Monte Carlo engine for barrier options with pseudo-random or low-discrepancy paths.
 pub struct MCBarrierEngine {
   core : @valuation.GenericEngine[
     @options.BarrierOptionArguments,
@@ -222,6 +222,7 @@ pub struct MCBarrierEngine {
   max_samples : Int32
   biased : Bool
   seed : UInt64
+  low_discrepancy : Bool
   mut simulation : @framework.McSimulationBase[
     @montecarlo.Path,
     Double,
@@ -241,6 +242,7 @@ pub fn MCBarrierEngine::new(
   max_samples : Int32,
   biased : Bool,
   seed : UInt64,
+  low_discrepancy~ : Bool = false,
 ) -> Self raise @base.QlError {
   @base.ql_require(
     !@base.is_null(time_steps) || !@base.is_null(time_steps_per_year),
@@ -280,6 +282,7 @@ pub fn MCBarrierEngine::new(
     max_samples,
     biased,
     seed,
+    low_discrepancy,
     simulation: None,
   }
 }
@@ -365,18 +368,31 @@ pub fn MCBarrierEngine::calculate(self : Self) -> Unit raise {
   let grid = @lattice.TimeGrid::new(residual_time, steps)
   let process_1d : &@processes.StochasticProcess1D = self.process
   let process_view = process_1d.stochastic_process_1d_as_process()
-  let generator = @randomnumbers.pseudo_random().make_sequence_generator(
-    grid.size() - 1,
-    seed=self.seed,
-  )
-  let source = @montecarlo.McPathSource::from_path_generator(
-    @montecarlo.PathGenerator::with_time_grid(
-      process_view,
-      grid,
-      generator,
-      self.brownian_bridge,
-    ),
-  )
+  let source = if self.low_discrepancy {
+    @montecarlo.McPathSource::from_path_generator(
+      @montecarlo.PathGenerator::with_time_grid(
+        process_view,
+        grid,
+        @randomnumbers.low_discrepancy().make_sequence_generator(
+          grid.size() - 1,
+          seed=self.seed,
+        ),
+        self.brownian_bridge,
+      ),
+    )
+  } else {
+    @montecarlo.McPathSource::from_path_generator(
+      @montecarlo.PathGenerator::with_time_grid(
+        process_view,
+        grid,
+        @randomnumbers.pseudo_random().make_sequence_generator(
+          grid.size() - 1,
+          seed=self.seed,
+        ),
+        self.brownian_bridge,
+      ),
+    )
+  }
   let payoff = match
     @instruments.as_striked_type_payoff(arguments.payoff.unwrap()) {
     Some(payoff) => payoff
@@ -455,14 +471,18 @@ pub fn MCBarrierEngine::calculate(self : Self) -> Unit raise {
   let instrument_results = @valuation.InstrumentEngineResults::instrument_results(
     results,
   )
-  instrument_results.set_values(
-    value=statistics.mean(),
-    error_estimate=statistics.error_estimate(),
-  )
+  if self.low_discrepancy {
+    instrument_results.set_values(value=statistics.mean())
+  } else {
+    instrument_results.set_values(
+      value=statistics.mean(),
+      error_estimate=statistics.error_estimate(),
+    )
+  }
 }
 
 ///|
-/// Builder for pseudo-random Monte Carlo barrier engines.
+/// Builder for Monte Carlo barrier engines.
 pub struct MakeMCBarrierEngine {
   priv process : @equity.GeneralizedBlackScholesProcess
   priv mut steps : Int32
@@ -474,6 +494,7 @@ pub struct MakeMCBarrierEngine {
   priv mut antithetic : Bool
   priv mut biased : Bool
   priv mut seed : UInt64
+  priv mut low_discrepancy : Bool
 }
 
 ///|
@@ -491,6 +512,7 @@ pub fn MakeMCBarrierEngine::new(
     antithetic: false,
     biased: false,
     seed: 0UL,
+    low_discrepancy: false,
   }
 }
 
@@ -543,6 +565,10 @@ pub fn MakeMCBarrierEngine::withAbsoluteTolerance(
   tolerance : Double,
 ) -> Self raise @base.QlError {
   @base.ql_require(@base.is_null(self.samples), "number of samples already set")
+  @base.ql_require(
+    !self.low_discrepancy,
+    "chosen random generator policy does not allow an error estimate",
+  )
   self.tolerance = tolerance
   self
 }
@@ -572,6 +598,12 @@ pub fn MakeMCBarrierEngine::withSeed(self : Self, seed : UInt64) -> Self {
 }
 
 ///|
+pub fn MakeMCBarrierEngine::withLowDiscrepancy(self : Self) -> Self {
+  self.low_discrepancy = true
+  self
+}
+
+///|
 pub fn MakeMCBarrierEngine::build(
   self : Self,
 ) -> MCBarrierEngine raise @base.QlError {
@@ -582,6 +614,10 @@ pub fn MakeMCBarrierEngine::build(
   @base.ql_require(
     @base.is_null(self.steps) || @base.is_null(self.steps_per_year),
     "number of steps overspecified",
+  )
+  @base.ql_require(
+    !self.low_discrepancy || @base.is_null(self.tolerance),
+    "chosen random generator policy does not allow an error estimate",
   )
   MCBarrierEngine::new(
     self.process,
@@ -594,6 +630,7 @@ pub fn MakeMCBarrierEngine::build(
     self.max_samples,
     self.biased,
     self.seed,
+    low_discrepancy=self.low_discrepancy,
   )
 }
 

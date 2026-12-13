@@ -29,6 +29,7 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/ql/cashflows/core" @cashflows,
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/methods/lattices",
   "xunyoyo/moonquant/ql/models/equity" @equity_models,

@@ -111,6 +111,7 @@ pub(open) trait DiscretizedAsset {
 pub(open) trait Lattice {
   fn base(Self) -> LatticeBase
   fn identity(Self) -> LatticeIdentity
+  fn publish_self(Self) -> Unit = _
   fn time_grid(Self) -> TimeGrid = _
   fn initialize(Self, &DiscretizedAsset, Double) -> Unit raise
   fn rollback(Self, &DiscretizedAsset, Double) -> Unit raise

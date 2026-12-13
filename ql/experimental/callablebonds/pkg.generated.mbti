@@ -8,7 +8,9 @@ import {
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/solvers1d",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/yield",
@@ -146,6 +148,28 @@ pub fn DiscretizedCallableFixedRateBond::mandatory_times(Self) -> Array[Double]
 pub fn DiscretizedCallableFixedRateBond::new(CallableBondArguments, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
 pub fn DiscretizedCallableFixedRateBond::reset(Self, Int32) -> Unit raise
 pub impl @lattice.DiscretizedAsset for DiscretizedCallableFixedRateBond
+
+pub struct TreeCallableFixedRateBondEngine {
+  // private fields
+}
+pub fn TreeCallableFixedRateBondEngine::calculate(Self) -> Unit raise
+pub fn TreeCallableFixedRateBondEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeCallableFixedRateBondEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl CallableBondEngine for TreeCallableFixedRateBondEngine
+pub impl @observe.Observable for TreeCallableFixedRateBondEngine
+pub impl @framework.LatticeShortRateModelEngine for TreeCallableFixedRateBondEngine
+pub impl @valuation.AbstractPricingEngine for TreeCallableFixedRateBondEngine
+
+pub struct TreeCallableZeroCouponBondEngine {
+  // private fields
+}
+pub fn TreeCallableZeroCouponBondEngine::calculate(Self) -> Unit raise
+pub fn TreeCallableZeroCouponBondEngine::new(&@models.ShortRateModel, Int32, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn TreeCallableZeroCouponBondEngine::with_time_grid(&@models.ShortRateModel, @lattice.TimeGrid, term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise
+pub impl CallableBondEngine for TreeCallableZeroCouponBondEngine
+pub impl @observe.Observable for TreeCallableZeroCouponBondEngine
+pub impl @framework.LatticeShortRateModelEngine for TreeCallableZeroCouponBondEngine
+pub impl @valuation.AbstractPricingEngine for TreeCallableZeroCouponBondEngine
 
 // Type aliases
 

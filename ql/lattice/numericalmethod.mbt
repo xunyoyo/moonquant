@@ -45,12 +45,18 @@ pub fn LatticeIdentity::new() -> LatticeIdentity {
 pub(open) trait Lattice {
   fn base(Self) -> LatticeBase
   fn identity(Self) -> LatticeIdentity
+  fn publish_self(Self) -> Unit = _
   fn time_grid(Self) -> TimeGrid = _
   fn initialize(Self, &DiscretizedAsset, @base.Time) -> Unit raise
   fn rollback(Self, &DiscretizedAsset, @base.Time) -> Unit raise
   fn partial_rollback(Self, &DiscretizedAsset, @base.Time) -> Unit raise
   fn present_value(Self, &DiscretizedAsset) -> @base.Real raise
   fn grid(Self, @base.Time) -> @linear_algebra.QlArray raise
+}
+
+///|
+impl Lattice with fn publish_self(_self) {
+  ()
 }
 
 ///|

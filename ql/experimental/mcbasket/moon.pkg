@@ -3,6 +3,8 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/pricingengines/framework",
   "xunyoyo/moonquant/ql/observe",
@@ -10,7 +12,6 @@ import {
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/multi",
   "xunyoyo/moonquant/ql/quotes",
-  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -18,6 +19,7 @@ import {
 }
 
 import {
-  "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

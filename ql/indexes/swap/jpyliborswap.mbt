@@ -136,6 +136,13 @@ pub impl @coupons_swaps.SwapIndex for JpyLiborSwapIsdaFixAm with fn clone(
 }
 
 ///|
+pub impl @indexes.InterestRateIndex for JpyLiborSwapIsdaFixAm with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
+}
+
+///|
 pub impl @indexes.InterestRateIndex for JpyLiborSwapIsdaFixAm with fn base(self) {
   @indexes.InterestRateIndex::base(self.base)
 }
@@ -306,6 +313,13 @@ pub impl @coupons_swaps.SwapIndex for JpyLiborSwapIsdaFixPm with fn clone(
   forwarding,
 ) {
   @coupons_swaps.SwapIndex::clone(self.base, forwarding)
+}
+
+///|
+pub impl @indexes.InterestRateIndex for JpyLiborSwapIsdaFixPm with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
 }
 
 ///|

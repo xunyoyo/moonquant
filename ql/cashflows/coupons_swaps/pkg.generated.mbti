@@ -42,6 +42,10 @@ pub fn as_range_accrual_coupon(&@core.CashFlow) -> RangeAccrualFloatersCoupon?
 
 pub fn as_stub_ibor_coupon(&@core.CashFlow) -> StubIborCoupon?
 
+pub fn as_swap_index(&@indexes.InterestRateIndex) -> &SwapIndex?
+
+pub fn as_swap_spread_index(&@indexes.InterestRateIndex) -> SwapSpreadIndex?
+
 pub fn createAtParCoupons() -> Unit
 
 pub fn createIndexedCoupons() -> Unit
@@ -49,6 +53,10 @@ pub fn createIndexedCoupons() -> Unit
 pub fn publish_capped_floored_coupon(&CappedFlooredCoupon) -> Unit
 
 pub fn publish_floating_rate_coupon(&FloatingRateCoupon) -> Unit
+
+pub fn publish_swap_index(&SwapIndex) -> Unit
+
+pub fn publish_swap_spread_index(SwapSpreadIndex) -> Unit
 
 pub fn setCouponPricer(Array[&@core.CashFlow], &FloatingRateCouponPricer) -> Unit raise @base.QlError
 

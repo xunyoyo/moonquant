@@ -143,6 +143,13 @@ pub impl @coupons_swaps.SwapIndex for EuriborSwapIsdaFixA with fn clone(
 }
 
 ///|
+pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixA with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
+}
+
+///|
 pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixA with fn base(self) {
   @indexes.InterestRateIndex::base(self.base)
 }
@@ -306,6 +313,13 @@ pub impl @coupons_swaps.SwapIndex for EuriborSwapIsdaFixB with fn clone(
 }
 
 ///|
+pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixB with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
+}
+
+///|
 pub impl @indexes.InterestRateIndex for EuriborSwapIsdaFixB with fn base(self) {
   @indexes.InterestRateIndex::base(self.base)
 }
@@ -462,6 +476,13 @@ pub impl @coupons_swaps.SwapIndex for EuriborSwapIfrFix with fn clone(
   forwarding,
 ) {
   @coupons_swaps.SwapIndex::clone(self.base, forwarding)
+}
+
+///|
+pub impl @indexes.InterestRateIndex for EuriborSwapIfrFix with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
 }
 
 ///|

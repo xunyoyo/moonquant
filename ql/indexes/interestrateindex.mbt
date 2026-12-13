@@ -72,6 +72,8 @@ pub fn InterestRateIndexBase::new(
 pub(open) trait InterestRateIndex: @curvebase.Index {
   fn base(Self) -> InterestRateIndexBase
   fn as_ibor_index(Self) -> IborIndex? = _
+  /// Publishes type information for index families defined in downstream packages.
+  fn publish_self(Self) -> Unit = _
   fn maturity_date(Self, @time.Date) -> @time.Date raise @base.QlError
   fn forecast_fixing(Self, @time.Date) -> Double raise @base.QlError
   fn node(Self) -> @observe.Node = _
@@ -91,6 +93,11 @@ pub(open) trait InterestRateIndex: @curvebase.Index {
 ///|
 impl InterestRateIndex with fn as_ibor_index(_) {
   None
+}
+
+///|
+impl InterestRateIndex with fn publish_self(_) {
+  ()
 }
 
 ///|

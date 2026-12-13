@@ -4,6 +4,25 @@
 // Copyright (C) 2014 Peter Caspers
 
 ///|
+let swap_spread_index_slot : Ref[SwapSpreadIndex?] = Ref(None)
+
+///|
+pub fn publish_swap_spread_index(index : SwapSpreadIndex) -> Unit {
+  swap_spread_index_slot.val = Some(index)
+}
+
+///|
+pub fn as_swap_spread_index(
+  index : &@indexes.InterestRateIndex,
+) -> SwapSpreadIndex? {
+  swap_spread_index_slot.val = None
+  @indexes.InterestRateIndex::publish_self(index)
+  let result = swap_spread_index_slot.val
+  swap_spread_index_slot.val = None
+  result
+}
+
+///|
 pub struct SwapSpreadIndex {
   base : @indexes.InterestRateIndexBase
   name : String
@@ -90,6 +109,13 @@ pub fn SwapSpreadIndex::gearing1(self : SwapSpreadIndex) -> Double {
 ///|
 pub fn SwapSpreadIndex::gearing2(self : SwapSpreadIndex) -> Double {
   self.gearing2
+}
+
+///|
+pub impl @indexes.InterestRateIndex for SwapSpreadIndex with fn publish_self(
+  self,
+) {
+  publish_swap_spread_index(self)
 }
 
 ///|

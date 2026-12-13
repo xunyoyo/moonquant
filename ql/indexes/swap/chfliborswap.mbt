@@ -130,6 +130,13 @@ pub impl @coupons_swaps.SwapIndex for ChfLiborSwapIsdaFix with fn clone(
 }
 
 ///|
+pub impl @indexes.InterestRateIndex for ChfLiborSwapIsdaFix with fn publish_self(
+  self,
+) {
+  @coupons_swaps.publish_swap_index(self)
+}
+
+///|
 pub impl @indexes.InterestRateIndex for ChfLiborSwapIsdaFix with fn base(self) {
   @indexes.InterestRateIndex::base(self.base)
 }

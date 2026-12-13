@@ -9,6 +9,7 @@ import {
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
 }
@@ -116,6 +117,23 @@ pub fn HestonProcess::theta(Self) -> Double
 pub fn HestonProcess::v0(Self) -> Double
 pub impl @observe.Observable for HestonProcess
 pub impl @processes.StochasticProcess for HestonProcess
+
+pub struct HestonSLVProcess {
+  // private fields
+}
+pub fn HestonSLVProcess::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn HestonSLVProcess::kappa(Self) -> Double
+pub fn HestonSLVProcess::leverage_fct(Self) -> &@equityfx.LocalVolTermStructure
+pub fn HestonSLVProcess::mixing_factor(Self) -> Double
+pub fn HestonSLVProcess::new(HestonProcess, &@equityfx.LocalVolTermStructure, mixing_factor? : Double) -> Self raise @base.QlError
+pub fn HestonSLVProcess::rho(Self) -> Double
+pub fn HestonSLVProcess::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn HestonSLVProcess::s0(Self) -> @observe.Handle[&@quotes.Quote]
+pub fn HestonSLVProcess::sigma(Self) -> Double
+pub fn HestonSLVProcess::theta(Self) -> Double
+pub fn HestonSLVProcess::v0(Self) -> Double
+pub impl @observe.Observable for HestonSLVProcess
+pub impl @processes.StochasticProcess for HestonSLVProcess
 
 #derive(Eq)
 pub(all) enum HybridHestonHullWhiteDiscretization {

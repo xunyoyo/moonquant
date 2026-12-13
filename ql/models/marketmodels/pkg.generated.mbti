@@ -4,10 +4,12 @@ package "xunyoyo/moonquant/ql/models/marketmodels"
 import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -23,6 +25,8 @@ pub fn constantMaturityFromDiscountRatios(Int32, Int32, ArrayView[Double], Array
 pub fn coterminalFromDiscountRatios(Int32, ArrayView[Double], ArrayView[Double], Array[Double], Array[Double]) -> Unit raise @base.QlError
 
 pub fn forwardsFromDiscountRatios(Int32, ArrayView[Double], ArrayView[Double], Array[Double]) -> Unit raise @base.QlError
+
+pub fn historicalForwardRatesAnalysis(@statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]], Array[@time.Date], Array[String], Array[@time.Date], Array[String], Array[@time.Period], @time.Date, @time.Date, @time.Period, &@indexes.InterestRateIndex, @time.Period, @time.Period, ArrayView[@indexes.IborIndex], ArrayView[&@coupons_swaps.SwapIndex], @time.DayCounter, yield_curve_accuracy? : Double, traits~ : @piecewise.PiecewiseYieldCurveTraits, interpolator~ : &@piecewise.BootstrapInterpolator) -> Unit raise @base.QlError
 
 pub fn historicalRatesAnalysis(@statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]], Array[@time.Date], Array[String], @time.Date, @time.Date, @time.Period, ArrayView[&@indexes.InterestRateIndex]) -> Unit raise @base.QlError
 
@@ -87,6 +91,18 @@ pub fn EvolutionDescription::number_of_steps(Self) -> Int32
 pub fn EvolutionDescription::rate_taus(Self) -> Array[Double]
 pub fn EvolutionDescription::rate_times(Self) -> Array[Double]
 pub fn EvolutionDescription::relevance_rates(Self) -> Array[(Int32, Int32)]
+
+pub struct HistoricalForwardRatesAnalysisImpl {
+  // private fields
+}
+pub fn HistoricalForwardRatesAnalysisImpl::default() -> Self
+pub fn HistoricalForwardRatesAnalysisImpl::failed_dates(Self) -> Array[@time.Date]
+pub fn HistoricalForwardRatesAnalysisImpl::failed_dates_error_message(Self) -> Array[String]
+pub fn HistoricalForwardRatesAnalysisImpl::fixing_periods(Self) -> Array[@time.Period]
+pub fn HistoricalForwardRatesAnalysisImpl::new(@statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]], @time.Date, @time.Date, @time.Period, &@indexes.InterestRateIndex, @time.Period, @time.Period, ArrayView[@indexes.IborIndex], ArrayView[&@coupons_swaps.SwapIndex], @time.DayCounter, Double, traits~ : @piecewise.PiecewiseYieldCurveTraits, interpolator~ : &@piecewise.BootstrapInterpolator) -> Self raise @base.QlError
+pub fn HistoricalForwardRatesAnalysisImpl::skipped_dates(Self) -> Array[@time.Date]
+pub fn HistoricalForwardRatesAnalysisImpl::skipped_dates_error_message(Self) -> Array[String]
+pub impl HistoricalForwardRatesAnalysis for HistoricalForwardRatesAnalysisImpl
 
 pub struct HistoricalRatesAnalysis {
   stats : @statistics.GenericSequenceStatistics[@statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]]]
@@ -165,6 +181,14 @@ pub(open) trait CurveState {
   fn rate_times(Self) -> Array[Double] = _
   fn rate_taus(Self) -> Array[Double] = _
   fn swap_rate(Self, Int32, Int32) -> Double raise @base.QlError = _
+}
+
+pub(open) trait HistoricalForwardRatesAnalysis {
+  fn skipped_dates(Self) -> Array[@time.Date]
+  fn skipped_dates_error_message(Self) -> Array[String]
+  fn failed_dates(Self) -> Array[@time.Date]
+  fn failed_dates_error_message(Self) -> Array[String]
+  fn fixing_periods(Self) -> Array[@time.Period]
 }
 
 pub(open) trait MarketModel {

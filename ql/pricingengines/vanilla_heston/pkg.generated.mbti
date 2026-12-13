@@ -92,6 +92,23 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Analyti
 pub impl @observe.Observable for AnalyticHestonHullWhiteEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticHestonHullWhiteEngine
 
+pub struct AnalyticPTDHestonEngine {
+  // private fields
+}
+pub fn AnalyticPTDHestonEngine::calculate(Self) -> Unit raise
+#alias(chF)
+pub fn AnalyticPTDHestonEngine::chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+#alias(lnChF)
+pub fn AnalyticPTDHestonEngine::ln_chf(Self, @complex.Complex, Double) -> @complex.Complex raise
+pub fn AnalyticPTDHestonEngine::new(@equity.PiecewiseTimeDependentHestonModel, integration_order? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+#alias(numberOfEvaluations)
+pub fn AnalyticPTDHestonEngine::number_of_evaluations(Self) -> Int32
+pub fn AnalyticPTDHestonEngine::with_integration(@equity.PiecewiseTimeDependentHestonModel, PTDHestonComplexLogFormula, @integrals.FourierIntegration, andersen_piterbarg_epsilon? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticPTDHestonEngine::with_tolerance(@equity.PiecewiseTimeDependentHestonModel, Double, Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticPTDHestonEngine
+pub impl @observe.Observable for AnalyticPTDHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticPTDHestonEngine
+
 pub struct BatesDetJumpEngine {
   // private fields
 }
@@ -245,6 +262,12 @@ pub fn OptimalAlpha::new(Double, AnalyticHestonEngine) -> Self raise
 pub fn OptimalAlpha::number_of_evaluations(Self) -> Int32
 pub fn OptimalAlpha::operator(Self, Double) -> Double
 pub impl @solvers1d.SolverFunction for OptimalAlpha
+
+#derive(Eq)
+pub(all) enum PTDHestonComplexLogFormula {
+  Gatheral
+  AndersenPiterbarg
+}
 
 // Type aliases
 pub using @integrals {type FourierIntegration as Integration}

@@ -30,11 +30,27 @@ pub fn walk(&RandomWalk) -> Unit raise
 // Errors
 
 // Types and methods
+pub struct AdaptiveInertia {
+  // private fields
+}
+pub fn AdaptiveInertia::new(Double, Double, sh? : Int32, sl? : Int32) -> Self
+pub fn AdaptiveInertia::set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+pub fn AdaptiveInertia::set_values(Self) -> Unit raise
+pub impl ParticleSwarmInertia for AdaptiveInertia
+
 pub struct ClaytonCopulaRng[R] {
   // private fields
 }
 pub fn[R] ClaytonCopulaRng::new(R, Double) -> Self[R] raise @base.QlError
 pub fn[R : @randomnumbers.UniformRng] ClaytonCopulaRng::next(Self[R]) -> @randomnumbers.Sample[Array[Double]]
+
+pub struct ClubsTopology {
+  // private fields
+}
+pub fn ClubsTopology::find_social_best(Self) -> Unit raise
+pub fn ClubsTopology::new(Int32, Int32, Int32, Int32, Int32, seed? : UInt64) -> Self raise @base.QlError
+pub fn ClubsTopology::set_size(Self, Int32) -> Unit raise
+pub impl ParticleSwarmTopology for ClubsTopology
 
 pub struct CumulativeBehrensFisher {
   // private fields
@@ -52,6 +68,14 @@ pub struct DecreasingGaussianWalk {
 pub fn DecreasingGaussianWalk::new(Double, delta? : Double, seed? : UInt64) -> Self raise @base.QlError
 pub fn DecreasingGaussianWalk::walk(Self) -> Unit raise
 pub impl RandomWalk for DecreasingGaussianWalk
+
+pub struct DecreasingInertia {
+  // private fields
+}
+pub fn DecreasingInertia::new(threshold? : Double) -> Self raise @base.QlError
+pub fn DecreasingInertia::set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+pub fn DecreasingInertia::set_values(Self) -> Unit raise
+pub impl ParticleSwarmInertia for DecreasingInertia
 
 pub struct DistributionRandomWalk {
   // private fields
@@ -160,6 +184,14 @@ pub fn GaussianWalk::new(Double, delta? : Double, seed? : UInt64) -> Self raise 
 pub fn GaussianWalk::walk(Self) -> Unit raise
 pub impl RandomWalk for GaussianWalk
 
+pub struct GlobalTopology {
+  // private fields
+}
+pub fn GlobalTopology::find_social_best(Self) -> Unit raise
+pub fn GlobalTopology::new() -> Self
+pub fn GlobalTopology::set_size(Self, Int32) -> Unit raise
+pub impl ParticleSwarmTopology for GlobalTopology
+
 pub struct HybridSimulatedAnnealing[S, P, T, R] {
   // private fields
 }
@@ -215,6 +247,14 @@ pub fn[Engine] IsotropicRandomWalk::next_real_into(Self[Engine], (Int32, Double)
 pub fn[Engine] IsotropicRandomWalk::set_dimension(Self[Engine], Int32) -> Unit raise @base.QlError
 pub fn[Engine] IsotropicRandomWalk::set_dimension_with_bounds(Self[Engine], Int32, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn[Engine] IsotropicRandomWalk::set_dimension_with_weights(Self[Engine], Int32, @linear_algebra.QlArray) -> Unit raise @base.QlError
+
+pub struct KNeighbors {
+  // private fields
+}
+pub fn KNeighbors::find_social_best(Self) -> Unit raise
+pub fn KNeighbors::new(neighbors? : Int32) -> Self raise @base.QlError
+pub fn KNeighbors::set_size(Self, Int32) -> Unit raise
+pub impl ParticleSwarmTopology for KNeighbors
 
 pub struct LaplaceInterpolation {
   // private fields
@@ -285,6 +325,14 @@ pub fn[R : @randomnumbers.UniformRng] LevyFlightDistribution::sample_with_param(
 pub fn LevyFlightDistribution::set_param(Self, LevyFlightParam) -> Unit
 pub fn LevyFlightDistribution::xm(Self) -> Double
 
+pub struct LevyFlightInertia {
+  // private fields
+}
+pub fn LevyFlightInertia::new(Double, Int32, seed? : UInt64) -> Self raise @base.QlError
+pub fn LevyFlightInertia::set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+pub fn LevyFlightInertia::set_values(Self) -> Unit raise
+pub impl ParticleSwarmInertia for LevyFlightInertia
+
 #alias(ParamType)
 pub struct LevyFlightParam {
   // private fields
@@ -313,6 +361,66 @@ pub struct MultidimIntegral {
 pub fn MultidimIntegral::call(Self, (Array[Double]) -> Double raise, ArrayView[Double], ArrayView[Double]) -> Double raise
 pub fn MultidimIntegral::integrate(Self, (Array[Double]) -> Double raise, ArrayView[Double], ArrayView[Double]) -> Double raise
 pub fn MultidimIntegral::new(ArrayView[&@integrals.Integrator]) -> Self raise @base.QlError
+
+pub struct ParticleSwarmOptimization {
+  // private fields
+}
+pub fn ParticleSwarmOptimization::coefficients(Self) -> (Double, Double, Double)
+pub fn ParticleSwarmOptimization::inertia(Self) -> &ParticleSwarmInertia?
+pub fn ParticleSwarmOptimization::minimize(Self, @optimization.Problem, @optimization.EndCriteria) -> @optimization.Type raise
+pub fn ParticleSwarmOptimization::new(Int32, &ParticleSwarmTopology?, &ParticleSwarmInertia?, c1? : Double, c2? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn ParticleSwarmOptimization::particle_count(Self) -> Int32
+pub fn ParticleSwarmOptimization::rng(Self) -> ParticleSwarmRng
+pub fn ParticleSwarmOptimization::set_coefficients(Self, Double, Double, Double) -> Unit
+pub fn ParticleSwarmOptimization::set_inertia(Self, &ParticleSwarmInertia?) -> Unit
+pub fn ParticleSwarmOptimization::set_particle_count(Self, Int32) -> Unit
+pub fn ParticleSwarmOptimization::set_rng(Self, @randomnumbers.MersenneTwisterUniformRng) -> Unit
+pub fn ParticleSwarmOptimization::set_topology(Self, &ParticleSwarmTopology?) -> Unit
+pub fn ParticleSwarmOptimization::start_state(Self, @optimization.Problem, @optimization.EndCriteria) -> Unit raise
+pub fn ParticleSwarmOptimization::state(Self) -> ParticleSwarmState
+pub fn ParticleSwarmOptimization::topology(Self) -> &ParticleSwarmTopology?
+pub fn ParticleSwarmOptimization::with_omega(Int32, &ParticleSwarmTopology?, &ParticleSwarmInertia?, Double, Double, Double, seed? : UInt64) -> Self
+pub impl @optimization.OptimizationMethod for ParticleSwarmOptimization
+
+pub struct ParticleSwarmRng {
+  // private fields
+}
+pub fn ParticleSwarmRng::copy(Self) -> @randomnumbers.MersenneTwisterUniformRng
+pub fn ParticleSwarmRng::next(Self) -> @randomnumbers.Sample[Double]
+pub fn ParticleSwarmRng::nextInt32(Self) -> UInt32
+pub fn ParticleSwarmRng::nextReal(Self) -> Double
+pub impl @randomnumbers.UniformInt32Rng for ParticleSwarmRng
+pub impl @randomnumbers.UniformRng for ParticleSwarmRng
+
+pub struct ParticleSwarmState {
+  // private fields
+}
+pub fn ParticleSwarmState::dimension(Self) -> Int32
+pub fn ParticleSwarmState::lower_bound(Self) -> @linear_algebra.QlArray
+pub fn ParticleSwarmState::personal_best_position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn ParticleSwarmState::personal_best_positions(Self) -> Array[@linear_algebra.QlArray]
+pub fn ParticleSwarmState::personal_best_value(Self, Int32) -> Double raise @base.QlError
+pub fn ParticleSwarmState::personal_best_values(Self) -> @linear_algebra.QlArray
+pub fn ParticleSwarmState::position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn ParticleSwarmState::positions(Self) -> Array[@linear_algebra.QlArray]
+pub fn ParticleSwarmState::set_dimension(Self, Int32) -> Unit
+pub fn ParticleSwarmState::set_personal_best_value(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn ParticleSwarmState::set_social_best_value(Self, Int32, Double) -> Unit raise @base.QlError
+pub fn ParticleSwarmState::social_best_position(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+pub fn ParticleSwarmState::social_best_positions(Self) -> Array[@linear_algebra.QlArray]
+pub fn ParticleSwarmState::social_best_value(Self, Int32) -> Double raise @base.QlError
+pub fn ParticleSwarmState::social_best_values(Self) -> @linear_algebra.QlArray
+pub fn ParticleSwarmState::upper_bound(Self) -> @linear_algebra.QlArray
+pub fn ParticleSwarmState::velocities(Self) -> Array[@linear_algebra.QlArray]
+pub fn ParticleSwarmState::velocity(Self, Int32) -> @linear_algebra.QlArray raise @base.QlError
+
+pub struct ParticleSwarmStrategyBase {
+  // private fields
+}
+pub fn ParticleSwarmStrategyBase::init(Self, ParticleSwarmOptimization) -> Unit
+pub fn ParticleSwarmStrategyBase::new() -> Self
+pub fn ParticleSwarmStrategyBase::optimizer(Self) -> ParticleSwarmOptimization raise @base.QlError
+pub fn ParticleSwarmStrategyBase::state(Self) -> ParticleSwarmState raise @base.QlError
 
 pub struct PiecewiseIntegral {
   // private fields
@@ -414,6 +522,14 @@ pub struct SamplerVeryFastAnnealing {
 pub fn SamplerVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn SamplerVeryFastAnnealing::new(@linear_algebra.QlArray, @linear_algebra.QlArray, seed? : UInt64) -> Self raise @base.QlError
 
+pub struct SimpleRandomInertia {
+  // private fields
+}
+pub fn SimpleRandomInertia::new(threshold? : Double, seed? : UInt64) -> Self raise @base.QlError
+pub fn SimpleRandomInertia::set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+pub fn SimpleRandomInertia::set_values(Self) -> Unit raise
+pub impl ParticleSwarmInertia for SimpleRandomInertia
+
 pub struct StudentFactorSampler[R] {
   sequence : @randomnumbers.Sample[Array[Double]]
   generators : Array[PolarStudentTRng[R]]
@@ -471,6 +587,14 @@ pub struct TemperatureVeryFastAnnealing {
 }
 pub fn TemperatureVeryFastAnnealing::call(Self, @linear_algebra.QlArray, @linear_algebra.QlArray, @linear_algebra.QlArray) -> Unit raise @base.QlError
 pub fn TemperatureVeryFastAnnealing::new(Double, Double, Double, Int32) -> Self
+
+pub struct TrivialInertia {
+  // private fields
+}
+pub fn TrivialInertia::new() -> Self
+pub fn TrivialInertia::set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+pub fn TrivialInertia::set_values(Self) -> Unit raise
+pub impl ParticleSwarmInertia for TrivialInertia
 
 pub struct Ziggurat(Unit)
 pub fn Ziggurat::allows_error_estimate() -> Bool
@@ -531,6 +655,19 @@ pub(open) trait LatentModelBehavior : @observe.Observable {
   fn update(Self) -> Unit raise @base.QlError
   fn integrated_expected_value(Self, (Array[Double]) -> Double raise) -> Double raise = _
   fn integrated_expected_value_v(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise = _
+}
+
+pub(open) trait ParticleSwarmInertia {
+  fn base(Self) -> ParticleSwarmStrategyBase
+  fn set_size(Self, Int32, Int32, Double, @optimization.EndCriteria) -> Unit raise
+  fn set_values(Self) -> Unit raise
+  fn init(Self, ParticleSwarmOptimization) -> Unit raise = _
+}
+
+pub(open) trait ParticleSwarmTopology {
+  fn base(Self) -> ParticleSwarmStrategyBase
+  fn set_size(Self, Int32) -> Unit raise
+  fn find_social_best(Self) -> Unit raise
 }
 
 pub(open) trait RandomWalk {

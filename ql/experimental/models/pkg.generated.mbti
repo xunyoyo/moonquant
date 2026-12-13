@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/experimental/models"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/core",
+  "xunyoyo/moonquant/ql/processes/equity",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct NormalCLVModel {
+  // private fields
+}
+pub fn NormalCLVModel::cdf(Self, @time.Date, Double) -> Double raise
+pub fn NormalCLVModel::collocationPointsX(Self, @time.Date) -> @linear_algebra.QlArray raise @base.QlError
+pub fn NormalCLVModel::collocationPointsY(Self, @time.Date) -> @linear_algebra.QlArray raise
+pub fn NormalCLVModel::g(Self) -> ((Double, Double) -> Double raise) raise
+pub fn NormalCLVModel::invCDF(Self, @time.Date, Double) -> Double raise
+pub fn NormalCLVModel::new(@equity.GeneralizedBlackScholesProcess, @core.OrnsteinUhlenbeckProcess, ArrayView[@time.Date], Int32, p_max? : Double, p_min? : Double) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for NormalCLVModel
+pub impl @observe.Observable for NormalCLVModel
+
+pub struct SquareRootCLVModel {
+  // private fields
+}
+pub fn SquareRootCLVModel::cdf(Self, @time.Date, Double) -> Double raise
+pub fn SquareRootCLVModel::collocationPointsX(Self, @time.Date) -> @linear_algebra.QlArray raise @base.QlError
+pub fn SquareRootCLVModel::collocationPointsY(Self, @time.Date) -> @linear_algebra.QlArray raise
+pub fn SquareRootCLVModel::g(Self) -> ((Double, Double) -> Double raise) raise
+pub fn SquareRootCLVModel::invCDF(Self, @time.Date, Double) -> Double raise
+pub fn SquareRootCLVModel::new(@equity.GeneralizedBlackScholesProcess, @core.SquareRootProcess, ArrayView[@time.Date], Int32, p_max? : Double, p_min? : Double) -> Self
+pub impl @observe.LazyObjectBehavior for SquareRootCLVModel
+pub impl @observe.Observable for SquareRootCLVModel
+
+// Type aliases
+
+// Traits

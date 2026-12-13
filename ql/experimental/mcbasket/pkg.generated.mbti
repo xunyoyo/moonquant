@@ -5,7 +5,9 @@ import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/lattice",
+  "xunyoyo/moonquant/ql/math/distributions",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/observe",
@@ -44,6 +46,33 @@ pub fn LongstaffSchwartzMultiPathPricer::call(Self, @montecarlo.MultiPath) -> Do
 pub fn LongstaffSchwartzMultiPathPricer::new(&PathPayoff, Array[Int32], Array[@observe.Handle[&@yield.YieldTermStructure]], @linear_algebra.QlArray, Int32, @montecarlo.PolynomialType) -> Self raise @base.QlError
 pub fn LongstaffSchwartzMultiPathPricer::transform_path(Self, @montecarlo.MultiPath) -> PathInfo raise
 pub impl LongstaffSchwartzMultiPathPricerBehavior for LongstaffSchwartzMultiPathPricer
+
+pub struct MCAmericanPathEngine {
+  process : @multi.StochasticProcessArray
+  time_steps : Int32
+  time_steps_per_year : Int32
+  brownian_bridge : Bool
+  required_samples : Int32
+  required_tolerance : Double
+  max_samples : Int32
+  seed : UInt64
+  calibration_samples : Int32
+  // private fields
+}
+pub fn MCAmericanPathEngine::calculate_mc(Self, Double, Int32, Int32) -> Unit raise
+pub fn MCAmericanPathEngine::error_estimate(Self) -> Double raise
+pub fn MCAmericanPathEngine::lsm_path_pricer(Self) -> LongstaffSchwartzMultiPathPricer raise @base.QlError
+pub fn MCAmericanPathEngine::new(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64, calibration_samples? : Int32) -> Self raise @base.QlError
+pub fn MCAmericanPathEngine::path_generator(Self) -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise
+pub fn MCAmericanPathEngine::path_pricer(Self) -> &LongstaffSchwartzMultiPathPricerBehavior raise @base.QlError
+pub fn MCAmericanPathEngine::sample_accumulator(Self) -> @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]] raise
+pub fn MCAmericanPathEngine::time_grid(Self) -> @lattice.TimeGrid raise @base.QlError
+pub fn MCAmericanPathEngine::value(Self, Double, max_samples? : Int32, min_samples? : Int32) -> Double raise
+pub fn MCAmericanPathEngine::value_with_samples(Self, Int32) -> Double raise
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MCAmericanPathEngine::with_rng(@multi.StochasticProcessArray, Int32, Int32, Bool, Bool, Bool, Int32, Double, Int32, UInt64, @montecarlo.MultiVariate[R, G], calibration_samples? : Int32, lsm_path_pricer? : (Self) -> &LongstaffSchwartzMultiPathPricerBehavior raise, control_value? : () -> Double raise, control_path_pricer? : () -> ((@montecarlo.MultiPath) -> Double raise) raise, control_path_source? : () -> @montecarlo.McPathSource[@montecarlo.MultiPath] raise) -> Self raise @base.QlError
+pub impl PathMultiAssetOptionEngine for MCAmericanPathEngine
+pub impl @observe.Observable for MCAmericanPathEngine
+pub impl @valuation.AbstractPricingEngine for MCAmericanPathEngine
 
 pub struct MCLongstaffSchwartzPathEngineBase {
   core : @valuation.GenericEngine[PathMultiAssetOptionArguments, PathMultiAssetOptionResults]
@@ -90,6 +119,23 @@ pub fn MCPathBasketEngine::value_with_samples(Self, Int32) -> Double raise
 pub impl PathMultiAssetOptionEngine for MCPathBasketEngine
 pub impl @observe.Observable for MCPathBasketEngine
 pub impl @valuation.AbstractPricingEngine for MCPathBasketEngine
+
+pub struct MakeMCAmericanPathEngine[R, G] {
+  // private fields
+}
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G : @montecarlo.MonteCarloSequenceGenerator] MakeMCAmericanPathEngine::build(Self[R, G]) -> MCAmericanPathEngine raise @base.QlError
+pub fn MakeMCAmericanPathEngine::new(@multi.StochasticProcessArray) -> Self[@randomnumbers.GenericPseudoRandom[@randomnumbers.MersenneTwisterUniformRng, @distributions.InverseCumulativeNormal], @randomnumbers.InverseCumulativeRsg[@randomnumbers.RandomSequenceGenerator[@randomnumbers.MersenneTwisterUniformRng], &@randomnumbers.InverseCumulative]]
+pub fn[R : @montecarlo.MonteCarloRngPolicy, G] MakeMCAmericanPathEngine::withAbsoluteTolerance(Self[R, G], Double) -> Self[R, G] raise @base.QlError
+pub fn[R, G] MakeMCAmericanPathEngine::withAntitheticVariate(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withBrownianBridge(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withCalibrationSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withControlVariate(Self[R, G], enabled? : Bool) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withMaxSamples(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withSamples(Self[R, G], Int32) -> Self[R, G] raise @base.QlError
+pub fn[R, G] MakeMCAmericanPathEngine::withSeed(Self[R, G], UInt64) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withSteps(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::withStepsPerYear(Self[R, G], Int32) -> Self[R, G]
+pub fn[R, G] MakeMCAmericanPathEngine::with_rng(@multi.StochasticProcessArray, @montecarlo.MultiVariate[R, G]) -> Self[R, G]
 
 pub struct MakeMCPathBasketEngine {
   // private fields

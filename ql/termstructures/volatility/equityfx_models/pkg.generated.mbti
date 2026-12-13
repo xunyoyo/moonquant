@@ -4,14 +4,19 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/equityfx_models"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/equity",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/pricingengines/vanilla_heston",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 // Values
@@ -19,6 +24,28 @@ import {
 // Errors
 
 // Types and methods
+pub struct AndreasenHugeVolatilityInterpl {
+  // private fields
+}
+pub fn AndreasenHugeVolatilityInterpl::calibration_error(Self) -> (Double, Double, Double) raise
+pub fn AndreasenHugeVolatilityInterpl::fwd(Self, Double) -> Double raise @base.QlError
+pub fn AndreasenHugeVolatilityInterpl::local_vol(Self, Double, Double) -> Double raise
+pub fn AndreasenHugeVolatilityInterpl::max_date(Self) -> @time.Date
+pub fn AndreasenHugeVolatilityInterpl::max_strike(Self) -> Double
+pub fn AndreasenHugeVolatilityInterpl::min_strike(Self) -> Double
+pub fn AndreasenHugeVolatilityInterpl::new(Array[(@options.VanillaOption, &@quotes.Quote)], @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], interpolation_type? : InterpolationType, calibration_type? : CalibrationType, n_grid_points? : Int32, min_strike? : Double, max_strike? : Double, optimization_method? : &@optimization.OptimizationMethod, end_criteria? : @optimization.EndCriteria) -> Self raise @base.QlError
+pub fn AndreasenHugeVolatilityInterpl::option_price(Self, Double, Double, @valuation.OptionType) -> Double raise
+pub fn AndreasenHugeVolatilityInterpl::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub impl @observe.LazyObjectBehavior for AndreasenHugeVolatilityInterpl
+pub impl @observe.Observable for AndreasenHugeVolatilityInterpl
+
+#derive(Eq)
+pub(all) enum CalibrationType {
+  Call
+  Put
+  CallPut
+}
+
 pub struct GridModelLocalVolSurface {
   // private fields
 }
@@ -48,7 +75,16 @@ pub impl @observe.Observable for HestonBlackVolSurface
 pub impl @volatility.VolatilityTermStructure for HestonBlackVolSurface
 pub impl @equityfx.BlackVolTermStructure for HestonBlackVolSurface
 
+#derive(Eq)
+pub(all) enum InterpolationType {
+  PiecewiseConstant
+  Linear
+  CubicSpline
+}
+
 // Type aliases
+pub type CalibrationSet = Array[(@options.VanillaOption, &@quotes.Quote)]
+
 pub using @equityfx {type FixedLocalVolSurfaceExtrapolation as Extrapolation}
 
 // Traits

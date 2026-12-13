@@ -2,10 +2,15 @@
 package "xunyoyo/moonquant/ql/experimental/swaptions"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -16,6 +21,29 @@ import {
 // Errors
 
 // Types and methods
+pub struct Basket {
+  // private fields
+}
+pub fn Basket::call(Self, Double) -> Double raise @base.QlError
+pub fn Basket::component(Self, Int32) -> @coupons_swaps.VanillaSwap raise
+pub fn Basket::compute(Self, lambda? : Double) -> @linear_algebra.QlArray raise @base.QlError
+pub fn Basket::lambda(Self) -> @ref.Ref[Double]
+pub fn Basket::new(IrregularSwap, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@swaption.SwaptionVolatilityStructure]) -> Self raise
+pub fn Basket::swap(Self) -> IrregularSwap
+pub fn Basket::weights(Self) -> @linear_algebra.QlArray raise @base.QlError
+pub impl @solvers1d.SolverFunction for Basket
+
+pub struct HaganIrregularSwaptionEngine {
+  // private fields
+}
+pub fn HaganIrregularSwaptionEngine::calculate(Self) -> Unit raise
+pub fn HaganIrregularSwaptionEngine::hk_price(Self, Basket, &@valuation.Exercise) -> Double raise
+pub fn HaganIrregularSwaptionEngine::lgm_price(Self, Basket, &@valuation.Exercise) -> Double raise @base.QlError
+pub fn HaganIrregularSwaptionEngine::new(@observe.Handle[&@swaption.SwaptionVolatilityStructure], term_structure? : @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl IrregularSwaptionEngine for HaganIrregularSwaptionEngine
+pub impl @observe.Observable for HaganIrregularSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for HaganIrregularSwaptionEngine
+
 pub struct IrregularSettlement {
 }
 

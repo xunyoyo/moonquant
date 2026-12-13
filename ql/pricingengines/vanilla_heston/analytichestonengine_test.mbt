@@ -270,7 +270,10 @@ test "AnalyticHestonEngine Gatheral and BranchCorrection match QuantLib when r d
       )
       let model = @equity.HestonModel::new(process)
       for
-        formula in [@vanilla_heston.Gatheral, @vanilla_heston.BranchCorrection] {
+        formula in [
+          @vanilla_heston.ComplexLogFormula::Gatheral,
+          @vanilla_heston.ComplexLogFormula::BranchCorrection,
+        ] {
         let engine = AnalyticHestonEngine::with_integration(
           model,
           formula,

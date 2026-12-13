@@ -16,6 +16,8 @@ import {
 // Values
 pub fn as_fixed_rate_coupon(&CashFlow) -> FixedRateCoupon?
 
+pub fn as_simple_cash_flow(&CashFlow) -> SimpleCashFlow?
+
 pub fn[T : Coupon] coupon_cast(T) -> &Coupon
 
 pub fn dividend_vector(ArrayView[@time.Date], ArrayView[Double]) -> Array[&Dividend] raise @base.QlError

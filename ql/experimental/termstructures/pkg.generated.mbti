@@ -2,16 +2,20 @@
 package "xunyoyo/moonquant/ql/experimental/termstructures"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/experimental/fx",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
 }
 
 // Values
@@ -19,6 +23,81 @@ import {
 // Errors
 
 // Types and methods
+pub struct ConstNotionalCrossCurrencyBasisSwapRateHelper {
+  // private fields
+}
+pub fn ConstNotionalCrossCurrencyBasisSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ConstNotionalCrossCurrencyBasisSwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwapRateHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.IborIndex, @indexes.IborIndex, @observe.Handle[&@yield.YieldTermStructure], Bool, Bool, payment_frequency? : @time.Frequency, payment_lag? : Int32, quote_currency_payment_frequency? : @time.Frequency, use_indexed_coupons? : Bool?, payment_lag_on_notional_exchanges? : Bool, base_stub_index_selection? : @coupons_swaps.StubIndexSelection, quote_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencyBasisSwapRateHelper::swap(Self) -> @swaps.ConstNotionalCrossCurrencyBasisSwap raise @base.QlError
+pub impl CrossCurrencyBasisSwapRateHelperBehavior for ConstNotionalCrossCurrencyBasisSwapRateHelper
+pub impl CrossCurrencySwapRateHelperBehavior for ConstNotionalCrossCurrencyBasisSwapRateHelper
+pub impl @observe.Observable for ConstNotionalCrossCurrencyBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for ConstNotionalCrossCurrencyBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for ConstNotionalCrossCurrencyBasisSwapRateHelper
+
+pub struct ConstNotionalCrossCurrencySwapRateHelper {
+  fixed_frequency : @time.Frequency
+  fixed_day_count : @time.DayCounter
+  float_index : @indexes.IborIndex
+  collateral_on_fixed_leg : Bool
+  use_indexed_coupons : Bool?
+  float_payment_frequency : @time.Frequency?
+  float_stub_index_selection : @coupons_swaps.StubIndexSelection
+  swap_ : @ref.Ref[@swaps.ConstNotionalCrossCurrencyFixedVsFloatingSwap]
+  // private fields
+}
+pub fn ConstNotionalCrossCurrencySwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn ConstNotionalCrossCurrencySwapRateHelper::fixed_leg_discount_handle(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ConstNotionalCrossCurrencySwapRateHelper::floating_leg_discount_handle(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn ConstNotionalCrossCurrencySwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwapRateHelper::initialize_dates(Self) -> Unit raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwapRateHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @time.Frequency, @time.DayCounter, @indexes.IborIndex?, @observe.Handle[&@yield.YieldTermStructure], Bool, payment_lag? : Int32, use_indexed_coupons? : Bool?, float_payment_frequency? : @time.Frequency, float_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn ConstNotionalCrossCurrencySwapRateHelper::swap(Self) -> @swaps.ConstNotionalCrossCurrencyFixedVsFloatingSwap raise @base.QlError
+pub impl CrossCurrencySwapRateHelperBehavior for ConstNotionalCrossCurrencySwapRateHelper
+pub impl @observe.Observable for ConstNotionalCrossCurrencySwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for ConstNotionalCrossCurrencySwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for ConstNotionalCrossCurrencySwapRateHelper
+
+pub(all) struct CrossCurrencyBasisSwapRateHelperBase {
+  base : CrossCurrencySwapRateHelperBase
+  base_ccy_index : @indexes.IborIndex
+  quote_ccy_index : @indexes.IborIndex
+  is_fx_base_currency_collateral_currency : Bool
+  is_basis_on_fx_base_currency_leg : Bool
+  payment_frequency : @time.Frequency?
+  quote_currency_payment_frequency : @time.Frequency?
+  use_indexed_coupons : Bool?
+  base_stub_index_selection : @coupons_swaps.StubIndexSelection
+  quote_stub_index_selection : @coupons_swaps.StubIndexSelection
+  mut base_ccy_schedule : @schedules.Schedule
+  mut quote_ccy_schedule : @schedules.Schedule
+  mut base_ccy_ibor_leg : Array[&@core.CashFlow]
+  mut quote_ccy_ibor_leg : Array[&@core.CashFlow]
+}
+pub fn CrossCurrencyBasisSwapRateHelperBase::base_ccy_leg_discount_handle(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn CrossCurrencyBasisSwapRateHelperBase::initialize_dates(Self) -> Unit raise @base.QlError
+pub fn CrossCurrencyBasisSwapRateHelperBase::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.IborIndex, @indexes.IborIndex, @observe.Handle[&@yield.YieldTermStructure], Bool, Bool, payment_frequency? : @time.Frequency, payment_lag? : Int32, quote_currency_payment_frequency? : @time.Frequency, use_indexed_coupons? : Bool?, payment_lag_on_notional_exchanges? : Bool, base_stub_index_selection? : @coupons_swaps.StubIndexSelection, quote_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn CrossCurrencyBasisSwapRateHelperBase::quote_ccy_leg_discount_handle(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+
+pub(all) struct CrossCurrencySwapRateHelperBase {
+  helper_base : @xunyoyo/moonquant/ql/termstructures.BootstrapHelperBase
+  tenor : @time.Period
+  fixing_days : Int32
+  calendar : @time.Calendar
+  convention : @time.BusinessDayConvention
+  end_of_month : Bool
+  payment_lag : Int32
+  payment_lag_on_notional_exchanges : Bool
+  collateral_handle : @observe.Handle[&@yield.YieldTermStructure]
+  term_structure_handle : @observe.Handle[&@yield.YieldTermStructure]
+  mut initial_notional_exchange_date : @time.Date
+  mut final_notional_exchange_date : @time.Date
+}
+pub fn CrossCurrencySwapRateHelperBase::bind_yield_curve(Self, &@yield.YieldTermStructure?) -> Unit raise @base.QlError
+pub fn CrossCurrencySwapRateHelperBase::initialize_dates_from_legs(Self, Array[&@core.CashFlow], Array[&@core.CashFlow]) -> Unit raise @base.QlError
+pub fn CrossCurrencySwapRateHelperBase::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @observe.Handle[&@yield.YieldTermStructure], Int32, payment_lag_on_notional_exchanges? : Bool) -> Self raise @base.QlError
+
 pub struct IborIborBasisSwapRateHelper {
   // private fields
 }
@@ -29,6 +108,24 @@ pub fn IborIborBasisSwapRateHelper::swap(Self) -> &@swapbase.Swap raise @base.Ql
 pub impl @observe.Observable for IborIborBasisSwapRateHelper
 pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for IborIborBasisSwapRateHelper
 pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for IborIborBasisSwapRateHelper
+
+pub struct MtMCrossCurrencyBasisSwapRateHelper {
+  reset_base : Bool
+  fx_reset_fixing_days : Int32
+  fx_reset_fixing_calendar : @time.Calendar
+  // private fields
+}
+pub fn MtMCrossCurrencyBasisSwapRateHelper::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn MtMCrossCurrencyBasisSwapRateHelper::fxResetFixingCalendar(Self) -> @time.Calendar
+pub fn MtMCrossCurrencyBasisSwapRateHelper::fxResetFixingDays(Self) -> Int32
+pub fn MtMCrossCurrencyBasisSwapRateHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwapRateHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.BusinessDayConvention, Bool, @indexes.IborIndex, @indexes.IborIndex, @observe.Handle[&@yield.YieldTermStructure], Bool, Bool, Bool, payment_frequency? : @time.Frequency, payment_lag? : Int32, quote_currency_payment_frequency? : @time.Frequency, fx_reset_fixing_days? : Int32, fx_reset_fixing_calendar? : @time.Calendar, use_indexed_coupons? : Bool?, base_stub_index_selection? : @coupons_swaps.StubIndexSelection, quote_stub_index_selection? : @coupons_swaps.StubIndexSelection) -> Self raise @base.QlError
+pub fn MtMCrossCurrencyBasisSwapRateHelper::swap(Self) -> @fx.MtMCrossCurrencyBasisSwap raise @base.QlError
+pub impl CrossCurrencyBasisSwapRateHelperBehavior for MtMCrossCurrencyBasisSwapRateHelper
+pub impl CrossCurrencySwapRateHelperBehavior for MtMCrossCurrencyBasisSwapRateHelper
+pub impl @observe.Observable for MtMCrossCurrencyBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.BootstrapHelper for MtMCrossCurrencyBasisSwapRateHelper
+pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for MtMCrossCurrencyBasisSwapRateHelper
 
 pub struct OvernightIborBasisSwapRateHelper {
   // private fields
@@ -68,3 +165,11 @@ pub impl @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper for Ov
 // Type aliases
 
 // Traits
+pub(open) trait CrossCurrencyBasisSwapRateHelperBehavior : CrossCurrencySwapRateHelperBehavior {
+  fn cross_currency_basis_swap_rate_helper_base(Self) -> CrossCurrencyBasisSwapRateHelperBase
+  fn initialize_basis_swap_dates(Self) -> Unit raise @base.QlError = _
+}
+
+pub(open) trait CrossCurrencySwapRateHelperBehavior : @xunyoyo/moonquant/ql/termstructures.RelativeDateBootstrapHelper {
+  fn cross_currency_swap_rate_helper_base(Self) -> CrossCurrencySwapRateHelperBase
+}

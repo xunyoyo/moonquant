@@ -3,6 +3,7 @@ package "xunyoyo/moonquant/ql/models/marketmodels/products/multistep"
 
 import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/models/marketmodels/callability",
@@ -33,6 +34,9 @@ pub fn CallSpecifiedMultiProduct::strategy(Self) -> @montecarlo.ExerciseStrategy
 pub fn CallSpecifiedMultiProduct::suggested_numeraires(Self) -> Array[Int32]
 pub fn CallSpecifiedMultiProduct::underlying(Self) -> &@marketmodels.MarketModelMultiProduct
 pub impl @marketmodels.MarketModelMultiProduct for CallSpecifiedMultiProduct
+
+type DecoratedHedge
+pub impl @marketmodels.MarketModelMultiProduct for DecoratedHedge
 
 pub struct ExerciseAdapter {
   // private fields
@@ -221,6 +225,29 @@ pub fn MultiStepTarn::number_of_products(Self) -> Int32
 pub fn MultiStepTarn::possible_cash_flow_times(Self) -> Array[Double]
 pub fn MultiStepTarn::reset(Self) -> Unit
 pub impl @marketmodels.MarketModelMultiProduct for MultiStepTarn
+
+pub struct UpperBoundEngine {
+  evolver : &@marketmodels.MarketModelEvolver
+  inner_evolvers : Array[&@marketmodels.MarketModelEvolver]
+  composite : @products.MultiProductComposite
+  callable_hedge : DecoratedHedge
+  initial_numeraire_value : Double
+  underlying_offset : Int32
+  underlying_size : Int32
+  hedge_offset : Int32
+  hedge_size : Int32
+  rebate_offset : Int32
+  hedge_rebate_offset : Int32
+  number_products : Int32
+  number_steps : Int32
+  exercise_times : Array[Bool]
+  number_cash_flows_this_step : Array[Int32]
+  cash_flows_generated : Array[Array[@marketmodels.CashFlow]]
+  discounters : Array[@marketmodels.MarketModelDiscounter]
+}
+pub fn UpperBoundEngine::multiplePathValues(Self, @statistics.GenericRiskStatistics[@statistics.GenericGaussianStatistics[@statistics.GeneralStatistics]], Int32, Int32) -> Unit raise
+pub fn UpperBoundEngine::new(&@marketmodels.MarketModelEvolver, Array[&@marketmodels.MarketModelEvolver], &@marketmodels.MarketModelMultiProduct, &@callability.MarketModelExerciseValue, &@marketmodels.MarketModelMultiProduct, &@callability.MarketModelExerciseValue, @montecarlo.ExerciseStrategy[&@marketmodels.CurveState], Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn UpperBoundEngine::singlePathValue(Self, Int32) -> (Double, Double) raise
 
 // Type aliases
 

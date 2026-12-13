@@ -1,6 +1,23 @@
+// Ported from QuantLib v1.44 ql/termstructures/volatility/optionlet/strippedoptionletadapter.hpp.
+// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
+// Copyright (C) 2007 Giorgio Facchinetti
+// Copyright (C) 2007 Katiuscia Manzoni
+// Copyright (C) 2015 Peter Caspers
+
 ///|
 priv struct TestStripper {
   state : @optionlet_stripping.OptionletStripperBase
+  market_quote : @quotes.SimpleQuote
+  mut settlement_reads : Int32
+  cached_rows : Array[Array[Double]]
+}
+
+///|
+fn TestStripper::new(
+  state : @optionlet_stripping.OptionletStripperBase,
+  market_quote : @quotes.SimpleQuote,
+) -> TestStripper {
+  { state, market_quote, settlement_reads: 0, cached_rows: [], }
 }
 
 ///|
@@ -31,16 +48,23 @@ impl @observe.LazyObjectBehavior for TestStripper with fn base(self) {
 impl @observe.LazyObjectBehavior for TestStripper with fn perform_calculations(
   self,
 ) {
+  self.state.optionlet_volatilities[0][1] = @quotes.Quote::value(
+    self.market_quote,
+  )
   self.state.optionlet_strikes[0][0] = 0.015
   self.state.optionlet_volatilities[0][0] += 1.0
 }
 
 ///|
-impl @optionlet_stripping.StrippedOptionletBase for TestStripper with fn optionlet_strikes(
+impl @optionlet_stripping.StrippedOptionletBase for TestStripper with fn checked_optionlet_strikes(
   self,
   index,
 ) {
-  @optionlet_stripping.OptionletStripper::optionlet_strikes_base(self, index)
+  let row = @optionlet_stripping.OptionletStripper::optionlet_strikes_checked(
+    self, index,
+  )
+  self.cached_rows.push(row.to_owned())
+  row
 }
 
 ///|
@@ -96,10 +120,14 @@ impl @optionlet_stripping.StrippedOptionletBase for TestStripper with fn calenda
 }
 
 ///|
-impl @optionlet_stripping.StrippedOptionletBase for TestStripper with fn settlement_days(
+impl @optionlet_stripping.StrippedOptionletBase for TestStripper with fn checked_settlement_days(
   self,
 ) {
-  @optionlet_stripping.OptionletStripper::settlement_days_base(self)
+  let days = @optionlet_stripping.OptionletStripper::settlement_days_checked(
+    self,
+  )
+  self.settlement_reads += 1
+  days
 }
 
 ///|
@@ -203,7 +231,7 @@ test "stripper buffers calculate through the parent interface and track dependen
       ibor,
       discount~,
     )
-    let stripper = TestStripper::{ state, }
+    let stripper = TestStripper::new(state, quote)
     let source : &@optionlet_stripping.StrippedOptionletBase = stripper
     let tenors = @optionlet_stripping.OptionletStripper::optionlet_fixing_tenors(
       stripper,

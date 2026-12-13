@@ -256,7 +256,7 @@ pub fn StrippedOptionlet::calendar(self : StrippedOptionlet) -> @time.Calendar {
 
 ///|
 pub fn StrippedOptionlet::settlement_days(self : StrippedOptionlet) -> UInt32 {
-  self.settlement_days_
+  StrippedOptionletBase::settlement_days(self)
 }
 
 ///|
@@ -286,11 +286,11 @@ pub impl StrippedOptionletBase for StrippedOptionlet with fn stripped_optionlet_
 }
 
 ///|
-pub impl StrippedOptionletBase for StrippedOptionlet with fn optionlet_strikes(
+pub impl StrippedOptionletBase for StrippedOptionlet with fn checked_optionlet_strikes(
   self,
   index,
 ) {
-  self.optionlet_strikes(index)
+  self.optionlet_strikes_checked(index)
 }
 
 ///|
@@ -340,10 +340,10 @@ pub impl StrippedOptionletBase for StrippedOptionlet with fn calendar(self) {
 }
 
 ///|
-pub impl StrippedOptionletBase for StrippedOptionlet with fn settlement_days(
+pub impl StrippedOptionletBase for StrippedOptionlet with fn checked_settlement_days(
   self,
 ) {
-  self.settlement_days()
+  self.settlement_days_
 }
 
 ///|

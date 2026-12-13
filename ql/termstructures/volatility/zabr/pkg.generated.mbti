@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/volatility/zabr"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ZabrModel {
+  // private fields
+}
+pub fn ZabrModel::alpha(Self) -> Double
+pub fn ZabrModel::beta(Self) -> Double
+pub fn ZabrModel::expiry_time(Self) -> Double
+pub fn ZabrModel::fd_price(Self, Double) -> Double raise @base.QlError
+pub fn ZabrModel::fd_price_vector(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn ZabrModel::forward(Self) -> Double
+pub fn ZabrModel::full_fd_price(Self, Double) -> Double raise @base.QlError
+pub fn ZabrModel::gamma(Self) -> Double
+pub fn ZabrModel::local_volatility(Self, Double) -> Double raise @base.QlError
+pub fn ZabrModel::local_volatility_vector(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn ZabrModel::lognormal_volatility(Self, Double) -> Double raise @base.QlError
+pub fn ZabrModel::lognormal_volatility_vector(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn ZabrModel::new(Double, Double, Double, Double, Double, Double, Double) -> Self raise @base.QlError
+pub fn ZabrModel::normal_volatility(Self, Double) -> Double raise @base.QlError
+pub fn ZabrModel::normal_volatility_vector(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn ZabrModel::nu(Self) -> Double
+pub fn ZabrModel::rho(Self) -> Double
+
+// Type aliases
+
+// Traits

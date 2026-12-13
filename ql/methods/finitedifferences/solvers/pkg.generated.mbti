@@ -9,6 +9,7 @@ import {
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
+  "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
@@ -85,6 +86,17 @@ pub struct FdmBackwardSolverBase {
   scheme_desc : FdmSchemeDesc
 }
 
+pub struct FdmBatesSolver {
+  // private fields
+}
+pub fn FdmBatesSolver::deltaAt(Self, Double, Double) -> Double raise
+pub fn FdmBatesSolver::gammaAt(Self, Double, Double) -> Double raise
+pub fn FdmBatesSolver::new(@observe.Handle[@heston_hybrid.BatesProcess], @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc, integro_integration_order? : Int32, quanto_helper? : @observe.Handle[@models.FdmQuantoHelper]?) -> Self raise @base.QlError
+pub fn FdmBatesSolver::thetaAt(Self, Double, Double) -> Double raise
+pub fn FdmBatesSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmBatesSolver
+pub impl @observe.Observable for FdmBatesSolver
+
 pub struct FdmBlackScholesSolver {
   // private fields
 }
@@ -95,6 +107,14 @@ pub fn FdmBlackScholesSolver::thetaAt(Self, Double) -> Double raise
 pub fn FdmBlackScholesSolver::valueAt(Self, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for FdmBlackScholesSolver
 pub impl @observe.Observable for FdmBlackScholesSolver
+
+pub struct FdmG2Solver {
+  // private fields
+}
+pub fn FdmG2Solver::new(@observe.Handle[@twofactormodels.G2], @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc) -> Self raise @base.QlError
+pub fn FdmG2Solver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmG2Solver
+pub impl @observe.Observable for FdmG2Solver
 
 pub struct FdmHestonSolver {
   // private fields

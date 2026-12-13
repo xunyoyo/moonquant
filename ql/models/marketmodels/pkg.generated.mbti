@@ -146,6 +146,13 @@ pub(all) struct PathwiseCashFlow {
 }
 pub fn PathwiseCashFlow::new(Int32, Array[Double]) -> Self
 
+pub struct ProxyGreekEngine {
+  // private fields
+}
+pub fn ProxyGreekEngine::multiplePathValues(Self, @statistics.GenericSequenceStatistics[@statistics.IncrementalStatistics], Array[Array[@statistics.GenericSequenceStatistics[@statistics.IncrementalStatistics]]], Int32) -> Unit raise @base.QlError
+pub fn ProxyGreekEngine::new(&MarketModelEvolver, Array[Array[&ConstrainedEvolver]], Array[Array[Array[Double]]], Array[Int32], Array[Int32], &MarketModelMultiProduct, Double) -> Self raise @base.QlError
+pub fn ProxyGreekEngine::singlePathValues(Self, Array[Double], Array[Array[Array[Double]]]) -> Unit raise @base.QlError
+
 // Type aliases
 
 // Traits

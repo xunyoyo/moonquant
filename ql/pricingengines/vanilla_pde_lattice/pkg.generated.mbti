@@ -11,6 +11,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -73,6 +74,24 @@ pub fn FdBlackScholesVanillaEngine::with_quanto_helper(@xunyoyo/moonquant/ql/pro
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlackScholesVanillaEngine
 pub impl @observe.Observable for FdBlackScholesVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdBlackScholesVanillaEngine
+
+pub struct FdCEVVanillaEngine {
+  // private fields
+}
+pub fn FdCEVVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdCEVVanillaEngine::new(Double, Double, Double, @observe.Handle[&@yield.YieldTermStructure], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scaling_factor? : Double, eps? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdCEVVanillaEngine
+pub impl @observe.Observable for FdCEVVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdCEVVanillaEngine
+
+pub struct FdSabrVanillaEngine {
+  // private fields
+}
+pub fn FdSabrVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdSabrVanillaEngine::new(Double, Double, Double, Double, Double, @observe.Handle[&@yield.YieldTermStructure], t_grid? : Int32, f_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scaling_factor? : Double, eps? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdSabrVanillaEngine
+pub impl @observe.Observable for FdSabrVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdSabrVanillaEngine
 
 pub struct FdSimpleBSSwingEngine {
   // private fields

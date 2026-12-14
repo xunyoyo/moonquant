@@ -103,6 +103,24 @@ pub fn SwingExercise::exercise_times(
 }
 
 ///|
+let swing_exercise_slot : Ref[SwingExercise?] = Ref(None)
+
+///|
+/// Recovers the concrete SwingExercise published by the current exercise (D0396, K0056).
+pub fn as_swing_exercise(exercise : &@valuation.Exercise) -> SwingExercise? {
+  swing_exercise_slot.val = None
+  @valuation.Exercise::publish_self(exercise)
+  let result = swing_exercise_slot.val
+  swing_exercise_slot.val = None
+  result
+}
+
+///|
+pub impl @valuation.Exercise for SwingExercise with fn publish_self(self) {
+  swing_exercise_slot.val = Some(self)
+}
+
+///|
 pub impl @valuation.Exercise for SwingExercise with fn base(self) {
   @valuation.Exercise::base(self.exercise)
 }

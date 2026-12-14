@@ -91,6 +91,12 @@ pub(open) trait Exercise {
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _
   fn dates(Self) -> ArrayView[@time.Date] = _
   fn last_date(Self) -> @time.Date raise @base.QlError = _
+  fn publish_self(Self) -> Unit = _
+}
+
+///|
+impl Exercise with fn publish_self(_) {
+  ()
 }
 
 ///|

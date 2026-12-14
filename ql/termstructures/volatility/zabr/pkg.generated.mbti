@@ -2,23 +2,66 @@
 package "xunyoyo/moonquant/ql/termstructures/volatility/zabr"
 
 import {
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
   "xunyoyo/moonquant/ql/time",
 }
 
 // Values
+pub const ZABR_GLOBAL : Bool = true
 
 // Errors
 
 // Types and methods
+pub struct Zabr {
+  // private fields
+}
+pub fn Zabr::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
+pub fn Zabr::new(Double, Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, ZabrEvaluation, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self
+
 pub(all) enum ZabrEvaluation {
   ZabrShortMaturityLognormal
   ZabrShortMaturityNormal
   ZabrLocalVolatility
   ZabrFullFd
 }
+
+pub struct ZabrInterpolation {
+  // private fields
+}
+pub fn ZabrInterpolation::allows_extrapolation(Self) -> Bool
+pub fn ZabrInterpolation::alpha(Self) -> Double
+pub fn ZabrInterpolation::as_interpolation(Self) -> @interpolations.Interpolation
+pub fn ZabrInterpolation::beta(Self) -> Double
+pub fn ZabrInterpolation::call(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ZabrInterpolation::derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ZabrInterpolation::disable_extrapolation(Self, disabled? : Bool) -> Unit
+pub fn ZabrInterpolation::empty(Self) -> Bool
+pub fn ZabrInterpolation::enable_extrapolation(Self, enabled? : Bool) -> Unit
+pub fn ZabrInterpolation::end_criteria(Self) -> @optimization.Type
+pub fn ZabrInterpolation::expiry(Self) -> Double
+pub fn ZabrInterpolation::forward(Self) -> Double
+pub fn ZabrInterpolation::gamma(Self) -> Double
+pub fn ZabrInterpolation::interpolation_weights(Self) -> @linear_algebra.QlArray
+pub fn ZabrInterpolation::is_in_range(Self, Double) -> Bool raise @base.QlError
+pub fn ZabrInterpolation::max_error(Self) -> Double
+pub fn ZabrInterpolation::new(Array[Double], Array[Double], Double, @ref.Ref[Double], Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, Bool, ZabrEvaluation, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self raise @base.QlError
+pub fn ZabrInterpolation::nu(Self) -> Double
+pub fn ZabrInterpolation::primitive(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ZabrInterpolation::rho(Self) -> Double
+pub fn ZabrInterpolation::rms_error(Self) -> Double
+pub fn ZabrInterpolation::second_derivative(Self, Double, allow_extrapolation? : Bool) -> Double raise @base.QlError
+pub fn ZabrInterpolation::update(Self) -> Unit raise @base.QlError
+pub fn ZabrInterpolation::x_max(Self) -> Double raise @base.QlError
+pub fn ZabrInterpolation::x_min(Self) -> Double raise @base.QlError
+pub fn ZabrInterpolation::x_values(Self) -> Array[Double] raise @base.QlError
+pub fn ZabrInterpolation::y_values(Self) -> Array[Double] raise @base.QlError
 
 pub struct ZabrModel {
   // private fields
@@ -54,6 +97,17 @@ pub fn ZabrSmileSection::with_exercise_date(@time.Date, Double, ArrayView[Double
 pub fn ZabrSmileSection::with_exercise_time(Double, Double, ArrayView[Double], ZabrEvaluation, moneyness? : ArrayView[Double], fd_refinement? : Int32) -> Self raise @base.QlError
 pub impl @observe.Observable for ZabrSmileSection
 pub impl @volatility.SmileSection for ZabrSmileSection
+pub impl @parametric.XABRModelInstance for ZabrSmileSection
+
+pub struct ZabrSpecs {
+  // private fields
+}
+pub fn ZabrSpecs::dilation_factor(Self) -> Double
+pub fn ZabrSpecs::eps(Self) -> Double
+pub fn ZabrSpecs::eps1(Self) -> Double
+pub fn ZabrSpecs::eps2(Self) -> Double
+pub fn ZabrSpecs::new(ZabrEvaluation) -> Self
+pub impl @parametric.XABRModel for ZabrSpecs
 
 // Type aliases
 

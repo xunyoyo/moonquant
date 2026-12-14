@@ -110,3 +110,13 @@ pub fn RebatedExercise::rebates(self : RebatedExercise) -> Array[Double] {
 pub impl Exercise for RebatedExercise with fn base(self) {
   self.base
 }
+
+///|
+impl Exercise with fn as_rebated_exercise(_) {
+  None
+}
+
+///|
+pub impl Exercise for RebatedExercise with fn as_rebated_exercise(self) {
+  Some(self)
+}

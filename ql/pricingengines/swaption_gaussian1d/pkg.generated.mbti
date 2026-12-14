@@ -3,10 +3,17 @@ package "xunyoyo/moonquant/ql/pricingengines/swaption_gaussian1d"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/instruments/rates_options",
+  "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -15,6 +22,18 @@ import {
 // Errors
 
 // Types and methods
+pub struct BasketGeneratingEngineBase {
+  // private fields
+}
+pub fn BasketGeneratingEngineBase::new(&@onefactormodels.Gaussian1dModel, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn BasketGeneratingEngineBase::with_handle(@observe.Handle[&@onefactormodels.Gaussian1dModel], @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure]) -> Self
+
+#derive(Eq)
+pub(all) enum CalibrationBasketType {
+  Naive
+  MaturityStrikeByDeltaGamma
+}
+
 pub struct Gaussian1dJamshidianSwaptionEngine {
   // private fields
 }
@@ -44,3 +63,11 @@ pub(all) enum Probabilities {
 // Type aliases
 
 // Traits
+pub(open) trait BasketGeneratingEngine {
+  fn basket_generating_engine_base(Self) -> BasketGeneratingEngineBase
+  fn underlying_npv(Self, @time.Date, Double) -> Double raise
+  fn underlying_type(Self) -> @swapbase.SwapType raise
+  fn underlying_last_date(Self) -> @time.Date raise
+  fn initial_guess(Self, @time.Date) -> @linear_algebra.QlArray raise
+}
+pub fn &BasketGeneratingEngine::calibration_basket(Self, &@valuation.Exercise, &@coupons_swaps.SwapIndex, &@swaption.SwaptionVolatilityStructure, basket_type? : CalibrationBasketType) -> Array[&@models.BlackCalibrationHelper] raise

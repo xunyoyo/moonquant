@@ -86,6 +86,7 @@ pub(open) trait Exercise {
   // QuantLib dynamic casts to EarlyExercise and EuropeanExercise (D0246, K0053).
   fn as_early_exercise(Self) -> &EarlyExercise? = _
   fn as_european_exercise(Self) -> EuropeanExercise? = _
+  fn as_rebated_exercise(Self) -> RebatedExercise? = _
   fn type_(Self) -> ExerciseType = _
   fn date(Self, Int32) -> @time.Date = _
   fn date_at(Self, Int32) -> @time.Date raise @base.QlError = _

@@ -231,6 +231,42 @@ pub fn FdmCEVOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] r
 pub impl @grid.FdmLinearOp for FdmCEVOp
 pub impl @grid.FdmLinearOpComposite for FdmCEVOp
 
+pub struct FdmCIREquityPart {
+  // private fields
+}
+pub fn FdmCIREquityPart::get_map(Self) -> @grid.TripleBandLinearOp
+pub fn FdmCIREquityPart::new(&@grid.FdmMesher, &FdmBlackScholesProcess, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIREquityPart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmCIRMixedPart {
+  // private fields
+}
+pub fn FdmCIRMixedPart::get_map(Self) -> @grid.NinePointLinearOp
+pub fn FdmCIRMixedPart::new(&@grid.FdmMesher, @xunyoyo/moonquant/ql/processes/core.CoxIngersollRossProcess, &FdmBlackScholesProcess, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIRMixedPart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+
+pub struct FdmCIROp {
+  // private fields
+}
+pub fn FdmCIROp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::new(&@grid.FdmMesher, @xunyoyo/moonquant/ql/processes/core.CoxIngersollRossProcess, &FdmBlackScholesProcess, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::size(Self) -> Int32
+pub fn FdmCIROp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIROp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmCIROp
+pub impl @grid.FdmLinearOpComposite for FdmCIROp
+
+pub struct FdmCIRRatesPart {
+  // private fields
+}
+pub fn FdmCIRRatesPart::get_map(Self) -> @grid.TripleBandLinearOp
+pub fn FdmCIRRatesPart::new(&@grid.FdmMesher, Double, Double, Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmCIRRatesPart::set_time(Self, Double, Double) -> Unit
+
 pub struct FdmCellAveragingInnerValue {
   // private fields
 }

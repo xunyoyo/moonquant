@@ -7,10 +7,12 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -141,6 +143,16 @@ pub impl @models.BlackCalibrationHelper for HestonModelHelper
 pub impl @models.CalibrationHelper for HestonModelHelper
 pub impl @observe.LazyObjectBehavior for HestonModelHelper
 pub impl @observe.Observable for HestonModelHelper
+
+pub struct HestonSLVMCModel {
+  // private fields
+}
+pub fn HestonSLVMCModel::heston_process(Self) -> @heston_hybrid.HestonProcess raise @base.QlError
+pub fn HestonSLVMCModel::leverage_function(Self) -> &@equityfx.LocalVolTermStructure? raise
+pub fn HestonSLVMCModel::local_vol(Self) -> &@equityfx.LocalVolTermStructure raise @base.QlError
+pub fn HestonSLVMCModel::new(@observe.Handle[&@equityfx.LocalVolTermStructure], @observe.Handle[HestonModel], &@marketmodels.BrownianGeneratorFactory, @time.Date, time_steps_per_year? : Int32, n_bins? : Int32, calibration_paths? : Int32, mandatory_dates? : ArrayView[@time.Date], mixing_factor? : Double) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for HestonSLVMCModel
+pub impl @observe.Observable for HestonSLVMCModel
 
 pub struct PiecewiseTimeDependentHestonModel {
   // private fields

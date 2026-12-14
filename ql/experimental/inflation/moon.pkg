@@ -22,6 +22,8 @@ import {
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/ql/time/daycounters",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -29,6 +31,4 @@ import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/indexes/inflation" @inflation_indexes,
-  "xunyoyo/moonquant/ql/time/calendars",
-  "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

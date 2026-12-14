@@ -29,5 +29,13 @@ import {
 
 import {
   "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models" @fdm,
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/processes/equity" @equity_process,
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_heston" @heston_engine,
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

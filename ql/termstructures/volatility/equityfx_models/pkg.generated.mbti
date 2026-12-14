@@ -24,6 +24,45 @@ import {
 // Errors
 
 // Types and methods
+pub struct AndreasenHugeLocalVolAdapter {
+  // private fields
+}
+pub fn AndreasenHugeLocalVolAdapter::calendar(Self) -> @time.Calendar
+pub fn AndreasenHugeLocalVolAdapter::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn AndreasenHugeLocalVolAdapter::day_counter(Self) -> @time.DayCounter
+pub fn AndreasenHugeLocalVolAdapter::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn AndreasenHugeLocalVolAdapter::max_date(Self) -> @time.Date
+pub fn AndreasenHugeLocalVolAdapter::max_strike(Self) -> Double
+pub fn AndreasenHugeLocalVolAdapter::min_strike(Self) -> Double
+pub fn AndreasenHugeLocalVolAdapter::new(AndreasenHugeVolatilityInterpl) -> Self
+pub fn AndreasenHugeLocalVolAdapter::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn AndreasenHugeLocalVolAdapter::settlement_days(Self) -> Int32 raise @base.QlError
+pub impl @curvebase.TermStructure for AndreasenHugeLocalVolAdapter
+pub impl @observe.Observable for AndreasenHugeLocalVolAdapter
+pub impl @volatility.VolatilityTermStructure for AndreasenHugeLocalVolAdapter
+pub impl @equityfx.LocalVolTermStructure for AndreasenHugeLocalVolAdapter
+
+pub struct AndreasenHugeVolatilityAdapter {
+  eps : Double
+  // private fields
+}
+pub fn AndreasenHugeVolatilityAdapter::atm_level(Self, Double) -> Double raise @base.QlError
+pub fn AndreasenHugeVolatilityAdapter::calendar(Self) -> @time.Calendar
+pub fn AndreasenHugeVolatilityAdapter::calendar_checked(Self) -> @time.Calendar raise @base.QlError
+pub fn AndreasenHugeVolatilityAdapter::day_counter(Self) -> @time.DayCounter
+pub fn AndreasenHugeVolatilityAdapter::day_counter_checked(Self) -> @time.DayCounter raise @base.QlError
+pub fn AndreasenHugeVolatilityAdapter::max_date(Self) -> @time.Date
+pub fn AndreasenHugeVolatilityAdapter::max_strike(Self) -> Double
+pub fn AndreasenHugeVolatilityAdapter::min_strike(Self) -> Double
+pub fn AndreasenHugeVolatilityAdapter::new(AndreasenHugeVolatilityInterpl, eps? : Double) -> Self
+pub fn AndreasenHugeVolatilityAdapter::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn AndreasenHugeVolatilityAdapter::settlement_days(Self) -> Int32 raise @base.QlError
+pub impl @curvebase.TermStructure for AndreasenHugeVolatilityAdapter
+pub impl @observe.Observable for AndreasenHugeVolatilityAdapter
+pub impl @volatility.VolatilityTermStructure for AndreasenHugeVolatilityAdapter
+pub impl @equityfx.BlackVarianceTermStructure for AndreasenHugeVolatilityAdapter
+pub impl @equityfx.BlackVolTermStructure for AndreasenHugeVolatilityAdapter
+
 pub struct AndreasenHugeVolatilityInterpl {
   // private fields
 }

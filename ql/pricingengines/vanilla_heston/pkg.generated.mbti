@@ -257,10 +257,46 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdHesto
 pub impl @observe.Observable for FdHestonVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdHestonVanillaEngine
 
+pub struct FordeHestonExpansion {
+  // private fields
+}
+pub fn FordeHestonExpansion::implied_volatility(Self, Double, Double) -> Double
+pub fn FordeHestonExpansion::new(Double, Double, Double, Double, Double, Double) -> Self
+pub impl HestonExpansion for FordeHestonExpansion
+
+pub struct HestonExpansionEngine {
+  // private fields
+}
+pub fn HestonExpansionEngine::calculate(Self) -> Unit raise
+pub fn HestonExpansionEngine::new(@equity.HestonModel, HestonExpansionFormula) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for HestonExpansionEngine
+pub impl @observe.Observable for HestonExpansionEngine
+pub impl @valuation.AbstractPricingEngine for HestonExpansionEngine
+
+pub(all) enum HestonExpansionFormula {
+  LPP2
+  LPP3
+  Forde
+}
+
 pub struct HullWhiteAddOn {
   mut m : Double
 }
 pub impl HestonAddOn for HullWhiteAddOn
+
+pub struct LPP2HestonExpansion {
+  // private fields
+}
+pub fn LPP2HestonExpansion::implied_volatility(Self, Double, Double) -> Double
+pub fn LPP2HestonExpansion::new(Double, Double, Double, Double, Double, Double) -> Self
+pub impl HestonExpansion for LPP2HestonExpansion
+
+pub struct LPP3HestonExpansion {
+  // private fields
+}
+pub fn LPP3HestonExpansion::implied_volatility(Self, Double, Double) -> Double
+pub fn LPP3HestonExpansion::new(Double, Double, Double, Double, Double, Double) -> Self
+pub impl HestonExpansion for LPP3HestonExpansion
 
 pub struct MakeFdHestonVanillaEngine {
   // private fields
@@ -302,4 +338,8 @@ pub using @integrals {type FourierIntegration as Integration}
 // Traits
 pub(open) trait HestonAddOn {
   fn add_on_term(Self, Double, Double, Int32) -> @complex.Complex raise
+}
+
+pub(open) trait HestonExpansion {
+  fn implied_volatility(Self, Double, Double) -> Double
 }

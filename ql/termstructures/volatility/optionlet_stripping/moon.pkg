@@ -6,7 +6,9 @@ import {
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/capfloor" @capfloor_engine,
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/capfloor" @capfloor_vol,
@@ -14,6 +16,7 @@ import {
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
 }
 
 import {
@@ -30,5 +33,4 @@ import {
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
-  "xunyoyo/moonquant/ql/valuation",
 } for "test"

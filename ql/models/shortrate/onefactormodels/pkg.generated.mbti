@@ -13,6 +13,9 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/optionlet",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -26,6 +29,21 @@ pub fn gaussian_shifted_polynomial_integral(Double, Double, Double, Double, Doub
 // Errors
 
 // Types and methods
+pub(all) enum Adjustments {
+  AdjustNone
+  AdjustDigitals
+  AdjustYts
+  ExtrapolatePayoffFlat
+  NoPayoffExtrapolation
+  KahaleSmile
+  SmileExponentialExtrapolation
+  KahaleInterpolation
+  SmileDeleteArbitragePoints
+  SabrSmile
+  CustomSmile
+}
+pub fn Adjustments::mask(Self) -> Int32
+
 pub struct BlackKarasinski {
   // private fields
 }
@@ -35,6 +53,19 @@ pub impl @models.ShortRateModel for BlackKarasinski
 pub impl @models.TermStructureConsistentModel for BlackKarasinski
 pub impl @shortrate.OneFactorModel for BlackKarasinski
 pub impl @observe.Observable for BlackKarasinski
+
+pub(all) struct CalibrationPoint {
+  mut is_caplet : Bool
+  mut tenor : @time.Period
+  mut payment_dates : Array[@time.Date]
+  mut year_fractions : Array[Double]
+  mut atm : Double
+  mut annuity : Double
+  mut smile_section : &@volatility.SmileSection?
+  mut raw_smile_section : &@volatility.SmileSection?
+  mut min_rate_digital : Double
+  mut max_rate_digital : Double
+}
 
 pub struct CoxIngersollRoss {
   // private fields
@@ -125,6 +156,80 @@ pub impl @shortrate.OneFactorAffineModel for HullWhite
 pub impl @shortrate.OneFactorModel for HullWhite
 pub impl @observe.Observable for HullWhite
 
+pub struct MarkovFunctional {
+  // private fields
+}
+pub fn MarkovFunctional::arbitrage_indices(Self) -> Array[(Int32, Int32)] raise
+pub fn MarkovFunctional::calibrate(Self, ArrayView[&@models.CalibrationHelper], &@optimization.OptimizationMethod, @optimization.EndCriteria, additional_constraint? : @optimization.Constraint, weights? : Array[Double], fix_parameters? : ArrayView[Bool]) -> Unit raise
+pub fn MarkovFunctional::calibrate_black_helpers(Self, ArrayView[&@models.BlackCalibrationHelper], &@optimization.OptimizationMethod, @optimization.EndCriteria, additional_constraint? : @optimization.Constraint, weights? : Array[Double], fix_parameters? : ArrayView[Bool]) -> Unit raise
+pub fn MarkovFunctional::fixed_first_volatility(Self) -> Array[Bool]
+pub fn MarkovFunctional::force_arbitrage_indices(Self, ArrayView[(Int32, Int32)]) -> Unit
+pub fn MarkovFunctional::generate_arguments_checked(Self) -> Unit raise
+pub fn MarkovFunctional::model_outputs(Self) -> ModelOutputs raise
+pub fn MarkovFunctional::model_settings(Self) -> ModelSettings
+pub fn MarkovFunctional::new(@observe.Handle[&@yield.YieldTermStructure], Double, ArrayView[@time.Date], ArrayView[Double], @observe.Handle[&@swaption.SwaptionVolatilityStructure], ArrayView[@time.Date], ArrayView[@time.Period], &@coupons_swaps.SwapIndex, model_settings? : ModelSettings) -> Self raise
+pub fn MarkovFunctional::numeraire_date(Self) -> @time.Date
+pub fn MarkovFunctional::numeraire_time(Self) -> Double
+pub fn MarkovFunctional::numeraire_time_checked(Self) -> Double raise @base.QlError
+pub fn MarkovFunctional::update(Self) -> Unit
+pub fn MarkovFunctional::volatility(Self) -> @linear_algebra.QlArray
+pub fn MarkovFunctional::with_caplets(@observe.Handle[&@yield.YieldTermStructure], Double, ArrayView[@time.Date], ArrayView[Double], @observe.Handle[&@optionlet.OptionletVolatilityStructure], ArrayView[@time.Date], @indexes.IborIndex, model_settings? : ModelSettings) -> Self raise
+pub impl @models.CalibratedModel for MarkovFunctional
+pub impl @models.TermStructureConsistentModel for MarkovFunctional
+pub impl Gaussian1dModel for MarkovFunctional
+pub impl @observe.LazyObjectBehavior for MarkovFunctional
+pub impl @observe.Observable for MarkovFunctional
+
+pub(all) struct ModelOutputs {
+  mut dirty : Bool
+  mut settings : ModelSettings
+  mut expiries : Array[@time.Date]
+  mut tenors : Array[@time.Period]
+  mut atm : Array[Double]
+  mut annuity : Array[Double]
+  mut adjustment_factors : Array[Double]
+  mut digitals_adjustment_factors : Array[Double]
+  mut messages : Array[String]
+  mut smile_strikes : Array[Array[Double]]
+  mut market_raw_call_premium : Array[Array[Double]]
+  mut market_raw_put_premium : Array[Array[Double]]
+  mut market_call_premium : Array[Array[Double]]
+  mut market_put_premium : Array[Array[Double]]
+  mut model_call_premium : Array[Array[Double]]
+  mut model_put_premium : Array[Array[Double]]
+  mut market_vega : Array[Array[Double]]
+  mut market_zero_rate : Array[Double]
+  mut model_zero_rate : Array[Double]
+}
+pub fn ModelOutputs::format(Self) -> String raise @base.QlError
+
+pub(all) struct ModelSettings {
+  mut y_grid_points : Int32
+  mut y_std_devs : Double
+  mut gauss_hermite_points : Int32
+  mut digital_gap : Double
+  mut market_rate_accuracy : Double
+  mut lower_rate_bound : Double
+  mut upper_rate_bound : Double
+  mut adjustments : Int32
+  mut smile_moneyness_checkpoints : Array[Double]
+  mut custom_smile_factory : &CustomSmileFactory?
+}
+pub fn ModelSettings::add_adjustment(Self, Int32) -> Self
+pub fn ModelSettings::new(y_grid_points? : Int32, y_std_devs? : Double, gauss_hermite_points? : Int32, digital_gap? : Double, market_rate_accuracy? : Double, lower_rate_bound? : Double, upper_rate_bound? : Double, adjustments? : Int32, smile_moneyness_checkpoints? : Array[Double], custom_smile_factory? : &CustomSmileFactory) -> Self
+pub fn ModelSettings::remove_adjustment(Self, Int32) -> Self
+pub fn ModelSettings::validate(Self) -> Unit raise @base.QlError
+pub fn ModelSettings::with_adjustments(Self, Int32) -> Self
+pub fn ModelSettings::with_custom_smile_factory(Self, &CustomSmileFactory?) -> Self
+pub fn ModelSettings::with_digital_gap(Self, Double) -> Self
+pub fn ModelSettings::with_gauss_hermite_points(Self, Int32) -> Self
+pub fn ModelSettings::with_lower_rate_bound(Self, Double) -> Self
+pub fn ModelSettings::with_market_rate_accuracy(Self, Double) -> Self
+pub fn ModelSettings::with_smile_moneyness_checkpoints(Self, ArrayView[Double]) -> Self
+pub fn ModelSettings::with_upper_rate_bound(Self, Double) -> Self
+pub fn ModelSettings::with_y_grid_points(Self, Int32) -> Self
+pub fn ModelSettings::with_y_std_devs(Self, Double) -> Self
+
 pub struct Vasicek {
   // private fields
 }
@@ -145,6 +250,14 @@ pub impl @observe.Observable for Vasicek
 // Type aliases
 
 // Traits
+pub(open) trait CustomSmileFactory {
+  fn smile_section(Self, &@volatility.SmileSection, Double) -> &CustomSmileSection raise
+}
+
+pub(open) trait CustomSmileSection : @volatility.SmileSection {
+  fn inverse_digital_call(Self, Double, discount? : Double) -> Double raise
+}
+
 pub(open) trait Gaussian1dModel : @models.TermStructureConsistentModel + @observe.LazyObjectBehavior {
   fn gaussian1d_base(Self) -> Gaussian1dModelBase
   fn numeraire_impl(Self, Double, Double, @observe.Handle[&@yield.YieldTermStructure]) -> Double raise

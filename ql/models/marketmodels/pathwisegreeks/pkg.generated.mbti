@@ -4,8 +4,10 @@ package "xunyoyo/moonquant/ql/models/marketmodels/pathwisegreeks"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/evolvers",
 }
 
 // Values
@@ -108,6 +110,25 @@ pub fn MarketModelPathwiseSwap::possible_cash_flow_times(Self) -> Array[Double]
 pub fn MarketModelPathwiseSwap::reset(Self) -> Unit
 pub fn MarketModelPathwiseSwap::suggested_numeraires(Self) -> Array[Int32]
 pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseSwap
+
+pub struct PathwiseAccountingEngine {
+  // private fields
+}
+pub fn PathwiseAccountingEngine::multiplePathValues(Self, @statistics.GenericSequenceStatistics[@statistics.IncrementalStatistics], Int32) -> Unit raise
+pub fn PathwiseAccountingEngine::new(@evolvers.LogNormalFwdRateEuler, &@marketmodels.MarketModelPathwiseMultiProduct, &@marketmodels.MarketModel, Double) -> Self raise @base.QlError
+
+pub struct PathwiseVegasAccountingEngine {
+  // private fields
+}
+pub fn PathwiseVegasAccountingEngine::multiplePathValues(Self, Array[Double], Array[Double], Int32) -> Unit raise
+pub fn PathwiseVegasAccountingEngine::new(@evolvers.LogNormalFwdRateEuler, &@marketmodels.MarketModelPathwiseMultiProduct, &@marketmodels.MarketModel, ArrayView[Array[@linear_algebra.Matrix]], Double) -> Self raise @base.QlError
+
+pub struct PathwiseVegasOuterAccountingEngine {
+  // private fields
+}
+pub fn PathwiseVegasOuterAccountingEngine::multiplePathValues(Self, Array[Double], Array[Double], Int32) -> Unit raise
+pub fn PathwiseVegasOuterAccountingEngine::multiplePathValuesElementary(Self, Array[Double], Array[Double], Int32) -> Unit raise
+pub fn PathwiseVegasOuterAccountingEngine::new(@evolvers.LogNormalFwdRateEuler, &@marketmodels.MarketModelPathwiseMultiProduct, &@marketmodels.MarketModel, ArrayView[Array[@linear_algebra.Matrix]], Double) -> Self raise @base.QlError
 
 pub struct RatePseudoRootJacobian {
   // private fields

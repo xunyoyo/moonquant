@@ -35,6 +35,14 @@ pub fn CallSpecifiedPathwiseMultiProduct::suggested_numeraires(Self) -> Array[In
 pub fn CallSpecifiedPathwiseMultiProduct::underlying(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
 pub impl @marketmodels.MarketModelPathwiseMultiProduct for CallSpecifiedPathwiseMultiProduct
 
+pub struct CapPseudoDerivative {
+  // private fields
+}
+pub fn CapPseudoDerivative::implied_volatility(Self) -> Double
+pub fn CapPseudoDerivative::new(&@marketmodels.MarketModel, Double, Int32, Int32, Double) -> Self raise
+pub fn CapPseudoDerivative::price_derivative(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub fn CapPseudoDerivative::volatility_derivative(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+
 pub struct MarketModelPathwiseCashRebate {
   // private fields
 }
@@ -147,6 +155,16 @@ pub struct RatePseudoRootJacobianNumerical {
 }
 pub fn RatePseudoRootJacobianNumerical::getBumps(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], @linear_algebra.Matrix) -> Unit raise @base.QlError
 pub fn RatePseudoRootJacobianNumerical::new(@linear_algebra.Matrix, Int32, Int32, ArrayView[Double], ArrayView[@linear_algebra.Matrix], ArrayView[Double]) -> Self raise @base.QlError
+
+pub struct SwaptionPseudoDerivative {
+  // private fields
+}
+pub fn SwaptionPseudoDerivative::expiry(Self) -> Double
+pub fn SwaptionPseudoDerivative::implied_volatility(Self) -> Double
+pub fn SwaptionPseudoDerivative::new(&@marketmodels.MarketModel, Int32, Int32) -> Self raise @base.QlError
+pub fn SwaptionPseudoDerivative::variance(Self) -> Double
+pub fn SwaptionPseudoDerivative::variance_derivative(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
+pub fn SwaptionPseudoDerivative::volatility_derivative(Self, Int32) -> @linear_algebra.Matrix raise @base.QlError
 
 pub struct VegaBumpCluster {
   // private fields

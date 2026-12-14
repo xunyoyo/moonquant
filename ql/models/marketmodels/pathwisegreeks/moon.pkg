@@ -2,10 +2,13 @@ import {
   "moonbitlang/core/math",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/methods/montecarlo",
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
   "xunyoyo/moonquant/ql/models/marketmodels/driftcomputation",
   "xunyoyo/moonquant/ql/models/marketmodels/evolvers",
   "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/valuation",
 }

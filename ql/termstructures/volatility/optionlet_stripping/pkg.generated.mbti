@@ -35,6 +35,19 @@ pub impl @observe.Observable for OptionletStripper1
 pub impl OptionletStripper for OptionletStripper1
 pub impl StrippedOptionletBase for OptionletStripper1
 
+pub struct OptionletStripper2 {
+  // private fields
+}
+pub fn OptionletStripper2::atmCapFloorPrices(Self) -> Array[Double] raise @base.QlError
+pub fn OptionletStripper2::atmCapFloorStrikes(Self) -> Array[Double] raise @base.QlError
+pub fn OptionletStripper2::new(OptionletStripper1, @observe.Handle[@xunyoyo/moonquant/ql/termstructures/volatility/capfloor.CapFloorTermVolCurve]) -> Self raise @base.QlError
+pub fn OptionletStripper2::performCalculations(Self) -> Unit raise @base.QlError
+pub fn OptionletStripper2::spreadsVol(Self) -> Array[Double] raise @base.QlError
+pub impl @observe.LazyObjectBehavior for OptionletStripper2
+pub impl @observe.Observable for OptionletStripper2
+pub impl OptionletStripper for OptionletStripper2
+pub impl StrippedOptionletBase for OptionletStripper2
+
 pub struct OptionletStripperBase {
   stripped_optionlet_base : StrippedOptionletBaseBase
   discount : @observe.Handle[&@yield.YieldTermStructure]

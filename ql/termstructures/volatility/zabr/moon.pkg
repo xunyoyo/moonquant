@@ -1,5 +1,6 @@
 import {
   "moonbitlang/core/math" @core_math,
+  "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/experimental/finitedifferences" @fdm_experimental,
   "xunyoyo/moonquant/ql/math",
@@ -7,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/ode",
+  "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/observe",

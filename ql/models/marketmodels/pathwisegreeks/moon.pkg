@@ -6,4 +6,6 @@ import {
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
   "xunyoyo/moonquant/ql/models/marketmodels/driftcomputation",
+  "xunyoyo/moonquant/ql/models/marketmodels/evolvers",
+  "xunyoyo/moonquant/ql/math/statistics",
 }

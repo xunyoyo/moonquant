@@ -35,6 +35,16 @@ pub fn CallSpecifiedPathwiseMultiProduct::suggested_numeraires(Self) -> Array[In
 pub fn CallSpecifiedPathwiseMultiProduct::underlying(Self) -> &@marketmodels.MarketModelPathwiseMultiProduct
 pub impl @marketmodels.MarketModelPathwiseMultiProduct for CallSpecifiedPathwiseMultiProduct
 
+pub(all) struct Cap {
+  mut startIndex_ : Int32
+  mut endIndex_ : Int32
+  mut strike_ : Double
+}
+pub fn Cap::end_index(Self) -> Int32
+pub fn Cap::new(Int32, Int32, Double) -> Self
+pub fn Cap::start_index(Self) -> Int32
+pub fn Cap::strike(Self) -> Double
+
 pub struct CapPseudoDerivative {
   // private fields
 }
@@ -119,6 +129,12 @@ pub fn MarketModelPathwiseSwap::reset(Self) -> Unit
 pub fn MarketModelPathwiseSwap::suggested_numeraires(Self) -> Array[Int32]
 pub impl @marketmodels.MarketModelPathwiseMultiProduct for MarketModelPathwiseSwap
 
+pub struct OrthogonalizedBumpFinder {
+  // private fields
+}
+pub fn OrthogonalizedBumpFinder::getVegaBumps(Self) -> Array[Array[@linear_algebra.Matrix]] raise @base.QlError
+pub fn OrthogonalizedBumpFinder::new(VegaBumpCollection, ArrayView[Swaption], ArrayView[Cap], Double, Double) -> Self raise @base.QlError
+
 pub struct PathwiseAccountingEngine {
   // private fields
 }
@@ -156,6 +172,14 @@ pub struct RatePseudoRootJacobianNumerical {
 pub fn RatePseudoRootJacobianNumerical::getBumps(Self, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double], @linear_algebra.Matrix) -> Unit raise @base.QlError
 pub fn RatePseudoRootJacobianNumerical::new(@linear_algebra.Matrix, Int32, Int32, ArrayView[Double], ArrayView[@linear_algebra.Matrix], ArrayView[Double]) -> Self raise @base.QlError
 
+pub(all) struct Swaption {
+  mut startIndex_ : Int32
+  mut endIndex_ : Int32
+}
+pub fn Swaption::end_index(Self) -> Int32
+pub fn Swaption::new(Int32, Int32) -> Self
+pub fn Swaption::start_index(Self) -> Int32
+
 pub struct SwaptionPseudoDerivative {
   // private fields
 }
@@ -190,6 +214,15 @@ pub fn VegaBumpCollection::is_sensible(Self) -> Bool
 pub fn VegaBumpCollection::new(&@marketmodels.MarketModel, factorwise_bumping? : Bool) -> Self raise @base.QlError
 pub fn VegaBumpCollection::number_bumps(Self) -> Int32
 pub fn VegaBumpCollection::with_bumps(ArrayView[VegaBumpCluster], &@marketmodels.MarketModel) -> Self raise @base.QlError
+
+pub struct VolatilityBumpInstrumentJacobian {
+  // private fields
+}
+pub fn VolatilityBumpInstrumentJacobian::derivativesVolatility(Self, Int32) -> Array[Double] raise @base.QlError
+pub fn VolatilityBumpInstrumentJacobian::getAllOnePercentBumps(Self) -> @linear_algebra.Matrix raise @base.QlError
+pub fn VolatilityBumpInstrumentJacobian::getInputBumps(Self) -> VegaBumpCollection
+pub fn VolatilityBumpInstrumentJacobian::new(VegaBumpCollection, ArrayView[Swaption], ArrayView[Cap]) -> Self raise @base.QlError
+pub fn VolatilityBumpInstrumentJacobian::onePercentBump(Self, Int32) -> Array[Double] raise @base.QlError
 
 // Type aliases
 

@@ -11,6 +11,8 @@ import {
 }
 
 // Values
+pub fn capletSwaptionPeriodicCalibration(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, &VolatilityInterpolationSpecifier, Array[Double], &@marketmodels.CurveState, Double, Double, Int32, Int32, Int32, Double, Int32, Double, Int32, Double, @ref.Ref[Double], @ref.Ref[Double], Array[@linear_algebra.Matrix], Array[Double], @ref.Ref[Int32], @ref.Ref[Double], @linear_algebra.Matrix) -> Int32 raise @base.QlError
+
 pub fn coterminalSwapPseudoRoots(&@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance]) -> Array[@linear_algebra.Matrix] raise @base.QlError
 
 pub fn flatVolCovariance(Double, Double, Double, Double, Double, Double) -> Double raise @base.QlError

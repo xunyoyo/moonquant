@@ -323,3 +323,31 @@ test "fitted tree preserves first-year state prices while fitting next step" {
     1.0e-6,
   )
 }
+
+///|
+test "short rate tree conversion preserves the tree and rejects other lattices" {
+  let model = test_affine_model()
+  let grid = @lattice.TimeGrid::new(1.0, 2)
+  let original = @shortrate.OneFactorModel::one_factor_tree(model, grid)
+  let other = @shortrate.OneFactorModel::one_factor_tree(model, grid)
+  let original_discount = original.discount(0, 0)
+  let other_discount = other.discount(0, 0)
+  guard @shortrate.as_short_rate_tree(original) is Some(tree) else {
+    fail("expected the original one-factor short-rate tree")
+  }
+  tree.set_spread(0.005)
+  assert_true(
+    (original.discount(0, 0) / original_discount - @math.exp(-0.005 * 0.5)).abs() <
+    1.0e-12,
+  )
+  assert_eq(other.discount(0, 0), other_discount)
+
+  let process = @core.OrnsteinUhlenbeckProcess::new(0.05, 0.01, x0=0.04)
+  let binomial = @lattices.JarrowRudd::new(process, 1.0, 2, 0.04)
+  let unrelated = @lattices.BlackScholesLattice::new(binomial, 0.04, 1.0, 2)
+  assert_true(@shortrate.as_short_rate_tree(unrelated) is None)
+  guard @shortrate.as_short_rate_tree(other) is Some(other_view) else {
+    fail("expected the second one-factor short-rate tree")
+  }
+  assert_eq(other_view.discount(0, 0), other_discount)
+}

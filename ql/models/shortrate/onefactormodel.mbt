@@ -202,6 +202,25 @@ pub fn ShortRateTree::set_spread(self : ShortRateTree, spread : Double) -> Unit 
 }
 
 ///|
+let short_rate_tree_slot : Ref[ShortRateTree?] = Ref(None)
+
+///|
+/// Publishes the original short-rate tree through the lattice hook (D0389, K0056).
+pub fn publish_short_rate_tree(tree : ShortRateTree) -> Unit {
+  short_rate_tree_slot.val = Some(tree)
+}
+
+///|
+/// Recovers the original one-factor short-rate tree from a lattice (D0389, K0056).
+pub fn as_short_rate_tree(lattice : &@lattice.Lattice) -> ShortRateTree? {
+  short_rate_tree_slot.val = None
+  @lattice.Lattice::publish_self(lattice)
+  let result = short_rate_tree_slot.val
+  short_rate_tree_slot.val = None
+  result
+}
+
+///|
 pub impl @lattices.TreeLattice for ShortRateTree with fn tree_lattice_base(self) {
   self.tree_lattice_base
 }
@@ -214,6 +233,11 @@ pub impl @lattice.Lattice for ShortRateTree with fn base(self) {
 ///|
 pub impl @lattice.Lattice for ShortRateTree with fn identity(self) {
   @lattices.TreeLattice::identity(self)
+}
+
+///|
+pub impl @lattice.Lattice for ShortRateTree with fn publish_self(self) {
+  publish_short_rate_tree(self)
 }
 
 ///|

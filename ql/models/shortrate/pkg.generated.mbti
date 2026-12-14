@@ -11,6 +11,9 @@ import {
 }
 
 // Values
+pub fn as_short_rate_tree(&@lattice.Lattice) -> ShortRateTree?
+
+pub fn publish_short_rate_tree(ShortRateTree) -> Unit
 
 // Errors
 

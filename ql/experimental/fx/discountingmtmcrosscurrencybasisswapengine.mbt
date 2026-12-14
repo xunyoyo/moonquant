@@ -159,7 +159,7 @@ pub impl @valuation.AbstractPricingEngine for DiscountingMtMCrossCurrencyBasisSw
 }
 
 ///|
-impl FxResetPricer for DiscountingFxResetPricer with fn fxRate(self, reset) raise @base.QlError {
+pub impl FxResetPricer for DiscountingFxResetPricer with fn fxRate(self, reset) raise @base.QlError {
   DiscountingFxResetPricer::fxRate(self, reset)
 }
 

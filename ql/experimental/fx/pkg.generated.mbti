@@ -43,6 +43,7 @@ pub fn DiscountingFxResetPricer::constantLegCurrency(Self) -> @currency.Currency
 pub fn DiscountingFxResetPricer::fxRate(Self, FxReset) -> Double raise @base.QlError
 pub fn DiscountingFxResetPricer::new(@currency.Currency, @currency.Currency, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Bool, spot_fx_settle_date? : @time.Date) -> Self raise @base.QlError
 pub fn DiscountingFxResetPricer::resettableLegCurrency(Self) -> @currency.Currency
+pub impl FxResetPricer for DiscountingFxResetPricer
 pub impl @observe.Observable for DiscountingFxResetPricer
 
 pub struct DiscountingMtMCrossCurrencyBasisSwapEngine {

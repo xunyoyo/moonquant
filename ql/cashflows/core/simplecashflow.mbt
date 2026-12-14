@@ -74,6 +74,23 @@ pub impl CashFlow for SimpleCashFlow with fn amount(self) {
 }
 
 ///|
+let simple_cash_flow_slot : Ref[SimpleCashFlow?] = Ref(None)
+
+///|
+pub fn as_simple_cash_flow(cashflow : &CashFlow) -> SimpleCashFlow? {
+  simple_cash_flow_slot.val = None
+  CashFlow::publish_self(cashflow)
+  let result = simple_cash_flow_slot.val
+  simple_cash_flow_slot.val = None
+  result
+}
+
+///|
+pub impl CashFlow for SimpleCashFlow with fn publish_self(self) {
+  simple_cash_flow_slot.val = Some(self)
+}
+
+///|
 pub struct Redemption {
   cashflow : CashFlowBase
   amount_ : Double
@@ -155,6 +172,15 @@ pub impl CashFlow for Redemption with fn amount(self) {
 }
 
 ///|
+pub impl CashFlow for Redemption with fn publish_self(self) {
+  simple_cash_flow_slot.val = Some({
+    cashflow: self.cashflow,
+    amount_: self.amount_,
+    date_: self.date_,
+  })
+}
+
+///|
 pub struct AmortizingPayment {
   cashflow : CashFlowBase
   amount_ : Double
@@ -233,4 +259,13 @@ pub impl CashFlow for AmortizingPayment with fn cashflow_base(self) {
 ///|
 pub impl CashFlow for AmortizingPayment with fn amount(self) {
   self.amount_
+}
+
+///|
+pub impl CashFlow for AmortizingPayment with fn publish_self(self) {
+  simple_cash_flow_slot.val = Some({
+    cashflow: self.cashflow,
+    amount_: self.amount_,
+    date_: self.date_,
+  })
 }

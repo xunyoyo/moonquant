@@ -18,6 +18,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct FdG2SwaptionEngine {
+  // private fields
+}
+pub fn FdG2SwaptionEngine::calculate(Self) -> Unit raise @base.QlError
+pub fn FdG2SwaptionEngine::new(@twofactormodels.G2, t_grid? : Int32, x_grid? : Int32, y_grid? : Int32, damping_steps? : Int32, inv_eps? : Double, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for FdG2SwaptionEngine
+pub impl @observe.Observable for FdG2SwaptionEngine
+pub impl @valuation.AbstractPricingEngine for FdG2SwaptionEngine
+
 pub struct FdHullWhiteSwaptionEngine {
   // private fields
 }

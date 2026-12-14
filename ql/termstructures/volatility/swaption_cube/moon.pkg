@@ -12,6 +12,7 @@ import {
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
+  "xunyoyo/moonquant/ql/termstructures/volatility/zabr",
   "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time/daycounters",
@@ -19,6 +20,7 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/cashflows/cms_pricers",
   "xunyoyo/moonquant/ql/indexes/ibor",

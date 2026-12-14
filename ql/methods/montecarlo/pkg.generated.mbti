@@ -59,8 +59,8 @@ pub struct ExerciseStrategy[State] {
 pub fn[State] ExerciseStrategy::clone(Self[State]) -> Self[State]
 pub fn[State] ExerciseStrategy::exercise(Self[State], State) -> Bool raise
 pub fn[State] ExerciseStrategy::exercise_times(Self[State]) -> Array[Double]
-pub fn[State] ExerciseStrategy::new(exercise_times~ : () -> Array[Double], relevant_times~ : () -> Array[Double], reset~ : () -> Unit, exercise~ : (State) -> Bool raise, next_step~ : (State) -> Unit, clone~ : () -> Self[State]) -> Self[State]
-pub fn[State] ExerciseStrategy::next_step(Self[State], State) -> Unit
+pub fn[State] ExerciseStrategy::new(exercise_times~ : () -> Array[Double], relevant_times~ : () -> Array[Double], reset~ : () -> Unit, exercise~ : (State) -> Bool raise, next_step~ : (State) -> Unit raise, clone~ : () -> Self[State]) -> Self[State]
+pub fn[State] ExerciseStrategy::next_step(Self[State], State) -> Unit raise
 pub fn[State] ExerciseStrategy::relevant_times(Self[State]) -> Array[Double]
 pub fn[State] ExerciseStrategy::reset(Self[State]) -> Unit
 

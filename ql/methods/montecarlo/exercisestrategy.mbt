@@ -9,7 +9,7 @@ pub struct ExerciseStrategy[State] {
   priv relevant_times : () -> Array[Double]
   priv reset : () -> Unit
   priv exercise : (State) -> Bool raise
-  priv next_step : (State) -> Unit
+  priv next_step : (State) -> Unit raise
   priv clone : () -> ExerciseStrategy[State]
 }
 
@@ -20,7 +20,7 @@ pub fn[State] ExerciseStrategy::new(
   relevant_times~ : () -> Array[Double],
   reset~ : () -> Unit,
   exercise~ : (State) -> Bool raise,
-  next_step~ : (State) -> Unit,
+  next_step~ : (State) -> Unit raise,
   clone~ : () -> ExerciseStrategy[State],
 ) -> ExerciseStrategy[State] {
   { exercise_times, relevant_times, reset, exercise, next_step, clone, }
@@ -62,7 +62,7 @@ pub fn[State] ExerciseStrategy::exercise(
 pub fn[State] ExerciseStrategy::next_step(
   self : ExerciseStrategy[State],
   current_state : State,
-) -> Unit {
+) -> Unit raise {
   (self.next_step)(current_state)
 }
 

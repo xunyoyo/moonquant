@@ -33,6 +33,18 @@ pub fn BermudanSwaptionExerciseValue::reset(Self) -> Unit
 pub fn BermudanSwaptionExerciseValue::value(Self, &@marketmodels.CurveState) -> @marketmodels.CashFlow
 pub impl MarketModelExerciseValue for BermudanSwaptionExerciseValue
 
+pub struct LongstaffSchwartzExerciseStrategy {
+  // private fields
+}
+pub fn LongstaffSchwartzExerciseStrategy::as_exercise_strategy(Self) -> @montecarlo.ExerciseStrategy[&@marketmodels.CurveState]
+pub fn LongstaffSchwartzExerciseStrategy::clone(Self) -> Self
+pub fn LongstaffSchwartzExerciseStrategy::exercise(Self, &@marketmodels.CurveState) -> Bool raise @base.QlError
+pub fn LongstaffSchwartzExerciseStrategy::exercise_times(Self) -> Array[Double]
+pub fn LongstaffSchwartzExerciseStrategy::new(&MarketModelBasisSystem, Array[Array[Double]], @marketmodels.EvolutionDescription, Array[Int32], &MarketModelExerciseValue, &MarketModelExerciseValue) -> Self raise @base.QlError
+pub fn LongstaffSchwartzExerciseStrategy::next_step(Self, &@marketmodels.CurveState) -> Unit raise @base.QlError
+pub fn LongstaffSchwartzExerciseStrategy::relevant_times(Self) -> Array[Double]
+pub fn LongstaffSchwartzExerciseStrategy::reset(Self) -> Unit
+
 pub struct NothingExerciseValue {
   number_of_exercises_ : Int32
   rate_times_ : Array[Double]
@@ -52,6 +64,48 @@ pub fn NothingExerciseValue::reset(Self) -> Unit
 pub fn NothingExerciseValue::value(Self, &@marketmodels.CurveState) -> @marketmodels.CashFlow
 pub impl MarketModelExerciseValue for NothingExerciseValue
 
+pub struct ParametricExerciseAdapter {
+  // private fields
+}
+pub fn ParametricExerciseAdapter::as_exercise_strategy(Self) -> @montecarlo.ExerciseStrategy[&@marketmodels.CurveState]
+pub fn ParametricExerciseAdapter::clone(Self) -> Self
+pub fn ParametricExerciseAdapter::exercise(Self, &@marketmodels.CurveState) -> Bool raise @base.QlError
+pub fn ParametricExerciseAdapter::exercise_times(Self) -> Array[Double]
+pub fn ParametricExerciseAdapter::new(&MarketModelParametricExercise, Array[Array[Double]]) -> Self
+pub fn ParametricExerciseAdapter::next_step(Self, &@marketmodels.CurveState) -> Unit raise @base.QlError
+pub fn ParametricExerciseAdapter::relevant_times(Self) -> Array[Double]
+pub fn ParametricExerciseAdapter::reset(Self) -> Unit
+
+pub struct SwapBasisSystem {
+  // private fields
+}
+pub fn SwapBasisSystem::clone(Self) -> &MarketModelBasisSystem
+pub fn SwapBasisSystem::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn SwapBasisSystem::is_exercise_time(Self) -> Array[Bool]
+pub fn SwapBasisSystem::new(Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn SwapBasisSystem::next_step(Self, &@marketmodels.CurveState) -> Unit
+pub fn SwapBasisSystem::number_of_exercises(Self) -> Int32
+pub fn SwapBasisSystem::number_of_functions(Self) -> Array[Int32]
+pub fn SwapBasisSystem::reset(Self) -> Unit
+pub fn SwapBasisSystem::values(Self, &@marketmodels.CurveState, Array[Double]) -> Unit raise @base.QlError
+pub impl MarketModelBasisSystem for SwapBasisSystem
+pub impl MarketModelNodeDataProvider for SwapBasisSystem
+
+pub struct SwapForwardBasisSystem {
+  // private fields
+}
+pub fn SwapForwardBasisSystem::clone(Self) -> &MarketModelBasisSystem
+pub fn SwapForwardBasisSystem::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn SwapForwardBasisSystem::is_exercise_time(Self) -> Array[Bool]
+pub fn SwapForwardBasisSystem::new(Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn SwapForwardBasisSystem::next_step(Self, &@marketmodels.CurveState) -> Unit
+pub fn SwapForwardBasisSystem::number_of_exercises(Self) -> Int32
+pub fn SwapForwardBasisSystem::number_of_functions(Self) -> Array[Int32]
+pub fn SwapForwardBasisSystem::reset(Self) -> Unit
+pub fn SwapForwardBasisSystem::values(Self, &@marketmodels.CurveState, Array[Double]) -> Unit raise @base.QlError
+pub impl MarketModelBasisSystem for SwapForwardBasisSystem
+pub impl MarketModelNodeDataProvider for SwapForwardBasisSystem
+
 pub struct SwapRateTrigger {
   rate_times : Array[Double]
   swap_triggers : Array[Double]
@@ -67,6 +121,25 @@ pub fn SwapRateTrigger::new(ArrayView[Double], Array[Double], ArrayView[Double])
 pub fn SwapRateTrigger::next_step(Self, &@marketmodels.CurveState) -> Unit
 pub fn SwapRateTrigger::relevant_times(Self) -> Array[Double]
 pub fn SwapRateTrigger::reset(Self) -> Unit
+
+pub struct TriggeredSwapExercise {
+  // private fields
+}
+pub fn TriggeredSwapExercise::clone(Self) -> &MarketModelParametricExercise
+pub fn TriggeredSwapExercise::evolution(Self) -> @marketmodels.EvolutionDescription
+pub fn TriggeredSwapExercise::exercise(Self, Int32, Array[Double], Array[Double]) -> Bool
+pub fn TriggeredSwapExercise::guess(Self, Int32, Array[Double]) -> Unit
+pub fn TriggeredSwapExercise::is_exercise_time(Self) -> Array[Bool]
+pub fn TriggeredSwapExercise::new(Array[Double], Array[Double], Array[Double]) -> Self raise @base.QlError
+pub fn TriggeredSwapExercise::next_step(Self, &@marketmodels.CurveState) -> Unit
+pub fn TriggeredSwapExercise::number_of_exercises(Self) -> Int32
+pub fn TriggeredSwapExercise::number_of_parameters(Self) -> Array[Int32]
+pub fn TriggeredSwapExercise::number_of_variables(Self) -> Array[Int32]
+pub fn TriggeredSwapExercise::reset(Self) -> Unit
+pub fn TriggeredSwapExercise::values(Self, &@marketmodels.CurveState, Array[Double]) -> Unit raise @base.QlError
+pub impl @montecarlo.ParametricExercise for TriggeredSwapExercise
+pub impl MarketModelNodeDataProvider for TriggeredSwapExercise
+pub impl MarketModelParametricExercise for TriggeredSwapExercise
 
 // Type aliases
 

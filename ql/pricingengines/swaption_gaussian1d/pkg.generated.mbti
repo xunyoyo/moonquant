@@ -15,6 +15,15 @@ import {
 // Errors
 
 // Types and methods
+pub struct Gaussian1dJamshidianSwaptionEngine {
+  // private fields
+}
+pub fn Gaussian1dJamshidianSwaptionEngine::calculate(Self) -> Unit raise
+pub fn Gaussian1dJamshidianSwaptionEngine::new(&@onefactormodels.Gaussian1dModel) -> Self raise @base.QlError
+pub impl @rates_options.SwaptionEngine for Gaussian1dJamshidianSwaptionEngine
+pub impl @observe.Observable for Gaussian1dJamshidianSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for Gaussian1dJamshidianSwaptionEngine
+
 pub struct Gaussian1dSwaptionEngine {
   // private fields
 }

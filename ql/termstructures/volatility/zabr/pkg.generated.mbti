@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
   "xunyoyo/moonquant/ql/time",
@@ -31,6 +32,31 @@ pub(all) enum ZabrEvaluation {
   ZabrLocalVolatility
   ZabrFullFd
 }
+
+pub struct ZabrInterpolatedSmileSection {
+  // private fields
+}
+pub fn ZabrInterpolatedSmileSection::alpha(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::atm_level(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::base(Self) -> @volatility.SmileSectionBase
+pub fn ZabrInterpolatedSmileSection::beta(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::end_criteria(Self) -> @optimization.Type raise
+pub fn ZabrInterpolatedSmileSection::gamma(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::max_error(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::max_strike(Self) -> Double raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::min_strike(Self) -> Double raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::new(@time.Date, Double, Array[Double], Bool, Double, Array[Double], Double, Double, Double, Double, Double, evaluation? : ZabrEvaluation, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, is_gamma_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::nu(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::perform_calculations(Self) -> Unit raise
+pub fn ZabrInterpolatedSmileSection::rho(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::rms_error(Self) -> Double raise
+pub fn ZabrInterpolatedSmileSection::update(Self) -> Unit raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::variance_impl(Self, Double) -> Double raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn ZabrInterpolatedSmileSection::with_handles(@time.Date, @observe.Handle[&@quotes.Quote], Array[Double], Bool, @observe.Handle[&@quotes.Quote], Array[@observe.Handle[&@quotes.Quote]], Double, Double, Double, Double, Double, evaluation? : ZabrEvaluation, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, is_gamma_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for ZabrInterpolatedSmileSection
+pub impl @observe.Observable for ZabrInterpolatedSmileSection
+pub impl @volatility.SmileSection for ZabrInterpolatedSmileSection
 
 pub struct ZabrInterpolation {
   // private fields

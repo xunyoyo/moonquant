@@ -83,6 +83,13 @@ pub fn CTSMMCapletCalibrationBase::swaption_max_error(Self) -> Double
 pub fn CTSMMCapletCalibrationBase::swaption_rms_error(Self) -> Double
 pub fn CTSMMCapletCalibrationBase::used_caplet_volatilities(Self) -> Array[Double]
 
+pub struct CTSMMCapletMaxHomogeneityCalibration {
+  // private fields
+}
+pub fn CTSMMCapletMaxHomogeneityCalibration::capletMaxHomogeneityCalibration(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState, Double, Double, Int32, Int32, Double, @ref.Ref[Double], @ref.Ref[Double], Array[@linear_algebra.Matrix]) -> UInt32 raise @base.QlError
+pub fn CTSMMCapletMaxHomogeneityCalibration::new(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState, Double, caplet0_swaption1_priority? : Double) -> Self raise @base.QlError
+pub impl CTSMMCapletCalibration for CTSMMCapletMaxHomogeneityCalibration
+
 pub struct CotSwapToFwdAdapter {
   // private fields
 }

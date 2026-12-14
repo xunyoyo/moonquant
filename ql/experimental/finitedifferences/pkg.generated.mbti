@@ -37,6 +37,15 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdExtOU
 pub impl @observe.Observable for FdExtOUJumpVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdExtOUJumpVanillaEngine
 
+pub struct FdKlugeExtOUSpreadEngine {
+  // private fields
+}
+pub fn FdKlugeExtOUSpreadEngine::calculate(Self) -> Unit raise
+pub fn FdKlugeExtOUSpreadEngine::new(@processes.KlugeExtOUProcess, &@yield.YieldTermStructure, t_grid? : Int32, x_grid? : Int32, y_grid? : Int32, u_grid? : Int32, gas_shape? : Array[(Double, Double)], power_shape? : Array[(Double, Double)], scheme_desc? : @solvers.FdmSchemeDesc) -> Self
+pub impl @options.BasketOptionEngine for FdKlugeExtOUSpreadEngine
+pub impl @observe.Observable for FdKlugeExtOUSpreadEngine
+pub impl @valuation.AbstractPricingEngine for FdKlugeExtOUSpreadEngine
+
 pub struct FdOrnsteinUhlenbeckVanillaEngine {
   engine_ : @valuation.GenericEngine[@valuation.OptionArguments, @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionResults]
   process_ : @xunyoyo/moonquant/ql/processes/core.OrnsteinUhlenbeckProcess
@@ -73,6 +82,15 @@ pub fn FdSimpleExtOUStorageEngine::new(@processes.ExtendedOrnsteinUhlenbeckProce
 pub impl @options.VanillaStorageOptionEngine for FdSimpleExtOUStorageEngine
 pub impl @observe.Observable for FdSimpleExtOUStorageEngine
 pub impl @valuation.AbstractPricingEngine for FdSimpleExtOUStorageEngine
+
+pub struct FdSimpleKlugeExtOUVPPEngine {
+  // private fields
+}
+pub fn FdSimpleKlugeExtOUVPPEngine::calculate(Self) -> Unit raise
+pub fn FdSimpleKlugeExtOUVPPEngine::new(@processes.KlugeExtOUProcess, &@yield.YieldTermStructure, Array[(Double, Double)]?, Array[(Double, Double)]?, Double, t_grid? : Int32, x_grid? : Int32, y_grid? : Int32, g_grid? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self
+pub impl VanillaVPPOptionEngine for FdSimpleKlugeExtOUVPPEngine
+pub impl @observe.Observable for FdSimpleKlugeExtOUVPPEngine
+pub impl @valuation.AbstractPricingEngine for FdSimpleKlugeExtOUVPPEngine
 
 pub struct FdmDupire1dOp {
   // private fields
@@ -378,6 +396,10 @@ pub fn VanillaVPPOptionArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for VanillaVPPOptionArguments
 
 // Type aliases
+pub type GasShape = Array[(Double, Double)]
+
+pub type PowerShape = Array[(Double, Double)]
+
 pub type Shape = Array[(Double, Double)]
 
 // Traits

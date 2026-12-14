@@ -7,6 +7,8 @@ import {
   "xunyoyo/moonquant/ql/instruments/capfloor",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/math",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels" @gaussian,
   "xunyoyo/moonquant/ql/observe",
@@ -14,6 +16,7 @@ import {
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/pricingengines/swaption_gaussian1d",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -21,6 +24,8 @@ import {
 import {
   "xunyoyo/moonquant/internal/testkit",
   "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/indexes/swap",
   "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/time/daycounters",
 } for "test"

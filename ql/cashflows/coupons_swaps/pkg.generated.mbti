@@ -1171,4 +1171,5 @@ pub(open) trait SwapIndex : @indexes.InterestRateIndex {
   fn underlyingSwap(Self, @time.Date) -> &@swapbase.Swap raise @base.QlError
   fn underlying_vanilla_swap(Self, @time.Date) -> VanillaSwap raise @base.QlError = _
   fn clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> &SwapIndex raise @base.QlError
+  fn clone_with_tenor(Self, @time.Period) -> &SwapIndex raise @base.QlError = _
 }

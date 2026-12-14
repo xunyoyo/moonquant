@@ -38,6 +38,32 @@ pub(open) trait SwapIndex: @indexes.InterestRateIndex {
   fn underlyingSwap(Self, @time.Date) -> &@swapbase.Swap raise @base.QlError
   fn underlying_vanilla_swap(Self, @time.Date) -> VanillaSwap raise @base.QlError = _
   fn clone(Self, @observe.Handle[&@yield.YieldTermStructure]) -> &SwapIndex raise @base.QlError
+  fn clone_with_tenor(Self, @time.Period) -> &SwapIndex raise @base.QlError = _
+}
+
+///|
+impl SwapIndex with fn clone_with_tenor(self, tenor) raise {
+  let ibor = match SwapIndex::iborIndex(self) {
+    Some(index) => index
+    None => @base.ql_fail("SwapIndex: Ibor index required for vanilla swap")
+  }
+  let discounting = if SwapIndex::exogenousDiscount(self) {
+    Some(SwapIndex::discountingTermStructure(self))
+  } else {
+    None
+  }
+  SwapIndexBase::new(
+    @indexes.InterestRateIndex::family_name(self),
+    tenor,
+    @indexes.InterestRateIndex::fixing_days(self),
+    @indexes.InterestRateIndex::currency(self),
+    @indexes.InterestRateIndex::fixing_calendar(self),
+    SwapIndex::fixedLegTenor(self),
+    SwapIndex::fixedLegConvention(self),
+    @indexes.InterestRateIndex::day_counter(self),
+    ibor,
+    discounting?,
+  )
 }
 
 ///|
@@ -255,6 +281,11 @@ pub impl SwapIndex for SwapIndexBase with fn clone(self, forwarding) {
 }
 
 ///|
+pub impl SwapIndex for SwapIndexBase with fn clone_with_tenor(self, tenor) {
+  SwapIndexBase::clone_with_tenor(self, tenor)
+}
+
+///|
 pub struct OvernightIndexedSwapIndex {
   priv swap_index : SwapIndexBase
   priv overnight : @indexes.OvernightIndex
@@ -390,6 +421,15 @@ pub impl SwapIndex for OvernightIndexedSwapIndex with fn underlying_vanilla_swap
 ///|
 pub impl SwapIndex for OvernightIndexedSwapIndex with fn clone(self, forwarding) {
   SwapIndex::clone(self.swap_index, forwarding)
+}
+
+///|
+// QuantLib's OvernightIndexedSwapIndex inherits SwapIndex::clone(tenor).
+pub impl SwapIndex for OvernightIndexedSwapIndex with fn clone_with_tenor(
+  self,
+  tenor,
+) {
+  SwapIndexBase::clone_with_tenor(self.swap_index, tenor)
 }
 
 ///|

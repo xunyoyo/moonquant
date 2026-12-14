@@ -4,12 +4,14 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/swaption_gaussian"
 import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
+  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/pricingengines/capfloor_models",
   "xunyoyo/moonquant/ql/pricingengines/swaption_gaussian1d",
   "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -29,6 +31,19 @@ pub fn Gaussian1dSmileSection::new_with_swap_index(@time.Date, &@coupons_swaps.S
 pub fn Gaussian1dSmileSection::option_price(Self, Double, option_type? : @volatility.OptionType, discount? : Double) -> Double raise @base.QlError
 pub impl @observe.Observable for Gaussian1dSmileSection
 pub impl @volatility.SmileSection for Gaussian1dSmileSection
+
+pub struct Gaussian1dSwaptionVolatility {
+  // private fields
+}
+pub fn Gaussian1dSwaptionVolatility::max_date(Self) -> @time.Date
+pub fn Gaussian1dSwaptionVolatility::max_strike(Self) -> Double
+pub fn Gaussian1dSwaptionVolatility::max_swap_tenor(Self) -> @time.Period
+pub fn Gaussian1dSwaptionVolatility::min_strike(Self) -> Double
+pub fn Gaussian1dSwaptionVolatility::new(@time.Calendar, @time.BusinessDayConvention, &@coupons_swaps.SwapIndex, &@onefactormodels.Gaussian1dModel, @time.DayCounter, swaption_engine? : @swaption_gaussian1d.Gaussian1dSwaptionEngine) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for Gaussian1dSwaptionVolatility
+pub impl @observe.Observable for Gaussian1dSwaptionVolatility
+pub impl @volatility.VolatilityTermStructure for Gaussian1dSwaptionVolatility
+pub impl @swaption.SwaptionVolatilityStructure for Gaussian1dSwaptionVolatility
 
 // Type aliases
 

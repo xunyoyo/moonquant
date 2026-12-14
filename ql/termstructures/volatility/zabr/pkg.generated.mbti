@@ -3,6 +3,9 @@ package "xunyoyo/moonquant/ql/termstructures/volatility/zabr"
 
 import {
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
+  "xunyoyo/moonquant/ql/time",
 }
 
 // Values
@@ -10,6 +13,13 @@ import {
 // Errors
 
 // Types and methods
+pub(all) enum ZabrEvaluation {
+  ZabrShortMaturityLognormal
+  ZabrShortMaturityNormal
+  ZabrLocalVolatility
+  ZabrFullFd
+}
+
 pub struct ZabrModel {
   // private fields
 }
@@ -30,6 +40,20 @@ pub fn ZabrModel::normal_volatility(Self, Double) -> Double raise @base.QlError
 pub fn ZabrModel::normal_volatility_vector(Self, ArrayView[Double]) -> Array[Double] raise @base.QlError
 pub fn ZabrModel::nu(Self) -> Double
 pub fn ZabrModel::rho(Self) -> Double
+
+pub struct ZabrSmileSection {
+  // private fields
+}
+pub fn ZabrSmileSection::atm_level(Self) -> Double
+pub fn ZabrSmileSection::max_strike(Self) -> Double
+pub fn ZabrSmileSection::min_strike(Self) -> Double
+pub fn ZabrSmileSection::model(Self) -> ZabrModel
+pub fn ZabrSmileSection::option_price(Self, Double, option_type? : @volatility.OptionType, discount? : Double) -> Double raise @base.QlError
+pub fn ZabrSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn ZabrSmileSection::with_exercise_date(@time.Date, Double, ArrayView[Double], ZabrEvaluation, day_counter? : @time.DayCounter, moneyness? : ArrayView[Double], fd_refinement? : Int32) -> Self raise @base.QlError
+pub fn ZabrSmileSection::with_exercise_time(Double, Double, ArrayView[Double], ZabrEvaluation, moneyness? : ArrayView[Double], fd_refinement? : Int32) -> Self raise @base.QlError
+pub impl @observe.Observable for ZabrSmileSection
+pub impl @volatility.SmileSection for ZabrSmileSection
 
 // Type aliases
 

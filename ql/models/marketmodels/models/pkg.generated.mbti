@@ -49,6 +49,14 @@ pub struct AlphaFormLinearHyperbolic {
 pub fn AlphaFormLinearHyperbolic::new(Array[Double], alpha? : Double) -> Self
 pub impl AlphaForm for AlphaFormLinearHyperbolic
 
+pub struct CTSMMCapletAlphaFormCalibration {
+  // private fields
+}
+pub fn CTSMMCapletAlphaFormCalibration::alpha(Self) -> Array[Double] raise @base.QlError
+pub fn CTSMMCapletAlphaFormCalibration::capletAlphaFormCalibration(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState, Double, Array[Double], Array[Double], Array[Double], Bool, &AlphaForm, Int32, Int32, Double, Array[Double], Array[Double], Array[Double], Array[@linear_algebra.Matrix]) -> UInt32 raise @base.QlError
+pub fn CTSMMCapletAlphaFormCalibration::new(@marketmodels.EvolutionDescription, &@marketmodels.PiecewiseConstantCorrelation, Array[&PiecewiseConstantVariance], Array[Double], &@marketmodels.CurveState, Double, Array[Double], Array[Double], Array[Double], Bool, parametric_form? : &AlphaForm) -> Self raise @base.QlError
+pub impl CTSMMCapletCalibration for CTSMMCapletAlphaFormCalibration
+
 pub struct CTSMMCapletCalibrationBase {
   // private fields
 }

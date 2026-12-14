@@ -335,6 +335,15 @@ pub(all) struct YoYOptionletHelperBase {
   mut volatility_handle_ : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]
 }
 
+pub(all) struct YoYOptionletStripperBase {
+  mut price_surface_ : &YoYCapFloorTermPriceSurface?
+  mut pricer_ : &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine?
+  mut lag_ : @time.Period
+  mut frequency_ : @time.Frequency
+  mut index_is_interpolated_ : Bool
+}
+pub fn YoYOptionletStripperBase::new() -> Self
+
 // Type aliases
 
 // Traits
@@ -423,3 +432,12 @@ pub(open) trait YoYOptionletBootstrap {
   fn calculate(Self) -> Unit raise
 }
 pub impl YoYOptionletBootstrap for @piecewise.IterativeBootstrap
+
+pub(open) trait YoYOptionletStripper {
+  fn base(Self) -> YoYOptionletStripperBase
+  fn initialize(Self, &YoYCapFloorTermPriceSurface, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine, Double) -> Unit raise
+  fn min_strike(Self) -> Double
+  fn max_strike(Self) -> Double
+  fn strikes(Self) -> Array[Double]
+  fn slice(Self, @time.Date) -> (Array[Double], Array[Double]) raise @base.QlError
+}

@@ -376,6 +376,7 @@ pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribut
 pub struct NorthAmericaCorpDefaultKey {
   // private fields
 }
+pub fn NorthAmericaCorpDefaultKey::as_default_prob_key(Self) -> DefaultProbKey
 pub fn NorthAmericaCorpDefaultKey::currency(Self) -> @currency.Currency
 pub fn NorthAmericaCorpDefaultKey::event_types(Self) -> Array[DefaultType]
 pub fn NorthAmericaCorpDefaultKey::new(@currency.Currency, Seniority, grace_failure_to_pay? : @time.Period, amount_failure? : Double, restructuring_type? : Restructuring) -> Self raise @base.QlError
@@ -429,6 +430,21 @@ pub fn OneFactorGaussianCopula::test_cumulative_y(Self, Double) -> Double raise 
 pub impl OneFactorCopula for OneFactorGaussianCopula
 pub impl @observe.LazyObjectBehavior for OneFactorGaussianCopula
 pub impl @observe.Observable for OneFactorGaussianCopula
+
+pub struct Pool {
+  // private fields
+}
+pub fn Pool::add(Self, String, Issuer, contract_trigger? : DefaultProbKey) -> Unit raise @base.QlError
+pub fn Pool::clear(Self) -> Unit
+pub fn Pool::defaultKey(Self, String) -> DefaultProbKey raise @base.QlError
+pub fn Pool::defaultKeys(Self) -> Array[DefaultProbKey]
+pub fn Pool::get(Self, String) -> Issuer raise @base.QlError
+pub fn Pool::getTime(Self, String) -> Double raise @base.QlError
+pub fn Pool::has(Self, String) -> Bool
+pub fn Pool::names(Self) -> Array[String]
+pub fn Pool::new() -> Self
+pub fn Pool::setTime(Self, String, Double) -> Unit
+pub fn Pool::size(Self) -> Int32
 
 pub struct RecoveryRateModelBase {
   node : @observe.Node

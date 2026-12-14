@@ -11,6 +11,7 @@ import {
   "xunyoyo/moonquant/ql/math",
   "xunyoyo/moonquant/ql/money",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
 }
@@ -212,6 +213,43 @@ pub(all) enum DeliverySchedule {
   Yearly
 }
 
+pub struct EnergyBasisSwap {
+  base_ : EnergyBasisSwapBase
+}
+pub fn EnergyBasisSwap::basis(Self) -> CommodityUnitCost
+pub fn EnergyBasisSwap::calendar(Self) -> @time.Calendar
+pub fn EnergyBasisSwap::commodityType(Self) -> CommodityType raise @base.QlError
+pub fn EnergyBasisSwap::dailyPositions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergyBasisSwap::daily_positions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergyBasisSwap::isExpired(Self) -> Bool raise @base.QlError
+pub fn EnergyBasisSwap::new(@time.Calendar, CommodityIndex?, CommodityIndex, CommodityIndex, Bool, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityUnitCost, CommodityType, Map[String, SecondaryCost]?, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EnergyBasisSwap::payCurrency(Self) -> @currency.Currency
+pub fn EnergyBasisSwap::payIndex(Self) -> CommodityIndex
+pub fn EnergyBasisSwap::paymentCashFlows(Self) -> @sorted_map.SortedMap[@time.Date, CommodityCashFlow]
+pub fn EnergyBasisSwap::pricingPeriods(Self) -> Array[PricingPeriod]
+pub fn EnergyBasisSwap::quantity(Self) -> Quantity raise @base.QlError
+pub fn EnergyBasisSwap::receiveCurrency(Self) -> @currency.Currency
+pub fn EnergyBasisSwap::receiveIndex(Self) -> CommodityIndex
+pub impl Commodity for EnergyBasisSwap
+pub impl EnergyBasisSwapInstrument for EnergyBasisSwap
+pub impl EnergyCommodity for EnergyBasisSwap
+pub impl @observe.Observable for EnergyBasisSwap
+pub impl @valuation.Instrument for EnergyBasisSwap
+
+pub struct EnergyBasisSwapBase {
+  energy_swap : EnergySwap
+  spread_index_ : CommodityIndex?
+  pay_index_ : CommodityIndex
+  receive_index_ : CommodityIndex
+  spread_to_pay_leg_ : Bool
+  basis_ : CommodityUnitCost
+  pay_leg_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+  receive_leg_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+  discount_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+}
+pub fn EnergyBasisSwapBase::new(@time.Calendar, CommodityIndex?, CommodityIndex, CommodityIndex, Bool, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityUnitCost, CommodityType, Map[String, SecondaryCost]?, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EnergyBasisSwapBase::perform_calculations(Self) -> Unit raise @base.QlError
+
 pub struct EnergyCommodityArguments {
   mut currency : @currency.Currency
   mut unitOfMeasure : UnitOfMeasure
@@ -259,6 +297,30 @@ pub fn EnergyDailyPosition::set_receive_leg_price(Self, Double) -> Unit
 pub fn EnergyDailyPosition::set_risk_delta(Self, Double) -> Unit
 pub fn EnergyDailyPosition::set_unrealized(Self, Bool) -> Unit
 
+pub struct EnergyFuture {
+  base_ : EnergyFutureBase
+}
+pub fn EnergyFuture::index(Self) -> CommodityIndex
+pub fn EnergyFuture::isExpired(Self) -> Bool
+pub fn EnergyFuture::new(Int32, Quantity, CommodityUnitCost, CommodityIndex, CommodityType, Map[String, SecondaryCost]?) -> Self raise @base.QlError
+pub fn EnergyFuture::quantity(Self) -> Quantity
+pub fn EnergyFuture::tradePrice(Self) -> CommodityUnitCost
+pub impl Commodity for EnergyFuture
+pub impl EnergyCommodity for EnergyFuture
+pub impl EnergyFutureInstrument for EnergyFuture
+pub impl @observe.Observable for EnergyFuture
+pub impl @valuation.Instrument for EnergyFuture
+
+pub struct EnergyFutureBase {
+  energy_commodity_base : EnergyCommodityBase
+  buy_sell_ : Int32
+  quantity_ : Quantity
+  trade_price_ : CommodityUnitCost
+  index_ : CommodityIndex
+}
+pub fn EnergyFutureBase::new(Int32, Quantity, CommodityUnitCost, CommodityIndex, CommodityType, Map[String, SecondaryCost]?) -> Self raise @base.QlError
+pub fn EnergyFutureBase::perform_calculations(Self) -> Unit raise @base.QlError
+
 pub struct EnergySwap {
   // private fields
 }
@@ -267,6 +329,7 @@ pub fn EnergySwap::clear_daily_positions(Self) -> Unit
 pub fn EnergySwap::clear_payment_cash_flows(Self) -> Unit
 pub fn EnergySwap::commodityType(Self) -> CommodityType raise @base.QlError
 pub fn EnergySwap::dailyPositions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergySwap::daily_positions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
 pub fn EnergySwap::isExpired(Self) -> Bool raise @base.QlError
 pub fn EnergySwap::new(@time.Calendar, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityType, Map[String, SecondaryCost]?) -> Self raise @base.QlError
 pub fn EnergySwap::payCurrency(Self) -> @currency.Currency
@@ -280,6 +343,43 @@ pub impl Commodity for EnergySwap
 pub impl EnergyCommodity for EnergySwap
 pub impl @observe.Observable for EnergySwap
 pub impl @valuation.Instrument for EnergySwap
+
+pub struct EnergyVanillaSwap {
+  base_ : EnergyVanillaSwapBase
+}
+pub fn EnergyVanillaSwap::calendar(Self) -> @time.Calendar
+pub fn EnergyVanillaSwap::commodityType(Self) -> CommodityType raise @base.QlError
+pub fn EnergyVanillaSwap::dailyPositions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergyVanillaSwap::daily_positions(Self) -> @sorted_map.SortedMap[@time.Date, EnergyDailyPosition]
+pub fn EnergyVanillaSwap::fixedPrice(Self) -> @money.Money
+pub fn EnergyVanillaSwap::fixedPriceUnitOfMeasure(Self) -> UnitOfMeasure
+pub fn EnergyVanillaSwap::index(Self) -> CommodityIndex
+pub fn EnergyVanillaSwap::isExpired(Self) -> Bool raise @base.QlError
+pub fn EnergyVanillaSwap::new(Bool, @time.Calendar, @money.Money, UnitOfMeasure, CommodityIndex, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityType, Map[String, SecondaryCost]?, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EnergyVanillaSwap::payCurrency(Self) -> @currency.Currency
+pub fn EnergyVanillaSwap::payReceive(Self) -> Int32
+pub fn EnergyVanillaSwap::paymentCashFlows(Self) -> @sorted_map.SortedMap[@time.Date, CommodityCashFlow]
+pub fn EnergyVanillaSwap::pricingPeriods(Self) -> Array[PricingPeriod]
+pub fn EnergyVanillaSwap::quantity(Self) -> Quantity raise @base.QlError
+pub fn EnergyVanillaSwap::receiveCurrency(Self) -> @currency.Currency
+pub impl Commodity for EnergyVanillaSwap
+pub impl EnergyCommodity for EnergyVanillaSwap
+pub impl EnergyVanillaSwapInstrument for EnergyVanillaSwap
+pub impl @observe.Observable for EnergyVanillaSwap
+pub impl @valuation.Instrument for EnergyVanillaSwap
+
+pub struct EnergyVanillaSwapBase {
+  energy_swap : EnergySwap
+  pay_receive_ : Int32
+  fixed_price_ : @money.Money
+  fixed_price_unit_of_measure_ : UnitOfMeasure
+  index_ : CommodityIndex
+  pay_leg_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+  receive_leg_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+  discount_term_structure_ : @observe.Handle[&@yield.YieldTermStructure]
+}
+pub fn EnergyVanillaSwapBase::new(Bool, @time.Calendar, @money.Money, UnitOfMeasure, CommodityIndex, @currency.Currency, @currency.Currency, Array[PricingPeriod], CommodityType, Map[String, SecondaryCost]?, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub fn EnergyVanillaSwapBase::perform_calculations(Self) -> Unit raise @base.QlError
 
 #derive(Eq)
 pub(all) enum EventType {
@@ -590,6 +690,13 @@ pub(open) trait Commodity : @valuation.Instrument {
   fn commodity_base(Self) -> CommodityBase
 }
 
+pub(open) trait EnergyBasisSwapInstrument : EnergyCommodity {
+  fn energy_basis_swap_base(Self) -> EnergyBasisSwapBase
+  fn basis(Self) -> CommodityUnitCost
+  fn payIndex(Self) -> CommodityIndex
+  fn receiveIndex(Self) -> CommodityIndex
+}
+
 pub(open) trait EnergyCommodity : Commodity {
   fn energy_commodity_base(Self) -> EnergyCommodityBase
   fn quantity(Self) -> Quantity raise @base.QlError
@@ -601,4 +708,18 @@ pub(open) trait EnergyCommodity : Commodity {
 
 pub(open) trait EnergyCommodityEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[EnergyCommodityArguments, EnergyCommodityResults]
+}
+
+pub(open) trait EnergyFutureInstrument : EnergyCommodity {
+  fn energy_future_base(Self) -> EnergyFutureBase
+  fn index(Self) -> CommodityIndex
+  fn tradePrice(Self) -> CommodityUnitCost
+}
+
+pub(open) trait EnergyVanillaSwapInstrument : EnergyCommodity {
+  fn energy_vanilla_swap_base(Self) -> EnergyVanillaSwapBase
+  fn fixedPrice(Self) -> @money.Money
+  fn fixedPriceUnitOfMeasure(Self) -> UnitOfMeasure
+  fn index(Self) -> CommodityIndex
+  fn payReceive(Self) -> Int32
 }

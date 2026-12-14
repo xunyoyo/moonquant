@@ -96,8 +96,47 @@ pub fn EnergySwap::pricingPeriods(self : EnergySwap) -> PricingPeriods {
 }
 
 ///|
-pub fn EnergySwap::dailyPositions(self : EnergySwap) -> EnergyDailyPositions {
+/// Returns an independent snapshot in date order (energyswap.hpp:48, D0384).
+pub fn EnergySwap::daily_positions(self : EnergySwap) -> EnergyDailyPositions {
   copy_daily_positions(self.daily_positions_)
+}
+
+///|
+pub fn EnergySwap::dailyPositions(self : EnergySwap) -> EnergyDailyPositions {
+  self.daily_positions()
+}
+
+///|
+/// D0384 represents the dailyPositions additional result in
+/// energybasisswap.cpp:298 and energyvanillaswap.cpp:258 as six date-ordered vectors.
+fn EnergySwap::store_pricing_results(self : EnergySwap, npv : Double) -> Unit {
+  let dates = []
+  let quantities = []
+  let pay_prices = []
+  let receive_prices = []
+  let risk_deltas = []
+  let unrealized = []
+  for date, position in self.daily_positions_.iter2() {
+    dates.push(date.serial_number().to_double())
+    quantities.push(position.quantityAmount)
+    pay_prices.push(position.payLegPrice)
+    receive_prices.push(position.receiveLegPrice)
+    risk_deltas.push(position.riskDelta)
+    unrealized.push(if position.unrealized { 1.0 } else { 0.0 })
+  }
+  self.energy_commodity_base
+  .commodity_base()
+  .instrument_base()
+  .set_results(
+    @valuation.InstrumentResults::new(value=npv, additional_results={
+      "dailyPositions.date": Vector(dates),
+      "dailyPositions.quantityAmount": Vector(quantities),
+      "dailyPositions.payLegPrice": Vector(pay_prices),
+      "dailyPositions.receiveLegPrice": Vector(receive_prices),
+      "dailyPositions.riskDelta": Vector(risk_deltas),
+      "dailyPositions.unrealized": Vector(unrealized),
+    }),
+  )
 }
 
 ///|

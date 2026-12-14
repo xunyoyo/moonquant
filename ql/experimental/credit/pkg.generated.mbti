@@ -99,6 +99,56 @@ pub impl @curvebase.TermStructure for BaseCorrelationTermStructure
 pub impl CorrelationTermStructure for BaseCorrelationTermStructure
 pub impl @observe.Observable for BaseCorrelationTermStructure
 
+pub struct Basket {
+  // private fields
+}
+pub fn Basket::attachmentAmount(Self) -> Double
+pub fn Basket::attachmentRatio(Self) -> Double
+pub fn Basket::basketNotional(Self) -> Double
+pub fn Basket::claim(Self) -> &@xunyoyo/moonquant/ql/instruments/credit.Claim
+pub fn Basket::computeBasket(Self) -> Unit raise @base.QlError
+pub fn Basket::cumulatedLoss(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::defaultCorrelation(Self, @time.Date, Int32, Int32) -> Double raise @base.QlError
+pub fn Basket::defaultKeys(Self) -> Array[DefaultProbKey]
+pub fn Basket::densityTrancheLoss(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn Basket::detachmentAmount(Self) -> Double
+pub fn Basket::detachmentRatio(Self) -> Double
+pub fn Basket::empty() -> Self
+pub fn Basket::expectedShortfall(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn Basket::expectedTrancheLoss(Self, @time.Date) -> Double raise @base.QlError
+pub fn Basket::exposure(Self, String, date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::liveList(Self, end_date? : @time.Date) -> Array[Int32] raise @base.QlError
+pub fn Basket::lossDistribution(Self, @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError
+pub fn Basket::names(Self) -> Array[String]
+pub fn Basket::new(@time.Date, ArrayView[String], Array[Double], Pool, attachment_ratio? : Double, detachment_ratio? : Double, claim? : &@xunyoyo/moonquant/ql/instruments/credit.Claim) -> Self raise @base.QlError
+pub fn Basket::notional(Self) -> Double
+pub fn Basket::notionals(Self) -> Array[Double]
+pub fn Basket::percentile(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn Basket::pool(Self) -> Pool
+pub fn Basket::probAtLeastNEvents(Self, Int32, @time.Date) -> Double raise @base.QlError
+pub fn Basket::probOverLoss(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn Basket::probabilities(Self, @time.Date) -> Array[Double] raise @base.QlError
+pub fn Basket::probsBeingNthEvent(Self, Int32, @time.Date) -> Array[Double] raise @base.QlError
+pub fn Basket::recoveryRate(Self, @time.Date, Int32) -> Double raise @base.QlError
+pub fn Basket::refDate(Self) -> @time.Date
+pub fn Basket::remainingAttachmentAmount(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::remainingDefaultKeys(Self, end_date? : @time.Date) -> Array[DefaultProbKey] raise @base.QlError
+pub fn Basket::remainingDetachmentAmount(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::remainingNames(Self, end_date? : @time.Date) -> Array[String] raise @base.QlError
+pub fn Basket::remainingNotional(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::remainingNotionals(Self, end_date? : @time.Date) -> Array[Double] raise @base.QlError
+pub fn Basket::remainingProbabilities(Self, @time.Date) -> Array[Double] raise @base.QlError
+pub fn Basket::remainingSize(Self, end_date? : @time.Date) -> Int32 raise @base.QlError
+pub fn Basket::remainingTrancheNotional(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::setLossModel(Self, &DefaultLossModel?) -> Unit raise @base.QlError
+pub fn Basket::settledLoss(Self, end_date? : @time.Date) -> Double raise @base.QlError
+pub fn Basket::size(Self) -> Int32
+pub fn Basket::splitVaRLevel(Self, @time.Date, Double) -> Array[Double] raise @base.QlError
+pub fn Basket::trancheNotional(Self) -> Double
+pub fn Basket::update(Self) -> Unit raise @base.QlError
+pub impl @observe.LazyObjectBehavior for Basket
+pub impl @observe.Observable for Basket
+
 pub struct BlackCdsOptionEngine {
   core : @valuation.GenericEngine[CdsOptionArguments, CdsOptionResults]
   probability : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
@@ -206,6 +256,13 @@ pub struct DefaultEventSet {
 }
 pub fn DefaultEventSet::events(Self) -> Array[&DefaultEventBehavior]
 pub fn DefaultEventSet::new(events? : ArrayView[&DefaultEventBehavior]) -> Self
+
+pub struct DefaultLossModelBase {
+  // private fields
+}
+pub fn DefaultLossModelBase::basket(Self) -> Basket raise @base.QlError
+pub fn DefaultLossModelBase::new() -> Self
+pub fn DefaultLossModelBase::node(Self) -> @observe.Node
 
 pub struct DefaultProbKey {
   // private fields
@@ -530,6 +587,24 @@ pub(open) trait DefaultEventBehavior : @observe.Event {
   fn matchesDefaultKey(Self, DefaultProbKey) -> Bool raise @base.QlError = _
   fn recoveryRate(Self, Seniority) -> Double raise @base.QlError = _
   fn accept_default_event(Self, @observe.Visitor[&DefaultEventBehavior]) -> Unit raise = _
+}
+
+pub(open) trait DefaultLossModel : @observe.Observable {
+  fn default_loss_model_base(Self) -> DefaultLossModelBase
+  fn reset_model(Self) -> Unit raise @base.QlError
+  fn basket(Self) -> Basket raise @base.QlError = _
+  fn expectedTrancheLoss(Self, @time.Date) -> Double raise @base.QlError = _
+  fn probOverLoss(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn percentile(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn expectedShortfall(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn splitVaRLevel(Self, @time.Date, Double) -> Array[Double] raise @base.QlError = _
+  fn splitESFLevel(Self, @time.Date, Double) -> Array[Double] raise @base.QlError = _
+  fn lossDistribution(Self, @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError = _
+  fn densityTrancheLoss(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn probsBeingNthEvent(Self, Int32, @time.Date) -> Array[Double] raise @base.QlError = _
+  fn defaultCorrelation(Self, @time.Date, Int32, Int32) -> Double raise @base.QlError = _
+  fn probAtLeastNEvents(Self, Int32, @time.Date) -> Double raise @base.QlError = _
+  fn expectedRecovery(Self, @time.Date, Int32, DefaultProbKey) -> Double raise @base.QlError = _
 }
 
 pub(open) trait OneFactorAffineSurvival : @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure {

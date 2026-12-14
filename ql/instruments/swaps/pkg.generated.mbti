@@ -25,6 +25,8 @@ pub fn[T : CrossCurrencySwapSubclass] set_cross_currency_swap_pricing_engine(T, 
 
 pub fn set_float_float_swap_pricing_engine(FloatFloatSwap, &FloatFloatSwapEngine) -> Unit raise @base.QlError
 
+pub fn set_nonstandard_swap_pricing_engine(NonstandardSwap, &NonstandardSwapEngine) -> Unit raise @base.QlError
+
 pub fn set_year_on_year_inflation_swap_pricing_engine(YearOnYearInflationSwap, &YearOnYearInflationSwapEngine) -> Unit raise @base.QlError
 
 pub fn set_zero_coupon_inflation_swap_pricing_engine(ZeroCouponInflationSwap, &ZeroCouponInflationSwapEngine) -> Unit raise @base.QlError
@@ -382,6 +384,68 @@ pub impl @swapbase.Swap for MultipleResetsSwap
 pub impl @observe.Observable for MultipleResetsSwap
 pub impl @valuation.Instrument for MultipleResetsSwap
 
+pub struct NonstandardSwap {
+  // private fields
+}
+pub fn NonstandardSwap::fetch_results(Self, NonstandardSwapResults) -> Unit raise
+pub fn NonstandardSwap::fixedDayCount(Self) -> @time.DayCounter
+pub fn NonstandardSwap::fixedLeg(Self) -> Array[&@core.CashFlow]
+pub fn NonstandardSwap::fixedNominal(Self) -> Array[Double]
+pub fn NonstandardSwap::fixedRate(Self) -> Array[Double]
+pub fn NonstandardSwap::fixedSchedule(Self) -> @schedules.Schedule
+pub fn NonstandardSwap::floatingDayCount(Self) -> @time.DayCounter
+pub fn NonstandardSwap::floatingLeg(Self) -> Array[&@core.CashFlow]
+pub fn NonstandardSwap::floatingNominal(Self) -> Array[Double]
+pub fn NonstandardSwap::floatingSchedule(Self) -> @schedules.Schedule
+pub fn NonstandardSwap::from_vanilla(&@swapbase.FixedVsFloatingSwap) -> Self raise
+pub fn NonstandardSwap::gearing(Self) -> Double raise @base.QlError
+pub fn NonstandardSwap::gearings(Self) -> Array[Double]
+pub fn NonstandardSwap::iborIndex(Self) -> @indexes.IborIndex
+pub fn NonstandardSwap::new(@swapbase.SwapType, Array[Double], Array[Double], @schedules.Schedule, Array[Double], @time.DayCounter, @schedules.Schedule, @indexes.IborIndex, Double, Double, @time.DayCounter, intermediate_capital_exchange? : Bool, final_capital_exchange? : Bool, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub fn NonstandardSwap::paymentCalendar(Self) -> @time.Calendar
+pub fn NonstandardSwap::paymentConvention(Self) -> @time.BusinessDayConvention
+pub fn NonstandardSwap::paymentLag(Self) -> Int32
+pub fn NonstandardSwap::setup_arguments(Self, NonstandardSwapArguments) -> Unit raise
+pub fn NonstandardSwap::spread(Self) -> Double raise @base.QlError
+pub fn NonstandardSwap::spreads(Self) -> Array[Double]
+pub fn NonstandardSwap::type_(Self) -> @swapbase.SwapType
+pub fn NonstandardSwap::with_gearings_and_spreads(@swapbase.SwapType, Array[Double], Array[Double], @schedules.Schedule, Array[Double], @time.DayCounter, @schedules.Schedule, @indexes.IborIndex, Array[Double], Array[Double], @time.DayCounter, intermediate_capital_exchange? : Bool, final_capital_exchange? : Bool, payment_convention? : @time.BusinessDayConvention, payment_lag? : Int32, payment_calendar? : @time.Calendar) -> Self raise @base.QlError
+pub impl @swapbase.Swap for NonstandardSwap
+pub impl @observe.Observable for NonstandardSwap
+pub impl @valuation.Instrument for NonstandardSwap
+
+pub(all) struct NonstandardSwapArguments {
+  swap_arguments : @swapbase.SwapArguments
+  mut type_ : @swapbase.SwapType
+  mut fixed_nominal : Array[Double]
+  mut floating_nominal : Array[Double]
+  mut fixed_reset_dates : Array[@time.Date]
+  mut fixed_pay_dates : Array[@time.Date]
+  mut floating_accrual_times : Array[Double]
+  mut floating_reset_dates : Array[@time.Date]
+  mut floating_fixing_dates : Array[@time.Date]
+  mut floating_pay_dates : Array[@time.Date]
+  mut fixed_coupons : Array[Double]
+  mut fixed_rate : Array[Double]
+  mut floating_spreads : Array[Double]
+  mut floating_gearings : Array[Double]
+  mut floating_coupons : Array[Double]
+  mut ibor_index : @indexes.IborIndex?
+  mut fixed_is_redemption_flow : Array[Bool]
+  mut floating_is_redemption_flow : Array[Bool]
+}
+pub fn NonstandardSwapArguments::new() -> Self
+pub fn NonstandardSwapArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for NonstandardSwapArguments
+
+pub(all) struct NonstandardSwapResults {
+  swap_results : @swapbase.SwapResults
+}
+pub fn NonstandardSwapResults::new() -> Self
+pub fn NonstandardSwapResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for NonstandardSwapResults
+pub impl @valuation.PricingEngineResults for NonstandardSwapResults
+
 pub struct YearOnYearInflationSwap {
   // private fields
 }
@@ -526,6 +590,10 @@ pub(open) trait CrossCurrencySwapSubclass : @swapbase.Swap {
 
 pub(open) trait FloatFloatSwapEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[FloatFloatSwapArguments, FloatFloatSwapResults]
+}
+
+pub(open) trait NonstandardSwapEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[NonstandardSwapArguments, NonstandardSwapResults]
 }
 
 pub(open) trait YearOnYearInflationSwapEngine : @valuation.AbstractPricingEngine {

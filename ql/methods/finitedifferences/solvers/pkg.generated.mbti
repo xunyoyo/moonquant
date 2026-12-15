@@ -14,6 +14,7 @@ import {
   "xunyoyo/moonquant/ql/processes/core",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
 }
 
@@ -127,6 +128,17 @@ pub fn FdmG2Solver::new(@observe.Handle[@twofactormodels.G2], @models.FdmSolverD
 pub fn FdmG2Solver::valueAt(Self, Double, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for FdmG2Solver
 pub impl @observe.Observable for FdmG2Solver
+
+pub struct FdmHestonHullWhiteSolver {
+  // private fields
+}
+pub fn FdmHestonHullWhiteSolver::deltaAt(Self, Double, Double, Double, Double) -> Double raise
+pub fn FdmHestonHullWhiteSolver::gammaAt(Self, Double, Double, Double, Double) -> Double raise
+pub fn FdmHestonHullWhiteSolver::new(@observe.Handle[@heston_hybrid.HestonProcess], @observe.Handle[@rates.HullWhiteProcess], Double, @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc) -> Self raise @base.QlError
+pub fn FdmHestonHullWhiteSolver::thetaAt(Self, Double, Double, Double) -> Double raise
+pub fn FdmHestonHullWhiteSolver::valueAt(Self, Double, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmHestonHullWhiteSolver
+pub impl @observe.Observable for FdmHestonHullWhiteSolver
 
 pub struct FdmHestonSolver {
   // private fields

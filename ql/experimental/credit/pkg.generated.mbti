@@ -76,11 +76,26 @@ pub impl DefaultEventBehavior for BankruptcyEvent
 pub impl @observe.Event for BankruptcyEvent
 pub impl @observe.Observable for BankruptcyEvent
 
+pub(all) enum BaseCorrelationBaseModel {
+  GaussianLHP
+  GaussianBinomial(Int32)
+  TBinomial(@math.TCopulaInitTraits)
+  IHGaussPool(Int32)
+}
+
 #derive(Eq)
 pub(all) enum BaseCorrelationInterpolation {
   Bilinear
   BicubicSpline
 }
+
+#alias(GaussianLHPFlatBCLM)
+pub struct BaseCorrelationLossModel {
+  // private fields
+}
+pub fn BaseCorrelationLossModel::new(@observe.Handle[BaseCorrelationTermStructure], ArrayView[Double], BaseCorrelationBaseModel) -> Self raise @base.QlError
+pub impl DefaultLossModel for BaseCorrelationLossModel
+pub impl @observe.Observable for BaseCorrelationLossModel
 
 pub struct BaseCorrelationTermStructure {
   // private fields
@@ -594,6 +609,38 @@ pub fn[P] InhomogeneousPoolLossModelBase::set_notional(Self[P], Double) -> Unit
 pub fn[P] InhomogeneousPoolLossModelBase::set_notionals(Self[P], ArrayView[Double]) -> Unit
 pub fn[P] InhomogeneousPoolLossModelBase::set_tranche_amounts(Self[P], Double, Double) -> Unit
 pub fn[P] InhomogeneousPoolLossModelBase::set_tranche_ratios(Self[P], Double, Double) -> Unit
+
+pub struct IntegralCDOEngine {
+  // private fields
+}
+pub fn IntegralCDOEngine::base(Self) -> IntegralCDOEngineBase
+pub fn IntegralCDOEngine::new(@observe.Handle[&@yield.YieldTermStructure], step_size? : @time.Period) -> Self raise @base.QlError
+pub impl SyntheticCDOEngine for IntegralCDOEngine
+pub impl @observe.Observable for IntegralCDOEngine
+pub impl @valuation.AbstractPricingEngine for IntegralCDOEngine
+
+pub struct IntegralCDOEngineBase {
+  // private fields
+}
+pub fn IntegralCDOEngineBase::discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn IntegralCDOEngineBase::new(@observe.Handle[&@yield.YieldTermStructure], step_size? : @time.Period) -> Self
+pub fn IntegralCDOEngineBase::step_size(Self) -> @time.Period
+
+pub struct IntegralNtdEngine {
+  // private fields
+}
+pub fn IntegralNtdEngine::base(Self) -> IntegralNtdEngineBase
+pub fn IntegralNtdEngine::new(@time.Period, @observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl NthToDefaultEngine for IntegralNtdEngine
+pub impl @observe.Observable for IntegralNtdEngine
+pub impl @valuation.AbstractPricingEngine for IntegralNtdEngine
+
+pub struct IntegralNtdEngineBase {
+  // private fields
+}
+pub fn IntegralNtdEngineBase::discount_curve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn IntegralNtdEngineBase::integration_step_size(Self) -> @time.Period
+pub fn IntegralNtdEngineBase::new(@time.Period, @observe.Handle[&@yield.YieldTermStructure]) -> Self
 
 #alias(AffineHazardRateCurve)
 pub struct InterpolatedAffineHazardRateCurve {

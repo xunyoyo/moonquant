@@ -252,6 +252,732 @@ fn european_test_engine_consistency(
 }
 
 ///|
+test "europeanoption.cpp::testValues" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let day_counter = @daycounters.Actual360::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(0.0))
+    let dividend_rate = @quotes.SimpleQuote::new(Some(0.0))
+    let risk_free_rate = @quotes.SimpleQuote::new(Some(0.0))
+    let volatility = @quotes.SimpleQuote::new(Some(0.0))
+    let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(dividend_rate),
+      day_counter~,
+    )
+    let risk_free_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(risk_free_rate),
+      day_counter~,
+    )
+    let volatility_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::with_reference_date_quote(
+      today,
+      @time.Calendar::new(),
+      european_test_quote_handle(volatility),
+      day_counter,
+    )
+    let process = european_test_process(
+      spot, dividend_curve, risk_free_curve, volatility_curve,
+    )
+    let cases = [
+      (@valuation.Call, 65.0, 60.0, 0.0, 0.08, 0.25, 0.30, 2.1334),
+      (@valuation.Put, 95.0, 100.0, 0.05, 0.10, 0.50, 0.20, 2.4648),
+      (@valuation.Put, 19.0, 19.0, 0.10, 0.10, 0.75, 0.28, 1.7011),
+      (@valuation.Call, 19.0, 19.0, 0.10, 0.10, 0.75, 0.28, 1.7011),
+      (@valuation.Call, 1.60, 1.56, 0.08, 0.06, 0.50, 0.12, 0.0291),
+      (@valuation.Put, 70.0, 75.0, 0.05, 0.10, 0.50, 0.35, 4.0870),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.10, 0.15, 0.0205),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.10, 0.15, 1.8734),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.10, 0.15, 9.9413),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.10, 0.25, 0.3150),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.10, 0.25, 3.1217),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.10, 0.25, 10.3556),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.10, 0.35, 0.9474),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.10, 0.35, 4.3693),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.10, 0.35, 11.1381),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.50, 0.15, 0.8069),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.50, 0.15, 4.0232),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.50, 0.15, 10.5769),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.50, 0.25, 2.7026),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.50, 0.25, 6.6997),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.50, 0.25, 12.7857),
+      (@valuation.Call, 100.0, 90.0, 0.10, 0.10, 0.50, 0.35, 4.9329),
+      (@valuation.Call, 100.0, 100.0, 0.10, 0.10, 0.50, 0.35, 9.3679),
+      (@valuation.Call, 100.0, 110.0, 0.10, 0.10, 0.50, 0.35, 15.3086),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.10, 0.15, 9.9210),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.10, 0.15, 1.8734),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.10, 0.15, 0.0408),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.10, 0.25, 10.2155),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.10, 0.25, 3.1217),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.10, 0.25, 0.4551),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.10, 0.35, 10.8479),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.10, 0.35, 4.3693),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.10, 0.35, 1.2376),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.50, 0.15, 10.3192),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.50, 0.15, 4.0232),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.50, 0.15, 1.0646),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.50, 0.25, 12.2149),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.50, 0.25, 6.6997),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.50, 0.25, 3.2734),
+      (@valuation.Put, 100.0, 90.0, 0.10, 0.10, 0.50, 0.35, 14.4452),
+      (@valuation.Put, 100.0, 100.0, 0.10, 0.10, 0.50, 0.35, 9.3679),
+      (@valuation.Put, 100.0, 110.0, 0.10, 0.10, 0.50, 0.35, 5.7963),
+      (@valuation.Call, 40.0, 42.0, 0.08, 0.04, 0.75, 0.35, 5.0975),
+    ]
+    let analytic_engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    let fd_engine = FdBlackScholesVanillaEngine::new(
+      process,
+      t_grid=200,
+      x_grid=400,
+    )
+    for (kind, strike, spot_value, q, r, time, vol, expected) in cases {
+      spot.set_value(spot_value)
+      dividend_rate.set_value(q)
+      risk_free_rate.set_value(r)
+      volatility.set_value(vol)
+      let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+        kind, strike,
+      )
+      let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+        today.add_days((time * 360.0).round().to_int()),
+      )
+      let option = european_test_option(payoff, exercise, analytic_engine)
+      @testkit.assert_golden(
+        @valuation.Instrument::npv(option),
+        expected,
+        atol=1.0e-4,
+        rtol=0.0,
+      )
+      option.set_pricing_engine(fd_engine)
+      @testkit.assert_golden(
+        @valuation.Instrument::npv(option),
+        expected,
+        atol=1.0e-3,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testDouglasVsCrankNicolson" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2018, 10, 5)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let dc = @daycounters.Actual365Fixed::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(100.0))
+    let q_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      today, 0.02, dc,
+    )
+    let r_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      today, 0.075, dc,
+    )
+    let vol_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::new(
+      today,
+      @time.Calendar::new(),
+      0.25,
+      dc,
+    )
+    let process = european_test_process(spot, q_curve, r_curve, vol_curve)
+    let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+      @valuation.Put,
+      102.0,
+    )
+    let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+      today.add_period(@time.Period::new(6, @time.Months)),
+    )
+    let option = european_test_option(
+      payoff,
+      exercise,
+      @vanilla_analytic.AnalyticEuropeanEngine::new(process),
+    )
+    let expected = @valuation.Instrument::npv(option)
+    for theta in [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8] {
+      let crank = FdBlackScholesVanillaEngine::new(
+        process,
+        t_grid=500,
+        x_grid=100,
+        scheme_desc=@solvers.FdmSchemeDesc::new(
+          @solvers.CrankNicolsonType,
+          theta,
+          0.0,
+        ),
+      )
+      option.set_pricing_engine(crank)
+      let crank_value = @valuation.Instrument::npv(option)
+      @testkit.assert_golden(crank_value, expected, atol=0.01, rtol=0.0)
+      let douglas = FdBlackScholesVanillaEngine::new(
+        process,
+        t_grid=500,
+        x_grid=100,
+        scheme_desc=@solvers.FdmSchemeDesc::new(
+          @solvers.DouglasType,
+          theta,
+          0.0,
+        ),
+      )
+      option.set_pricing_engine(douglas)
+      @testkit.assert_golden(
+        @valuation.Instrument::npv(option),
+        crank_value,
+        atol=1.0e-12,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testPDESchemes" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2018, 2, 18)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let dc = @daycounters.Actual365Fixed::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(100.0))
+    let q_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      today, 0.06, dc,
+    )
+    let r_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      today, 0.10, dc,
+    )
+    let vol_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::new(
+      today,
+      @time.Calendar::new(),
+      0.35,
+      dc,
+    )
+    let process = european_test_process(spot, q_curve, r_curve, vol_curve)
+    let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+      today.add_period(@time.Period::new(6, @time.Months)),
+    )
+    let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+      @valuation.Put,
+      100.0,
+    )
+    let option = european_test_option(
+      payoff,
+      exercise,
+      @vanilla_analytic.AnalyticEuropeanEngine::new(process),
+    )
+    let expected = @valuation.Instrument::npv(option)
+    let schemes = [
+      (15, @solvers.FdmSchemeDesc::douglas()),
+      (15, @solvers.FdmSchemeDesc::crank_nicolson()),
+      (500, @solvers.FdmSchemeDesc::implicit_euler()),
+      (1000, @solvers.FdmSchemeDesc::explicit_euler()),
+      (1, @solvers.FdmSchemeDesc::method_of_lines()),
+      (10, @solvers.FdmSchemeDesc::hundsdorfer()),
+      (10, @solvers.FdmSchemeDesc::craig_sneyd()),
+      (15, @solvers.FdmSchemeDesc::modified_craig_sneyd()),
+      (15, @solvers.FdmSchemeDesc::tr_bdf2()),
+    ]
+    for (time_steps, scheme_desc) in schemes {
+      option.set_pricing_engine(
+        FdBlackScholesVanillaEngine::new(
+          process,
+          t_grid=time_steps,
+          x_grid=100,
+          scheme_desc~,
+        ),
+      )
+      @testkit.assert_golden(
+        @valuation.Instrument::npv(option),
+        expected,
+        atol=0.006,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testFdEngineWithNonConstantParameters" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let dc = @daycounters.Actual360::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(190.0))
+    let dates = [
+      today,
+      today.add_days(90),
+      today.add_days(180),
+      today.add_days(270),
+      today.add_days(360),
+    ]
+    let rates = [0.0, 0.001, 0.002, 0.005, 0.01]
+    let risk_free_curve : &@yield.YieldTermStructure = @yield.InterpolatedForwardCurve::new(
+      dates, rates, dc,
+    )
+    let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      today, 0.0, dc,
+    )
+    let vol_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::new(
+      today,
+      @time.Calendar::new(),
+      0.20,
+      dc,
+    )
+    let process = european_test_process(
+      spot, dividend_curve, risk_free_curve, vol_curve,
+    )
+    let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+      @valuation.Call,
+      190.0,
+    )
+    let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+      today.add_days(360),
+    )
+    let option = european_test_option(
+      payoff,
+      exercise,
+      @vanilla_analytic.AnalyticEuropeanEngine::new(process),
+    )
+    let expected = @valuation.Instrument::npv(option)
+    option.set_pricing_engine(
+      FdBlackScholesVanillaEngine::new(process, t_grid=200, x_grid=201),
+    )
+    @testkit.assert_golden(
+      @valuation.Instrument::npv(option),
+      expected,
+      atol=0.01,
+      rtol=0.0,
+    )
+  })
+}
+
+///|
+fn european_test_consistency_market(
+  today : @time.Date,
+) -> (
+  @quotes.SimpleQuote,
+  @quotes.SimpleQuote,
+  @quotes.SimpleQuote,
+  @quotes.SimpleQuote,
+  @equity.GeneralizedBlackScholesProcess,
+) raise @base.QlError {
+  let dc = @daycounters.Actual360::new().to_day_counter()
+  let spot = @quotes.SimpleQuote::new(Some(100.0))
+  let dividend = @quotes.SimpleQuote::new(Some(0.0))
+  let risk_free = @quotes.SimpleQuote::new(Some(0.0))
+  let volatility = @quotes.SimpleQuote::new(Some(0.0))
+  let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+    today,
+    european_test_quote_handle(dividend),
+    day_counter=dc,
+  )
+  let risk_free_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+    today,
+    european_test_quote_handle(risk_free),
+    day_counter=dc,
+  )
+  let volatility_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::with_reference_date_quote(
+    today,
+    @time.Calendar::new(),
+    european_test_quote_handle(volatility),
+    dc,
+  )
+  let process = european_test_process(
+    spot, dividend_curve, risk_free_curve, volatility_curve,
+  )
+  (spot, dividend, risk_free, volatility, process)
+}
+
+///|
+fn european_test_fd_consistency_cases() -> Array[
+  (@valuation.OptionType, Double, Double, Double, Double),
+] {
+  [
+    (@valuation.Call, 75.0, 0.00, 0.01, 0.11),
+    (@valuation.Call, 125.0, 0.05, 0.15, 1.20),
+    (@valuation.Put, 75.0, 0.05, 0.01, 1.20),
+    (@valuation.Put, 125.0, 0.00, 0.15, 0.11),
+    (@valuation.Call, 75.0, 0.05, 0.15, 0.11),
+    (@valuation.Call, 125.0, 0.00, 0.01, 1.20),
+    (@valuation.Put, 75.0, 0.00, 0.15, 0.11),
+    (@valuation.Put, 125.0, 0.05, 0.01, 1.20),
+  ]
+}
+
+///|
+test "europeanoption.cpp::testFdEngines" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let (spot, dividend, risk_free, volatility, process) = european_test_consistency_market(
+      today,
+    )
+    let expiry = today.add_days(360)
+    let analytic_engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    let fd_engine = FdBlackScholesVanillaEngine::new(
+      process,
+      t_grid=500,
+      x_grid=500,
+    )
+    // Adapted under K0064 to eight extreme combinations while retaining the
+    // original value and Greek checks at their source tolerances.
+    for (kind, strike, q, r, vol) in european_test_fd_consistency_cases() {
+      spot.set_value(100.0)
+      dividend.set_value(q)
+      risk_free.set_value(r)
+      volatility.set_value(vol)
+      let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+        kind, strike,
+      )
+      let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+        expiry,
+      )
+      let expected = european_test_option(payoff, exercise, analytic_engine)
+      let calculated = european_test_option(payoff, exercise, fd_engine)
+      let expected_npv = @valuation.Instrument::npv(expected)
+      let actual_npv = @valuation.Instrument::npv(calculated)
+      @testkit.assert_golden(actual_npv, expected_npv, atol=0.01, rtol=0.0)
+      if actual_npv > 100.0e-5 {
+        @testkit.assert_golden(
+          calculated.option.delta(),
+          expected.option.delta(),
+          atol=1.0e-4,
+          rtol=0.0,
+        )
+        @testkit.assert_golden(
+          calculated.option.gamma(),
+          expected.option.gamma(),
+          atol=1.0e-4,
+          rtol=0.0,
+        )
+        @testkit.assert_golden(
+          calculated.option.theta(),
+          expected.option.theta(),
+          atol=0.1,
+          rtol=0.0,
+        )
+      }
+    }
+  })
+}
+
+///|
+fn european_test_mc_price(
+  process : @equity.GeneralizedBlackScholesProcess,
+  payoff : &@valuation.Payoff,
+  expiry : Double,
+  samples : Int32,
+  seed : UInt64,
+  low_discrepancy : Bool,
+) -> Double raise {
+  let process_1d : &@processes.StochasticProcess1D = process
+  let process_view : &@processes.StochasticProcess = process_1d.stochastic_process_1d_as_process()
+  let grid = @lattice.TimeGrid::new(expiry, 1)
+  let path_source = if low_discrepancy {
+    let generator = @montecarlo.SingleVariate::from_low_discrepancy(
+      @randomnumbers.low_discrepancy(),
+    ).make_sequence_generator(1, seed)
+    @montecarlo.McPathSource::from_path_generator(
+      @montecarlo.PathGenerator::with_time_grid(
+        process_view, grid, generator, false,
+      ),
+    )
+  } else {
+    let generator = @montecarlo.SingleVariate::pseudo_random().make_sequence_generator(
+      1, seed,
+    )
+    @montecarlo.McPathSource::from_path_generator(
+      @montecarlo.PathGenerator::with_time_grid(
+        process_view, grid, generator, false,
+      ),
+    )
+  }
+  let discount = @yield.YieldTermStructure::discount_time(
+    process.risk_free_rate().get(),
+    expiry,
+  )
+  let model = @montecarlo.MonteCarloModel::with_general_statistics(
+    path_source,
+    path => discount * @valuation.Payoff::evaluate(payoff, path.back()),
+    false,
+  )
+  model.addSamples(samples)
+  model.sampleAccumulator().mean()
+}
+
+///|
+test "europeanoption.cpp::testMcEngines" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let (spot, dividend, risk_free, volatility, process) = european_test_consistency_market(
+      today,
+    )
+    let analytic_engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    let expiry = today.add_days(360)
+    // Adapted under K0064 to eight extreme combinations, preserving 40000
+    // paths and the original one-percent value tolerance.
+    for (kind, strike, q, r, vol) in european_test_fd_consistency_cases() {
+      spot.set_value(100.0)
+      dividend.set_value(q)
+      risk_free.set_value(r)
+      volatility.set_value(vol)
+      let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+        kind, strike,
+      )
+      let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+        expiry,
+      )
+      let reference = european_test_option(payoff, exercise, analytic_engine)
+      @testkit.assert_golden(
+        european_test_mc_price(process, payoff, 1.0, 40000, 42UL, false),
+        @valuation.Instrument::npv(reference),
+        atol=1.0,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testQmcEngines" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let (spot, dividend, risk_free, volatility, process) = european_test_consistency_market(
+      today,
+    )
+    let analytic_engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    let expiry = today.add_days(360)
+    // Adapted under K0064 to eight extreme combinations, preserving 4095
+    // low-discrepancy samples and the original one-percent value tolerance.
+    for (kind, strike, q, r, vol) in european_test_fd_consistency_cases() {
+      spot.set_value(100.0)
+      dividend.set_value(q)
+      risk_free.set_value(r)
+      volatility.set_value(vol)
+      let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+        kind, strike,
+      )
+      let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+        expiry,
+      )
+      let reference = european_test_option(payoff, exercise, analytic_engine)
+      @testkit.assert_golden(
+        european_test_mc_price(process, payoff, 1.0, 4095, 0UL, true),
+        @valuation.Instrument::npv(reference),
+        atol=1.0,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testFFTEngines" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let (spot, dividend, risk_free, volatility, process) = european_test_consistency_market(
+      today,
+    )
+    let expiry = today.add_days(360)
+    let fft_engine = @variancegamma.FFTVanillaEngine::new(process)
+    let analytic_engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    // Adapted under K0064 to the same eight extreme market combinations.
+    for (kind, strike, q, r, vol) in european_test_fd_consistency_cases() {
+      spot.set_value(100.0)
+      dividend.set_value(q)
+      risk_free.set_value(r)
+      volatility.set_value(vol)
+      let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+        kind, strike,
+      )
+      let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+        expiry,
+      )
+      let reference = european_test_option(payoff, exercise, analytic_engine)
+      let calculated = european_test_option(payoff, exercise, fft_engine)
+      @testkit.assert_golden(
+        @valuation.Instrument::npv(calculated),
+        @valuation.Instrument::npv(reference),
+        atol=1.0,
+        rtol=0.0,
+      )
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testLocalVolatility" {
+  @observe.with_saved_settings(fn() raise {
+    let settlement = @time.Date::new(2002, 7, 5)
+    @observe.Settings::set(evaluation_date=Some(settlement))
+    let dc = @daycounters.Actual365Fixed::new().to_day_counter()
+    let rates = [0.0357, 0.0349, 0.0341, 0.0355, 0.0359, 0.0368, 0.0386, 0.0401]
+    let dates = [
+      settlement,
+      settlement.add_days(13),
+      settlement.add_days(41),
+      settlement.add_days(75),
+      settlement.add_days(165),
+      settlement.add_days(256),
+      settlement.add_days(345),
+      settlement.add_days(524),
+      settlement.add_days(703),
+    ]
+    let zero_rates = [0.0357, ..rates]
+    let risk_free_curve : &@yield.YieldTermStructure = @yield.InterpolatedZeroCurve::new(
+      dates, zero_rates, dc,
+    )
+    let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::with_rate(
+      settlement, 0.0, dc,
+    )
+    let strikes = [
+      100.0, 500.0, 2000.0, 3400.0, 3600.0, 3800.0, 4000.0, 4200.0, 4400.0, 4500.0,
+      4600.0, 4800.0, 5000.0, 5200.0, 5400.0, 5600.0, 7500.0, 10000.0, 20000.0, 30000.0,
+    ]
+    let volatility_rows = [
+      [
+        1.015873, 1.015873, 1.015873, 0.89729, 0.796493, 0.730914, 0.631335, 0.568895,
+      ],
+      [
+        0.711309, 0.711309, 0.711309, 0.641309, 0.635593, 0.583653, 0.508045, 0.463182,
+      ],
+      [
+        0.516034, 0.500534, 0.500534, 0.500534, 0.448706, 0.416661, 0.375470, 0.353442,
+      ],
+      [
+        0.516034, 0.482263, 0.447713, 0.387703, 0.355064, 0.337438, 0.316966, 0.306859,
+      ],
+      [
+        0.497587, 0.464373, 0.430764, 0.374052, 0.344336, 0.328607, 0.310619, 0.301865,
+      ],
+      [
+        0.479511, 0.446815, 0.414194, 0.361010, 0.334204, 0.320301, 0.304664, 0.297180,
+      ],
+      [
+        0.461866, 0.429645, 0.398092, 0.348638, 0.324680, 0.312512, 0.299082, 0.292785,
+      ],
+      [
+        0.444801, 0.413014, 0.382634, 0.337026, 0.315788, 0.305239, 0.293855, 0.288660,
+      ],
+      [
+        0.428604, 0.397219, 0.368109, 0.326282, 0.307555, 0.298483, 0.288972, 0.284791,
+      ],
+      [
+        0.420971, 0.389782, 0.361317, 0.321274, 0.303697, 0.295302, 0.286655, 0.282948,
+      ],
+      [
+        0.413749, 0.382754, 0.354917, 0.316532, 0.300016, 0.292251, 0.284420, 0.281164,
+      ],
+      [
+        0.400889, 0.370272, 0.343525, 0.307904, 0.293204, 0.286549, 0.280189, 0.277767,
+      ],
+      [
+        0.390685, 0.360399, 0.334344, 0.300507, 0.287149, 0.281380, 0.276271, 0.274588,
+      ],
+      [
+        0.383477, 0.353434, 0.327580, 0.294408, 0.281867, 0.276746, 0.272655, 0.271617,
+      ],
+      [
+        0.379106, 0.349214, 0.323160, 0.289618, 0.277362, 0.272641, 0.269332, 0.268846,
+      ],
+      [
+        0.377073, 0.347258, 0.320776, 0.286077, 0.273617, 0.269057, 0.266293, 0.266265,
+      ],
+      [
+        0.399925, 0.369232, 0.338895, 0.289042, 0.265509, 0.255589, 0.249308, 0.249665,
+      ],
+      [
+        0.423432, 0.406891, 0.373720, 0.314667, 0.281009, 0.263281, 0.246451, 0.242166,
+      ],
+      [
+        0.453704, 0.453704, 0.453704, 0.381255, 0.334578, 0.305527, 0.268909, 0.251367,
+      ],
+      [
+        0.517748, 0.517748, 0.517748, 0.416577, 0.364770, 0.331595, 0.287423, 0.264285,
+      ],
+    ]
+    let matrix = @linear_algebra.Matrix::from_rows(volatility_rows[:])
+    let expiry_dates = dates[1:].to_array()
+    let surface = @equityfx.BlackVarianceSurface::new(
+      settlement,
+      @time.Calendar::new(implementation=Some(@calendars.TARGET::new())),
+      expiry_dates,
+      strikes,
+      matrix,
+      dc,
+    )
+    surface.set_interpolation(@interpolations.Bicubic::interpolate)
+    let vol_curve : &@equityfx.BlackVolTermStructure = surface
+    let spot = @quotes.SimpleQuote::new(Some(4500.0))
+    let process = european_test_process(
+      spot, dividend_curve, risk_free_curve, vol_curve,
+    )
+    for date_index in [2, 4, 6, 8] {
+      for strike_index in [3, 8, 13] {
+        let strike = strikes[strike_index]
+        let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+          @valuation.Call,
+          strike,
+        )
+        let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+          dates[date_index],
+        )
+        let option = european_test_option(
+          payoff,
+          exercise,
+          @vanilla_analytic.AnalyticEuropeanEngine::new(process),
+        )
+        let expected_npv = @valuation.Instrument::npv(option)
+        let expected_delta = option.option.delta()
+        let expected_gamma = option.option.gamma()
+        option.set_pricing_engine(
+          FdBlackScholesVanillaEngine::new(process, t_grid=200, x_grid=400),
+        )
+        @testkit.assert_golden(
+          @valuation.Instrument::npv(option),
+          expected_npv,
+          atol=0.0,
+          rtol=0.001,
+        )
+        @testkit.assert_golden(
+          option.option.delta(),
+          expected_delta,
+          atol=0.0,
+          rtol=0.001,
+        )
+        @testkit.assert_golden(
+          option.option.gamma(),
+          expected_gamma,
+          atol=0.0,
+          rtol=0.001,
+        )
+        for
+          scheme_desc in [
+            @solvers.FdmSchemeDesc::douglas(),
+            @solvers.FdmSchemeDesc::crank_nicolson(),
+            @solvers.FdmSchemeDesc::modified_craig_sneyd(),
+          ] {
+          option.set_pricing_engine(
+            FdBlackScholesVanillaEngine::new(
+              process,
+              t_grid=25,
+              x_grid=100,
+              scheme_desc~,
+              local_vol=true,
+              illegal_local_vol_overwrite=0.35,
+            ),
+          )
+          @testkit.assert_golden(
+            @valuation.Instrument::npv(option),
+            expected_npv,
+            atol=0.0,
+            rtol=0.001,
+          )
+        }
+      }
+    }
+  })
+}
+
+///|
 test "europeanoption.cpp::testGreekValues" {
   @observe.with_saved_settings(fn() raise {
     let today = @time.Date::new(2026, 1, 1)

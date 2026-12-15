@@ -73,6 +73,12 @@ pub struct GenericRegion(Unit)
 pub fn GenericRegion::as_region(Self) -> @indexes.Region
 pub fn GenericRegion::new() -> Self
 
+pub struct InitialVolatilityObjective {
+  // private fields
+}
+pub fn InitialVolatilityObjective::new(&YoYCapFloorTermPriceSurface, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine, @xunyoyo/moonquant/ql/termstructures/inflation.YoYInflationIndex, @rates_options.YoYInflationCapFloorType, Double, Double, Double) -> Self raise @base.QlError
+pub impl @solvers1d.SolverFunction for InitialVolatilityObjective
+
 pub struct InterpolatedCPICapFloorTermPriceSurface {
   surface_base_ : CPICapFloorTermPriceSurfaceBase
   interpolated_ : InterpolatedCPICapFloorTermPriceSurfaceData
@@ -182,6 +188,26 @@ pub(all) struct InterpolatedYoYCapFloorTermPriceSurfaceData {
 pub fn InterpolatedYoYCapFloorTermPriceSurfaceData::intersect(Self, &YoYCapFloorTermPriceSurface) -> Unit raise
 pub fn InterpolatedYoYCapFloorTermPriceSurfaceData::new(interpolator2d? : (Array[Double], Array[Double], @linear_algebra.Matrix) -> @interpolations.Interpolation2D raise, interpolator1d? : @interpolations.InterpolationFactory) -> Self
 
+pub struct InterpolatedYoYOptionletStripper {
+  state_ : InterpolatedYoYOptionletStripperBase
+  interpolator_ : &@piecewise.BootstrapInterpolator
+}
+pub fn InterpolatedYoYOptionletStripper::initialize(Self, &YoYCapFloorTermPriceSurface, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine, Double) -> Unit raise
+pub fn InterpolatedYoYOptionletStripper::max_strike(Self) -> Double
+pub fn InterpolatedYoYOptionletStripper::min_strike(Self) -> Double
+pub fn InterpolatedYoYOptionletStripper::new(interpolator? : &@piecewise.BootstrapInterpolator) -> Self
+pub fn InterpolatedYoYOptionletStripper::protected_state(Self) -> InterpolatedYoYOptionletStripperBase
+pub fn InterpolatedYoYOptionletStripper::slice(Self, @time.Date) -> (Array[Double], Array[Double]) raise @base.QlError
+pub fn InterpolatedYoYOptionletStripper::strikes(Self) -> Array[Double]
+pub impl YoYOptionletStripper for InterpolatedYoYOptionletStripper
+
+pub(all) struct InterpolatedYoYOptionletStripperBase {
+  stripper_base : YoYOptionletStripperBase
+  mut vol_curves : Array[&@xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface]
+}
+pub fn InterpolatedYoYOptionletStripperBase::new() -> Self
+pub fn InterpolatedYoYOptionletStripperBase::slice_base(Self, &YoYOptionletStripper, @time.Date) -> (Array[Double], Array[Double]) raise @base.QlError
+
 pub struct InterpolatedYoYOptionletVolatilityCurveBase {
   // private fields
 }
@@ -224,6 +250,35 @@ pub(all) struct InterpolatingCPICapFloorEngineBase {
 }
 pub fn InterpolatingCPICapFloorEngineBase::calculate(Self) -> Unit raise @base.QlError
 pub fn InterpolatingCPICapFloorEngineBase::new(@observe.Handle[&CPICapFloorTermPriceSurface]) -> Self raise @base.QlError
+
+pub struct KInterpolatedYoYOptionletVolatilitySurface {
+  strike_base : KInterpolatedYoYOptionletVolatilitySurfaceBase
+}
+pub fn KInterpolatedYoYOptionletVolatilitySurface::d_slice(Self, @time.Date) -> (Array[Double], Array[Double]) raise @base.QlError
+pub fn KInterpolatedYoYOptionletVolatilitySurface::max_date(Self) -> @time.Date raise @base.QlError
+pub fn KInterpolatedYoYOptionletVolatilitySurface::max_strike(Self) -> Double
+pub fn KInterpolatedYoYOptionletVolatilitySurface::min_strike(Self) -> Double
+pub fn KInterpolatedYoYOptionletVolatilitySurface::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, &YoYCapFloorTermPriceSurface, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine, &YoYOptionletStripper, Double, interpolator? : @interpolations.InterpolationFactory, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise
+pub impl @curvebase.TermStructure for KInterpolatedYoYOptionletVolatilitySurface
+pub impl KInterpolatedYoYOptionletVolatilitySurfaceBehavior for KInterpolatedYoYOptionletVolatilitySurface
+pub impl @observe.Observable for KInterpolatedYoYOptionletVolatilitySurface
+pub impl @volatility.VolatilityTermStructure for KInterpolatedYoYOptionletVolatilitySurface
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface for KInterpolatedYoYOptionletVolatilitySurface
+
+pub(all) struct KInterpolatedYoYOptionletVolatilitySurfaceBase {
+  yoy_base : @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurfaceBase
+  mut cap_floor_prices : &YoYCapFloorTermPriceSurface
+  mut pricer : &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine
+  mut stripper : &YoYOptionletStripper
+  mut interpolator : @interpolations.InterpolationFactory
+  mut slope : Double
+  mut last_slice : (@time.Date, (Array[Double], Array[Double]), @interpolations.Interpolation)?
+}
+pub fn KInterpolatedYoYOptionletVolatilitySurfaceBase::d_slice(Self, @time.Date) -> (Array[Double], Array[Double]) raise @base.QlError
+pub fn KInterpolatedYoYOptionletVolatilitySurfaceBase::new(Int32, @time.Calendar, @time.BusinessDayConvention, @time.DayCounter, @time.Period, &YoYCapFloorTermPriceSurface, &@xunyoyo/moonquant/ql/pricingengines/inflation.YoYInflationCapFloorEngine, &YoYOptionletStripper, Double, interpolator? : @interpolations.InterpolationFactory, volatility_type? : @volatility.VolatilityType, displacement? : Double) -> Self raise @base.QlError
+pub fn KInterpolatedYoYOptionletVolatilitySurfaceBase::perform_calculations_base(Self) -> Unit raise
+pub fn KInterpolatedYoYOptionletVolatilitySurfaceBase::volatility_at_date_base(Self, &@curvebase.TermStructure, @time.Date, Double) -> Double raise @base.QlError
+pub fn KInterpolatedYoYOptionletVolatilitySurfaceBase::volatility_at_time_base(Self, &KInterpolatedYoYOptionletVolatilitySurfaceBehavior, Double, Double) -> Double raise @base.QlError
 
 pub struct PiecewiseYoYOptionletVolatilityCurve {
   // private fields
@@ -389,6 +444,13 @@ pub(open) trait InterpolatedYoYOptionletVolatilityCurve : @xunyoyo/moonquant/ql/
 pub(open) trait InterpolatingCPICapFloorEngineBehavior : @rates_options.CPICapFloorEngine {
   fn engine_base(Self) -> InterpolatingCPICapFloorEngineBase
   fn name(Self) -> String = _
+}
+
+pub(open) trait KInterpolatedYoYOptionletVolatilitySurfaceBehavior : @xunyoyo/moonquant/ql/termstructures/volatility/inflation.YoYOptionletVolatilitySurface {
+  fn strike_surface_base(Self) -> KInterpolatedYoYOptionletVolatilitySurfaceBase
+  fn volatility_at_date_impl(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn volatility_at_time(Self, Double, Double) -> Double raise @base.QlError = _
+  fn perform_calculations(Self) -> Unit raise = _
 }
 
 pub(open) trait YoYCapFloorTermPriceSurface : @curvebase.TermStructure {

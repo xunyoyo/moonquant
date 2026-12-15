@@ -4,6 +4,7 @@ package "xunyoyo/moonquant/ql/experimental/credit"
 import {
   "moonbitlang/core/sorted_map",
   "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/experimental/math",
@@ -14,6 +15,7 @@ import {
   "xunyoyo/moonquant/ql/termstructures",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
   "xunyoyo/moonquant/ql/valuation",
 }
 
@@ -150,6 +152,35 @@ pub fn Basket::update(Self) -> Unit raise @base.QlError
 pub impl @observe.LazyObjectBehavior for Basket
 pub impl @observe.Observable for Basket
 
+pub struct BinomialLossModel[L] {
+  // private fields
+}
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::averageLoss(Self[L], @time.Date, ArrayView[Double], ArrayView[Double]) -> Double raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::condTrancheLoss(Self[L], @time.Date, ArrayView[Double], ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Double raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::expConditionalLgd(Self[L], @time.Date, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::expectedDistribution(Self[L], @time.Date) -> Array[Double] raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::expectedShortfall(Self[L], @time.Date, Double) -> Double raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::expectedTrancheLoss(Self[L], @time.Date) -> Double raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::lossDistribution(Self[L], @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::lossPoints(Self[L], @time.Date) -> Array[Double] raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::lossProbability(Self[L], @time.Date, ArrayView[Double], ArrayView[Double], ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::new(L) -> Self[L]
+pub fn[L : BinomialLossLatentModel] BinomialLossModel::percentile(Self[L], @time.Date, Double) -> Double raise @base.QlError
+pub impl[L : BinomialLossLatentModel] DefaultLossModel for BinomialLossModel[L]
+pub impl[L : BinomialLossLatentModel] @observe.Observable for BinomialLossModel[L]
+
+pub struct BinomialLossModelBase[L] {
+  copula : L
+  // private fields
+}
+pub fn[L] BinomialLossModelBase::as_model(Self[L]) -> BinomialLossModel[L]
+pub fn[L] BinomialLossModelBase::attachment_amount(Self[L]) -> Double
+pub fn[L] BinomialLossModelBase::detachment_amount(Self[L]) -> Double
+pub fn[L] BinomialLossModelBase::expected_shortfall_base(Self[L], &DefaultLossModel, @time.Date, Double) -> Double raise @base.QlError
+pub fn[L : BinomialLossLatentModel] BinomialLossModelBase::new(L) -> Self[L]
+pub fn[L] BinomialLossModelBase::percentile_base(Self[L], &DefaultLossModel, @time.Date, Double) -> Double raise @base.QlError
+pub fn[L] BinomialLossModelBase::set_tranche_amounts(Self[L], Double, Double) -> Unit
+
 pub struct BinomialProbabilityOfAtLeastNEvents {
   n_ : Int32
 }
@@ -169,6 +200,24 @@ pub fn BlackCdsOptionEngine::volatility(Self) -> @observe.Handle[&@quotes.Quote]
 pub impl CdsOptionEngine for BlackCdsOptionEngine
 pub impl @observe.Observable for BlackCdsOptionEngine
 pub impl @valuation.AbstractPricingEngine for BlackCdsOptionEngine
+
+pub struct CDO {
+  // private fields
+}
+pub fn CDO::attachment(Self) -> Double
+pub fn CDO::detachment(Self) -> Double
+pub fn CDO::error(Self) -> Int32 raise @base.QlError
+pub fn CDO::fairPremium(Self) -> Double raise @base.QlError
+pub fn CDO::isExpired(Self) -> Bool raise @base.QlError
+pub fn CDO::lgd(Self) -> Double
+pub fn CDO::new(Double, Double, Array[Double], Array[@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]], @observe.Handle[&OneFactorCopula], Bool, @schedules.Schedule, Double, @time.DayCounter, Double, Double, @observe.Handle[&@yield.YieldTermStructure], Int32, integration_step? : @time.Period) -> Self raise @base.QlError
+pub fn CDO::nominal(Self) -> Double
+pub fn CDO::nominals(Self) -> Array[Double]
+pub fn CDO::premiumValue(Self) -> Double raise @base.QlError
+pub fn CDO::protectionValue(Self) -> Double raise @base.QlError
+pub fn CDO::size(Self) -> Int32
+pub impl @observe.Observable for CDO
+pub impl @valuation.Instrument for CDO
 
 pub struct CdsOption {
   option : @valuation.OptionBase
@@ -226,6 +275,7 @@ pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::new(ArrayView[Array[Doub
 pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::probOfDefault(Self[P], Int32, @time.Date) -> Double raise @base.QlError
 pub fn[P] ConstantLossLatentmodel::recoveries(Self[P]) -> Array[Double]
 pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::resetBasket(Self[P], Basket) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] BinomialLossLatentModel for ConstantLossLatentmodel[P]
 pub impl[P : @math.LatentCopula] @math.LatentModelBehavior for ConstantLossLatentmodel[P]
 pub impl[P : @math.LatentCopula] @observe.Observable for ConstantLossLatentmodel[P]
 
@@ -479,6 +529,72 @@ pub fn GaussianRandomDefaultModel::update(Self) -> Unit
 pub impl RandomDefaultModel for GaussianRandomDefaultModel
 pub impl @observe.Observable for GaussianRandomDefaultModel
 
+pub struct HomogeneousPoolLossModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModel::expectedShortfall(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModel::expectedTrancheLoss(Self[P], @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModel::loss_distribution(Self[P], @time.Date) -> Distribution raise @base.QlError
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModel::new(ConstantLossLatentmodel[P], Int32, maximum? : Double, minimum? : Double, n_steps? : Int32) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModel::percentile(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for HomogeneousPoolLossModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for HomogeneousPoolLossModel[P]
+
+pub struct HomogeneousPoolLossModelBase[P] {
+  // private fields
+}
+pub fn[P] HomogeneousPoolLossModelBase::as_model(Self[P]) -> HomogeneousPoolLossModel[P]
+pub fn[P] HomogeneousPoolLossModelBase::attachment(Self[P]) -> Double
+pub fn[P] HomogeneousPoolLossModelBase::attachment_amount(Self[P]) -> Double
+pub fn[P] HomogeneousPoolLossModelBase::buckets(Self[P]) -> Int32
+pub fn[P] HomogeneousPoolLossModelBase::copula(Self[P]) -> ConstantLossLatentmodel[P]
+pub fn[P] HomogeneousPoolLossModelBase::default_loss_model_base(Self[P]) -> DefaultLossModelBase
+pub fn[P] HomogeneousPoolLossModelBase::detachment(Self[P]) -> Double
+pub fn[P] HomogeneousPoolLossModelBase::detachment_amount(Self[P]) -> Double
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModelBase::loss_distribution(Self[P], @time.Date) -> Distribution raise @base.QlError
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModelBase::new(ConstantLossLatentmodel[P], Int32, maximum? : Double, minimum? : Double, n_steps? : Int32) -> Self[P] raise @base.QlError
+pub fn[P] HomogeneousPoolLossModelBase::notional(Self[P]) -> Double
+pub fn[P] HomogeneousPoolLossModelBase::notionals(Self[P]) -> Array[Double]
+pub fn[P : @math.LatentCopula] HomogeneousPoolLossModelBase::reset_model(Self[P]) -> Unit raise @base.QlError
+pub fn[P] HomogeneousPoolLossModelBase::set_buckets(Self[P], Int32) -> Unit
+pub fn[P] HomogeneousPoolLossModelBase::set_notional(Self[P], Double) -> Unit
+pub fn[P] HomogeneousPoolLossModelBase::set_notionals(Self[P], ArrayView[Double]) -> Unit
+pub fn[P] HomogeneousPoolLossModelBase::set_tranche_amounts(Self[P], Double, Double) -> Unit
+pub fn[P] HomogeneousPoolLossModelBase::set_tranche_ratios(Self[P], Double, Double) -> Unit
+
+pub struct InhomogeneousPoolLossModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModel::expectedShortfall(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModel::expectedTrancheLoss(Self[P], @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModel::loss_distribution(Self[P], @time.Date) -> Distribution raise @base.QlError
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModel::new(ConstantLossLatentmodel[P], Int32, maximum? : Double, minimum? : Double, n_steps? : Int32) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModel::percentile(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for InhomogeneousPoolLossModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for InhomogeneousPoolLossModel[P]
+
+pub struct InhomogeneousPoolLossModelBase[P] {
+  // private fields
+}
+pub fn[P] InhomogeneousPoolLossModelBase::as_model(Self[P]) -> InhomogeneousPoolLossModel[P]
+pub fn[P] InhomogeneousPoolLossModelBase::attachment(Self[P]) -> Double
+pub fn[P] InhomogeneousPoolLossModelBase::attachment_amount(Self[P]) -> Double
+pub fn[P] InhomogeneousPoolLossModelBase::buckets(Self[P]) -> Int32
+pub fn[P] InhomogeneousPoolLossModelBase::copula(Self[P]) -> ConstantLossLatentmodel[P]
+pub fn[P] InhomogeneousPoolLossModelBase::default_loss_model_base(Self[P]) -> DefaultLossModelBase
+pub fn[P] InhomogeneousPoolLossModelBase::detachment(Self[P]) -> Double
+pub fn[P] InhomogeneousPoolLossModelBase::detachment_amount(Self[P]) -> Double
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModelBase::loss_distribution(Self[P], @time.Date) -> Distribution raise @base.QlError
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModelBase::new(ConstantLossLatentmodel[P], Int32, maximum? : Double, minimum? : Double, n_steps? : Int32) -> Self[P] raise @base.QlError
+pub fn[P] InhomogeneousPoolLossModelBase::notional(Self[P]) -> Double
+pub fn[P] InhomogeneousPoolLossModelBase::notionals(Self[P]) -> Array[Double]
+pub fn[P : @math.LatentCopula] InhomogeneousPoolLossModelBase::reset_model(Self[P]) -> Unit raise @base.QlError
+pub fn[P] InhomogeneousPoolLossModelBase::set_buckets(Self[P], Int32) -> Unit
+pub fn[P] InhomogeneousPoolLossModelBase::set_notional(Self[P], Double) -> Unit
+pub fn[P] InhomogeneousPoolLossModelBase::set_notionals(Self[P], ArrayView[Double]) -> Unit
+pub fn[P] InhomogeneousPoolLossModelBase::set_tranche_amounts(Self[P], Double, Double) -> Unit
+pub fn[P] InhomogeneousPoolLossModelBase::set_tranche_ratios(Self[P], Double, Double) -> Unit
+
 #alias(AffineHazardRateCurve)
 pub struct InterpolatedAffineHazardRateCurve {
   // private fields
@@ -620,6 +736,56 @@ pub fn NorthAmericaCorpDefaultKey::new(@currency.Currency, Seniority, grace_fail
 pub fn NorthAmericaCorpDefaultKey::seniority(Self) -> Seniority
 pub fn NorthAmericaCorpDefaultKey::size(Self) -> Int32
 pub impl Eq for NorthAmericaCorpDefaultKey
+
+pub struct NthToDefault {
+  // private fields
+}
+pub fn NthToDefault::basket(Self) -> Basket
+pub fn NthToDefault::basketSize(Self) -> Int32
+pub fn NthToDefault::dayCounter(Self) -> @time.DayCounter
+pub fn NthToDefault::errorEstimate(Self) -> Double raise @base.QlError
+pub fn NthToDefault::fairPremium(Self) -> Double raise @base.QlError
+pub fn NthToDefault::fetchResults(Self, NthToDefaultResults) -> Unit
+pub fn NthToDefault::isExpired(Self) -> Bool raise @base.QlError
+pub fn NthToDefault::maturity(Self) -> @time.Date raise @base.QlError
+pub fn NthToDefault::new(Basket, Int32, @base.Side, @schedules.Schedule, Double, Double, @time.DayCounter, Double, Bool) -> Self raise @base.QlError
+pub fn NthToDefault::nominal(Self) -> Double
+pub fn NthToDefault::premium(Self) -> Double
+pub fn NthToDefault::premiumLegNPV(Self) -> Double raise @base.QlError
+pub fn NthToDefault::protectionLegNPV(Self) -> Double raise @base.QlError
+pub fn NthToDefault::rank(Self) -> Int32
+pub fn NthToDefault::set_pricing_engine(Self, &NthToDefaultEngine) -> Unit raise @base.QlError
+pub fn NthToDefault::setupArguments(Self, NthToDefaultArguments) -> Unit
+pub fn NthToDefault::side(Self) -> @base.Side
+pub impl @observe.Observable for NthToDefault
+pub impl @valuation.Instrument for NthToDefault
+
+pub(all) struct NthToDefaultArguments {
+  mut basket : Basket?
+  mut side : @base.Side?
+  mut premium_leg : Array[&@core.CashFlow]
+  mut ntd_order : Int32?
+  mut settle_premium_accrual : Bool
+  mut notional : Double?
+  mut premium_rate : Double?
+  mut upfront_rate : Double?
+}
+pub fn NthToDefaultArguments::new() -> Self
+pub fn NthToDefaultArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for NthToDefaultArguments
+
+pub(all) struct NthToDefaultResults {
+  mut instrument_results : @valuation.InstrumentResults
+  mut premium_value : Double?
+  mut protection_value : Double?
+  mut upfront_premium_value : Double?
+  mut fair_premium : Double?
+  mut error_estimate : Double?
+}
+pub fn NthToDefaultResults::new() -> Self
+pub fn NthToDefaultResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for NthToDefaultResults
+pub impl @valuation.PricingEngineResults for NthToDefaultResults
 
 pub struct OneFactorAffineSurvivalStructure {
   // private fields
@@ -799,13 +965,25 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStruc
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
 
 // Type aliases
+pub type GaussianBinomialLossModel = BinomialLossModel[ConstantLossLatentmodel[@math.GaussianCopulaPolicy]]
+
 pub type GaussianConstantLossLM = ConstantLossLatentmodel[@math.GaussianCopulaPolicy]
 
 pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
 
 pub type GaussianSpotLossLM = SpotRecoveryLatentModel[@math.GaussianCopulaPolicy]
 
+pub type HomogGaussPoolLossModel = HomogeneousPoolLossModel[@math.GaussianCopulaPolicy]
+
+pub type HomogTPoolLossModel = HomogeneousPoolLossModel[@math.TCopulaPolicy]
+
+pub type IHGaussPoolLossModel = InhomogeneousPoolLossModel[@math.GaussianCopulaPolicy]
+
+pub type IHStudentPoolLossModel = InhomogeneousPoolLossModel[@math.TCopulaPolicy]
+
 pub type IssuerKeyCurvePair = (DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])
+
+pub type TBinomialLossModel = BinomialLossModel[ConstantLossLatentmodel[@math.TCopulaPolicy]]
 
 pub type TConstantLossLM = ConstantLossLatentmodel[@math.TCopulaPolicy]
 
@@ -814,6 +992,15 @@ pub type TDefProbLM = DefaultLatentModel[@math.TCopulaPolicy]
 pub type TSpotLossLM = SpotRecoveryLatentModel[@math.TCopulaPolicy]
 
 // Traits
+pub(open) trait BinomialLossLatentModel : @observe.Observable {
+  fn reset_basket(Self, Basket) -> Unit raise @base.QlError
+  fn conditional_recovery(Self, @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+  fn conditional_default_probability_inv_p(Self, Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+  fn inverse_cumulative_y(Self, Double, Int32) -> Double raise @base.QlError
+  fn integrated_expected_value(Self, (Array[Double]) -> Double raise) -> Double raise @base.QlError
+  fn integrated_expected_value_v(Self, (Array[Double]) -> Array[Double] raise) -> Array[Double] raise @base.QlError
+}
+
 pub(open) trait CdsOptionEngine : @valuation.AbstractPricingEngine {
   fn core(Self) -> @valuation.GenericEngine[CdsOptionArguments, CdsOptionResults]
 }
@@ -856,6 +1043,10 @@ pub(open) trait LossDist {
   fn call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
   fn buckets(Self) -> Int32
   fn maximum(Self) -> Double
+}
+
+pub(open) trait NthToDefaultEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[NthToDefaultArguments, NthToDefaultResults]
 }
 
 pub(open) trait OneFactorAffineSurvival : @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure {

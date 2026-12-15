@@ -11,6 +11,7 @@ import {
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/models/shortrate/twofactormodels",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/core",
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
@@ -107,6 +108,17 @@ pub fn FdmBlackScholesSolver::thetaAt(Self, Double) -> Double raise
 pub fn FdmBlackScholesSolver::valueAt(Self, Double) -> Double raise
 pub impl @observe.LazyObjectBehavior for FdmBlackScholesSolver
 pub impl @observe.Observable for FdmBlackScholesSolver
+
+pub struct FdmCIRSolver {
+  // private fields
+}
+pub fn FdmCIRSolver::deltaAt(Self, Double, Double) -> Double raise
+pub fn FdmCIRSolver::gammaAt(Self, Double, Double) -> Double raise
+pub fn FdmCIRSolver::new(@observe.Handle[@core.CoxIngersollRossProcess], @observe.Handle[@equity.GeneralizedBlackScholesProcess], @models.FdmSolverDesc, scheme_desc? : FdmSchemeDesc, rho? : Double, strike? : Double) -> Self raise @base.QlError
+pub fn FdmCIRSolver::thetaAt(Self, Double, Double) -> Double raise
+pub fn FdmCIRSolver::valueAt(Self, Double, Double) -> Double raise
+pub impl @observe.LazyObjectBehavior for FdmCIRSolver
+pub impl @observe.Observable for FdmCIRSolver
 
 pub struct FdmG2Solver {
   // private fields

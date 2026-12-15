@@ -890,6 +890,39 @@ pub impl OneFactorCopula for OneFactorGaussianCopula
 pub impl @observe.LazyObjectBehavior for OneFactorGaussianCopula
 pub impl @observe.Observable for OneFactorGaussianCopula
 
+pub struct OneFactorGaussianStudentCopula {
+  // private fields
+}
+pub fn OneFactorGaussianStudentCopula::copula_base(Self) -> OneFactorCopulaBase
+pub fn OneFactorGaussianStudentCopula::cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorGaussianStudentCopula::density(Self, Double) -> Double
+pub fn OneFactorGaussianStudentCopula::new(@observe.Handle[&@quotes.Quote], Int32, maximum? : Double, integration_steps? : Int32) -> Self raise @base.QlError
+pub impl OneFactorCopula for OneFactorGaussianStudentCopula
+pub impl @observe.LazyObjectBehavior for OneFactorGaussianStudentCopula
+pub impl @observe.Observable for OneFactorGaussianStudentCopula
+
+pub struct OneFactorStudentCopula {
+  // private fields
+}
+pub fn OneFactorStudentCopula::copula_base(Self) -> OneFactorCopulaBase
+pub fn OneFactorStudentCopula::cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorStudentCopula::density(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorStudentCopula::new(@observe.Handle[&@quotes.Quote], Int32, Int32, maximum? : Double, integration_steps? : Int32) -> Self raise @base.QlError
+pub impl OneFactorCopula for OneFactorStudentCopula
+pub impl @observe.LazyObjectBehavior for OneFactorStudentCopula
+pub impl @observe.Observable for OneFactorStudentCopula
+
+pub struct OneFactorStudentGaussianCopula {
+  // private fields
+}
+pub fn OneFactorStudentGaussianCopula::copula_base(Self) -> OneFactorCopulaBase
+pub fn OneFactorStudentGaussianCopula::cumulative_z(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorStudentGaussianCopula::density(Self, Double) -> Double raise @base.QlError
+pub fn OneFactorStudentGaussianCopula::new(@observe.Handle[&@quotes.Quote], Int32, maximum? : Double, integration_steps? : Int32) -> Self raise @base.QlError
+pub impl OneFactorCopula for OneFactorStudentGaussianCopula
+pub impl @observe.LazyObjectBehavior for OneFactorStudentGaussianCopula
+pub impl @observe.Observable for OneFactorStudentGaussianCopula
+
 pub struct Pool {
   // private fields
 }

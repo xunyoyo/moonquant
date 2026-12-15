@@ -726,6 +726,15 @@ pub struct ManipulateDistribution {
 }
 pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribution raise @base.QlError
 
+pub struct MidPointCDOEngine {
+  core : @valuation.GenericEngine[SyntheticCDOArguments, SyntheticCDOResults]
+  discount_curve : @observe.Handle[&@yield.YieldTermStructure]
+}
+pub fn MidPointCDOEngine::new(@observe.Handle[&@yield.YieldTermStructure]) -> Self raise @base.QlError
+pub impl SyntheticCDOEngine for MidPointCDOEngine
+pub impl @observe.Observable for MidPointCDOEngine
+pub impl @valuation.AbstractPricingEngine for MidPointCDOEngine
+
 pub struct NorthAmericaCorpDefaultKey {
   // private fields
 }
@@ -964,6 +973,60 @@ pub impl @observe.Observable for SpreadedHazardRateCurve
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure for SpreadedHazardRateCurve
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
 
+pub struct SyntheticCDO {
+  // private fields
+}
+pub fn SyntheticCDO::basket(Self) -> Basket
+pub fn SyntheticCDO::error(Self) -> Int32 raise @base.QlError
+pub fn SyntheticCDO::expectedTrancheLoss(Self) -> Array[Double] raise @base.QlError
+pub fn SyntheticCDO::fairPremium(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::fairUpfrontPremium(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::fetchResults(Self, SyntheticCDOResults) -> Unit
+pub fn SyntheticCDO::implicitCorrelation(Self, Array[Double], @observe.Handle[&@yield.YieldTermStructure], target_npv? : Double, accuracy? : Double) -> Double raise @base.QlError
+pub fn SyntheticCDO::isExpired(Self) -> Bool raise @base.QlError
+pub fn SyntheticCDO::leverageFactor(Self) -> Double
+pub fn SyntheticCDO::maturity(Self) -> @time.Date raise @base.QlError
+pub fn SyntheticCDO::new(Basket, @base.Side, @schedules.Schedule, Double, Double, @time.DayCounter, @time.BusinessDayConvention, notional? : Double) -> Self raise @base.QlError
+pub fn SyntheticCDO::premiumLegNPV(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::premiumValue(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::protectionLegNPV(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::protectionValue(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::remainingNotional(Self) -> Double raise @base.QlError
+pub fn SyntheticCDO::set_pricing_engine(Self, &SyntheticCDOEngine) -> Unit raise @base.QlError
+pub fn SyntheticCDO::setupArguments(Self, SyntheticCDOArguments) -> Unit
+pub impl @observe.Observable for SyntheticCDO
+pub impl @valuation.Instrument for SyntheticCDO
+
+pub(all) struct SyntheticCDOArguments {
+  mut basket : Basket?
+  mut side : @base.Side?
+  mut normalized_leg : Array[&@core.CashFlow]
+  mut upfront_rate : Double?
+  mut running_rate : Double?
+  mut leverage_factor : Double?
+  mut day_counter : @time.DayCounter?
+  mut payment_convention : @time.BusinessDayConvention?
+}
+pub fn SyntheticCDOArguments::new() -> Self
+pub fn SyntheticCDOArguments::validate(Self) -> Unit raise @base.QlError
+pub impl @valuation.PricingEngineArguments for SyntheticCDOArguments
+
+pub(all) struct SyntheticCDOResults {
+  mut instrument_results : @valuation.InstrumentResults
+  mut premium_value : Double?
+  mut protection_value : Double?
+  mut upfront_premium_value : Double?
+  mut remaining_notional : Double?
+  mut x_min : Double?
+  mut x_max : Double?
+  mut error : Int32
+  mut expected_tranche_loss : Array[Double]
+}
+pub fn SyntheticCDOResults::new() -> Self
+pub fn SyntheticCDOResults::reset(Self) -> Unit
+pub impl @valuation.InstrumentEngineResults for SyntheticCDOResults
+pub impl @valuation.PricingEngineResults for SyntheticCDOResults
+
 // Type aliases
 pub type GaussianBinomialLossModel = BinomialLossModel[ConstantLossLatentmodel[@math.GaussianCopulaPolicy]]
 
@@ -1087,4 +1150,8 @@ pub(open) trait RecoveryRateModel : @observe.Observable {
   fn applies_to_seniority(Self, Seniority) -> Bool
   fn recovery_value_impl(Self, @time.Date, DefaultProbKey) -> Double raise @base.QlError
   fn recovery_value(Self, @time.Date, default_key? : DefaultProbKey) -> Double raise @base.QlError = _
+}
+
+pub(open) trait SyntheticCDOEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[SyntheticCDOArguments, SyntheticCDOResults]
 }

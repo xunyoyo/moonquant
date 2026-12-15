@@ -530,6 +530,24 @@ pub struct FdmSolverDesc {
 }
 pub fn FdmSolverDesc::new(&@grid.FdmMesher, Array[&@grid.FdmBoundaryCondition], FdmStepConditionComposite, &FdmInnerValueCalculator, Double, Int32, Int32) -> Self
 
+pub struct FdmSquareRootFwdOp {
+  // private fields
+}
+pub fn FdmSquareRootFwdOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::lower_boundary_factor(Self, transform? : TransformationType) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::new(&@grid.FdmMesher, Double, Double, Double, Int32, transform? : TransformationType) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::set_time(Self, Double, Double) -> Unit
+pub fn FdmSquareRootFwdOp::size(Self) -> Int32
+pub fn FdmSquareRootFwdOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::upper_boundary_factor(Self, transform? : TransformationType) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmSquareRootFwdOp::v(Self, Int32) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmSquareRootFwdOp
+pub impl @grid.FdmLinearOpComposite for FdmSquareRootFwdOp
+
 pub struct FdmStepConditionComposite {
   // private fields
 }
@@ -573,6 +591,13 @@ pub fn GBSMRNDCalculator::invcdf(Self, Double, Double, receiver? : &@densities.R
 pub fn GBSMRNDCalculator::new(&FdmBlackScholesProcess) -> Self
 pub fn GBSMRNDCalculator::pdf(Self, Double, Double, receiver? : &@densities.RiskNeutralDensityCalculator) -> Double raise
 pub impl @densities.RiskNeutralDensityCalculator for GBSMRNDCalculator
+
+#derive(Eq)
+pub(all) enum TransformationType {
+  Plain
+  Power
+  Log
+}
 
 // Type aliases
 pub type Conditions = Array[@legacy.StepCondition[@linear_algebra.QlArray]]

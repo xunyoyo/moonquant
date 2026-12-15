@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/cashflows/coupons_swaps",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/models",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
@@ -18,6 +19,9 @@ import {
 }
 
 // Values
+pub fn as_basket_generating_engine(&@valuation.AbstractPricingEngine) -> &BasketGeneratingEngine?
+
+pub fn publish_basket_generating_engine(&BasketGeneratingEngine) -> Unit
 
 // Errors
 
@@ -33,6 +37,36 @@ pub(all) enum CalibrationBasketType {
   Naive
   MaturityStrikeByDeltaGamma
 }
+
+pub struct FloatFloatSwaption {
+  instrument : @valuation.InstrumentBase
+  swap : @swaps.FloatFloatSwap
+  exercise_value : &@valuation.Exercise
+  settlement_type_value : @rates_options.SettlementType
+  settlement_method_value : @rates_options.SettlementMethod
+}
+pub fn FloatFloatSwaption::calibrationBasket(Self, &@coupons_swaps.SwapIndex, &@swaption.SwaptionVolatilityStructure, basket_type? : CalibrationBasketType) -> Array[&@models.BlackCalibrationHelper] raise
+pub fn FloatFloatSwaption::exercise(Self) -> &@valuation.Exercise
+pub fn FloatFloatSwaption::isExpired(Self) -> Bool raise @base.QlError
+pub fn FloatFloatSwaption::new(@swaps.FloatFloatSwap, &@valuation.Exercise, delivery? : @rates_options.SettlementType, settlement_method? : @rates_options.SettlementMethod) -> Self raise @base.QlError
+pub fn FloatFloatSwaption::set_pricing_engine(Self, &FloatFloatSwaptionEngine) -> Unit raise @base.QlError
+pub fn FloatFloatSwaption::settlementMethod(Self) -> @rates_options.SettlementMethod
+pub fn FloatFloatSwaption::settlementType(Self) -> @rates_options.SettlementType
+pub fn FloatFloatSwaption::setupArguments(Self, FloatFloatSwaptionArguments) -> Unit raise @base.QlError
+pub fn FloatFloatSwaption::type_(Self) -> @swapbase.SwapType
+pub fn FloatFloatSwaption::underlyingSwap(Self) -> @swaps.FloatFloatSwap
+pub impl @observe.Observable for FloatFloatSwaption
+pub impl @valuation.Instrument for FloatFloatSwaption
+
+pub(all) struct FloatFloatSwaptionArguments {
+  mut swap_arguments : @swaps.FloatFloatSwapArguments
+  mut swap : @swaps.FloatFloatSwap?
+  mut exercise : &@valuation.Exercise?
+  mut settlement_type : @rates_options.SettlementType
+  mut settlement_method : @rates_options.SettlementMethod?
+}
+pub fn FloatFloatSwaptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for FloatFloatSwaptionArguments
 
 pub struct Gaussian1dJamshidianSwaptionEngine {
   // private fields
@@ -53,6 +87,37 @@ pub impl @rates_options.SwaptionEngine for Gaussian1dSwaptionEngine
 pub impl @observe.Observable for Gaussian1dSwaptionEngine
 pub impl @valuation.AbstractPricingEngine for Gaussian1dSwaptionEngine
 
+pub struct NonstandardSwaption {
+  instrument : @valuation.InstrumentBase
+  swap : @swaps.NonstandardSwap
+  exercise_value : &@valuation.Exercise
+  settlement_type_value : @rates_options.SettlementType
+  settlement_method_value : @rates_options.SettlementMethod
+}
+pub fn NonstandardSwaption::calibrationBasket(Self, &@coupons_swaps.SwapIndex, &@swaption.SwaptionVolatilityStructure, basket_type? : CalibrationBasketType) -> Array[&@models.BlackCalibrationHelper] raise
+pub fn NonstandardSwaption::exercise(Self) -> &@valuation.Exercise
+pub fn NonstandardSwaption::from_swaption(@rates_options.Swaption) -> Self raise
+pub fn NonstandardSwaption::isExpired(Self) -> Bool raise @base.QlError
+pub fn NonstandardSwaption::new(@swaps.NonstandardSwap, &@valuation.Exercise, delivery? : @rates_options.SettlementType, settlement_method? : @rates_options.SettlementMethod) -> Self raise @base.QlError
+pub fn NonstandardSwaption::set_pricing_engine(Self, &NonstandardSwaptionEngine) -> Unit raise @base.QlError
+pub fn NonstandardSwaption::settlementMethod(Self) -> @rates_options.SettlementMethod
+pub fn NonstandardSwaption::settlementType(Self) -> @rates_options.SettlementType
+pub fn NonstandardSwaption::setupArguments(Self, NonstandardSwaptionArguments) -> Unit raise @base.QlError
+pub fn NonstandardSwaption::type_(Self) -> @swapbase.SwapType
+pub fn NonstandardSwaption::underlyingSwap(Self) -> @swaps.NonstandardSwap
+pub impl @observe.Observable for NonstandardSwaption
+pub impl @valuation.Instrument for NonstandardSwaption
+
+pub(all) struct NonstandardSwaptionArguments {
+  mut swap_arguments : @swaps.NonstandardSwapArguments
+  mut swap : @swaps.NonstandardSwap?
+  mut exercise : &@valuation.Exercise?
+  mut settlement_type : @rates_options.SettlementType
+  mut settlement_method : @rates_options.SettlementMethod?
+}
+pub fn NonstandardSwaptionArguments::new() -> Self
+pub impl @valuation.PricingEngineArguments for NonstandardSwaptionArguments
+
 #derive(Eq)
 pub(all) enum Probabilities {
   None
@@ -71,3 +136,11 @@ pub(open) trait BasketGeneratingEngine {
   fn initial_guess(Self, @time.Date) -> @linear_algebra.QlArray raise
 }
 pub fn &BasketGeneratingEngine::calibration_basket(Self, &@valuation.Exercise, &@coupons_swaps.SwapIndex, &@swaption.SwaptionVolatilityStructure, basket_type? : CalibrationBasketType) -> Array[&@models.BlackCalibrationHelper] raise
+
+pub(open) trait FloatFloatSwaptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[FloatFloatSwaptionArguments, @valuation.InstrumentResults]
+}
+
+pub(open) trait NonstandardSwaptionEngine : @valuation.AbstractPricingEngine {
+  fn core(Self) -> @valuation.GenericEngine[NonstandardSwaptionArguments, @valuation.InstrumentResults]
+}

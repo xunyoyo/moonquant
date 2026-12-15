@@ -53,6 +53,42 @@ pub(open) trait BasketGeneratingEngine {
 }
 
 ///|
+let basket_generating_engine_slot : Ref[&BasketGeneratingEngine?] = Ref(None)
+
+///|
+/// Recovers a basket-generating engine published by an abstract pricing engine.
+/// This follows the cross-package conversion pattern approved by D0406 and K0056.
+pub fn as_basket_generating_engine(
+  engine : &@valuation.AbstractPricingEngine,
+) -> &BasketGeneratingEngine? {
+  basket_generating_engine_slot.val = None
+  @valuation.AbstractPricingEngine::publish_self(engine)
+  let result = basket_generating_engine_slot.val
+  basket_generating_engine_slot.val = None
+  result
+}
+
+///|
+/// Publishes an engine that also implements BasketGeneratingEngine (D0406, K0056).
+pub fn publish_basket_generating_engine(
+  engine : &BasketGeneratingEngine,
+) -> Unit {
+  basket_generating_engine_slot.val = Some(engine)
+}
+
+///|
+fn bound_basket_generating_engine(
+  instrument : &@valuation.Instrument,
+) -> &BasketGeneratingEngine raise @base.QlError {
+  guard @valuation.Instrument::pricing_engine(instrument)
+    is Some(pricing_engine) &&
+    as_basket_generating_engine(pricing_engine) is Some(basket_engine) else {
+    @base.ql_fail("engine is not a basket generating engine")
+  }
+  basket_engine
+}
+
+///|
 /// Builds one calibration helper for each exercise date after the evaluation
 /// date. The calibration engine must use curves consistent with the index and
 /// the volatility surface.

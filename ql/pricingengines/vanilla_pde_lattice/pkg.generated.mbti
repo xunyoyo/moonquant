@@ -2,7 +2,6 @@
 package "xunyoyo/moonquant/ql/pricingengines/vanilla_pde_lattice"
 
 import {
-  "xunyoyo/moonquant/ql/cashflows/core",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/methods/finitedifferences/models",
@@ -48,7 +47,7 @@ pub struct FdBatesVanillaEngine {
 }
 pub fn FdBatesVanillaEngine::calculate(Self) -> Unit raise
 pub fn FdBatesVanillaEngine::new(&FdBatesModel, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
-pub fn FdBatesVanillaEngine::with_dividends(&FdBatesModel, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBatesVanillaEngine::with_dividends(&FdBatesModel, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBatesVanillaEngine
 pub impl @observe.Observable for FdBatesVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdBatesVanillaEngine
@@ -58,7 +57,7 @@ pub struct FdBlackScholesShoutEngine {
 }
 pub fn FdBlackScholesShoutEngine::calculate(Self) -> Unit raise
 pub fn FdBlackScholesShoutEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
-pub fn FdBlackScholesShoutEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesShoutEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlackScholesShoutEngine
 pub impl @observe.Observable for FdBlackScholesShoutEngine
 pub impl @valuation.AbstractPricingEngine for FdBlackScholesShoutEngine
@@ -68,8 +67,8 @@ pub struct FdBlackScholesVanillaEngine {
 }
 pub fn FdBlackScholesVanillaEngine::calculate(Self) -> Unit raise
 pub fn FdBlackScholesVanillaEngine::new(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
-pub fn FdBlackScholesVanillaEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
-pub fn FdBlackScholesVanillaEngine::with_dividends_and_quanto(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@core.Dividend], @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesVanillaEngine::with_dividends(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdBlackScholesVanillaEngine::with_dividends_and_quanto(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdBlackScholesVanillaEngine::with_quanto_helper(@xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, @models.FdmQuantoHelper?, t_grid? : Int32, x_grid? : Int32, damping_steps? : Int32, scheme_desc? : @solvers.FdmSchemeDesc, local_vol? : Bool, illegal_local_vol_overwrite? : Double, cash_dividend_model? : CashDividendModel) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdBlackScholesVanillaEngine
 pub impl @observe.Observable for FdBlackScholesVanillaEngine
@@ -83,6 +82,17 @@ pub fn FdCEVVanillaEngine::new(Double, Double, Double, @observe.Handle[&@yield.Y
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdCEVVanillaEngine
 pub impl @observe.Observable for FdCEVVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdCEVVanillaEngine
+
+pub struct FdCIRVanillaEngine {
+  // private fields
+}
+pub fn FdCIRVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdCIRVanillaEngine::getSolverDesc(Self, Double) -> @models.FdmSolverDesc raise
+pub fn FdCIRVanillaEngine::new(@xunyoyo/moonquant/ql/processes/core.CoxIngersollRossProcess, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Int32, Int32, Int32, Int32, Double, scheme_desc? : @solvers.FdmSchemeDesc, quanto_helper? : @models.FdmQuantoHelper?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdCIRVanillaEngine::with_dividends(@xunyoyo/moonquant/ql/processes/core.CoxIngersollRossProcess, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], Int32, Int32, Int32, Int32, Double, scheme_desc? : @solvers.FdmSchemeDesc, quanto_helper? : @models.FdmQuantoHelper?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdCIRVanillaEngine
+pub impl @observe.Observable for FdCIRVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdCIRVanillaEngine
 
 pub struct FdSabrVanillaEngine {
   // private fields
@@ -116,6 +126,19 @@ pub fn MakeFdBlackScholesVanillaEngine::withLocalVol(Self, Bool) -> Self
 pub fn MakeFdBlackScholesVanillaEngine::withQuantoHelper(Self, @models.FdmQuantoHelper?) -> Self
 pub fn MakeFdBlackScholesVanillaEngine::withTGrid(Self, Int32) -> Self
 pub fn MakeFdBlackScholesVanillaEngine::withXGrid(Self, Int32) -> Self
+
+pub struct MakeFdCIRVanillaEngine {
+  // private fields
+}
+pub fn MakeFdCIRVanillaEngine::build(Self) -> FdCIRVanillaEngine raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdCIRVanillaEngine::new(@xunyoyo/moonquant/ql/processes/core.CoxIngersollRossProcess, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Double) -> Self
+pub fn MakeFdCIRVanillaEngine::withCashDividends(Self, Array[@time.Date], Array[Double]) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn MakeFdCIRVanillaEngine::withDampingSteps(Self, Int32) -> Self
+pub fn MakeFdCIRVanillaEngine::withFdmSchemeDesc(Self, @solvers.FdmSchemeDesc) -> Self
+pub fn MakeFdCIRVanillaEngine::withQuantoHelper(Self, @models.FdmQuantoHelper?) -> Self
+pub fn MakeFdCIRVanillaEngine::withRGrid(Self, Int32) -> Self
+pub fn MakeFdCIRVanillaEngine::withTGrid(Self, Int32) -> Self
+pub fn MakeFdCIRVanillaEngine::withXGrid(Self, Int32) -> Self
 
 // Type aliases
 

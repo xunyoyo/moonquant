@@ -17,6 +17,27 @@ struct DecoratedHedge {
 }
 
 ///|
+let decorated_hedge_slot : Ref[DecoratedHedge?] = Ref(None)
+
+///|
+fn as_decorated_hedge(
+  product : &@marketmodels.MarketModelMultiProduct,
+) -> DecoratedHedge? {
+  decorated_hedge_slot.val = None
+  @marketmodels.MarketModelMultiProduct::publish_self(product)
+  let result = decorated_hedge_slot.val
+  decorated_hedge_slot.val = None
+  result
+}
+
+///|
+pub impl @marketmodels.MarketModelMultiProduct for DecoratedHedge with fn publish_self(
+  self,
+) {
+  decorated_hedge_slot.val = Some(self)
+}
+
+///|
 fn DecoratedHedge::new(product : CallSpecifiedMultiProduct) -> Self {
   let number_products = product.number_of_products()
   let max_cash_flows = product.max_number_of_cash_flows_per_product_per_step()
@@ -81,7 +102,7 @@ fn DecoratedHedge::reset(self : Self) -> Unit raise {
   self.product.disable_callability()
   for i in 0..<self.last_saved_step {
     ignore(
-      self.next_time_step(
+      self.product.next_time_step(
         self.saved_states[i],
         self.number_cash_flows_this_step,
         self.cash_flows_generated,
@@ -232,7 +253,6 @@ pub fn UpperBoundEngine::new(
     hedge_strategy.clone(),
     rebate=hedge_rebate_product as &@marketmodels.MarketModelMultiProduct,
   )
-  let callable_hedge = DecoratedHedge::new(callable_product)
   let composite = @products.MultiProductComposite::new()
   @products.MarketModelComposite::add(
     composite,
@@ -252,9 +272,17 @@ pub fn UpperBoundEngine::new(
   )
   @products.MarketModelComposite::add(
     composite,
-    callable_hedge as &@marketmodels.MarketModelMultiProduct,
+    DecoratedHedge::new(callable_product)
+    as &@marketmodels.MarketModelMultiProduct,
   )
   @products.MarketModelComposite::finalize(composite)
+  // Keep the hedge that the composite advances and records during the outer path.
+  guard as_decorated_hedge(@products.MarketModelComposite::item(composite, 4))
+    is Some(callable_hedge) else {
+    return @base.ql_fail(
+      "UpperBoundEngine: composite item 4 is not a DecoratedHedge",
+    )
+  }
 
   let underlying_offset = 0
   let underlying_size = underlying.number_of_products()

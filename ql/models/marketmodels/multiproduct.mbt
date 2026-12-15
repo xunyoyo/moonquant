@@ -33,4 +33,10 @@ pub(open) trait MarketModelMultiProduct {
   fn reset(Self) -> Unit
   fn next_time_step(Self, &CurveState, Array[Int32], Array[Array[CashFlow]]) -> Bool raise
   fn clone(Self) -> &MarketModelMultiProduct
+  fn publish_self(Self) -> Unit = _
+}
+
+///|
+impl MarketModelMultiProduct with fn publish_self(_) {
+  ()
 }

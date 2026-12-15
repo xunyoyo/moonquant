@@ -324,6 +324,21 @@ pub fn FdmHestonEquityPart::get_map(Self) -> @grid.TripleBandLinearOp
 pub fn FdmHestonEquityPart::new(&@grid.FdmMesher, &@yield.YieldTermStructure, &@yield.YieldTermStructure, FdmQuantoHelper?, leverage_fct? : &@equityfx.LocalVolTermStructure?) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn FdmHestonEquityPart::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
 
+pub struct FdmHestonFwdOp {
+  // private fields
+}
+pub fn FdmHestonFwdOp::apply(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::apply_direction(Self, Int32, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::apply_mixed(Self, @linear_algebra.QlArray) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::new(&@grid.FdmMesher, @heston_hybrid.HestonProcess, type_? : TransformationType, leverage_fct? : &@equityfx.LocalVolTermStructure?, mixing_factor? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::preconditioner(Self, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::set_time(Self, Double, Double) -> Unit raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::size(Self) -> Int32
+pub fn FdmHestonFwdOp::solve_splitting(Self, Int32, @linear_algebra.QlArray, Double) -> @linear_algebra.QlArray raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdmHestonFwdOp::to_matrix_decomp(Self) -> Array[@linear_algebra.SparseMatrix] raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @grid.FdmLinearOp for FdmHestonFwdOp
+pub impl @grid.FdmLinearOpComposite for FdmHestonFwdOp
+
 pub struct FdmHestonGreensFct {
   // private fields
 }

@@ -68,6 +68,18 @@ pub(all) struct FloatFloatSwaptionArguments {
 pub fn FloatFloatSwaptionArguments::new() -> Self
 pub impl @valuation.PricingEngineArguments for FloatFloatSwaptionArguments
 
+pub struct Gaussian1dFloatFloatSwaptionEngine {
+  // private fields
+}
+pub fn Gaussian1dFloatFloatSwaptionEngine::calculate(Self) -> Unit raise
+pub fn Gaussian1dFloatFloatSwaptionEngine::discountingCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure] raise @base.QlError
+pub fn Gaussian1dFloatFloatSwaptionEngine::new(&@onefactormodels.Gaussian1dModel, integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, oas? : @observe.Handle[&@quotes.Quote], discount_curve? : @observe.Handle[&@yield.YieldTermStructure], include_todays_exercise? : Bool, probabilities? : Probabilities) -> Self raise @base.QlError
+pub fn Gaussian1dFloatFloatSwaptionEngine::with_handle(@observe.Handle[&@onefactormodels.Gaussian1dModel], integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, oas? : @observe.Handle[&@quotes.Quote], discount_curve? : @observe.Handle[&@yield.YieldTermStructure], include_todays_exercise? : Bool, probabilities? : Probabilities) -> Self raise @base.QlError
+pub impl @observe.Observable for Gaussian1dFloatFloatSwaptionEngine
+pub impl BasketGeneratingEngine for Gaussian1dFloatFloatSwaptionEngine
+pub impl FloatFloatSwaptionEngine for Gaussian1dFloatFloatSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for Gaussian1dFloatFloatSwaptionEngine
+
 pub struct Gaussian1dJamshidianSwaptionEngine {
   // private fields
 }

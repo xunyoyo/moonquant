@@ -619,6 +619,15 @@ pub fn GBSMRNDCalculator::new(&FdmBlackScholesProcess) -> Self
 pub fn GBSMRNDCalculator::pdf(Self, Double, Double, receiver? : &@densities.RiskNeutralDensityCalculator) -> Double raise
 pub impl @densities.RiskNeutralDensityCalculator for GBSMRNDCalculator
 
+pub struct HestonRNDCalculator {
+  // private fields
+}
+pub fn HestonRNDCalculator::cdf(Self, Double, Double) -> Double raise
+pub fn HestonRNDCalculator::invcdf(Self, Double, Double) -> Double raise
+pub fn HestonRNDCalculator::new(@heston_hybrid.HestonProcess, integration_eps? : Double, max_integration_iterations? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn HestonRNDCalculator::pdf(Self, Double, Double) -> Double raise
+pub impl @densities.RiskNeutralDensityCalculator for HestonRNDCalculator
+
 #derive(Eq)
 pub(all) enum TransformationType {
   Plain

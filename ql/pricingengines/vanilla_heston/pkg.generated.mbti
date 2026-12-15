@@ -11,6 +11,7 @@ import {
   "xunyoyo/moonquant/ql/models/equity",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",
@@ -240,6 +241,18 @@ pub fn ExponentialFittingHestonEngine::new(@equity.HestonModel, control_variate?
 pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for ExponentialFittingHestonEngine
 pub impl @observe.Observable for ExponentialFittingHestonEngine
 pub impl @valuation.AbstractPricingEngine for ExponentialFittingHestonEngine
+
+pub struct FdHestonHullWhiteVanillaEngine {
+  // private fields
+}
+pub fn FdHestonHullWhiteVanillaEngine::calculate(Self) -> Unit raise
+pub fn FdHestonHullWhiteVanillaEngine::enableMultipleStrikesCaching(Self, Array[Double]) -> Unit
+pub fn FdHestonHullWhiteVanillaEngine::new(@equity.HestonModel, @rates.HullWhiteProcess, Double, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, r_grid? : Int32, damping_steps? : Int32, control_variate? : Bool, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn FdHestonHullWhiteVanillaEngine::update(Self) -> Unit
+pub fn FdHestonHullWhiteVanillaEngine::with_dividends(@equity.HestonModel, @rates.HullWhiteProcess, Array[&@core.Dividend], Double, t_grid? : Int32, x_grid? : Int32, v_grid? : Int32, r_grid? : Int32, damping_steps? : Int32, control_variate? : Bool, scheme_desc? : @solvers.FdmSchemeDesc) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for FdHestonHullWhiteVanillaEngine
+pub impl @observe.Observable for FdHestonHullWhiteVanillaEngine
+pub impl @valuation.AbstractPricingEngine for FdHestonHullWhiteVanillaEngine
 
 pub struct FdHestonVanillaEngine {
   // private fields

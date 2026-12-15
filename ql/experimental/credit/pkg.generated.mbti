@@ -204,6 +204,46 @@ pub fn CdsOptionResults::reset(Self) -> Unit
 pub impl @valuation.InstrumentEngineResults for CdsOptionResults
 pub impl @valuation.PricingEngineResults for CdsOptionResults
 
+pub struct ConstantLossLatentmodel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::conditionalDefaultProbability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::conditionalDefaultProbabilityInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::conditionalRecovery(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::conditionalRecoveryInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::conditional_recovery_at_latent_sample(Self[P], Double, Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::conditional_recovery_probability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::default_latent_model(Self[P]) -> DefaultLatentModel[P]
+pub fn[P] ConstantLossLatentmodel::expectedRecovery(Self[P], @time.Date, Int32, DefaultProbKey) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::from_market_factor(@observe.Handle[&@quotes.Quote], ArrayView[Double], @math.LatentModelIntegrationType, Int32, P) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::new(ArrayView[Array[Double]], ArrayView[Double], @math.LatentModelIntegrationType, P) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::probOfDefault(Self[P], Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P] ConstantLossLatentmodel::recoveries(Self[P]) -> Array[Double]
+pub fn[P : @math.LatentCopula] ConstantLossLatentmodel::resetBasket(Self[P], Basket) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] @math.LatentModelBehavior for ConstantLossLatentmodel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for ConstantLossLatentmodel[P]
+
+pub struct ConstantLossModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] ConstantLossModel::conditionalDefaultProbability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossModel::conditionalDefaultProbabilityInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::conditionalRecovery(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::conditionalRecoveryInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::conditional_recovery_at_latent_sample(Self[P], Double, Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::conditional_recovery_probability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::constant_loss_latent_model(Self[P]) -> ConstantLossLatentmodel[P]
+pub fn[P] ConstantLossModel::default_latent_model(Self[P]) -> DefaultLatentModel[P]
+pub fn[P] ConstantLossModel::expectedRecovery(Self[P], @time.Date, Int32, DefaultProbKey) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossModel::from_market_factor(@observe.Handle[&@quotes.Quote], ArrayView[Double], @math.LatentModelIntegrationType, Int32, P) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossModel::new(ArrayView[Array[Double]], ArrayView[Double], @math.LatentModelIntegrationType, P) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] ConstantLossModel::probOfDefault(Self[P], Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P] ConstantLossModel::recoveries(Self[P]) -> Array[Double]
+pub fn[P : @math.LatentCopula] ConstantLossModel::resetBasket(Self[P], Basket) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for ConstantLossModel[P]
+pub impl[P : @math.LatentCopula] @math.LatentModelBehavior for ConstantLossModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for ConstantLossModel[P]
+
 pub struct ConstantRecoveryModel {
   // private fields
 }
@@ -618,6 +658,38 @@ pub fn Seniority::sub_tier1() -> Self
 pub fn Seniority::sub_upper_tier2() -> Self
 pub impl Compare for Seniority
 
+pub struct SpotRecoveryLatentModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalDefaultProbability(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalDefaultProbabilityInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalDefaultProbability_from_probability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalExpLossRR(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalExpLossRRInv(Self[P], Double, Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::conditionalRecovery(Self[P], Double, Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::cumulativeY(Self[P], Double, Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::expCondRecovery(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::expCondRecoveryInvPinvRR(Self[P], Double, Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::expCondRecoveryP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::expectedLoss(Self[P], @time.Date, Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::expected_loss_base(Self[P], &@math.LatentModelBehavior, @time.Date, Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::factorWeights(Self[P]) -> Array[Array[Double]] raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::integrated_expected_value(Self[P], (Array[Double]) -> Double raise) -> Double raise
+pub fn[P] SpotRecoveryLatentModel::integration(Self[P]) -> &@math.LMIntegration
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::inverseCumulativeY(Self[P], Double, Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::latentRRVarValue(Self[P], ArrayView[Double], Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::latentVarValue(Self[P], ArrayView[Double], Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SpotRecoveryLatentModel::new(ArrayView[Array[Double]], ArrayView[Double], Double, @math.LatentModelIntegrationType, P) -> Self[P] raise @base.QlError
+pub fn[P] SpotRecoveryLatentModel::resetBasket(Self[P], Basket) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] @math.LatentModelBehavior for SpotRecoveryLatentModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for SpotRecoveryLatentModel[P]
+
+pub struct SpotRecoveryLatentModelBase {
+  // private fields
+}
+pub fn SpotRecoveryLatentModelBase::new(ArrayView[Array[Double]], @math.LatentModelIntegrationType) -> Self raise @base.QlError
+pub fn SpotRecoveryLatentModelBase::set_integration(Self, &@math.LMIntegration) -> Unit
+
 pub struct SpreadedHazardRateCurve {
   // private fields
 }
@@ -633,11 +705,19 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStruc
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
 
 // Type aliases
+pub type GaussianConstantLossLM = ConstantLossLatentmodel[@math.GaussianCopulaPolicy]
+
 pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
+
+pub type GaussianSpotLossLM = SpotRecoveryLatentModel[@math.GaussianCopulaPolicy]
 
 pub type IssuerKeyCurvePair = (DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])
 
+pub type TConstantLossLM = ConstantLossLatentmodel[@math.TCopulaPolicy]
+
 pub type TDefProbLM = DefaultLatentModel[@math.TCopulaPolicy]
+
+pub type TSpotLossLM = SpotRecoveryLatentModel[@math.TCopulaPolicy]
 
 // Traits
 pub(open) trait CdsOptionEngine : @valuation.AbstractPricingEngine {

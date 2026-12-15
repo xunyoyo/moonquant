@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/currency",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/experimental/math",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
@@ -257,6 +258,33 @@ pub struct DefaultEventSet {
 pub fn DefaultEventSet::events(Self) -> Array[&DefaultEventBehavior]
 pub fn DefaultEventSet::new(events? : ArrayView[&DefaultEventBehavior]) -> Self
 
+pub struct DefaultLatentModel[P] {
+  // private fields
+}
+pub fn[P] DefaultLatentModel::basket(Self[P]) -> Basket raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::cond_prob_product(Self[P], Double, Double, Int32, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::conditionalDefaultProbability(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::conditionalDefaultProbabilityInvP(Self[P], Double, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::conditional_default_probability_at_date(Self[P], @time.Date, Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::conditional_prob_at_least_n_events(Self[P], Int32, @time.Date, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::cumulative_z(Self[P], Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::defaultCorrelation(Self[P], @time.Date, Int32, Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::default_correlation_base(Self[P], &@math.LatentModelBehavior, @time.Date, Int32, Int32) -> Double raise @base.QlError
+pub fn DefaultLatentModel::from_gaussian_market_factor(@observe.Handle[&@quotes.Quote], Int32, @math.LatentModelIntegrationType) -> Self[@math.GaussianCopulaPolicy] raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::from_market_factor(@observe.Handle[&@quotes.Quote], Int32, @math.LatentModelIntegrationType, P) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::integrated_expected_value(Self[P], (Array[Double]) -> Double raise) -> Double raise
+pub fn[P : @math.LatentCopula] DefaultLatentModel::inverse_cumulative_y(Self[P], Double, Int32) -> Double raise @base.QlError
+pub fn[P] DefaultLatentModel::latent_model(Self[P]) -> @math.LatentModel[P]
+pub fn[P : @math.LatentCopula] DefaultLatentModel::new(ArrayView[Array[Double]], @math.LatentModelIntegrationType, P) -> Self[P] raise @base.QlError
+pub fn DefaultLatentModel::new_gaussian(ArrayView[Array[Double]], @math.LatentModelIntegrationType) -> Self[@math.GaussianCopulaPolicy] raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::probAtLeastNEvents(Self[P], Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::probOfDefault(Self[P], Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::prob_at_least_n_events_base(Self[P], &@math.LatentModelBehavior, Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::prob_of_default_base(Self[P], &@math.LatentModelBehavior, Int32, @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] DefaultLatentModel::resetBasket(Self[P], Basket) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] @math.LatentModelBehavior for DefaultLatentModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for DefaultLatentModel[P]
+
 pub struct DefaultLossModelBase {
   // private fields
 }
@@ -374,6 +402,36 @@ pub fn FailureToPayEvent::with_recovery_rate(@time.Date, @currency.Currency, Sen
 pub impl DefaultEventBehavior for FailureToPayEvent
 pub impl @observe.Event for FailureToPayEvent
 pub impl @observe.Observable for FailureToPayEvent
+
+pub struct GaussianLHPLossModel {
+  // private fields
+}
+pub fn GaussianLHPLossModel::averageProb(Self, @time.Date) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::averageRecovery(Self, @time.Date) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::expectedShortfall(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::expectedTrancheLoss(Self, @time.Date) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::expected_shortfall_base(Self, &DefaultLossModel, @time.Date, Double) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::latent_model(Self) -> @math.LatentModel[@math.GaussianCopulaPolicy]
+pub fn GaussianLHPLossModel::new(Double, ArrayView[Double]) -> Self raise @base.QlError
+pub fn GaussianLHPLossModel::percentile(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::percentile_portfolio_loss_fraction(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::probOverLoss(Self, @time.Date, Double) -> Double raise @base.QlError
+pub fn GaussianLHPLossModel::update(Self) -> Unit raise @base.QlError
+pub fn GaussianLHPLossModel::with_correlation_quote(@observe.Handle[&@quotes.Quote], ArrayView[Double]) -> Self raise @base.QlError
+pub fn GaussianLHPLossModel::with_quote_handles(@observe.Handle[&@quotes.Quote], ArrayView[@observe.Handle[RecoveryRateQuote]]) -> Self raise @base.QlError
+pub impl DefaultLossModel for GaussianLHPLossModel
+pub impl @math.LatentModelBehavior for GaussianLHPLossModel
+pub impl @observe.Observable for GaussianLHPLossModel
+
+pub struct GaussianRandomDefaultModel {
+  // private fields
+}
+pub fn GaussianRandomDefaultModel::new(Pool, ArrayView[DefaultProbKey], @observe.Handle[&OneFactorCopula], Double, Int64) -> Self raise @base.QlError
+pub fn GaussianRandomDefaultModel::nextSequence(Self, tmax? : Double) -> Unit raise @base.QlError
+pub fn GaussianRandomDefaultModel::reset(Self) -> Unit raise @base.QlError
+pub fn GaussianRandomDefaultModel::update(Self) -> Unit
+pub impl RandomDefaultModel for GaussianRandomDefaultModel
+pub impl @observe.Observable for GaussianRandomDefaultModel
 
 #alias(AffineHazardRateCurve)
 pub struct InterpolatedAffineHazardRateCurve {
@@ -503,6 +561,14 @@ pub fn Pool::new() -> Self
 pub fn Pool::setTime(Self, String, Double) -> Unit
 pub fn Pool::size(Self) -> Int32
 
+pub struct RandomDefaultModelBase {
+  // private fields
+}
+pub fn RandomDefaultModelBase::default_keys(Self) -> Array[DefaultProbKey]
+pub fn RandomDefaultModelBase::new(Pool, ArrayView[DefaultProbKey]) -> Self raise @base.QlError
+pub fn RandomDefaultModelBase::node(Self) -> @observe.Node
+pub fn RandomDefaultModelBase::pool(Self) -> Pool
+
 pub struct RecoveryRateModelBase {
   node : @observe.Node
 }
@@ -567,7 +633,11 @@ pub impl @xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStruc
 pub impl @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure for SpreadedHazardRateCurve
 
 // Type aliases
+pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
+
 pub type IssuerKeyCurvePair = (DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])
+
+pub type TDefProbLM = DefaultLatentModel[@math.TCopulaPolicy]
 
 // Traits
 pub(open) trait CdsOptionEngine : @valuation.AbstractPricingEngine {
@@ -631,6 +701,14 @@ pub fn &OneFactorCopula::conditional_probability_vector(Self, ArrayView[Double],
 pub fn &OneFactorCopula::integral(Self, Double) -> Double raise @base.QlError
 pub fn &OneFactorCopula::integral_distribution(Self, (ArrayView[Double], Array[Double]) -> Distribution raise, ArrayView[Double], ArrayView[Double], buckets~ : Int32, maximum~ : Double) -> Distribution raise
 pub fn &OneFactorCopula::integral_with(Self, (Array[Double]) -> Double raise, ArrayView[Double]) -> Double raise
+
+pub(open) trait RandomDefaultModel : @observe.Observable {
+  fn random_default_model_base(Self) -> RandomDefaultModelBase
+  fn next_sequence_impl(Self, Double) -> Unit raise @base.QlError
+  fn reset(Self) -> Unit raise @base.QlError
+  fn update(Self) -> Unit = _
+}
+pub fn &RandomDefaultModel::nextSequence(Self, tmax? : Double) -> Unit raise @base.QlError
 
 pub(open) trait RecoveryRateModel : @observe.Observable {
   fn recovery_rate_model_base(Self) -> RecoveryRateModelBase

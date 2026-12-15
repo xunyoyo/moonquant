@@ -13,6 +13,7 @@ import {
   "xunyoyo/moonquant/ql/processes/core" @process_core,
   "xunyoyo/moonquant/ql/processes/equity",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
 }
 

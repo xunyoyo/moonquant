@@ -59,6 +59,18 @@ pub fn InstrumentBase::perform_calculations(
 }
 
 ///|
+/// Resets the current engine and prepares its arguments for calibration (D0409).
+pub fn InstrumentBase::setup_engine_arguments(
+  self : InstrumentBase,
+) -> Unit raise {
+  guard self.binding is Some(binding) else {
+    @base.ql_fail("null pricing engine")
+  }
+  AbstractPricingEngine::reset(binding.engine)
+  ignore((binding.prepare)())
+}
+
+///|
 fn InstrumentBase::replace_engine(
   self : InstrumentBase,
   binding : EngineBinding?,

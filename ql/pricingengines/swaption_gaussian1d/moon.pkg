@@ -8,6 +8,7 @@ import {
   "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/instruments/rates_options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/instruments/swaps",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
@@ -50,6 +51,8 @@ import {
 
 import {
   "xunyoyo/moonquant/ql/currencies",
+  "xunyoyo/moonquant/ql/time/calendars",
   "xunyoyo/moonquant/ql/indexes/ibor",
   "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/ql/time/schedules",
 } for "wbtest"

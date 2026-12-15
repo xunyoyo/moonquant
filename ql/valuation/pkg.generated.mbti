@@ -122,6 +122,7 @@ pub fn InstrumentBase::node(Self) -> @observe.Node
 pub fn InstrumentBase::perform_calculations(Self) -> Unit raise
 pub fn InstrumentBase::set_npv(Self, Double) -> Unit
 pub fn InstrumentBase::set_results(Self, InstrumentResults) -> Unit
+pub fn InstrumentBase::setup_engine_arguments(Self) -> Unit raise
 
 pub struct InstrumentResults {
   mut value : Double?

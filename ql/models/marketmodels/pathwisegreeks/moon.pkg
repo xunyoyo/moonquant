@@ -12,3 +12,40 @@ import {
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/valuation",
 }
+
+import {
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/statistics",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/models/marketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/curvestates",
+  "xunyoyo/moonquant/ql/models/marketmodels/driftcomputation",
+  "xunyoyo/moonquant/ql/models/marketmodels/evolvers",
+  "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/methods/montecarlo",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/models/marketmodels/callability",
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/legacy/libormarketmodels",
+  "xunyoyo/moonquant/ql/models/marketmodels/models",
+  "xunyoyo/moonquant/ql/models/marketmodels/correlations",
+  "xunyoyo/moonquant/ql/models/marketmodels/browniangenerators",
+  "xunyoyo/moonquant/ql/models/marketmodels/products",
+  "xunyoyo/moonquant/ql/models/marketmodels/products/multistep",
+  "xunyoyo/moonquant/ql/models/marketmodels/products/onestep",
+  "xunyoyo/moonquant/ql/instruments/base" @payoffs,
+} for "test"
+
+import {
+  "xunyoyo/moonquant/ql/pricingengines/vanilla_heston",
+  "xunyoyo/moonquant/ql/models/equity",
+  "xunyoyo/moonquant/ql/processes/heston_hybrid",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/daycounters",
+} for "test"

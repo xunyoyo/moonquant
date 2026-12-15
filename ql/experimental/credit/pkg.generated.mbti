@@ -150,6 +150,12 @@ pub fn Basket::update(Self) -> Unit raise @base.QlError
 pub impl @observe.LazyObjectBehavior for Basket
 pub impl @observe.Observable for Basket
 
+pub struct BinomialProbabilityOfAtLeastNEvents {
+  n_ : Int32
+}
+pub fn BinomialProbabilityOfAtLeastNEvents::call(Self, ArrayView[Double]) -> Double raise @base.QlError
+pub fn BinomialProbabilityOfAtLeastNEvents::new(Int32) -> Self
+
 pub struct BlackCdsOptionEngine {
   core : @valuation.GenericEngine[CdsOptionArguments, CdsOptionResults]
   probability : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
@@ -524,6 +530,82 @@ pub fn Loss::new(time? : Double, amount? : Double) -> Self
 pub impl Compare for Loss
 pub impl Eq for Loss
 
+pub struct LossDistBase(Unit)
+pub fn LossDistBase::new() -> Self
+
+pub struct LossDistBinomial {
+  n_buckets_ : Int32
+  maximum_ : Double
+  volume_ : Double
+  mut n_ : Int32
+  mut probability_ : Array[Double]
+  mut excess_probability_ : Array[Double]
+}
+pub fn LossDistBinomial::base(Self) -> LossDistBase
+pub fn LossDistBinomial::buckets(Self) -> Int32
+pub fn LossDistBinomial::call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
+pub fn LossDistBinomial::call_with_parameters(Self, Int32, Double, Double) -> Distribution raise @base.QlError
+pub fn LossDistBinomial::excessProbability(Self) -> Array[Double]
+pub fn LossDistBinomial::maximum(Self) -> Double
+pub fn LossDistBinomial::new(Int32, Double) -> Self
+pub fn LossDistBinomial::probability(Self) -> Array[Double]
+pub fn LossDistBinomial::size(Self) -> Int32
+pub fn LossDistBinomial::volume(Self) -> Double
+pub impl LossDist for LossDistBinomial
+
+pub struct LossDistBucketing {
+  n_buckets_ : Int32
+  maximum_ : Double
+  epsilon_ : Double
+}
+pub fn LossDistBucketing::base(Self) -> LossDistBase
+pub fn LossDistBucketing::buckets(Self) -> Int32
+pub fn LossDistBucketing::call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
+pub fn LossDistBucketing::maximum(Self) -> Double
+pub fn LossDistBucketing::new(Int32, Double, epsilon? : Double) -> Self
+pub impl LossDist for LossDistBucketing
+
+pub struct LossDistHomogeneous {
+  n_buckets_ : Int32
+  maximum_ : Double
+  mut n_ : Int32
+  mut volume_ : Double
+  mut probability_ : Array[Double]
+  mut excess_probability_ : Array[Double]
+}
+pub fn LossDistHomogeneous::base(Self) -> LossDistBase
+pub fn LossDistHomogeneous::buckets(Self) -> Int32
+pub fn LossDistHomogeneous::call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
+pub fn LossDistHomogeneous::call_with_volume(Self, Double, ArrayView[Double]) -> Distribution raise @base.QlError
+pub fn LossDistHomogeneous::excessProbability(Self) -> Array[Double]
+pub fn LossDistHomogeneous::maximum(Self) -> Double
+pub fn LossDistHomogeneous::new(Int32, Double) -> Self
+pub fn LossDistHomogeneous::probability(Self) -> Array[Double]
+pub fn LossDistHomogeneous::size(Self) -> Int32
+pub fn LossDistHomogeneous::volume(Self) -> Double
+pub impl LossDist for LossDistHomogeneous
+
+pub struct LossDistMonteCarlo {
+  n_buckets_ : Int32
+  maximum_ : Double
+  simulations_ : Int32
+  seed_ : Int64
+  epsilon_ : Double
+}
+pub fn LossDistMonteCarlo::base(Self) -> LossDistBase
+pub fn LossDistMonteCarlo::buckets(Self) -> Int32
+pub fn LossDistMonteCarlo::call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
+pub fn LossDistMonteCarlo::maximum(Self) -> Double
+pub fn LossDistMonteCarlo::new(Int32, Double, Int32, seed? : Int64, epsilon? : Double) -> Self
+pub impl LossDist for LossDistMonteCarlo
+
+pub struct LossDistProbability(Unit)
+pub fn LossDistProbability::binomialProbabilityOfAtLeastNEvents(Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn LossDistProbability::binomialProbabilityOfNEvents(Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn LossDistProbability::probabilityOfAtLeastNEvents(Int32, ArrayView[Double]) -> Double raise @base.QlError
+pub fn LossDistProbability::probabilityOfNEvents(ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn LossDistProbability::probabilityOfNEvents_at(Int32, ArrayView[Double]) -> Double raise @base.QlError
+
 pub struct ManipulateDistribution {
 }
 pub fn ManipulateDistribution::convolve(Distribution, Distribution) -> Distribution raise @base.QlError
@@ -600,6 +682,18 @@ pub fn Pool::names(Self) -> Array[String]
 pub fn Pool::new() -> Self
 pub fn Pool::setTime(Self, String, Double) -> Unit
 pub fn Pool::size(Self) -> Int32
+
+pub struct ProbabilityOfAtLeastNEvents {
+  n_ : Int32
+}
+pub fn ProbabilityOfAtLeastNEvents::call(Self, ArrayView[Double]) -> Double raise @base.QlError
+pub fn ProbabilityOfAtLeastNEvents::new(Int32) -> Self
+
+pub struct ProbabilityOfNEvents {
+  n_ : Int32
+}
+pub fn ProbabilityOfNEvents::call(Self, ArrayView[Double]) -> Double raise @base.QlError
+pub fn ProbabilityOfNEvents::new(Int32) -> Self
 
 pub struct RandomDefaultModelBase {
   // private fields
@@ -755,6 +849,13 @@ pub(open) trait DefaultLossModel : @observe.Observable {
   fn defaultCorrelation(Self, @time.Date, Int32, Int32) -> Double raise @base.QlError = _
   fn probAtLeastNEvents(Self, Int32, @time.Date) -> Double raise @base.QlError = _
   fn expectedRecovery(Self, @time.Date, Int32, DefaultProbKey) -> Double raise @base.QlError = _
+}
+
+pub(open) trait LossDist {
+  fn base(Self) -> LossDistBase
+  fn call(Self, ArrayView[Double], ArrayView[Double]) -> Distribution raise @base.QlError
+  fn buckets(Self) -> Int32
+  fn maximum(Self) -> Double
 }
 
 pub(open) trait OneFactorAffineSurvival : @xunyoyo/moonquant/ql/termstructures/credit.HazardRateStructure {

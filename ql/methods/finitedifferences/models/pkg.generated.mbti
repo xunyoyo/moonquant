@@ -19,6 +19,7 @@ import {
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
   "xunyoyo/moonquant/ql/processes/rates",
   "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
@@ -644,6 +645,15 @@ pub fn LocalVolRNDCalculator::with_time_grid(&@quotes.Quote, &@yield.YieldTermSt
 pub impl @observe.LazyObjectBehavior for LocalVolRNDCalculator
 pub impl @observe.Observable for LocalVolRNDCalculator
 pub impl @densities.RiskNeutralDensityCalculator for LocalVolRNDCalculator
+
+pub struct SmileSectionRNDCalculator {
+  // private fields
+}
+pub fn SmileSectionRNDCalculator::cdf(Self, Double, t? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SmileSectionRNDCalculator::invcdf(Self, Double, t? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SmileSectionRNDCalculator::new(&@volatility.SmileSection, n_strikes? : Int32, n_std? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn SmileSectionRNDCalculator::pdf(Self, Double, t? : Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @densities.RiskNeutralDensityCalculator for SmileSectionRNDCalculator
 
 #derive(Eq)
 pub(all) enum TransformationType {

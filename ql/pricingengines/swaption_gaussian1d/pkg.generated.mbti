@@ -89,6 +89,17 @@ pub impl @rates_options.SwaptionEngine for Gaussian1dJamshidianSwaptionEngine
 pub impl @observe.Observable for Gaussian1dJamshidianSwaptionEngine
 pub impl @valuation.AbstractPricingEngine for Gaussian1dJamshidianSwaptionEngine
 
+pub struct Gaussian1dNonstandardSwaptionEngine {
+  // private fields
+}
+pub fn Gaussian1dNonstandardSwaptionEngine::calculate(Self) -> Unit raise
+pub fn Gaussian1dNonstandardSwaptionEngine::new(&@onefactormodels.Gaussian1dModel, integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, oas? : @observe.Handle[&@quotes.Quote], discount_curve? : @observe.Handle[&@yield.YieldTermStructure], probabilities? : Probabilities) -> Self raise @base.QlError
+pub fn Gaussian1dNonstandardSwaptionEngine::with_handle(@observe.Handle[&@onefactormodels.Gaussian1dModel], integration_points? : Int32, std_devs? : Double, extrapolate_payoff? : Bool, flat_payoff_extrapolation? : Bool, oas? : @observe.Handle[&@quotes.Quote], discount_curve? : @observe.Handle[&@yield.YieldTermStructure], probabilities? : Probabilities) -> Self raise @base.QlError
+pub impl @observe.Observable for Gaussian1dNonstandardSwaptionEngine
+pub impl BasketGeneratingEngine for Gaussian1dNonstandardSwaptionEngine
+pub impl NonstandardSwaptionEngine for Gaussian1dNonstandardSwaptionEngine
+pub impl @valuation.AbstractPricingEngine for Gaussian1dNonstandardSwaptionEngine
+
 pub struct Gaussian1dSwaptionEngine {
   // private fields
 }

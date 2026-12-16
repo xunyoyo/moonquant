@@ -11,6 +11,7 @@ import {
   "xunyoyo/moonquant/ql/math/integrals",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/instruments/credit" @instruments_credit,
   "xunyoyo/moonquant/ql/instruments/base" @instruments_base,
@@ -28,6 +29,8 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/currencies",
   "xunyoyo/moonquant/ql/models/shortrate/onefactormodels",
   "xunyoyo/moonquant/ql/pricingengines/credit" @credit_engine,
   "xunyoyo/moonquant/ql/time/calendars",

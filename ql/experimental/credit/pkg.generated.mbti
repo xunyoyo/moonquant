@@ -959,6 +959,7 @@ pub struct RandomDefaultEvent {
 }
 pub fn RandomDefaultEvent::compare_date(Self, Self) -> Int32
 pub fn RandomDefaultEvent::new(Int32, Int32, recovery_rate? : Double) -> Self
+pub fn RandomDefaultEvent::recovery(Self) -> Double
 
 pub struct RandomDefaultLM[P] {
   // private fields
@@ -1007,6 +1008,17 @@ pub fn RandomLMBase::copula(Self) -> &@math.LatentCopulaView raise @base.QlError
 pub fn RandomLMBase::max_horizon() -> Int32
 pub fn RandomLMBase::new(&@math.LatentModelBehavior, Int32, Int32, ArrayView[Double], Int32, accuracy? : Double, seed? : UInt64, make_sequence_generator? : (Int32, UInt64) -> &@randomnumbers.UniformRsg raise) -> Self raise @base.QlError
 pub fn RandomLMBase::update(Self) -> Unit
+
+pub struct RandomLossLM[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] RandomLossLM::basket_size(Self[P]) -> Int32
+pub fn[P : @math.LatentCopula] RandomLossLM::new(SpotRecoveryLatentModel[P], simulations? : Int32, accuracy? : Double, seed? : UInt64, make_sequence_generator? : (Int32, UInt64) -> &@randomnumbers.UniformRsg raise) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] RandomLossLM::reset(Self[P]) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for RandomLossLM[P]
+pub impl[P : @math.LatentCopula] RandomLM for RandomLossLM[P]
+pub impl[P : @math.LatentCopula] @observe.LazyObjectBehavior for RandomLossLM[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for RandomLossLM[P]
 
 pub struct RecoveryRateModelBase {
   node : @observe.Node
@@ -1166,6 +1178,8 @@ pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
 
 pub type GaussianRandomDefaultLM = RandomDefaultLM[@math.GaussianCopulaPolicy]
 
+pub type GaussianRandomLossLM = RandomLossLM[@math.GaussianCopulaPolicy]
+
 pub type GaussianSpotLossLM = SpotRecoveryLatentModel[@math.GaussianCopulaPolicy]
 
 pub type HomogGaussPoolLossModel = HomogeneousPoolLossModel[@math.GaussianCopulaPolicy]
@@ -1185,6 +1199,8 @@ pub type TConstantLossLM = ConstantLossLatentmodel[@math.TCopulaPolicy]
 pub type TDefProbLM = DefaultLatentModel[@math.TCopulaPolicy]
 
 pub type TRandomDefaultLM = RandomDefaultLM[@math.TCopulaPolicy]
+
+pub type TRandomLossLM = RandomLossLM[@math.TCopulaPolicy]
 
 pub type TSpotLossLM = SpotRecoveryLatentModel[@math.TCopulaPolicy]
 

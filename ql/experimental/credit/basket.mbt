@@ -173,7 +173,7 @@ pub fn Basket::update(self : Basket) -> Unit raise @base.QlError {
 fn Basket::today() -> @time.Date raise @base.QlError {
   match @observe.Settings::current().evaluation_date() {
     Some(date) => date
-    None => @base.ql_fail("evaluation date not set")
+    None => @time.Date::todays_date()
   }
 }
 

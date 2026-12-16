@@ -10,6 +10,7 @@ import {
   "xunyoyo/moonquant/ql/experimental/math",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/solvers1d",
   "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
@@ -1074,6 +1075,82 @@ pub fn Restructuring::mm() -> Self
 pub fn Restructuring::mr() -> Self
 pub fn Restructuring::xr() -> Self
 
+pub struct SaddlePointLossModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::conditionalExpectedLoss(Self[P], ArrayView[Double], ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::conditionalExpectedTrancheLoss(Self[P], ArrayView[Double], ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::cum_gen_1st_derivative(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::cum_gen_2nd_derivative(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::cum_gen_3rd_derivative(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::cum_gen_4th_derivative(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::cumulant_generating(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedShortfall(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedShortfallBase(Self[P], &DefaultLossModel, @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedShortfallFullPortfolioCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedShortfallSplitCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedShortfallTrancheCond(Self[P], ArrayView[Double], Double, Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::expectedTrancheLoss(Self[P], @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::findSaddle(Self[P], ArrayView[Double], Double, ArrayView[Double], accuracy? : Double, max_evaluations? : Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::lossDistribution(Self[P], @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::new(ConstantLossLatentmodel[P]) -> Self[P]
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::percentile(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::percentileBase(Self[P], &DefaultLossModel, @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probDensity(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probDensityCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probOverLoss(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probOverLossCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probOverLossPortfCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probOverLossPortfCond1stOrder(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::probOverPortfLoss(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::splitLossCond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Array[Double] raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModel::splitVaRLevel(Self[P], @time.Date, Double) -> Array[Double] raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for SaddlePointLossModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for SaddlePointLossModel[P]
+
+pub struct SaddlePointLossModelBase[P] {
+  copula : ConstantLossLatentmodel[P]
+  // private fields
+}
+pub fn[P] SaddlePointLossModelBase::as_model(Self[P]) -> SaddlePointLossModel[P]
+pub fn[P] SaddlePointLossModelBase::attachment_ratio(Self[P]) -> Double
+pub fn[P] SaddlePointLossModelBase::copula(Self[P]) -> ConstantLossLatentmodel[P]
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_0234_deriv_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> (Double, Double, Double, Double) raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_02_deriv_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> (Double, Double) raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_1st_derivative_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_2nd_derivative_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_3rd_derivative_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cum_gen_4th_derivative_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::cumulant_generating_cond(Self[P], ArrayView[Double], Double, ArrayView[Double]) -> Double raise @base.QlError
+pub fn[P] SaddlePointLossModelBase::default_loss_model_base(Self[P]) -> DefaultLossModelBase
+pub fn[P] SaddlePointLossModelBase::detachment_ratio(Self[P]) -> Double
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::new(ConstantLossLatentmodel[P]) -> Self[P]
+pub fn[P] SaddlePointLossModelBase::remaining_notional(Self[P]) -> Double
+pub fn[P] SaddlePointLossModelBase::remaining_notionals(Self[P]) -> Array[Double]
+pub fn[P] SaddlePointLossModelBase::remaining_size(Self[P]) -> Int32
+pub fn[P : @math.LatentCopula] SaddlePointLossModelBase::reset_model(Self[P]) -> Unit raise @base.QlError
+pub fn[P] SaddlePointLossModelBase::set_attachment_ratio(Self[P], Double) -> Unit
+pub fn[P] SaddlePointLossModelBase::set_detachment_ratio(Self[P], Double) -> Unit
+pub fn[P] SaddlePointLossModelBase::set_remaining_notional(Self[P], Double) -> Unit
+pub fn[P] SaddlePointLossModelBase::set_remaining_notionals(Self[P], ArrayView[Double]) -> Unit
+
+pub struct SaddlePointObjective[P] {
+  model : SaddlePointLossModelBase[P]
+  inverse_probabilities : Array[Double]
+  target : Double
+  market_factor : Array[Double]
+}
+pub fn[P] SaddlePointObjective::new(SaddlePointLossModelBase[P], Array[Double], Double, Array[Double]) -> Self[P]
+pub impl[P : @math.LatentCopula] @solvers1d.SolverFunction for SaddlePointObjective[P]
+
+pub struct SaddlePointPercentileObjective {
+  model : &DefaultLossModel
+  date : @time.Date
+  target_tail_probability : Double
+}
+pub fn SaddlePointPercentileObjective::new(&DefaultLossModel, @time.Date, Double) -> Self
+pub impl @solvers1d.SolverFunction for SaddlePointPercentileObjective
+
 #derive(Eq)
 pub(all) enum Seniority {
   SecDom
@@ -1200,6 +1277,8 @@ pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
 pub type GaussianRandomDefaultLM = RandomDefaultLM[@math.GaussianCopulaPolicy]
 
 pub type GaussianRandomLossLM = RandomLossLM[@math.GaussianCopulaPolicy]
+
+pub type GaussianSaddlePointLossModel = SaddlePointLossModel[@math.GaussianCopulaPolicy]
 
 pub type GaussianSpotLossLM = SpotRecoveryLatentModel[@math.GaussianCopulaPolicy]
 

@@ -6,6 +6,7 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/instruments/options",
   "xunyoyo/moonquant/ql/instruments/swapbase",
+  "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
   "xunyoyo/moonquant/ql/methods/finitedifferences/legacy",
@@ -627,6 +628,22 @@ pub fn HestonRNDCalculator::invcdf(Self, Double, Double) -> Double raise
 pub fn HestonRNDCalculator::new(@heston_hybrid.HestonProcess, integration_eps? : Double, max_integration_iterations? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
 pub fn HestonRNDCalculator::pdf(Self, Double, Double) -> Double raise
 pub impl @densities.RiskNeutralDensityCalculator for HestonRNDCalculator
+
+pub struct LocalVolRNDCalculator {
+  // private fields
+}
+pub fn LocalVolRNDCalculator::cdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::invcdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::mesher(Self, Double) -> &@grid.Fdm1dMesher raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::new(&@quotes.Quote, &@yield.YieldTermStructure, &@yield.YieldTermStructure, &@equityfx.LocalVolTermStructure, x_grid? : Int32, t_grid? : Int32, x0_density? : Double, local_vol_prob_eps? : Double, max_iter? : Int32, gaussian_step_size? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::pdf(Self, Double, Double) -> Double raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::rescale_time_steps(Self) -> Array[Int32] raise @xunyoyo/moonquant/ql/base.QlError
+pub fn LocalVolRNDCalculator::time_grid(Self) -> @lattice.TimeGrid
+pub fn LocalVolRNDCalculator::update(Self) -> Unit
+pub fn LocalVolRNDCalculator::with_time_grid(&@quotes.Quote, &@yield.YieldTermStructure, &@yield.YieldTermStructure, &@equityfx.LocalVolTermStructure, @lattice.TimeGrid, x_grid? : Int32, x0_density? : Double, eps? : Double, max_iter? : Int32, gaussian_step_size? : Double) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @observe.LazyObjectBehavior for LocalVolRNDCalculator
+pub impl @observe.Observable for LocalVolRNDCalculator
+pub impl @densities.RiskNeutralDensityCalculator for LocalVolRNDCalculator
 
 #derive(Eq)
 pub(all) enum TransformationType {

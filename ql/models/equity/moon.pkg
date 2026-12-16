@@ -1,9 +1,19 @@
 import {
+  "moonbitlang/core/math" @core_math,
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/math/optimization",
   "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math" @ql_math,
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/integrals",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/distributions",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/schemes",
   "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/processes/densities",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/models" @fdmodels,
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid" @fdgrid,
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers" @fdsolvers,
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/valuation",
   "xunyoyo/moonquant/ql/instruments/base" @instruments,
@@ -12,7 +22,6 @@ import {
   "xunyoyo/moonquant/ql/processes" @stochastic,
   "xunyoyo/moonquant/ql/processes/heston_hybrid" @heston,
   "xunyoyo/moonquant/ql/lattice",
-  "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/pricingengines/formulas",
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
@@ -21,6 +30,13 @@ import {
 }
 
 import {
+  "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/internal/testkit",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/pricingengines/formulas",
+  "xunyoyo/moonquant/ql/valuation",
+  "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/processes/equity" @processes,
   "xunyoyo/moonquant/ql/pricingengines/vanilla_american_approx" @american,
 } for "test"

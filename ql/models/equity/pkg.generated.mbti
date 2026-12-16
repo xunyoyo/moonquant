@@ -6,7 +6,8 @@ import {
   "xunyoyo/moonquant/ql/lattice",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
-  "xunyoyo/moonquant/ql/models",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/grid",
+  "xunyoyo/moonquant/ql/methods/finitedifferences/solvers",
   "xunyoyo/moonquant/ql/models/marketmodels",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/processes/heston_hybrid",
@@ -39,7 +40,7 @@ pub fn BatesDetJumpModel::sigma(Self) -> Double raise
 pub fn BatesDetJumpModel::theta(Self) -> Double raise
 pub fn BatesDetJumpModel::theta_lambda(Self) -> Double raise
 pub fn BatesDetJumpModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for BatesDetJumpModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for BatesDetJumpModel
 pub impl @observe.Observable for BatesDetJumpModel
 
 pub struct BatesDoubleExpDetJumpModel {
@@ -59,7 +60,7 @@ pub fn BatesDoubleExpDetJumpModel::sigma(Self) -> Double raise
 pub fn BatesDoubleExpDetJumpModel::theta(Self) -> Double raise
 pub fn BatesDoubleExpDetJumpModel::theta_lambda(Self) -> Double raise
 pub fn BatesDoubleExpDetJumpModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for BatesDoubleExpDetJumpModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for BatesDoubleExpDetJumpModel
 pub impl @observe.Observable for BatesDoubleExpDetJumpModel
 
 pub struct BatesDoubleExpModel {
@@ -77,7 +78,7 @@ pub fn BatesDoubleExpModel::rho(Self) -> Double raise
 pub fn BatesDoubleExpModel::sigma(Self) -> Double raise
 pub fn BatesDoubleExpModel::theta(Self) -> Double raise
 pub fn BatesDoubleExpModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for BatesDoubleExpModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for BatesDoubleExpModel
 pub impl @observe.Observable for BatesDoubleExpModel
 
 pub struct BatesModel {
@@ -94,7 +95,7 @@ pub fn BatesModel::rho(Self) -> Double raise
 pub fn BatesModel::sigma(Self) -> Double raise
 pub fn BatesModel::theta(Self) -> Double raise
 pub fn BatesModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for BatesModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for BatesModel
 pub impl @observe.Observable for BatesModel
 
 pub struct FellerConstraint(Unit)
@@ -114,7 +115,7 @@ pub fn GJRGARCHModel::new(@heston_hybrid.GJRGARCHProcess) -> Self raise @base.Ql
 pub fn GJRGARCHModel::omega(Self) -> Double raise
 pub fn GJRGARCHModel::process(Self) -> @heston_hybrid.GJRGARCHProcess
 pub fn GJRGARCHModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for GJRGARCHModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for GJRGARCHModel
 pub impl @observe.Observable for GJRGARCHModel
 
 pub struct HestonModel {
@@ -127,7 +128,7 @@ pub fn HestonModel::rho(Self) -> Double raise
 pub fn HestonModel::sigma(Self) -> Double raise
 pub fn HestonModel::theta(Self) -> Double raise
 pub fn HestonModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for HestonModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for HestonModel
 pub impl @observe.Observable for HestonModel
 
 pub struct HestonModelHelper {
@@ -137,12 +138,60 @@ pub fn HestonModelHelper::add_times_to(Self, Array[Double]) -> Unit raise
 pub fn HestonModelHelper::black_price(Self, Double) -> Double raise
 pub fn HestonModelHelper::maturity(Self) -> Double raise
 pub fn HestonModelHelper::model_value(Self) -> Double raise
-pub fn HestonModelHelper::new(@time.Period, @time.Calendar, Double, Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType) -> Self raise @base.QlError
-pub fn HestonModelHelper::with_quote(@time.Period, @time.Calendar, @observe.Handle[&@quotes.Quote], Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @models.CalibrationErrorType) -> Self raise @base.QlError
-pub impl @models.BlackCalibrationHelper for HestonModelHelper
-pub impl @models.CalibrationHelper for HestonModelHelper
+pub fn HestonModelHelper::new(@time.Period, @time.Calendar, Double, Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @xunyoyo/moonquant/ql/models.CalibrationErrorType) -> Self raise @base.QlError
+pub fn HestonModelHelper::with_quote(@time.Period, @time.Calendar, @observe.Handle[&@quotes.Quote], Double, @observe.Handle[&@quotes.Quote], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], error_type? : @xunyoyo/moonquant/ql/models.CalibrationErrorType) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/models.BlackCalibrationHelper for HestonModelHelper
+pub impl @xunyoyo/moonquant/ql/models.CalibrationHelper for HestonModelHelper
 pub impl @observe.LazyObjectBehavior for HestonModelHelper
 pub impl @observe.Observable for HestonModelHelper
+
+pub struct HestonSLVFDMModel {
+  lazy_base : @observe.LazyObjectBase
+  model_base : HestonSLVFDMModelBase
+}
+pub fn HestonSLVFDMModel::heston_process(Self) -> @heston_hybrid.HestonProcess raise @base.QlError
+pub fn HestonSLVFDMModel::leverage_function(Self) -> &@equityfx.LocalVolTermStructure? raise
+pub fn HestonSLVFDMModel::local_vol(Self) -> &@equityfx.LocalVolTermStructure raise @base.QlError
+pub fn HestonSLVFDMModel::log_entries(Self) -> Array[LogEntry] raise
+pub fn HestonSLVFDMModel::new(@observe.Handle[&@equityfx.LocalVolTermStructure], @observe.Handle[HestonModel], @time.Date, HestonSLVFokkerPlanckFdmParams, logging? : Bool, mandatory_dates? : ArrayView[@time.Date], mixing_factor? : Double) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for HestonSLVFDMModel
+pub impl @observe.Observable for HestonSLVFDMModel
+
+pub struct HestonSLVFDMModelBase {
+  local_vol : @observe.Handle[&@equityfx.LocalVolTermStructure]
+  heston_model : @observe.Handle[HestonModel]
+  end_date : @time.Date
+  params : HestonSLVFokkerPlanckFdmParams
+  mandatory_dates : Array[@time.Date]
+  mixing_factor : Double
+  mut leverage_function : &@equityfx.LocalVolTermStructure?
+  logging : Bool
+  mut log_entries : Array[LogEntry]
+}
+pub fn HestonSLVFDMModelBase::new(@observe.Handle[&@equityfx.LocalVolTermStructure], @observe.Handle[HestonModel], @time.Date, HestonSLVFokkerPlanckFdmParams, Bool, Array[@time.Date], Double) -> Self
+
+pub(all) struct HestonSLVFokkerPlanckFdmParams {
+  x_grid : Int32
+  v_grid : Int32
+  t_max_steps_per_year : Int32
+  t_min_steps_per_year : Int32
+  t_step_number_decay : Double
+  n_rannacher_time_steps : Int32
+  prediction_corretion_steps : Int32
+  x0_density : Double
+  local_vol_eps_prob : Double
+  max_integration_iterations : Int32
+  v_lower_eps : Double
+  v_upper_eps : Double
+  v_min : Double
+  v0_density : Double
+  v_lower_bound_density : Double
+  v_upper_bound_density : Double
+  leverage_fct_prop_eps : Double
+  greens_algorithm : @xunyoyo/moonquant/ql/methods/finitedifferences/models.Algorithm
+  trafo_type : @xunyoyo/moonquant/ql/methods/finitedifferences/models.TransformationType
+  scheme_desc : @solvers.FdmSchemeDesc
+}
 
 pub struct HestonSLVMCModel {
   // private fields
@@ -154,12 +203,18 @@ pub fn HestonSLVMCModel::new(@observe.Handle[&@equityfx.LocalVolTermStructure], 
 pub impl @observe.LazyObjectBehavior for HestonSLVMCModel
 pub impl @observe.Observable for HestonSLVMCModel
 
+pub(all) struct LogEntry {
+  t : Double
+  prob : @linear_algebra.QlArray
+  mesher : @grid.FdmMesherComposite
+}
+
 pub struct PiecewiseTimeDependentHestonModel {
   // private fields
 }
 pub fn PiecewiseTimeDependentHestonModel::dividend_yield(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 pub fn PiecewiseTimeDependentHestonModel::kappa(Self, Double) -> Double raise
-pub fn PiecewiseTimeDependentHestonModel::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, @models.Parameter, @models.Parameter, @models.Parameter, @models.Parameter, @lattice.TimeGrid) -> Self raise @base.QlError
+pub fn PiecewiseTimeDependentHestonModel::new(@observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@quotes.Quote], Double, @xunyoyo/moonquant/ql/models.Parameter, @xunyoyo/moonquant/ql/models.Parameter, @xunyoyo/moonquant/ql/models.Parameter, @xunyoyo/moonquant/ql/models.Parameter, @lattice.TimeGrid) -> Self raise @base.QlError
 pub fn PiecewiseTimeDependentHestonModel::rho(Self, Double) -> Double raise
 pub fn PiecewiseTimeDependentHestonModel::risk_free_rate(Self) -> @observe.Handle[&@yield.YieldTermStructure]
 pub fn PiecewiseTimeDependentHestonModel::s0(Self) -> Double raise @base.QlError
@@ -167,7 +222,7 @@ pub fn PiecewiseTimeDependentHestonModel::sigma(Self, Double) -> Double raise
 pub fn PiecewiseTimeDependentHestonModel::theta(Self, Double) -> Double raise
 pub fn PiecewiseTimeDependentHestonModel::time_grid(Self) -> @lattice.TimeGrid
 pub fn PiecewiseTimeDependentHestonModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for PiecewiseTimeDependentHestonModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for PiecewiseTimeDependentHestonModel
 pub impl @observe.Observable for PiecewiseTimeDependentHestonModel
 
 pub struct RoughHestonModel {
@@ -181,7 +236,7 @@ pub fn RoughHestonModel::rho(Self) -> Double raise
 pub fn RoughHestonModel::sigma(Self) -> Double raise
 pub fn RoughHestonModel::theta(Self) -> Double raise
 pub fn RoughHestonModel::v0(Self) -> Double raise
-pub impl @models.CalibratedModel for RoughHestonModel
+pub impl @xunyoyo/moonquant/ql/models.CalibratedModel for RoughHestonModel
 pub impl @observe.Observable for RoughHestonModel
 
 // Type aliases

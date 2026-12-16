@@ -9,6 +9,8 @@ import {
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/experimental/math",
   "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/math/randomnumbers",
+  "xunyoyo/moonquant/ql/math/statistics",
   "xunyoyo/moonquant/ql/models/shortrate",
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/quotes",
@@ -950,6 +952,29 @@ pub struct ProbabilityOfNEvents {
 pub fn ProbabilityOfNEvents::call(Self, ArrayView[Double]) -> Double raise @base.QlError
 pub fn ProbabilityOfNEvents::new(Int32) -> Self
 
+pub struct RandomDefaultEvent {
+  name_index : Int32
+  day_from_reference : Int32
+  recovery_rate : Double?
+}
+pub fn RandomDefaultEvent::compare_date(Self, Self) -> Int32
+pub fn RandomDefaultEvent::new(Int32, Int32, recovery_rate? : Double) -> Self
+
+pub struct RandomDefaultLM[P] {
+  // private fields
+}
+pub fn[P] RandomDefaultLM::basket_size(Self[P]) -> Int32
+pub fn[P : @math.LatentCopula] RandomDefaultLM::expectedTrancheLossInterval(Self[P], @time.Date, Double) -> (Double, Double) raise @base.QlError
+pub fn[P : @math.LatentCopula] RandomDefaultLM::latent_var_value(Self[P], ArrayView[Double], Int32) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] RandomDefaultLM::new(DefaultLatentModel[P], ArrayView[Double], Int32, accuracy? : Double, seed? : UInt64, make_sequence_generator? : (Int32, UInt64) -> &@randomnumbers.UniformRsg raise) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] RandomDefaultLM::new_constant_loss(ConstantLossLatentmodel[P], Int32, accuracy? : Double, seed? : UInt64, make_sequence_generator? : (Int32, UInt64) -> &@randomnumbers.UniformRsg raise) -> Self[P] raise @base.QlError
+pub fn[P : @math.LatentCopula] RandomDefaultLM::percentileAndInterval(Self[P], @time.Date, Double) -> (Double, Double, Double) raise @base.QlError
+pub fn[P] RandomDefaultLM::update(Self[P]) -> Unit raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for RandomDefaultLM[P]
+pub impl[P : @math.LatentCopula] RandomLM for RandomDefaultLM[P]
+pub impl[P : @math.LatentCopula] @observe.LazyObjectBehavior for RandomDefaultLM[P]
+pub impl[P] @observe.Observable for RandomDefaultLM[P]
+
 pub struct RandomDefaultModelBase {
   // private fields
 }
@@ -957,6 +982,31 @@ pub fn RandomDefaultModelBase::default_keys(Self) -> Array[DefaultProbKey]
 pub fn RandomDefaultModelBase::new(Pool, ArrayView[DefaultProbKey]) -> Self raise @base.QlError
 pub fn RandomDefaultModelBase::node(Self) -> @observe.Node
 pub fn RandomDefaultModelBase::pool(Self) -> Pool
+
+pub struct RandomDefaultRoot {
+  curve : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
+  probability : Double
+  reference_date : @time.Date
+}
+pub fn RandomDefaultRoot::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double) -> Self raise @base.QlError
+pub fn RandomDefaultRoot::value(Self, Double) -> Double raise @base.QlError
+
+pub struct RandomLMBase {
+  loss_base : DefaultLossModelBase
+  lazy_base : @observe.LazyObjectBase
+  model : &@math.LatentModelBehavior
+  num_factors : Int32
+  num_lm_vars : Int32
+  recoveries : Array[Double]
+  accuracy : Double
+  simulations : Int32
+  // private fields
+}
+pub fn RandomLMBase::add_simulation(Self, Array[RandomDefaultEvent]) -> Unit
+pub fn RandomLMBase::copula(Self) -> &@math.LatentCopulaView raise @base.QlError
+pub fn RandomLMBase::max_horizon() -> Int32
+pub fn RandomLMBase::new(&@math.LatentModelBehavior, Int32, Int32, ArrayView[Double], Int32, accuracy? : Double, seed? : UInt64, make_sequence_generator? : (Int32, UInt64) -> &@randomnumbers.UniformRsg raise) -> Self raise @base.QlError
+pub fn RandomLMBase::update(Self) -> Unit
 
 pub struct RecoveryRateModelBase {
   node : @observe.Node
@@ -1114,6 +1164,8 @@ pub type GaussianConstantLossLM = ConstantLossLatentmodel[@math.GaussianCopulaPo
 
 pub type GaussianDefProbLM = DefaultLatentModel[@math.GaussianCopulaPolicy]
 
+pub type GaussianRandomDefaultLM = RandomDefaultLM[@math.GaussianCopulaPolicy]
+
 pub type GaussianSpotLossLM = SpotRecoveryLatentModel[@math.GaussianCopulaPolicy]
 
 pub type HomogGaussPoolLossModel = HomogeneousPoolLossModel[@math.GaussianCopulaPolicy]
@@ -1131,6 +1183,8 @@ pub type TBinomialLossModel = BinomialLossModel[ConstantLossLatentmodel[@math.TC
 pub type TConstantLossLM = ConstantLossLatentmodel[@math.TCopulaPolicy]
 
 pub type TDefProbLM = DefaultLatentModel[@math.TCopulaPolicy]
+
+pub type TRandomDefaultLM = RandomDefaultLM[@math.TCopulaPolicy]
 
 pub type TSpotLossLM = SpotRecoveryLatentModel[@math.TCopulaPolicy]
 
@@ -1224,6 +1278,28 @@ pub(open) trait RandomDefaultModel : @observe.Observable {
   fn update(Self) -> Unit = _
 }
 pub fn &RandomDefaultModel::nextSequence(Self, tmax? : Double) -> Unit raise @base.QlError
+
+pub(open) trait RandomLM : @observe.LazyObjectBehavior + DefaultLossModel {
+  fn random_lm_base(Self) -> RandomLMBase
+  fn init_dates(Self) -> Unit raise @base.QlError
+  fn next_sample(Self, Array[Double]) -> Unit raise @base.QlError
+  fn event_recovery(Self, RandomDefaultEvent) -> Double
+  fn get_sim(Self, Int32) -> ArrayView[RandomDefaultEvent] raise @base.QlError = _
+  fn perform_simulations(Self) -> Unit raise @base.QlError = _
+  fn expected_tranche_loss_interval(Self, @time.Date, Double) -> (Double, Double) raise @base.QlError = _
+  fn compute_histogram(Self, @time.Date) -> @statistics.Histogram raise @base.QlError = _
+  fn percentile_and_interval(Self, @time.Date, Double) -> (Double, Double, Double) raise @base.QlError = _
+  fn split_var_and_error(Self, @time.Date, Double, Double) -> Array[Array[Double]] raise @base.QlError = _
+  fn calculate_random_lm(Self) -> Unit raise @base.QlError = _
+  fn random_lm_expected_tranche_loss(Self, @time.Date) -> Double raise @base.QlError = _
+  fn random_lm_percentile(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn random_lm_expected_shortfall(Self, @time.Date, Double) -> Double raise @base.QlError = _
+  fn random_lm_split_var_level(Self, @time.Date, Double) -> Array[Double] raise @base.QlError = _
+  fn random_lm_loss_distribution(Self, @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError = _
+  fn random_lm_prob_at_least_n_events(Self, Int32, @time.Date) -> Double raise @base.QlError = _
+  fn random_lm_probs_being_nth_event(Self, Int32, @time.Date) -> Array[Double] raise @base.QlError = _
+  fn random_lm_default_correlation(Self, @time.Date, Int32, Int32) -> Double raise @base.QlError = _
+}
 
 pub(open) trait RecoveryRateModel : @observe.Observable {
   fn recovery_rate_model_base(Self) -> RecoveryRateModelBase

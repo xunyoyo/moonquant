@@ -156,34 +156,6 @@ fn cev_rnd_noncentral_cdf(
 }
 
 ///|
-fn cev_rnd_noncentral_pdf(
-  df : Double,
-  ncp : Double,
-  x : Double,
-) -> Double raise @base.QlError {
-  @base.ql_require(df > 0.0, "Degrees of freedom must be positive")
-  if x <= 0.0 {
-    return 0.0
-  }
-  if ncp == 0.0 {
-    let gamma = @distributions.GammaFunction::new()
-    return @math.exp(
-      (0.5 * df - 1.0) * @math.ln(x / 2.0) -
-      0.5 * x -
-      gamma.log_value(0.5 * df) -
-      @base.M_LN2,
-    )
-  }
-  let order = 0.5 * df - 1.0
-  let z = (ncp * x).sqrt()
-  let scaled_bessel = @distributions.modified_bessel_function_i_exponentially_weighted(
-    order, z,
-  )
-  let exponent = -0.5 * (x.sqrt() - ncp.sqrt()) * (x.sqrt() - ncp.sqrt())
-  0.5 * @math.exp(exponent) * @math.pow(x / ncp, 0.5 * order) * scaled_bessel
-}
-
-///|
 pub fn CEVRNDCalculator::massAtZero(
   self : CEVRNDCalculator,
   t : Double,
@@ -196,6 +168,26 @@ pub fn CEVRNDCalculator::massAtZero(
   } else {
     0.0
   }
+}
+
+///|
+fn cev_rnd_noncentral_pdf(
+  df : Double,
+  noncentrality : Double,
+  x : Double,
+) -> Double raise @base.QlError {
+  if df >= 2.0 && noncentrality > 0.0 && x > noncentrality && x.is_finite() {
+    // I_nu(z) <= exp(z) for nu >= 0. The resulting upper bound lets us
+    // discard underflowing tails before computing the Poisson mixture mode.
+    let distance = x.sqrt() - noncentrality.sqrt()
+    let log_bound = -@base.M_LN2 -
+      0.5 * distance * distance +
+      (0.25 * df - 0.5) * (@math.ln(x) - @math.ln(noncentrality))
+    if @math.exp(log_bound) == 0.0 {
+      return 0.0
+    }
+  }
+  @distributions.noncentral_chi_square_pdf(df, noncentrality, x)
 }
 
 ///|

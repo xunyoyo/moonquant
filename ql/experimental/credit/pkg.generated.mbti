@@ -1040,6 +1040,27 @@ pub fn RecoveryRateQuote::value(Self) -> Double raise @base.QlError
 pub impl @observe.Observable for RecoveryRateQuote
 pub impl @quotes.Quote for RecoveryRateQuote
 
+pub struct RecursiveLossModel[P] {
+  // private fields
+}
+pub fn[P : @math.LatentCopula] RecursiveLossModel::expectedShortfall(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] RecursiveLossModel::expectedTrancheLoss(Self[P], @time.Date) -> Double raise @base.QlError
+pub fn[P : @math.LatentCopula] RecursiveLossModel::lossDistribution(Self[P], @time.Date) -> @sorted_map.SortedMap[Double, Double] raise @base.QlError
+pub fn[P : @math.LatentCopula] RecursiveLossModel::lossProbability(Self[P], @time.Date) -> Array[Double] raise @base.QlError
+pub fn[P : @math.LatentCopula] RecursiveLossModel::new(ConstantLossLatentmodel[P], n_buckets? : Int32) -> Self[P]
+pub fn[P : @math.LatentCopula] RecursiveLossModel::percentile(Self[P], @time.Date, Double) -> Double raise @base.QlError
+pub impl[P : @math.LatentCopula] DefaultLossModel for RecursiveLossModel[P]
+pub impl[P : @math.LatentCopula] @observe.Observable for RecursiveLossModel[P]
+
+pub struct RecursiveLossModelBase[P] {
+  copula : ConstantLossLatentmodel[P]
+  // private fields
+}
+pub fn[P] RecursiveLossModelBase::as_model(Self[P]) -> RecursiveLossModel[P]
+pub fn[P] RecursiveLossModelBase::copula(Self[P]) -> ConstantLossLatentmodel[P]
+pub fn[P : @math.LatentCopula] RecursiveLossModelBase::new(ConstantLossLatentmodel[P], Int32) -> Self[P]
+pub fn[P : @math.LatentCopula] RecursiveLossModelBase::reset_model(Self[P]) -> Unit raise @base.QlError
+
 #derive(Eq)
 pub(all) enum Restructuring {
   NoRestructuring
@@ -1191,6 +1212,8 @@ pub type IHGaussPoolLossModel = InhomogeneousPoolLossModel[@math.GaussianCopulaP
 pub type IHStudentPoolLossModel = InhomogeneousPoolLossModel[@math.TCopulaPolicy]
 
 pub type IssuerKeyCurvePair = (DefaultProbKey, @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure])
+
+pub type RecursiveGaussLossModel = RecursiveLossModel[@math.GaussianCopulaPolicy]
 
 pub type TBinomialLossModel = BinomialLossModel[ConstantLossLatentmodel[@math.TCopulaPolicy]]
 

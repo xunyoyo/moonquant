@@ -93,6 +93,17 @@ pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for Analyti
 pub impl @observe.Observable for AnalyticHestonHullWhiteEngine
 pub impl @valuation.AbstractPricingEngine for AnalyticHestonHullWhiteEngine
 
+pub struct AnalyticPDFHestonEngine {
+  // private fields
+}
+pub fn AnalyticPDFHestonEngine::calculate(Self) -> Unit raise
+pub fn AnalyticPDFHestonEngine::cdf(Self, Double, Double) -> Double raise
+pub fn AnalyticPDFHestonEngine::new(@equity.HestonModel, integration_eps? : Double, max_integration_iterations? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub fn AnalyticPDFHestonEngine::pv(Self, Double, Double) -> Double raise
+pub impl @xunyoyo/moonquant/ql/instruments/base.OneAssetOptionEngine for AnalyticPDFHestonEngine
+pub impl @observe.Observable for AnalyticPDFHestonEngine
+pub impl @valuation.AbstractPricingEngine for AnalyticPDFHestonEngine
+
 pub struct AnalyticPTDHestonEngine {
   // private fields
 }

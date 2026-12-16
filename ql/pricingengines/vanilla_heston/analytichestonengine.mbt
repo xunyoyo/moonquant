@@ -529,6 +529,28 @@ pub fn APHelper::evaluate(self : Self, u : Double) -> Double raise {
     add_on_term(self.engine.add_on, u, self.term, 2) == c(0.0),
     "only Heston model is supported",
   )
+  // Double-exponential rules sample far beyond the range where u² fits
+  // in a Double. Use the zero limit once the Heston and control-variate
+  // tails have both underflowed.
+  if u > 1.0e150 {
+    let params = self.engine.parameters()
+    let rho_complement = (1.0 - params.rho * params.rho).sqrt()
+    let scaled_frequency = u * params.sigma * rho_complement
+    let variance = params.v0 + self.term * params.kappa * params.theta
+    let decay = variance / params.sigma * rho_complement +
+      self.tan_phi * (self.frequency - variance / params.sigma * params.rho)
+    let black_decay = u * self.average_variance * self.term * u
+    if scaled_frequency > 1.0e6 * (1.0 + params.kappa) &&
+      scaled_frequency * self.term > 1.0e6 &&
+      u * decay > 1500.0 &&
+      (
+        self.formula == AsymptoticChF ||
+        self.formula == AngledContourNoCV ||
+        black_decay > 3000.0
+      ) {
+      return 0.0
+    }
+  }
   let i = c(0.0, imag=1.0)
   if self.formula == AngledContour ||
     self.formula == AngledContourNoCV ||
@@ -583,7 +605,7 @@ pub fn APHelper::control_variate_value(self : Self) -> Double raise {
     )
   } else if self.formula == AsymptoticChF {
     @base.ql_require(self.alpha == -0.5, "alpha must be equal to -0.5")
-    let phi_frequency = self.phi.add_real(self.frequency)
+    let phi_frequency = self.phi + c(0.0, imag=self.frequency)
     let angle = phi_frequency.mul_real(0.5)
     let term = @integrals.ci_complex(angle.mul_real(-1.0)) *
       angle.sin().mul_real(-2.0) +

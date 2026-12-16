@@ -1,3 +1,8 @@
+// Ported from QuantLib v1.44 test-suite/hestonmodel.cpp.
+// Original copyright notices retained below. See THIRD_PARTY_NOTICES.md.
+// Copyright (C) 2005, 2007, 2009, 2010, 2012, 2014, 2017 Klaus Spanderen
+// Copyright (C) 2022 Ignacio Anguita
+
 ///|
 test "Heston expansion implied volatilities match QuantLib formulas" {
   // Reference values from the QuantLib v1.44 expansion implementations.
@@ -44,6 +49,137 @@ test "Heston expansion implied volatilities match QuantLib formulas" {
       rtol=0.0,
     )
   }
+}
+
+///|
+test "hestonmodel.cpp::testExpansionOnFordeReference" {
+  let terms = [0.1, 1.0, 5.0, 10.0]
+  let strikes = [60.0, 80.0, 90.0, 100.0, 110.0, 120.0, 140.0]
+  let reference_vols = [
+    [
+      0.27284673574924445, 0.22360758200372477, 0.21023988547031242, 0.1990674789471587,
+      0.19118230678920461, 0.18721342919371017, 0.1899869903378507,
+    ],
+    [
+      0.25200775151345, 0.2127275920953156, 0.20286528150874591, 0.19479398358151515,
+      0.18872591728967686, 0.18470857955411824, 0.18204457060905446,
+    ],
+    [
+      0.21637821506229973, 0.20077227130455172, 0.19721753043236154, 0.1942233023784151,
+      0.191693211401571, 0.18955229722896752, 0.18491727548069495,
+    ],
+    [
+      0.20672925973965342, 0.198583062164427, 0.19668274423922746, 0.1950420231354201,
+      0.193610364344706, 0.1923502827886502, 0.18934360917857015,
+    ],
+  ]
+  let tolerances = [
+    [0.06, 0.03, 0.03, 0.02],
+    [0.15, 0.08, 0.04, 0.02],
+    [0.06, 0.08, 1.0, 1.0],
+  ]
+  let atm_tolerances = [
+    [4.0e-6, 7.0e-4, 2.0e-3, 9.0e-4],
+    [7.0e-6, 4.0e-4, 9.0e-4, 4.0e-4],
+    [4.0e-4, 3.0e-2, 0.28, 1.0],
+  ]
+  for j in 0..<terms.length() {
+    let term = terms[j]
+    let lpp2 : &@vanilla_heston.HestonExpansion = @vanilla_heston.LPP2HestonExpansion::new(
+      1.15, 0.04, 0.2, 0.04, -0.4, term,
+    )
+    let lpp3 : &@vanilla_heston.HestonExpansion = @vanilla_heston.LPP3HestonExpansion::new(
+      1.15, 0.04, 0.2, 0.04, -0.4, term,
+    )
+    let forde : &@vanilla_heston.HestonExpansion = @vanilla_heston.FordeHestonExpansion::new(
+      1.15, 0.04, 0.2, 0.04, -0.4, term,
+    )
+    let expansions = [lpp2, lpp3, forde]
+    for i in 0..<strikes.length() {
+      let strike = strikes[i]
+      let expected = reference_vols[j][i]
+      for k in 0..<expansions.length() {
+        let calculated = expansions[k].implied_volatility(strike, 100.0)
+        let relative_error = (calculated - expected).abs() / expected
+        let tolerance = if strike == 100.0 {
+          atm_tolerances[k][j]
+        } else {
+          tolerances[k][j]
+        }
+        assert_true(relative_error <= tolerance)
+      }
+    }
+  }
+}
+
+///|
+test "hestonmodel.cpp::testExpansionOnAlanLewisReference" {
+  @testkit.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2002, 7, 5)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let day_counter = @daycounters.Actual365Fixed::new().to_day_counter()
+    let risk_free_curve = @yield.FlatForward::with_rate(
+      today, 0.01, day_counter,
+    )
+    let dividend_curve = @yield.FlatForward::with_rate(today, 0.02, day_counter)
+    let risk_free : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+        @observe.Observable::node(curve)
+      },
+    )
+    let dividend : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+        @observe.Observable::node(curve)
+      },
+    )
+    risk_free.link_to(Some(risk_free_curve))
+    dividend.link_to(Some(dividend_curve))
+    let process = @heston.HestonProcess::new(
+      risk_free,
+      dividend,
+      @quotes.make_quote_handle(100.0),
+      0.04,
+      4.0,
+      0.25,
+      1.0,
+      -0.5,
+    )
+    let model = @equity.HestonModel::new(process)
+    let exercise = @valuation.EuropeanExercise::new(@time.Date::new(2003, 7, 5))
+    let strikes = [80.0, 90.0, 100.0, 110.0, 120.0]
+    let puts = [
+      7.958878113256768, 12.017966707346305, 17.05527096127011, 23.0178258984428,
+      29.81102620268247,
+    ]
+    let calls = [
+      26.774758743998854, 20.93334900059671, 16.070154917028834, 12.132211516709845,
+      9.024913483457835,
+    ]
+    let engines : Array[(@vanilla_heston.HestonExpansionFormula, Double)] = [
+      (LPP2, 1.003e-2),
+      (LPP3, 3.645e-3),
+    ]
+    for (formula, tolerance) in engines {
+      let engine = @vanilla_heston.HestonExpansionEngine::new(model, formula)
+      for i in 0..<strikes.length() {
+        let strike = strikes[i]
+        let put = @options.VanillaOption::new(
+          @instruments.PlainVanillaPayoff::new(@valuation.Put, strike),
+          exercise,
+        )
+        let call = @options.VanillaOption::new(
+          @instruments.PlainVanillaPayoff::new(@valuation.Call, strike),
+          exercise,
+        )
+        put.set_pricing_engine(engine)
+        call.set_pricing_engine(engine)
+        let put_error = (@valuation.Instrument::npv(put) - puts[i]).abs() /
+          puts[i]
+        let call_error = (@valuation.Instrument::npv(call) - calls[i]).abs() /
+          calls[i]
+        assert_true(put_error <= tolerance)
+        assert_true(call_error <= tolerance)
+      }
+    }
+  })
 }
 
 ///|

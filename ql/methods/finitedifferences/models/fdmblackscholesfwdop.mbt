@@ -119,7 +119,10 @@ pub fn FdmBlackScholesFwdOp::set_time(
         (t2 - t1)
       self.map_t_.axpyb(
         @linear_algebra.QlArray::new(1, fill=-r + q + 0.5 * v),
-        self.dx_map_.mult(@linear_algebra.QlArray::new(1, fill=1.0)),
+        // QuantLib passes dxMap_ directly; mult by ones yields an exact TripleBandLinearOp copy.
+        self.dx_map_.mult(
+          @linear_algebra.QlArray::new(self.mesher_.layout().size(), fill=1.0),
+        ),
         self.dxx_map_.mult(
           @linear_algebra.QlArray::new(
             self.mesher_.layout().size(),

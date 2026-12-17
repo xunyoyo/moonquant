@@ -16,6 +16,9 @@ import {
 }
 
 // Values
+pub fn vanilla_option_implied_volatility(@options.VanillaOption, Double, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, accuracy? : Double, max_evaluations? : Int32, min_vol? : Double, max_vol? : Double) -> Double raise
+
+pub fn vanilla_option_implied_volatility_with_dividends(@options.VanillaOption, Double, @xunyoyo/moonquant/ql/processes/equity.GeneralizedBlackScholesProcess, Array[&@xunyoyo/moonquant/ql/cashflows/core.Dividend], accuracy? : Double, max_evaluations? : Int32, min_vol? : Double, max_vol? : Double) -> Double raise
 
 // Errors
 

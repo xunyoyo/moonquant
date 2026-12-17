@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/ref",
   "xunyoyo/moonquant/ql/base",
   "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/indexes",
   "xunyoyo/moonquant/ql/math/interpolations",
   "xunyoyo/moonquant/ql/math/linear_algebra",
   "xunyoyo/moonquant/ql/math/optimization",
@@ -12,6 +13,7 @@ import {
   "xunyoyo/moonquant/ql/quotes",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
   "xunyoyo/moonquant/ql/termstructures/volatility/parametric",
+  "xunyoyo/moonquant/ql/termstructures/volatility/swaption_cube",
   "xunyoyo/moonquant/ql/time",
 }
 
@@ -66,6 +68,14 @@ pub struct D0Interpolator {
 pub fn D0Interpolator::call(Self) -> Double raise @base.QlError
 pub fn D0Interpolator::new(Double, Double, Double, Double, Double, Double) -> Self
 
+pub struct EquityFXVolSurfaceBase {
+  black_vol_base_ : @equityfx.BlackVolTermStructureBase
+}
+pub fn EquityFXVolSurfaceBase::black_vol_base(Self) -> @equityfx.BlackVolTermStructureBase
+pub fn EquityFXVolSurfaceBase::new(business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn EquityFXVolSurfaceBase::with_reference_date(@time.Date, calendar? : @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn EquityFXVolSurfaceBase::with_settlement_days(Int32, @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
 pub struct ExtendedBlackVarianceCurve {
   // private fields
 }
@@ -106,6 +116,16 @@ pub(all) enum Extrapolation {
   InterpolatorDefaultExtrapolation
 }
 
+pub struct InterestRateVolSurfaceBase {
+  black_vol_base_ : @equityfx.BlackVolTermStructureBase
+  index_ : &@indexes.InterestRateIndex
+}
+pub fn InterestRateVolSurfaceBase::black_vol_base(Self) -> @equityfx.BlackVolTermStructureBase
+pub fn InterestRateVolSurfaceBase::index(Self) -> &@indexes.InterestRateIndex
+pub fn InterestRateVolSurfaceBase::new(&@indexes.InterestRateIndex, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn InterestRateVolSurfaceBase::with_reference_date(&@indexes.InterestRateIndex, @time.Date, calendar? : @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self
+pub fn InterestRateVolSurfaceBase::with_settlement_days(&@indexes.InterestRateIndex, Int32, @time.Calendar, business_day_convention? : @time.BusinessDayConvention, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+
 pub struct NoArbSabr {
   expiry_ : Double
   forward_ : Double
@@ -126,6 +146,32 @@ pub struct NoArbSabr {
 }
 pub fn NoArbSabr::interpolate(Self, Array[Double], Array[Double]) -> @interpolations.Interpolation raise @base.QlError
 pub fn NoArbSabr::new(Double, Double, Double, Double, Double, Double, Bool, Bool, Bool, Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, error_accept? : Double, use_max_error? : Bool, max_guesses? : Int32) -> Self
+
+pub struct NoArbSabrInterpolatedSmileSection {
+  // private fields
+}
+pub fn NoArbSabrInterpolatedSmileSection::alpha(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::atm_level(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::beta(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::create_interpolation(Self) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::end_criteria(Self) -> @optimization.Type raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::max_error(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::max_strike(Self) -> Double
+pub fn NoArbSabrInterpolatedSmileSection::max_strike_checked(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::min_strike(Self) -> Double
+pub fn NoArbSabrInterpolatedSmileSection::min_strike_checked(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::new(@time.Date, Double, Array[Double], Bool, Double, Array[Double], Double, Double, Double, Double, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::nu(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::perform_calculations(Self) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::rho(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::rms_error(Self) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::update(Self) -> Unit raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::variance_impl(Self, Double) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::volatility_impl(Self, Double) -> Double raise @base.QlError
+pub fn NoArbSabrInterpolatedSmileSection::with_handles(@time.Date, @observe.Handle[&@quotes.Quote], Array[Double], Bool, @observe.Handle[&@quotes.Quote], Array[@observe.Handle[&@quotes.Quote]], Double, Double, Double, Double, is_alpha_fixed? : Bool, is_beta_fixed? : Bool, is_nu_fixed? : Bool, is_rho_fixed? : Bool, vega_weighted? : Bool, end_criteria? : @optimization.EndCriteria, optimization_method? : &@optimization.OptimizationMethod, day_counter? : @time.DayCounter) -> Self raise @base.QlError
+pub impl @observe.LazyObjectBehavior for NoArbSabrInterpolatedSmileSection
+pub impl @observe.Observable for NoArbSabrInterpolatedSmileSection
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.SmileSection for NoArbSabrInterpolatedSmileSection
 
 pub struct NoArbSabrInterpolation {
   // private fields
@@ -306,6 +352,13 @@ pub fn SviSpecs::instance(Self, Double, Double, @linear_algebra.QlArray, @linear
 pub fn SviSpecs::new() -> Self
 pub impl @parametric.XABRModel for SviSpecs
 
+pub struct SwaptionVolCubeNoArbSabrModel(Unit)
+pub fn SwaptionVolCubeNoArbSabrModel::create_interpolation(Self, Array[Double], Array[Double], Double, Double, Array[Double], Array[Bool], @swaption_cube.XabrFitSettings) -> NoArbSabrInterpolation raise @base.QlError
+pub fn SwaptionVolCubeNoArbSabrModel::create_smile_section(Self, Double, Double, Array[Double], Double, @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityType) -> NoArbSabrSmileSection raise @base.QlError
+pub fn SwaptionVolCubeNoArbSabrModel::extract_gamma(Self, &@swaption_cube.XabrCubeInterpolation) -> Double
+pub fn SwaptionVolCubeNoArbSabrModel::new() -> Self
+pub impl @swaption_cube.XabrModelTraits for SwaptionVolCubeNoArbSabrModel
+
 // Type aliases
 
 // Traits
@@ -329,4 +382,20 @@ pub(open) trait BlackVolSurface : BlackAtmVolCurve {
   fn smile_section_date(Self, @time.Date, extrapolate? : Bool) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError = _
   fn smile_section_tenor(Self, @time.Period, extrapolate? : Bool) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError = _
   fn accept(Self, @observe.Visitor[&BlackVolSurface]) -> Unit raise = _
+}
+
+pub(open) trait EquityFXVolSurface : BlackVolSurface {
+  fn equity_fx_vol_surface_base(Self) -> EquityFXVolSurfaceBase
+  fn atm_forward_variance(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_forward_vol(Self, Double, Double, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_forward_variance_dates(Self, @time.Date, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn atm_forward_vol_dates(Self, @time.Date, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&EquityFXVolSurface]) -> Unit raise = _
+}
+
+pub(open) trait InterestRateVolSurface : BlackVolSurface {
+  fn interest_rate_vol_surface_base(Self) -> InterestRateVolSurfaceBase
+  fn index(Self) -> &@indexes.InterestRateIndex = _
+  fn option_date_from_tenor(Self, @time.Period) -> @time.Date raise @base.QlError = _
+  fn accept(Self, @observe.Visitor[&InterestRateVolSurface]) -> Unit raise = _
 }

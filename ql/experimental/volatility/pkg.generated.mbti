@@ -260,6 +260,31 @@ pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure
 pub impl @equityfx.BlackVolTermStructure for SABRVolTermStructure
 pub impl @equityfx.BlackVolatilityTermStructure for SABRVolTermStructure
 
+pub struct SabrVolSurface {
+  // private fields
+}
+pub fn SabrVolSurface::accept(Self, @observe.Visitor[Self]) -> Unit raise
+pub fn SabrVolSurface::atm_curve(Self) -> @observe.Handle[&BlackAtmVolCurve]
+pub fn SabrVolSurface::calendar(Self) -> @time.Calendar
+pub fn SabrVolSurface::day_counter(Self) -> @time.DayCounter raise @base.QlError
+pub fn SabrVolSurface::max_date(Self) -> @time.Date
+pub fn SabrVolSurface::max_strike(Self) -> Double
+pub fn SabrVolSurface::max_time(Self) -> Double raise @base.QlError
+pub fn SabrVolSurface::min_strike(Self) -> Double
+pub fn SabrVolSurface::new(&@indexes.InterestRateIndex, @observe.Handle[&BlackAtmVolCurve], Array[@time.Period], Array[Double], Array[Array[@observe.Handle[&@quotes.Quote]]]) -> Self raise @base.QlError
+pub fn SabrVolSurface::reference_date(Self) -> @time.Date raise @base.QlError
+pub fn SabrVolSurface::settlement_days(Self) -> Int32 raise @base.QlError
+pub fn SabrVolSurface::smile_section_impl(Self, Double) -> &@xunyoyo/moonquant/ql/termstructures/volatility.SmileSection raise @base.QlError
+pub fn SabrVolSurface::update(Self) -> Unit raise @base.QlError
+pub fn SabrVolSurface::volatility_spreads(Self, @time.Date) -> Array[Double] raise @base.QlError
+pub fn SabrVolSurface::volatility_spreads_tenor(Self, @time.Period) -> Array[Double] raise @base.QlError
+pub impl @curvebase.TermStructure for SabrVolSurface
+pub impl BlackAtmVolCurve for SabrVolSurface
+pub impl BlackVolSurface for SabrVolSurface
+pub impl InterestRateVolSurface for SabrVolSurface
+pub impl @observe.Observable for SabrVolSurface
+pub impl @xunyoyo/moonquant/ql/termstructures/volatility.VolatilityTermStructure for SabrVolSurface
+
 pub struct Svi {
   // private fields
 }
@@ -358,6 +383,15 @@ pub fn SwaptionVolCubeNoArbSabrModel::create_smile_section(Self, Double, Double,
 pub fn SwaptionVolCubeNoArbSabrModel::extract_gamma(Self, &@swaption_cube.XabrCubeInterpolation) -> Double
 pub fn SwaptionVolCubeNoArbSabrModel::new() -> Self
 pub impl @swaption_cube.XabrModelTraits for SwaptionVolCubeNoArbSabrModel
+
+pub struct VolatilityCube {
+  // private fields
+}
+pub fn VolatilityCube::curves(Self) -> Array[@observe.Handle[AbcdAtmVolCurve]]
+pub fn VolatilityCube::max_index_tenor(Self) -> @time.Period
+pub fn VolatilityCube::min_index_tenor(Self) -> @time.Period
+pub fn VolatilityCube::new(Array[@observe.Handle[&InterestRateVolSurface]], Array[@observe.Handle[AbcdAtmVolCurve]]) -> Self raise @base.QlError
+pub fn VolatilityCube::surfaces(Self) -> Array[@observe.Handle[&InterestRateVolSurface]]
 
 // Type aliases
 

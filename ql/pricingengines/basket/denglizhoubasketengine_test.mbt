@@ -84,3 +84,79 @@ test "analytic basket engines reject minimum and maximum payoffs" {
     }
   })
 }
+
+///|
+
+///|
+test "basketoption.cpp::testDengLiZhouVsPDE" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2024, 3, 25)
+    let maturity = today.add_period(@time.Period::new(6, @time.Months))
+    @observe.Settings::set(evaluation_date=Some(today))
+    let dc = @daycounters.Actual365Fixed::new().to_day_counter()
+    let r : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+      @observe.Observable::node(curve)
+    })
+    r.link_to(Some(@yield.FlatForward::with_rate(today, 0.05, dc)))
+    let make_process = (spot, q, vol) => {
+      let qh : @observe.Handle[&@yield.YieldTermStructure] = @observe.Handle::new(curve => {
+          @observe.Observable::node(curve)
+        },
+      )
+      qh.link_to(Some(@yield.FlatForward::with_rate(today, q, dc)))
+      let vh : @observe.Handle[&@equityfx.BlackVolTermStructure] = @observe.Handle::new(curve => {
+          @observe.Observable::node(curve)
+        },
+      )
+      vh.link_to(
+        Some(
+          @equityfx.BlackConstantVol::new(today, @time.Calendar::new(), vol, dc),
+        ),
+      )
+      @equity.GeneralizedBlackScholesProcess::new(
+        @quotes.make_quote_handle(spot),
+        qh,
+        r,
+        vh,
+      )
+    }
+    let processes = [
+      make_process(50.0, 0.075, 0.2),
+      make_process(11.0, 0.05, 0.6),
+      make_process(55.0, 0.08, 0.4),
+      make_process(200.0, 0.04, 0.3),
+    ]
+    let rho = @linear_algebra.Matrix::new(4, 4)
+    for i in 0..<4 {
+      for j in 0..<4 {
+        rho[(i, j)] = @math.exp(
+          -0.5 * (i.to_double() - j.to_double()).abs() -
+          (if i != j { 0.02 * (i + j).to_double() } else { 0.0 }),
+        )
+      }
+    }
+    let option = @options.BasketOption::new(
+      @options.AverageBasketPayoff::new(
+        @instruments.PlainVanillaPayoff::new(@valuation.Put, 5.0),
+        @linear_algebra.QlArray::from_buffer([-1.0, -5.0, -2.0, 1.0]),
+      ),
+      @valuation.EuropeanExercise::new(maturity),
+    )
+    option.set_pricing_engine(
+      @basket.DengLiZhouBasketEngine::new(processes, rho),
+    )
+    let calculated = @valuation.Instrument::npv(option)
+    assert_true((calculated - 27.606789961125873).abs() < 1.0e-8)
+    option.set_pricing_engine(
+      @basket.FdndimBlackScholesVanillaEngine::with_grid(
+        processes,
+        rho,
+        20,
+        t_grid=10,
+      ),
+    )
+    let expected = @valuation.Instrument::npv(option)
+    let diff = (calculated - expected).abs()
+    assert_true(diff <= 0.05)
+  })
+}

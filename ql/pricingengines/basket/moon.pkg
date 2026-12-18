@@ -26,6 +26,7 @@ import {
   "xunyoyo/moonquant/ql/observe",
   "xunyoyo/moonquant/ql/curvebase",
   "xunyoyo/moonquant/ql/termstructures/volatility/equityfx",
+  "xunyoyo/moonquant/ql/termstructures/volatility",
   "xunyoyo/moonquant/ql/termstructures/yield",
   "xunyoyo/moonquant/ql/time",
   "xunyoyo/moonquant/ql/valuation",

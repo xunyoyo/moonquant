@@ -274,7 +274,7 @@ fn deng_li_zhou_integral(
   for j in 0..<d.columns() {
     d2 += d[(row, j)] * d[(row, j)]
     vfv += df[(row, j)] * d[(row, j)]
-    vffv += df[(row, j)] * d[(row, j)]
+    vffv += df[(row, j)] * df[(row, j)]
   }
   let psi = 1.0 / (1.0 + d2)
   let sqrt_psi = psi.sqrt()

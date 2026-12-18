@@ -89,7 +89,8 @@ pub impl SpreadBlackScholesVanillaEngine for PearsonSpreadEngine with fn calcula
         option_type, effective_strike, f1_cond, sigma1_cond,
       ).value()
     }
-    normal.derivative(z) * conditional_value
+    // NormalDistribution.evaluate is the standard normal density φ(z), matching QuantLib NormalDistribution::operator().
+    normal.evaluate(z) * conditional_value
   }
   let integrator = @integrals.GaussLobattoIntegral::new(
     self.max_integration_iterations,

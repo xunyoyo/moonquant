@@ -90,6 +90,14 @@ pub impl @options.BasketOptionEngine for FdndimBlackScholesVanillaEngine
 pub impl @observe.Observable for FdndimBlackScholesVanillaEngine
 pub impl @valuation.AbstractPricingEngine for FdndimBlackScholesVanillaEngine
 
+pub struct GaussianCopulaSpreadEngine {
+  // private fields
+}
+pub fn GaussianCopulaSpreadEngine::new(@equity.GeneralizedBlackScholesProcess, @equity.GeneralizedBlackScholesProcess, Double, n_points? : Int32) -> Self raise @xunyoyo/moonquant/ql/base.QlError
+pub impl @options.BasketOptionEngine for GaussianCopulaSpreadEngine
+pub impl @observe.Observable for GaussianCopulaSpreadEngine
+pub impl @valuation.AbstractPricingEngine for GaussianCopulaSpreadEngine
+
 pub struct KirkEngine {
   // private fields
 }

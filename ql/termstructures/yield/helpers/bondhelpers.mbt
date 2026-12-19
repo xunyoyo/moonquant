@@ -27,12 +27,8 @@ pub fn BondHelperBase::initialize_dates(
     Some(last) => @observe.Event::date(last)
     None => @base.ql_fail("bond with no cashflows")
   }
-  let maturity = bond.maturity_date()
   self.helper_base.set_earliest_date(bond.next_cash_flow_date())
   self.helper_base.set_latest_date(latest)
-  self.helper_base.set_maturity_date(maturity)
-  self.helper_base.set_latest_relevant_date(maturity)
-  self.helper_base.set_pillar_date(maturity)
 }
 
 ///|

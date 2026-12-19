@@ -9,8 +9,12 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  unit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [fmt-info, check, test-wasm-gc, test-native]
     defaults:
       run:
         shell: bash
@@ -22,16 +26,34 @@ jobs:
           curl --fail --silent --show-error --location https://cli.moonbitlang.com/install/unix.sh | bash
           echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
-      - name: Check formatting and types
+      - name: Check formatting and public interfaces
+        if: matrix.task == 'fmt-info'
         run: |
           moon fmt --check
-          moon check -j 4
-      - name: Test both backends
-        run: |
-          moon test -j 4 --target wasm-gc
-          moon test -j 4 --target native
-      - name: Check public interfaces
-        run: |
           moon info
           git diff --exit-code -- '*.mbti'
           test -z "$(git ls-files --others --exclude-standard -- '*.mbti')"
+      - name: Check types
+        if: matrix.task == 'check'
+        run: |
+          moon check -j 4
+      - name: Test wasm-gc backend
+        if: matrix.task == 'test-wasm-gc'
+        run: |
+          moon test -j 4 --target wasm-gc
+      - name: Test native backend
+        if: matrix.task == 'test-native'
+        run: |
+          moon test -j 4 --target native
+
+  check:
+    needs: unit
+    if: always()
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: All unit jobs passed
+        run: |
+          test "${{ needs.unit.result }}" = "success"

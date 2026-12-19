@@ -1,0 +1,97 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/yield/fitted"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/math/linear_algebra",
+  "xunyoyo/moonquant/ql/math/optimization",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/termstructures/yield/helpers",
+  "xunyoyo/moonquant/ql/time",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FittedBondDiscountCurve {
+  // private fields
+}
+pub fn FittedBondDiscountCurve::discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn FittedBondDiscountCurve::discount_time(Self, Double, extrapolate? : Bool) -> Double raise @base.QlError
+pub fn FittedBondDiscountCurve::fitResults(Self) -> FittingMethodResults raise
+pub fn FittedBondDiscountCurve::maxDate(Self) -> @time.Date raise
+pub fn FittedBondDiscountCurve::new(@time.Date, Array[&@helpers.BondHelperBehavior], @time.DayCounter, &FittingMethod, accuracy? : Double, max_evaluations? : Int32, guess? : @linear_algebra.QlArray, simplex_lambda? : Double, max_stationary_state_iterations? : Int32) -> Self raise @base.QlError
+pub fn FittedBondDiscountCurve::numberOfBonds(Self) -> Int32
+pub fn FittedBondDiscountCurve::resetGuess(Self, @linear_algebra.QlArray) -> Unit raise @base.QlError
+pub fn FittedBondDiscountCurve::update(Self) -> Unit
+pub fn FittedBondDiscountCurve::with_parameters(@time.Date, &FittingMethod, @linear_algebra.QlArray, @time.Date, @time.DayCounter) -> Self raise @base.QlError
+pub fn FittedBondDiscountCurve::with_settlement_days(Int32, @time.Calendar, Array[&@helpers.BondHelperBehavior], @time.DayCounter, &FittingMethod, accuracy? : Double, max_evaluations? : Int32, guess? : @linear_algebra.QlArray, simplex_lambda? : Double, max_stationary_state_iterations? : Int32) -> Self raise @base.QlError
+pub fn FittedBondDiscountCurve::with_settlement_days_parameters(Int32, @time.Calendar, &FittingMethod, @linear_algebra.QlArray, @time.Date, @time.DayCounter) -> Self raise @base.QlError
+pub impl @curvebase.TermStructure for FittedBondDiscountCurve
+pub impl @observe.LazyObjectBehavior for FittedBondDiscountCurve
+pub impl @observe.Observable for FittedBondDiscountCurve
+pub impl @yield.YieldTermStructure for FittedBondDiscountCurve
+
+pub struct FittedBondDiscountCurveView {
+  // private fields
+}
+pub fn FittedBondDiscountCurveView::dayCounter(Self) -> @time.DayCounter
+pub fn FittedBondDiscountCurveView::guessSolution(Self) -> @linear_algebra.QlArray
+pub fn FittedBondDiscountCurveView::maxDate(Self) -> @time.Date
+pub fn FittedBondDiscountCurveView::numberOfBonds(Self) -> Int32
+pub fn FittedBondDiscountCurveView::referenceDate(Self) -> @time.Date raise @base.QlError
+pub impl @curvebase.TermStructure for FittedBondDiscountCurveView
+pub impl @observe.Observable for FittedBondDiscountCurveView
+
+pub struct FittingMethodBase {
+  // private fields
+}
+pub fn FittingMethodBase::copy(Self) -> Self
+pub fn FittingMethodBase::cost_function(Self) -> &@optimization.CostFunction?
+pub fn FittingMethodBase::curve(Self) -> FittedBondDiscountCurveView?
+pub fn FittingMethodBase::guess_solution(Self) -> @linear_algebra.QlArray
+pub fn FittingMethodBase::init_base(Self, &FittingMethod) -> Unit raise @base.QlError
+pub fn FittingMethodBase::new(constrain_at_zero? : Bool, weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self
+pub fn FittingMethodBase::set_constrain_at_zero(Self, Bool) -> Unit
+pub fn FittingMethodBase::set_guess_solution(Self, @linear_algebra.QlArray) -> Unit
+pub fn FittingMethodBase::set_solution(Self, @linear_algebra.QlArray) -> Unit
+
+pub struct FittingMethodResults {
+  // private fields
+}
+pub fn FittingMethodResults::constrainAtZero(Self) -> Bool
+pub fn FittingMethodResults::constraint(Self) -> @optimization.Constraint
+pub fn FittingMethodResults::discount(Self, @linear_algebra.QlArray, Double) -> Double raise
+pub fn FittingMethodResults::errorCode(Self) -> @optimization.Type
+pub fn FittingMethodResults::l2(Self) -> @linear_algebra.QlArray
+pub fn FittingMethodResults::minimumCostValue(Self) -> Double
+pub fn FittingMethodResults::numberOfIterations(Self) -> Int32
+pub fn FittingMethodResults::optimizationMethod(Self) -> &@optimization.OptimizationMethod?
+pub fn FittingMethodResults::solution(Self) -> @linear_algebra.QlArray
+pub fn FittingMethodResults::weights(Self) -> @linear_algebra.QlArray
+pub impl FittingMethod for FittingMethodResults
+
+// Type aliases
+
+// Traits
+pub(open) trait FittingMethod {
+  fn base(Self) -> FittingMethodBase
+  fn size(Self) -> Int32
+  fn clone(Self) -> &FittingMethod
+  fn init(Self) -> Unit raise = _
+  fn discount_function(Self, @linear_algebra.QlArray, Double) -> Double raise
+}
+pub fn &FittingMethod::constrainAtZero(Self) -> Bool
+pub fn &FittingMethod::constraint(Self) -> @optimization.Constraint
+pub fn &FittingMethod::discount(Self, @linear_algebra.QlArray, Double) -> Double raise
+pub fn &FittingMethod::errorCode(Self) -> @optimization.Type
+pub fn &FittingMethod::l2(Self) -> @linear_algebra.QlArray
+pub fn &FittingMethod::minimumCostValue(Self) -> Double
+pub fn &FittingMethod::numberOfIterations(Self) -> Int32
+pub fn &FittingMethod::optimizationMethod(Self) -> &@optimization.OptimizationMethod?
+pub fn &FittingMethod::solution(Self) -> @linear_algebra.QlArray
+pub fn &FittingMethod::weights(Self) -> @linear_algebra.QlArray

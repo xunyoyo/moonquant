@@ -1652,3 +1652,204 @@ test "europeanoption.cpp::testBinomialGreeksWithCoincidentNodes" {
     )
   })
 }
+
+///|
+fn european_test_implied_volatility_recovery(
+  with_dividends : Bool,
+) -> Unit raise {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let max_evaluations = 100
+    let tolerance = 1.0e-6
+    let day_counter = @daycounters.Actual360::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(0.0))
+    let volatility = @quotes.SimpleQuote::new(Some(0.0))
+    let dividend_rate = @quotes.SimpleQuote::new(Some(0.0))
+    let risk_free_rate = @quotes.SimpleQuote::new(Some(0.0))
+    let volatility_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::with_reference_date_quote(
+      today,
+      @time.Calendar::new(),
+      european_test_quote_handle(volatility),
+      day_counter,
+    )
+    let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(dividend_rate),
+      day_counter~,
+    )
+    let risk_free_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(risk_free_rate),
+      day_counter~,
+    )
+    let types = [@valuation.Call, @valuation.Put]
+    let strikes = [90.0, 99.5, 100.0, 100.5, 110.0]
+    let lengths = [36, 180, 360, 1080]
+    let underlyings = [90.0, 95.0, 99.9, 100.0, 100.1, 105.0, 110.0]
+    let dividend_rates = [0.01, 0.05, 0.10]
+    let risk_free_rates = [0.01, 0.05, 0.10]
+    let volatilities = [0.01, 0.20, 0.30, 0.70, 0.90]
+    for kind in types {
+      for strike in strikes {
+        for length in lengths {
+          let expiry = today.add_days(length)
+          let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+            expiry,
+          )
+          let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+            kind, strike,
+          )
+          let process = european_test_process(
+            spot, dividend_curve, risk_free_curve, volatility_curve,
+          )
+          let option = european_test_option(
+            payoff,
+            exercise,
+            @vanilla_analytic.AnalyticEuropeanEngine::new(process),
+          )
+          let dividends : Array[&@core.Dividend] = if with_dividends {
+            @core.dividend_vector([today.add_days(length / 2)], [1.0])
+          } else {
+            []
+          }
+          if with_dividends {
+            option.set_pricing_engine(
+              @vanilla_analytic.AnalyticDividendEuropeanEngine::new(
+                process, dividends,
+              ),
+            )
+          }
+          for underlying in underlyings {
+            for q in dividend_rates {
+              for r in risk_free_rates {
+                for vol in volatilities {
+                  spot.set_value(underlying)
+                  dividend_rate.set_value(q)
+                  risk_free_rate.set_value(r)
+                  volatility.set_value(vol)
+                  let value = @valuation.Instrument::npv(option)
+                  if value != 0.0 {
+                    volatility.set_value(vol * 0.5)
+                    if (value - @valuation.Instrument::npv(option)).abs() >
+                      1.0e-12 {
+                      let implied = if with_dividends {
+                        vanilla_option_implied_volatility_with_dividends(
+                          option,
+                          value,
+                          process,
+                          dividends,
+                          accuracy=tolerance,
+                          max_evaluations~,
+                        )
+                      } else {
+                        vanilla_option_implied_volatility(
+                          option,
+                          value,
+                          process,
+                          accuracy=tolerance,
+                          max_evaluations~,
+                        )
+                      }
+                      if (implied - vol).abs() > tolerance {
+                        volatility.set_value(implied)
+                        @testkit.assert_golden(
+                          @valuation.Instrument::npv(option),
+                          value,
+                          atol=tolerance * underlying,
+                          rtol=0.0,
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  })
+}
+
+///|
+test "europeanoption.cpp::testImpliedVol" {
+  european_test_implied_volatility_recovery(false)
+}
+
+///|
+test "europeanoption.cpp::testImpliedVolWithDividends" {
+  european_test_implied_volatility_recovery(true)
+}
+
+///|
+test "europeanoption.cpp::testImpliedVolContainment" {
+  @observe.with_saved_settings(fn() raise {
+    let today = @time.Date::new(2026, 1, 1)
+    @observe.Settings::set(evaluation_date=Some(today))
+    let day_counter = @daycounters.Actual360::new().to_day_counter()
+    let spot = @quotes.SimpleQuote::new(Some(100.0))
+    let dividend_rate = @quotes.SimpleQuote::new(Some(0.05))
+    let risk_free_rate = @quotes.SimpleQuote::new(Some(0.03))
+    let volatility = @quotes.SimpleQuote::new(Some(0.20))
+    let dividend_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(dividend_rate),
+      day_counter~,
+    )
+    let risk_free_curve : &@yield.YieldTermStructure = @yield.FlatForward::new(
+      today,
+      european_test_quote_handle(risk_free_rate),
+      day_counter~,
+    )
+    let volatility_curve : &@equityfx.BlackVolTermStructure = @equityfx.BlackConstantVol::with_reference_date_quote(
+      today,
+      @time.Calendar::new(),
+      european_test_quote_handle(volatility),
+      day_counter,
+    )
+    let process = european_test_process(
+      spot, dividend_curve, risk_free_curve, volatility_curve,
+    )
+    let expiry = today.add_period(@time.Period::new(1, @time.Years))
+    let exercise : &@valuation.Exercise = @valuation.EuropeanExercise::new(
+      expiry,
+    )
+    let payoff : &@instruments.StrikedTypePayoff = @instruments.PlainVanillaPayoff::new(
+      @valuation.Call,
+      100.0,
+    )
+    let engine = @vanilla_analytic.AnalyticEuropeanEngine::new(process)
+    let option1 = european_test_option(payoff, exercise, engine)
+    let option2 = european_test_option(payoff, exercise, engine)
+    let reference = @valuation.Instrument::npv(option2)
+    let observer = @observe.Node::new()
+    observer.register_with(@observe.Observable::node(option2))
+    let before = observer.verify()
+    ignore(
+      vanilla_option_implied_volatility(
+        option1,
+        reference * 1.5,
+        process,
+        accuracy=1.0e-6,
+        max_evaluations=100,
+      ),
+    )
+    let after = observer.verify()
+    assert_eq(after, before)
+    @valuation.Instrument::recalculate(option2)
+    @testkit.assert_golden(
+      @valuation.Instrument::npv(option2),
+      reference,
+      atol=1.0e-8,
+      rtol=0.0,
+    )
+    let before_quote_update = observer.verify()
+    volatility.set_value(0.30)
+    let after_quote_update = observer.verify()
+    assert_true(after_quote_update > before_quote_update)
+    assert_true(
+      (@valuation.Instrument::npv(option2) - reference).abs() > 1.0e-8,
+    )
+  })
+}

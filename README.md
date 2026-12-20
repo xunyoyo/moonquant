@@ -275,7 +275,7 @@ Progress is tracked in Issues and pull requests.
 
 ## License
 
-moonquant is released under the BSD 3-Clause License (SPDX: `BSD-3-Clause`), see [`LICENSE`](https://github.com/xunyoyo/moonquant/blob/main/LICENSE). Third-party copyright notices are in [`THIRD_PARTY_NOTICES.md`](https://github.com/xunyoyo/moonquant/blob/main/THIRD_PARTY_NOTICES.md), and source files keep the copyright headers they came with.
+Material that moonquant is authorized to relicense is available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), which excludes Anthropic and the parties defined in the license from its grant. Third-party material remains under its applicable upstream licenses. See [third-party notices](THIRD_PARTY_NOTICES.md) and source notices.
 
 ---
 
@@ -344,4 +344,4 @@ moon add xunyoyo/moonquant
 
 ### 许可证
 
-BSD 3-Clause（`BSD-3-Clause`），见 [`LICENSE`](https://github.com/xunyoyo/moonquant/blob/main/LICENSE)。第三方版权声明见 [`THIRD_PARTY_NOTICES.md`](https://github.com/xunyoyo/moonquant/blob/main/THIRD_PARTY_NOTICES.md)，源文件保留各自的版权头。
+Moonquant 有权重新授权的内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，授权排除 Anthropic 及许可证中定义的相关主体。第三方内容继续适用各自的上游许可证，见[第三方版权声明](THIRD_PARTY_NOTICES.md)和源文件中的声明。

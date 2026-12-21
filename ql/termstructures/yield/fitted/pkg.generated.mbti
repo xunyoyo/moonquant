@@ -17,6 +17,21 @@ import {
 // Errors
 
 // Types and methods
+pub struct CubicBSplinesFitting {
+  // private fields
+}
+pub fn CubicBSplinesFitting::basisFunction(Self, Int32, Double) -> Double raise @base.QlError
+pub fn CubicBSplinesFitting::clone(Self) -> &FittingMethod
+pub fn CubicBSplinesFitting::new(ArrayView[Double], constrain_at_zero? : Bool, weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self raise @base.QlError
+pub impl FittingMethod for CubicBSplinesFitting
+
+pub struct ExponentialSplinesFitting {
+  // private fields
+}
+pub fn ExponentialSplinesFitting::clone(Self) -> &FittingMethod
+pub fn ExponentialSplinesFitting::new(constrain_at_zero? : Bool, weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, num_coeffs? : Int32, fixed_kappa? : Double, constraint? : @optimization.Constraint) -> Self raise @base.QlError
+pub impl FittingMethod for ExponentialSplinesFitting
+
 pub struct FittedBondDiscountCurve {
   // private fields
 }
@@ -74,6 +89,41 @@ pub fn FittingMethodResults::optimizationMethod(Self) -> &@optimization.Optimiza
 pub fn FittingMethodResults::solution(Self) -> @linear_algebra.QlArray
 pub fn FittingMethodResults::weights(Self) -> @linear_algebra.QlArray
 pub impl FittingMethod for FittingMethodResults
+
+pub struct NaturalCubicFitting {
+  // private fields
+}
+pub fn NaturalCubicFitting::clone(Self) -> &FittingMethod
+pub fn NaturalCubicFitting::new(ArrayView[Double], weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self raise @base.QlError
+pub impl FittingMethod for NaturalCubicFitting
+
+pub struct NelsonSiegelFitting {
+  // private fields
+}
+pub fn NelsonSiegelFitting::clone(Self) -> &FittingMethod
+pub fn NelsonSiegelFitting::new(weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self
+pub impl FittingMethod for NelsonSiegelFitting
+
+pub struct SimplePolynomialFitting {
+  // private fields
+}
+pub fn SimplePolynomialFitting::clone(Self) -> &FittingMethod
+pub fn SimplePolynomialFitting::new(UInt32, constrain_at_zero? : Bool, weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self
+pub impl FittingMethod for SimplePolynomialFitting
+
+pub struct SpreadFittingMethod {
+  // private fields
+}
+pub fn SpreadFittingMethod::clone(Self) -> &FittingMethod
+pub fn SpreadFittingMethod::new(&FittingMethod?, @observe.Handle[&@yield.YieldTermStructure], min_cutoff_time? : Double, max_cutoff_time? : Double) -> Self raise @base.QlError
+pub impl FittingMethod for SpreadFittingMethod
+
+pub struct SvenssonFitting {
+  // private fields
+}
+pub fn SvenssonFitting::clone(Self) -> &FittingMethod
+pub fn SvenssonFitting::new(weights? : @linear_algebra.QlArray, optimization_method? : &@optimization.OptimizationMethod, l2? : @linear_algebra.QlArray, min_cutoff_time? : Double, max_cutoff_time? : Double, constraint? : @optimization.Constraint) -> Self
+pub impl FittingMethod for SvenssonFitting
 
 // Type aliases
 

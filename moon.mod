@@ -6,7 +6,7 @@ readme = "README.md"
 
 repository = "https://github.com/xunyoyo/moonquant"
 
-license = "BSD-3-Clause"
+license = "LicenseRef-MITNC-1.0"
 
 keywords = [
   "finance",

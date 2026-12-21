@@ -390,8 +390,8 @@ test "exponential splines use the v1.44 parameter count and sum in all four mode
   let exp3 = @math.exp(-1.5)
   // At t=2, the exponential factors are exp(-i/2) for kappa=0.25.
   let cases : Array[(Bool, Double, FixedArray[Double], Double, Double)] = [
-    (false, 0.25, [0.3, 0.2, 0.9], 0.3 * exp1 + 0.2 * exp2 + 0.9 * exp3, 1.4),
-    (true, 0.25, [0.3, 0.9], 0.3 * exp2 + 0.9 * exp3 - 0.2 * exp1, 1.0),
+    (false, 0.25, [0.3, 0.2, 0.9], 0.3 * exp1 + 0.2 * exp2, 0.5),
+    (true, 0.25, [0.3, 0.9], 0.3 * exp2 + 0.7 * exp1, 1.0),
     (
       false,
       @base.null(),
@@ -439,15 +439,16 @@ test "exponential splines use the v1.44 parameter count and sum in all four mode
     )
     if !@base.is_null(fixed_kappa) {
       x[x.length() - 1] = -0.4
+      @testkit.assert_golden(
+        fitting.discount(x, 2.0),
+        expected,
+        atol=1.0e-15,
+        rtol=0.0,
+      )
       curve.resetGuess(x)
-      let changed_expected = if constrain_at_zero {
-        0.3 * exp2 - 0.4 * exp3 + 1.1 * exp1
-      } else {
-        0.3 * exp1 + 0.2 * exp2 - 0.4 * exp3
-      }
       @testkit.assert_golden(
         curve.discount_time(2.0),
-        changed_expected,
+        expected,
         atol=1.0e-15,
         rtol=0.0,
       )

@@ -15,7 +15,7 @@ pub struct ExponentialSplinesFitting {
 
 ///|
 /// Omit `fixed_kappa` to fit the decay parameter along with the coefficients.
-/// With fixed kappa, all `size()` entries are coefficient parameters.
+/// With fixed kappa, the last parameter is not used by the discount function.
 pub fn ExponentialSplinesFitting::new(
   constrain_at_zero~ : Bool = true,
   weights~ : @linear_algebra.QlArray = @linear_algebra.QlArray::from_buffer([]),
@@ -84,11 +84,7 @@ pub impl FittingMethod for ExponentialSplinesFitting with fn discount_function(
     self.fixed_kappa
   }
   let mut discount = 0.0
-  let coefficient_count = if @base.is_null(self.fixed_kappa) {
-    size - 1
-  } else {
-    size
-  }
+  let coefficient_count = size - 1
   if !self.fitting_base.constrain_at_zero_ {
     for i in 0..<coefficient_count {
       discount += x.get_checked(i) * @math.exp(-kappa * (i + 1).to_double() * t)

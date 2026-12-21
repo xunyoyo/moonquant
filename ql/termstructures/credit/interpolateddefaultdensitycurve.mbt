@@ -18,11 +18,12 @@ pub struct InterpolatedDefaultDensityCurve {
 
 ///|
 fn default_density_curve_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::with_update_flag((
-    times,
-    densities,
-    update,
-  ) => @interpolations.Linear::interpolate(times, densities, update~))
+  @interpolations.InterpolationFactory::with_update_flag(
+    (times, densities, update) => {
+      @interpolations.Linear::interpolate(times, densities, update~)
+    },
+    kind=@interpolations.InterpolationKind::LinearKind,
+  )
 }
 
 ///|

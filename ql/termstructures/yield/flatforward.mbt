@@ -214,6 +214,11 @@ pub impl YieldTermStructure for FlatForward with fn discount_impl(self, time) ra
 }
 
 ///|
+pub impl YieldTermStructure for FlatForward with fn curve_description(_) {
+  Some(YieldCurveDescription::FlatForward)
+}
+
+///|
 pub impl YieldTermStructure for FlatForward with fn update(self) {
   FlatForward::update(self)
 }

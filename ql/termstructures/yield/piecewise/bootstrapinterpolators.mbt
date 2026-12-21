@@ -47,15 +47,24 @@ pub impl BootstrapInterpolator for StandardBootstrapInterpolator with fn require
 pub impl BootstrapInterpolator for StandardBootstrapInterpolator with fn factory(
   self,
 ) {
-  @interpolations.InterpolationFactory::with_update_flag((x, y, update) => {
-    match self {
-      Linear => @interpolations.Linear::interpolate(x, y, update~)
-      LogLinear => @interpolations.LogLinear::interpolate(x, y, update~)
-      BackwardFlat => @interpolations.BackwardFlat::interpolate(x, y, update~)
-      ForwardFlat => @interpolations.ForwardFlat::interpolate(x, y, update~)
-      ConvexMonotone(interpolator) => interpolator.interpolate(x, y, update~)
-    }
-  })
+  @interpolations.InterpolationFactory::with_update_flag(
+    (x, y, update) => {
+      match self {
+        Linear => @interpolations.Linear::interpolate(x, y, update~)
+        LogLinear => @interpolations.LogLinear::interpolate(x, y, update~)
+        BackwardFlat => @interpolations.BackwardFlat::interpolate(x, y, update~)
+        ForwardFlat => @interpolations.ForwardFlat::interpolate(x, y, update~)
+        ConvexMonotone(interpolator) => interpolator.interpolate(x, y, update~)
+      }
+    },
+    kind=match self {
+      Linear => @interpolations.InterpolationKind::LinearKind
+      LogLinear => @interpolations.InterpolationKind::LogLinearKind
+      BackwardFlat => @interpolations.InterpolationKind::BackwardFlatKind
+      ForwardFlat => @interpolations.InterpolationKind::ForwardFlatKind
+      ConvexMonotone(_) => @interpolations.InterpolationKind::ConvexMonotoneKind
+    },
+  )
 }
 
 ///|

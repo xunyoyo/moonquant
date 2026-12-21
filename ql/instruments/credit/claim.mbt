@@ -24,12 +24,18 @@ pub fn ClaimBase::node(self : Self) -> @observe.Node {
 pub(open) trait Claim: @observe.Observable {
   fn claim_base(Self) -> ClaimBase
   fn amount(Self, @time.Date, Double, Double) -> Double raise @base.QlError
+  fn as_face_value_claim(Self) -> FaceValueClaim? = _
   fn update(Self) -> Unit = _
 }
 
 ///|
 impl Claim with fn update(self) {
   @observe.Observable::node(self).touch()
+}
+
+///|
+impl Claim with fn as_face_value_claim(_) {
+  None
 }
 
 ///|
@@ -51,6 +57,11 @@ pub impl Claim for FaceValueClaim with fn claim_base(self) {
 ///|
 pub impl Claim for FaceValueClaim with fn amount(_, _, notional, recovery_rate) {
   notional * (1.0 - recovery_rate)
+}
+
+///|
+pub impl Claim for FaceValueClaim with fn as_face_value_claim(self) {
+  Some(self)
 }
 
 ///|

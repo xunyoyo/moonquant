@@ -362,16 +362,31 @@ fn Interpolation::check_range(
 pub struct InterpolationFactory {
   priv interpolate : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError
   priv interpolate_default : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError
+  priv kind_ : InterpolationKind
+}
+
+///|
+/// The interpolation family carried by a factory for curve identification.
+#derive(Eq, Debug)
+pub(all) enum InterpolationKind {
+  Other
+  LinearKind
+  LogLinearKind
+  BackwardFlatKind
+  ForwardFlatKind
+  ConvexMonotoneKind
 }
 
 ///|
 /// Wraps a factory that supports an explicit update flag.
 pub fn InterpolationFactory::with_update_flag(
   factory : (Array[Double], Array[Double], Bool) -> Interpolation raise @base.QlError,
+  kind~ : InterpolationKind = Other,
 ) -> InterpolationFactory {
   {
     interpolate: (x, y) => factory(x, y, false),
     interpolate_default: (x, y) => factory(x, y, true),
+    kind_: kind,
   }
 }
 
@@ -379,8 +394,16 @@ pub fn InterpolationFactory::with_update_flag(
 /// Wraps a factory without an update flag.
 pub fn InterpolationFactory::without_update_flag(
   factory : (Array[Double], Array[Double]) -> Interpolation raise @base.QlError,
+  kind~ : InterpolationKind = Other,
 ) -> InterpolationFactory {
-  { interpolate: factory, interpolate_default: factory, }
+  { interpolate: factory, interpolate_default: factory, kind_: kind, }
+}
+
+///|
+pub fn InterpolationFactory::kind(
+  self : InterpolationFactory,
+) -> InterpolationKind {
+  self.kind_
 }
 
 ///|

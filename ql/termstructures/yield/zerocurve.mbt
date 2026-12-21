@@ -23,9 +23,12 @@ pub type ZeroCurve = InterpolatedZeroCurve
 
 ///|
 fn linear_zero_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::with_update_flag((times, yields, update) => {
-    @interpolations.Linear::interpolate(times, yields, update~)
-  })
+  @interpolations.InterpolationFactory::with_update_flag(
+    (times, yields, update) => {
+      @interpolations.Linear::interpolate(times, yields, update~)
+    },
+    kind=@interpolations.InterpolationKind::LinearKind,
+  )
 }
 
 ///|

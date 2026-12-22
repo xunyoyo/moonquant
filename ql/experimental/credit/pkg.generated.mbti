@@ -43,6 +43,38 @@ pub fn AffineHazardRate::max_value_after(Int32, &@xunyoyo/moonquant/ql/termstruc
 pub fn AffineHazardRate::min_value_after(Int32, &@xunyoyo/moonquant/ql/termstructures/credit.ProbabilityBootstrapCurve, Bool, Int32) -> Double
 pub fn AffineHazardRate::update_guess(Array[Double], Double, Int32) -> Unit
 
+pub struct AssetSwapHelper {
+  // private fields
+}
+pub fn AssetSwapHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn AssetSwapHelper::new(@observe.Handle[&@quotes.Quote], @time.Period, Int32, @time.Calendar, @time.Period, @time.BusinessDayConvention, @time.DayCounter, @time.Period, @time.BusinessDayConvention, @time.DayCounter, Double, @observe.Handle[&@yield.YieldTermStructure], integration_step_size? : @time.Period) -> Self raise @base.QlError
+pub fn AssetSwapHelper::setTermStructure(Self, &@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure?) -> Unit raise @base.QlError
+pub fn AssetSwapHelper::update(Self) -> Unit raise @base.QlError
+pub impl @observe.Observable for AssetSwapHelper
+pub impl @termstructures.BootstrapHelper for AssetSwapHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for AssetSwapHelper
+
+pub struct AssetSwapHelperBase {
+  helper_base_ : @termstructures.BootstrapHelperBase
+  tenor_ : @time.Period
+  settlement_days_ : Int32
+  calendar_ : @time.Calendar
+  fixed_convention_ : @time.BusinessDayConvention
+  fixed_period_ : @time.Period
+  fixed_day_count_ : @time.DayCounter
+  float_convention_ : @time.BusinessDayConvention
+  float_period_ : @time.Period
+  float_day_count_ : @time.DayCounter
+  recovery_rate_ : Double
+  yield_curve_ : @observe.Handle[&@yield.YieldTermStructure]
+  integration_step_size_ : @time.Period
+  mut asset_swap_ : RiskyAssetSwap?
+  probability_ : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
+}
+pub fn AssetSwapHelperBase::initialize_dates(Self) -> Unit raise @base.QlError
+pub impl @observe.Observable for AssetSwapHelperBase
+pub impl @termstructures.BootstrapHelper for AssetSwapHelperBase
+
 #derive(Eq)
 pub(all) enum AtomicDefault {
   Restructuring
@@ -1074,6 +1106,18 @@ pub fn Restructuring::cr() -> Self
 pub fn Restructuring::mm() -> Self
 pub fn Restructuring::mr() -> Self
 pub fn Restructuring::xr() -> Self
+
+pub struct RiskyAssetSwap {
+  // private fields
+}
+pub fn RiskyAssetSwap::fairSpread(Self) -> Double raise @base.QlError
+pub fn RiskyAssetSwap::fixedPayer(Self) -> Bool
+pub fn RiskyAssetSwap::floatAnnuity(Self) -> Double raise @base.QlError
+pub fn RiskyAssetSwap::new(Bool, Double, @schedules.Schedule, @schedules.Schedule, @time.DayCounter, @time.DayCounter, Double, Double, @observe.Handle[&@yield.YieldTermStructure], @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], coupon? : Double) -> Self raise @base.QlError
+pub fn RiskyAssetSwap::nominal(Self) -> Double
+pub fn RiskyAssetSwap::spread(Self) -> Double
+pub impl @observe.Observable for RiskyAssetSwap
+pub impl @valuation.Instrument for RiskyAssetSwap
 
 pub struct SaddlePointLossModel[P] {
   // private fields

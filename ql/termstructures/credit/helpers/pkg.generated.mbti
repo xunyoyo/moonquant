@@ -1,0 +1,86 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "xunyoyo/moonquant/ql/termstructures/credit/helpers"
+
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct CdsHelperBase {
+  helper_base_ : @termstructures.BootstrapHelperBase
+  tenor_ : @time.Period
+  settlement_days_ : Int32
+  calendar_ : @time.Calendar
+  frequency_ : @time.Frequency
+  payment_convention_ : @time.BusinessDayConvention
+  rule_ : @time.DateGeneration
+  day_counter_ : @time.DayCounter
+  recovery_rate_ : Double
+  discount_curve_ : @observe.Handle[&@yield.YieldTermStructure]
+  settles_accrual_ : Bool
+  pays_at_default_time_ : Bool
+  last_period_day_counter_ : @time.DayCounter
+  rebates_accrual_ : Bool
+  model_ : @xunyoyo/moonquant/ql/instruments/credit.PricingModel
+  mut schedule_ : @schedules.Schedule
+  mut swap_ : @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap?
+  probability_ : @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
+  mut protection_start_ : @time.Date
+  start_date_ : @time.Date
+  trade_date_ : @time.Date
+  // private fields
+}
+pub fn CdsHelperBase::initialize_dates(Self) -> Unit raise @base.QlError
+pub fn CdsHelperBase::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.Frequency, @time.BusinessDayConvention, @time.DateGeneration, @time.DayCounter, Double, @observe.Handle[&@yield.YieldTermStructure], settles_accrual? : Bool, pays_at_default_time? : Bool, start_date? : @time.Date, last_period_day_counter? : @time.DayCounter, rebates_accrual? : Bool, model? : @xunyoyo/moonquant/ql/instruments/credit.PricingModel, trade_date? : @time.Date) -> Self raise @base.QlError
+pub fn CdsHelperBase::set_swap(Self, @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap) -> Unit
+
+pub struct SpreadCdsHelper {
+  // private fields
+}
+pub fn SpreadCdsHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn SpreadCdsHelper::new(@quotes.QuoteHandleInput, @time.Period, Int32, @time.Calendar, @time.Frequency, @time.BusinessDayConvention, @time.DateGeneration, @time.DayCounter, Double, @observe.Handle[&@yield.YieldTermStructure], settles_accrual? : Bool, pays_at_default_time? : Bool, start_date? : @time.Date, last_period_day_counter? : @time.DayCounter, rebates_accrual? : Bool, model? : @xunyoyo/moonquant/ql/instruments/credit.PricingModel, trade_date? : @time.Date) -> Self raise @base.QlError
+pub fn SpreadCdsHelper::setTermStructure(Self, &@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure?) -> Unit raise @base.QlError
+pub fn SpreadCdsHelper::swap(Self) -> @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap? raise @base.QlError
+pub fn SpreadCdsHelper::update(Self) -> Unit raise @base.QlError
+pub impl @observe.Observable for SpreadCdsHelper
+pub impl @termstructures.BootstrapHelper for SpreadCdsHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for SpreadCdsHelper
+pub impl CdsHelper for SpreadCdsHelper
+
+pub struct UpfrontCdsHelper {
+  // private fields
+}
+pub fn UpfrontCdsHelper::impliedQuote(Self) -> Double raise @base.QlError
+pub fn UpfrontCdsHelper::new(@quotes.QuoteHandleInput, Double, @time.Period, Int32, @time.Calendar, @time.Frequency, @time.BusinessDayConvention, @time.DateGeneration, @time.DayCounter, Double, @observe.Handle[&@yield.YieldTermStructure], upfront_settlement_days? : Int32, settles_accrual? : Bool, pays_at_default_time? : Bool, start_date? : @time.Date, last_period_day_counter? : @time.DayCounter, rebates_accrual? : Bool, model? : @xunyoyo/moonquant/ql/instruments/credit.PricingModel, trade_date? : @time.Date) -> Self raise @base.QlError
+pub fn UpfrontCdsHelper::setTermStructure(Self, &@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure?) -> Unit raise @base.QlError
+pub fn UpfrontCdsHelper::swap(Self) -> @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap? raise @base.QlError
+pub fn UpfrontCdsHelper::update(Self) -> Unit raise @base.QlError
+pub impl @observe.Observable for UpfrontCdsHelper
+pub impl @termstructures.BootstrapHelper for UpfrontCdsHelper
+pub impl @termstructures.RelativeDateBootstrapHelper for UpfrontCdsHelper
+pub impl CdsHelper for UpfrontCdsHelper
+
+// Type aliases
+pub type DefaultProbabilityHelper = &@termstructures.BootstrapHelper
+
+pub type RelativeDateDefaultProbabilityHelper = &@termstructures.RelativeDateBootstrapHelper
+
+// Traits
+pub(open) trait CdsHelper : @termstructures.RelativeDateBootstrapHelper {
+  fn cds_base(Self) -> CdsHelperBase
+  fn reset_engine(Self) -> Unit raise @base.QlError
+  fn update_cds(Self) -> Unit raise @base.QlError = _
+  fn setTermStructure(Self, &@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure?) -> Unit raise @base.QlError = _
+  fn swap(Self) -> @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwap? raise @base.QlError = _
+}

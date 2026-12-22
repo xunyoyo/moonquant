@@ -167,6 +167,9 @@ pub fn LazyObjectBase::calculate(
   self : LazyObjectBase,
   perform_calculations : () -> Unit raise,
 ) -> Unit raise {
+  if self.calculating {
+    return
+  }
   let observed_revision = self.node.verify()
   if self.calculated &&
     self.calculated_at is Some(cached_at) &&
@@ -203,6 +206,17 @@ pub fn LazyObjectBase::recalculate(
   calculate : () -> Unit raise,
 ) -> Unit raise {
   let was_frozen = self.frozen
+  // A bond helper can explicitly reprice the bond during curve fitting.
+  // Its nested calculation has its own reentry guard and revision snapshot.
+  let was_calculating = self.calculating
+  let outer_revision = self.calculated_at
+  self.calculating = false
+  defer {
+    self.calculating = was_calculating
+    if was_calculating {
+      self.calculated_at = outer_revision
+    }
+  }
   self.calculated = false
   self.frozen = false
   self.node.suppress_forwarding(false)

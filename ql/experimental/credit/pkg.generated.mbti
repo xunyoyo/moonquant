@@ -1119,6 +1119,13 @@ pub fn RiskyAssetSwap::spread(Self) -> Double
 pub impl @observe.Observable for RiskyAssetSwap
 pub impl @valuation.Instrument for RiskyAssetSwap
 
+pub struct RiskyAssetSwapOption {
+  // private fields
+}
+pub fn RiskyAssetSwapOption::new(RiskyAssetSwap, @time.Date, Double, Double) -> Self raise @base.QlError
+pub impl @observe.Observable for RiskyAssetSwapOption
+pub impl @valuation.Instrument for RiskyAssetSwapOption
+
 pub struct SaddlePointLossModel[P] {
   // private fields
 }

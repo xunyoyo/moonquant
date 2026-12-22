@@ -1,0 +1,24 @@
+import {
+  "xunyoyo/moonquant/ql/base",
+  "xunyoyo/moonquant/ql/curvebase",
+  "xunyoyo/moonquant/ql/instruments/credit" @credit_inst,
+  "xunyoyo/moonquant/ql/observe",
+  "xunyoyo/moonquant/ql/pricingengines/credit" @credit_engine,
+  "xunyoyo/moonquant/ql/quotes",
+  "xunyoyo/moonquant/ql/termstructures",
+  "xunyoyo/moonquant/ql/termstructures/credit" @credit_term,
+  "xunyoyo/moonquant/ql/termstructures/yield",
+  "xunyoyo/moonquant/ql/time",
+  "xunyoyo/moonquant/ql/time/schedules",
+  "xunyoyo/moonquant/ql/valuation",
+}
+
+import {
+  "moonbitlang/core/math" @core_math,
+  "xunyoyo/moonquant/ql/math/interpolations",
+  "xunyoyo/moonquant/ql/termstructures/credit" @credit_term,
+  "xunyoyo/moonquant/ql/termstructures/yield/piecewise",
+  "xunyoyo/moonquant/ql/time/calendars",
+  "xunyoyo/moonquant/ql/time/daycounters",
+  "xunyoyo/moonquant/internal/testkit",
+} for "test"

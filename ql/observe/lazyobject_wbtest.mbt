@@ -103,6 +103,31 @@ test "lazy calculate checks dependencies and records the pre-calculation revisio
 }
 
 ///|
+test "lazy calculate ignores reentry and recalculates after an in-flight dependency update" {
+  let source = ObservableValue::new(1)
+  let first_run = Ref(true)
+  let object : Ref[LazyObject[Int32]?] = Ref(None)
+  let cached = LazyObject::new(fn() {
+    let value = source.value()
+    if first_run.val {
+      first_run.val = false
+      source.set(2)
+      object.val.unwrap().calculate()
+    }
+    value
+  })
+  object.val = Some(cached)
+  Observable::node(cached).register_with(Observable::node(source))
+
+  cached.calculate()
+  assert_eq(cached.calculation_count(), 1UL)
+  assert_false(cached.is_calculated())
+  cached.calculate()
+  assert_eq(cached.get(), 2)
+  assert_eq(cached.calculation_count(), 2UL)
+}
+
+///|
 test "freezing before the first calculation keeps it uncalculated" {
   let calls = Ref(0)
   let cached = LazyObject::new(fn() {
@@ -245,4 +270,40 @@ test "lazy behavior deep update dispatches through an override" {
   LazyObjectBehavior::deep_update(behavior)
 
   assert_eq(custom.deep_update_count, 1)
+}
+
+///|
+test "explicit nested recalculation restores the outer guard and revision" {
+  let state = LazyObjectBase::new()
+  let source = ObservableValue::new(1)
+  state.node().register_with(Observable::node(source))
+  let nested_calls = Ref(0)
+  state.calculate(fn() {
+    source.set(2)
+    state.recalculate(fn() { state.calculate(fn() { nested_calls.val += 1 }) })
+    state.calculate(fn() { fail("ordinary reentry after nested recalculation") })
+  })
+  assert_eq(nested_calls.val, 1)
+  assert_false(state.is_calculated())
+  state.calculate(fn() { nested_calls.val += 1 })
+  assert_eq(nested_calls.val, 2)
+  assert_true(state.is_calculated())
+}
+
+///|
+test "failed nested recalculation releases both guards for a retry" {
+  let state = LazyObjectBase::new()
+  let result = Ok(
+    state.calculate(fn() {
+      state.recalculate(fn() {
+        state.calculate(fn() { @base.ql_fail("nested price unavailable") })
+      })
+    }),
+  ) catch {
+    error => Err(error)
+  }
+  assert_true(result is Err(@base.QlError::Failure("nested price unavailable")))
+  assert_false(state.is_calculated())
+  state.calculate(fn() { () })
+  assert_true(state.is_calculated())
 }

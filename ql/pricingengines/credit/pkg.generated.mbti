@@ -14,6 +14,16 @@ import {
 // Errors
 
 // Types and methods
+pub(all) enum AccrualBias {
+  HalfDayBias
+  NoBias
+}
+
+pub(all) enum ForwardsInCouponPeriod {
+  Flat
+  Piecewise
+}
+
 pub struct IntegralCdsEngine {
   // private fields
 }
@@ -22,6 +32,16 @@ pub impl @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapEngine for In
 pub impl @observe.Observable for IntegralCdsEngine
 pub impl @valuation.AbstractPricingEngine for IntegralCdsEngine
 
+pub struct IsdaCdsEngine {
+  // private fields
+}
+pub fn IsdaCdsEngine::isdaCreditCurve(Self) -> @observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure]
+pub fn IsdaCdsEngine::isdaRateCurve(Self) -> @observe.Handle[&@yield.YieldTermStructure]
+pub fn IsdaCdsEngine::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructures/credit.DefaultProbabilityTermStructure], Double, @observe.Handle[&@yield.YieldTermStructure], include_settlement_date_flows? : Bool, numerical_fix? : NumericalFix, accrual_bias? : AccrualBias, forwards_in_coupon_period? : ForwardsInCouponPeriod) -> Self raise @base.QlError
+pub impl @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapEngine for IsdaCdsEngine
+pub impl @observe.Observable for IsdaCdsEngine
+pub impl @valuation.AbstractPricingEngine for IsdaCdsEngine
+
 pub struct MidPointCdsEngine {
   // private fields
 }
@@ -29,6 +49,11 @@ pub fn MidPointCdsEngine::new(@observe.Handle[&@xunyoyo/moonquant/ql/termstructu
 pub impl @xunyoyo/moonquant/ql/instruments/credit.CreditDefaultSwapEngine for MidPointCdsEngine
 pub impl @observe.Observable for MidPointCdsEngine
 pub impl @valuation.AbstractPricingEngine for MidPointCdsEngine
+
+pub(all) enum NumericalFix {
+  None
+  Taylor
+}
 
 // Type aliases
 

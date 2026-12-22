@@ -26,12 +26,12 @@ pub type DiscountCurve = InterpolatedDiscountCurve
 
 ///|
 fn log_linear_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::without_update_flag(fn(
-    times : Array[Double],
-    discounts : Array[Double],
-  ) raise @base.QlError {
-    @interpolations.LogLinear::interpolate(times, discounts)
-  })
+  @interpolations.InterpolationFactory::without_update_flag(
+    fn(times : Array[Double], discounts : Array[Double]) raise @base.QlError {
+      @interpolations.LogLinear::interpolate(times, discounts)
+    },
+    kind=@interpolations.InterpolationKind::LogLinearKind,
+  )
 }
 
 ///|
@@ -286,6 +286,18 @@ pub impl YieldTermStructure for InterpolatedDiscountCurve with fn discount_impl(
   time,
 ) raise @base.QlError {
   self.base_.discount_impl(time)
+}
+
+///|
+pub impl YieldTermStructure for InterpolatedDiscountCurve with fn curve_description(
+  self,
+) {
+  Some(
+    YieldCurveDescription::DiscountCurve(
+      self.base_.curve_base().interpolator().kind(),
+      self.dates(),
+    ),
+  )
 }
 
 ///|

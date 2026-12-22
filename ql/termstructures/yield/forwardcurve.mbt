@@ -23,11 +23,12 @@ pub type ForwardCurve = InterpolatedForwardCurve
 
 ///|
 fn backward_flat_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::with_update_flag((
-    times,
-    forwards,
-    update,
-  ) => @interpolations.BackwardFlat::interpolate(times, forwards, update~))
+  @interpolations.InterpolationFactory::with_update_flag(
+    (times, forwards, update) => {
+      @interpolations.BackwardFlat::interpolate(times, forwards, update~)
+    },
+    kind=@interpolations.InterpolationKind::BackwardFlatKind,
+  )
 }
 
 ///|
@@ -268,6 +269,18 @@ pub impl YieldTermStructure for InterpolatedForwardCurve with fn zero_yield_impl
   time,
 ) raise @base.QlError {
   self.base_.zero_yield_impl(time)
+}
+
+///|
+pub impl YieldTermStructure for InterpolatedForwardCurve with fn curve_description(
+  self,
+) {
+  Some(
+    YieldCurveDescription::ForwardCurve(
+      self.base_.curve.interpolator().kind(),
+      self.dates(),
+    ),
+  )
 }
 
 ///|

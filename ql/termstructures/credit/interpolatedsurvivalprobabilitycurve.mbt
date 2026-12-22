@@ -16,11 +16,12 @@ pub struct InterpolatedSurvivalProbabilityCurve {
 
 ///|
 fn survival_probability_curve_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::with_update_flag((
-    times,
-    probabilities,
-    update,
-  ) => @interpolations.Linear::interpolate(times, probabilities, update~))
+  @interpolations.InterpolationFactory::with_update_flag(
+    (times, probabilities, update) => {
+      @interpolations.Linear::interpolate(times, probabilities, update~)
+    },
+    kind=@interpolations.InterpolationKind::LinearKind,
+  )
 }
 
 ///|
@@ -201,6 +202,18 @@ pub impl DefaultProbabilityTermStructure for InterpolatedSurvivalProbabilityCurv
   self,
 ) {
   self.base_.survival_base_.default_base()
+}
+
+///|
+pub impl DefaultProbabilityTermStructure for InterpolatedSurvivalProbabilityCurve with fn curve_description(
+  self,
+) {
+  Some(
+    DefaultCurveDescription::SurvivalProbabilityCurve(
+      self.base_.curve_base().interpolator().kind(),
+      self.dates(),
+    ),
+  )
 }
 
 ///|

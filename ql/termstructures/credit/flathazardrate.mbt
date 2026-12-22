@@ -74,6 +74,13 @@ pub impl DefaultProbabilityTermStructure for FlatHazardRate with fn default_base
 }
 
 ///|
+pub impl DefaultProbabilityTermStructure for FlatHazardRate with fn curve_description(
+  _,
+) {
+  Some(DefaultCurveDescription::FlatHazardRate)
+}
+
+///|
 pub impl DefaultProbabilityTermStructure for FlatHazardRate with fn hazard_rate_impl(
   self,
   _time,

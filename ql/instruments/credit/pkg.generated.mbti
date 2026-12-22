@@ -125,6 +125,7 @@ pub(all) enum PricingModel {
 pub(open) trait Claim : @observe.Observable {
   fn claim_base(Self) -> ClaimBase
   fn amount(Self, @time.Date, Double, Double) -> Double raise @base.QlError
+  fn as_face_value_claim(Self) -> FaceValueClaim? = _
   fn update(Self) -> Unit = _
 }
 

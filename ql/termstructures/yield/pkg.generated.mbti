@@ -291,6 +291,12 @@ pub impl RelativeDerivedYieldTermStructure for UltimateForwardTermStructure
 pub impl YieldTermStructure for UltimateForwardTermStructure
 pub impl ZeroYieldStructure for UltimateForwardTermStructure
 
+pub(all) enum YieldCurveDescription {
+  DiscountCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  ForwardCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  FlatForward
+}
+
 pub struct YieldTermStructureBase {
   // private fields
 }
@@ -348,6 +354,7 @@ pub(open) trait RelativeDerivedYieldTermStructure : DerivedYieldTermStructure {
 
 pub(open) trait YieldTermStructure : @curvebase.TermStructure {
   fn yield_base(Self) -> YieldTermStructureBase
+  fn curve_description(Self) -> YieldCurveDescription? = _
   fn zero_yield_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _

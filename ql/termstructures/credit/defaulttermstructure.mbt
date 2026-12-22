@@ -41,8 +41,16 @@ pub struct DefaultProbabilityTermStructureBase {
 }
 
 ///|
+pub(all) enum DefaultCurveDescription {
+  SurvivalProbabilityCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  HazardRateCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  FlatHazardRate
+}
+
+///|
 pub(open) trait DefaultProbabilityTermStructure: @curvebase.TermStructure {
   fn default_base(Self) -> DefaultProbabilityTermStructureBase
+  fn curve_description(Self) -> DefaultCurveDescription? = _
   fn survival_probability_impl(Self, Double) -> Double raise @base.QlError
   fn default_density_impl(Self, Double) -> Double raise @base.QlError
   fn hazard_rate_impl(Self, Double) -> Double raise @base.QlError = _
@@ -69,6 +77,11 @@ pub(open) trait DefaultProbabilityTermStructure: @curvebase.TermStructure {
   fn jump_dates(Self) -> Array[@time.Date] = _
   fn jump_times(Self) -> Array[Double] raise @base.QlError = _
   fn update(Self) -> Unit raise @base.QlError = _
+}
+
+///|
+impl DefaultProbabilityTermStructure with fn curve_description(_) {
+  None
 }
 
 ///|

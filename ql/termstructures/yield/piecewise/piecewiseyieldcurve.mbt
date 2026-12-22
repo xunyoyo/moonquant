@@ -649,6 +649,29 @@ pub impl @yield.YieldTermStructure for PiecewiseYieldCurve with fn yield_base(
 }
 
 ///|
+pub impl @yield.YieldTermStructure for PiecewiseYieldCurve with fn curve_description(
+  self,
+) {
+  match self.curve {
+    DiscountCurve(curve) =>
+      Some(
+        @yield.YieldCurveDescription::DiscountCurve(
+          curve.curve_base().interpolator().kind(),
+          self.curve.dates(),
+        ),
+      )
+    ForwardCurve(curve) =>
+      Some(
+        @yield.YieldCurveDescription::ForwardCurve(
+          curve.curve_base().interpolator().kind(),
+          self.curve.dates(),
+        ),
+      )
+    ZeroCurve(_) | SimpleZeroCurve(_) | SpreadCurve(_) => None
+  }
+}
+
+///|
 pub impl @yield.YieldTermStructure for PiecewiseYieldCurve with fn discount_impl(
   self,
   time,

@@ -337,6 +337,29 @@ pub impl DefaultProbabilityTermStructure for PiecewiseDefaultCurve with fn defau
 }
 
 ///|
+pub impl DefaultProbabilityTermStructure for PiecewiseDefaultCurve with fn curve_description(
+  self,
+) {
+  match self.curve {
+    Survival(curve) =>
+      Some(
+        DefaultCurveDescription::SurvivalProbabilityCurve(
+          curve.base_.curve_base().interpolator().kind(),
+          self.curve.dates(),
+        ),
+      )
+    Hazard(curve) =>
+      Some(
+        DefaultCurveDescription::HazardRateCurve(
+          curve.base_.curve_base().interpolator().kind(),
+          self.curve.dates(),
+        ),
+      )
+    Density(_) => None
+  }
+}
+
+///|
 pub impl DefaultProbabilityTermStructure for PiecewiseDefaultCurve with fn update(
   self,
 ) raise @base.QlError {

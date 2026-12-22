@@ -204,9 +204,17 @@ fn YieldTermStructureBase::set_jumps(
 }
 
 ///|
+pub(all) enum YieldCurveDescription {
+  DiscountCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  ForwardCurve(@interpolations.InterpolationKind, Array[@time.Date])
+  FlatForward
+}
+
+///|
 /// Interest-rate term structure interface.
 pub(open) trait YieldTermStructure: @curvebase.TermStructure {
   fn yield_base(Self) -> YieldTermStructureBase
+  fn curve_description(Self) -> YieldCurveDescription? = _
   fn zero_yield_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount_impl(Self, Double) -> Double raise @base.QlError = _
   fn discount(Self, @time.Date, extrapolate? : Bool) -> Double raise @base.QlError = _
@@ -255,6 +263,11 @@ pub(open) trait YieldTermStructure: @curvebase.TermStructure {
   fn jump_dates(Self) -> Array[@time.Date] = _
   fn jump_times(Self) -> Array[Double] raise @base.QlError = _
   fn update(Self) -> Unit = _
+}
+
+///|
+impl YieldTermStructure with fn curve_description(_) {
+  None
 }
 
 ///|

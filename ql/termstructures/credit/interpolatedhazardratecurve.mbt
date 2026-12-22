@@ -19,9 +19,12 @@ pub struct InterpolatedHazardRateCurve {
 
 ///|
 fn hazard_rate_curve_factory() -> @interpolations.InterpolationFactory {
-  @interpolations.InterpolationFactory::with_update_flag((times, rates, update) => {
-    @interpolations.Linear::interpolate(times, rates, update~)
-  })
+  @interpolations.InterpolationFactory::with_update_flag(
+    (times, rates, update) => {
+      @interpolations.Linear::interpolate(times, rates, update~)
+    },
+    kind=@interpolations.InterpolationKind::LinearKind,
+  )
 }
 
 ///|
@@ -192,6 +195,18 @@ pub impl DefaultProbabilityTermStructure for InterpolatedHazardRateCurve with fn
   self,
 ) {
   self.base_.hazard_base_.default_base()
+}
+
+///|
+pub impl DefaultProbabilityTermStructure for InterpolatedHazardRateCurve with fn curve_description(
+  self,
+) {
+  Some(
+    DefaultCurveDescription::HazardRateCurve(
+      self.base_.curve_base().interpolator().kind(),
+      self.dates(),
+    ),
+  )
 }
 
 ///|
